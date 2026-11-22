@@ -373,7 +373,7 @@ export const BadUiLab: React.FC = () => {
 
         {/* The Bad Interface Container */}
         <div className="lg:col-span-6 flex flex-col" aria-label={`Szenario: ${SCENARIOS[activeScenario].title}`}>
-          <div className="bg-stone-200/50 p-4 md:p-8 rounded-xl flex justify-center items-center flex-1 min-h-[500px] relative overflow-hidden transition-all duration-500 border border-stone-200">
+          <div className="bg-stone-200/50 p-4 pb-14 md:p-8 md:pb-14 rounded-xl flex justify-center items-center flex-1 min-h-[500px] relative overflow-hidden transition-all duration-500 border border-stone-200">
             {/* Background pattern */}
             <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(#444 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
             

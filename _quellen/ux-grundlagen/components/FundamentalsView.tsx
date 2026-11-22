@@ -43,11 +43,11 @@ export const FundamentalsView: React.FC = () => {
         </div>
 
         {/* Visual: New Mind Map based on user request */}
-        <div className="relative h-[600px] w-full bg-stone-50 rounded-xl border border-stone-200 p-4 md:p-8 overflow-hidden flex items-center justify-center">
+        <div className="relative grid grid-cols-6 gap-3 xl:block xl:h-[600px] w-full bg-stone-50 rounded-xl border border-stone-200 p-4 md:p-8 overflow-hidden">
            <div className="absolute inset-0 bg-[radial-gradient(#e7e5e4_1px,transparent_1px)] [background-size:16px_16px] opacity-50"></div>
            
            {/* Connecting Lines (SVG) - Enhanced Network */}
-           <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
+           <svg aria-hidden="true" className="hidden xl:block absolute inset-0 w-full h-full pointer-events-none z-0">
               {/* Outer Nodes to Center */}
               <line x1="50%" y1="50%" x2="20%" y2="20%" className="stroke-stone-300 stroke-2" strokeDasharray="4 4" />
               <line x1="50%" y1="50%" x2="80%" y2="20%" className="stroke-stone-300 stroke-2" strokeDasharray="4 4" />
@@ -60,8 +60,8 @@ export const FundamentalsView: React.FC = () => {
               <line x1="50%" y1="50%" x2="90%" y2="50%" className="stroke-orange-200 stroke-1" />
            </svg>
 
-           {/* CENTER NODE: UX */}
-           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-30 text-center w-40 h-40 flex flex-col items-center justify-center rounded-full bg-orange-500 text-white shadow-xl ring-4 ring-orange-100 animate-fade-in">
+           {/* CENTER NODE: UX (ohne animate-fade-in: deren Endzustand hebt die Zentrierung per transform auf) */}
+           <div className="relative col-span-full justify-self-center my-2 xl:my-0 xl:absolute xl:top-1/2 xl:left-1/2 xl:-translate-x-1/2 xl:-translate-y-1/2 z-30 text-center w-40 h-40 flex flex-col items-center justify-center rounded-full bg-orange-500 text-white shadow-xl ring-4 ring-orange-100">
              <span className="font-serif font-bold text-xl leading-none">User<br/>Experience</span>
              <span className="text-[10px] uppercase tracking-widest mt-1 opacity-90">(UX)</span>
              <span className="text-[10px] mt-2 font-medium bg-orange-600 px-2 py-0.5 rounded-full">Die Nutzererfahrung</span>
@@ -69,42 +69,15 @@ export const FundamentalsView: React.FC = () => {
 
            {/* --- OUTER NODES (The 4 Pillars) --- */}
 
-           {/* NODE 1: Utility (Nützlichkeit) - Top Left */}
-           <div className="absolute top-[10%] left-[5%] md:left-[15%] z-20 w-40 bg-white p-4 rounded-xl border border-stone-200 shadow-md text-center group hover:scale-105 transition-transform">
-              <div className="w-8 h-8 mx-auto bg-stone-100 rounded-full flex items-center justify-center mb-2 text-stone-600 group-hover:bg-blue-100 group-hover:text-blue-600 transition-colors">
-                <Lightbulb size={16} />
-              </div>
-              <h5 className="font-bold text-stone-900 text-sm">Nützlichkeit</h5>
-              <p className="text-[10px] text-stone-500 leading-tight mt-1">Erfüllt Bedürfnisse & löst Probleme</p>
-           </div>
-
-           {/* NODE 2: Aesthetics (Ästhetik) - Top Right */}
-           <div className="absolute top-[10%] right-[5%] md:right-[15%] z-20 w-40 bg-white p-4 rounded-xl border border-stone-200 shadow-md text-center group hover:scale-105 transition-transform">
-              <div className="w-8 h-8 mx-auto bg-stone-100 rounded-full flex items-center justify-center mb-2 text-stone-600 group-hover:bg-rose-100 group-hover:text-rose-600 transition-colors">
-                <Heart size={16} />
-              </div>
-              <h5 className="font-bold text-stone-900 text-sm">Ästhetik</h5>
-              <p className="text-[10px] text-stone-500 leading-tight mt-1">Visuelles Design & Anmutung</p>
-           </div>
-
-            {/* NODE 3: Trust (Vertrauen) - Bottom Right */}
-           <div className="absolute bottom-[10%] right-[5%] md:right-[15%] z-20 w-40 bg-white p-4 rounded-xl border border-stone-200 shadow-md text-center group hover:scale-105 transition-transform">
-              <div className="w-8 h-8 mx-auto bg-stone-100 rounded-full flex items-center justify-center mb-2 text-stone-600 group-hover:bg-emerald-100 group-hover:text-emerald-600 transition-colors">
-                <ShieldCheck size={16} />
-              </div>
-              <h5 className="font-bold text-stone-900 text-sm">Vertrauen</h5>
-              <p className="text-[10px] text-stone-500 leading-tight mt-1">Glaubwürdigkeit & Sicherheit</p>
-           </div>
-
            {/* NODE 4: Usability (Detailed) - Bottom Left */}
-           <div className="absolute bottom-[5%] left-[5%] md:left-[10%] z-20 w-48 bg-white p-4 rounded-xl border-l-4 border-stone-900 shadow-lg group hover:scale-105 transition-transform">
+           <div className="relative col-span-full xl:absolute xl:bottom-[5%] xl:left-[10%] z-20 xl:w-48 bg-white p-4 rounded-xl border-l-4 border-stone-900 shadow-lg group hover:scale-105 transition-transform">
               <div className="flex items-center gap-2 mb-2 border-b border-stone-100 pb-2">
                 <div className="w-6 h-6 bg-stone-900 rounded flex items-center justify-center text-white">
                   <MousePointerClick size={14} />
                 </div>
                 <div>
                   <h5 className="font-bold text-stone-900 text-sm">Usability</h5>
-                  <p className="text-[9px] text-stone-400 uppercase tracking-wider">Gebrauchstauglichkeit</p>
+                  <p className="text-[11px] xl:text-[9px] text-stone-400 uppercase tracking-wider">Gebrauchstauglichkeit</p>
                 </div>
               </div>
               <ul className="space-y-1.5">
@@ -121,28 +94,55 @@ export const FundamentalsView: React.FC = () => {
                 ))}
               </ul>
            </div>
-           
+
+           {/* NODE 1: Utility (Nützlichkeit) - Top Left */}
+           <div className="relative col-span-3 sm:max-md:col-span-2 lg:col-span-2 xl:absolute xl:top-[10%] xl:left-[15%] z-20 xl:w-40 bg-white p-4 rounded-xl border border-stone-200 shadow-md text-center group hover:scale-105 transition-transform">
+              <div className="w-8 h-8 mx-auto bg-stone-100 rounded-full flex items-center justify-center mb-2 text-stone-600 group-hover:bg-blue-100 group-hover:text-blue-600 transition-colors">
+                <Lightbulb size={16} />
+              </div>
+              <h5 className="font-bold text-stone-900 text-sm">Nützlichkeit</h5>
+              <p className="text-xs xl:text-[10px] text-stone-500 leading-tight mt-1">Erfüllt Bedürfnisse & löst Probleme</p>
+           </div>
+
+           {/* NODE 2: Aesthetics (Ästhetik) - Top Right */}
+           <div className="relative col-span-3 sm:max-md:col-span-2 lg:col-span-2 xl:absolute xl:top-[10%] xl:right-[15%] z-20 xl:w-40 bg-white p-4 rounded-xl border border-stone-200 shadow-md text-center group hover:scale-105 transition-transform">
+              <div className="w-8 h-8 mx-auto bg-stone-100 rounded-full flex items-center justify-center mb-2 text-stone-600 group-hover:bg-rose-100 group-hover:text-rose-600 transition-colors">
+                <Heart size={16} />
+              </div>
+              <h5 className="font-bold text-stone-900 text-sm">Ästhetik</h5>
+              <p className="text-xs xl:text-[10px] text-stone-500 leading-tight mt-1">Visuelles Design & Anmutung</p>
+           </div>
+
+            {/* NODE 3: Trust (Vertrauen) - Bottom Right */}
+           <div className="relative col-span-full sm:max-md:col-span-2 lg:col-span-2 xl:absolute xl:bottom-[10%] xl:right-[15%] z-20 xl:w-40 bg-white p-4 rounded-xl border border-stone-200 shadow-md text-center group hover:scale-105 transition-transform">
+              <div className="w-8 h-8 mx-auto bg-stone-100 rounded-full flex items-center justify-center mb-2 text-stone-600 group-hover:bg-emerald-100 group-hover:text-emerald-600 transition-colors">
+                <ShieldCheck size={16} />
+              </div>
+              <h5 className="font-bold text-stone-900 text-sm">Vertrauen</h5>
+              <p className="text-xs xl:text-[10px] text-stone-500 leading-tight mt-1">Glaubwürdigkeit & Sicherheit</p>
+           </div>
+
            {/* --- INNER FACTORS (Detailed) --- */}
 
            {/* FACTOR 1: Context (Top Center) */}
-           <div className="absolute top-[8%] left-1/2 -translate-x-1/2 z-10 w-36 bg-orange-50/80 backdrop-blur-sm p-3 rounded-lg border border-orange-100 text-center animate-slide-up hover:bg-white hover:shadow-sm transition-all">
+           <div className="relative col-span-full sm:max-md:col-span-2 lg:col-span-2 xl:absolute xl:top-[8%] xl:left-1/2 xl:-translate-x-1/2 z-10 xl:w-36 bg-orange-50/80 backdrop-blur-sm p-3 rounded-lg border border-orange-100 text-center animate-slide-up hover:bg-white hover:shadow-sm transition-all">
              <div className="flex justify-center mb-1 text-orange-500"><MapPin size={14} /></div>
              <h6 className="font-bold text-xs text-stone-800 uppercase tracking-wide mb-1">Kontext</h6>
-             <p className="text-[9px] text-stone-500 leading-tight">Zeit, Ort, Gerät,<br/>Umgebung</p>
+             <p className="text-xs xl:text-[9px] text-stone-500 leading-tight">Zeit, Ort, Gerät, <br className="hidden sm:block"/>Umgebung</p>
            </div>
 
            {/* FACTOR 2: Content (Left Center) */}
-           <div className="absolute top-1/2 left-[5%] -translate-y-1/2 z-10 w-32 bg-orange-50/80 backdrop-blur-sm p-3 rounded-lg border border-orange-100 text-center animate-slide-up hover:bg-white hover:shadow-sm transition-all">
+           <div className="relative col-span-full sm:max-md:col-span-2 lg:col-span-2 xl:absolute xl:top-1/2 xl:left-[5%] xl:-translate-y-1/2 z-10 xl:w-32 bg-orange-50/80 backdrop-blur-sm p-3 rounded-lg border border-orange-100 text-center animate-slide-up hover:bg-white hover:shadow-sm transition-all">
              <div className="flex justify-center mb-1 text-orange-500"><FileText size={14} /></div>
              <h6 className="font-bold text-xs text-stone-800 uppercase tracking-wide mb-1">Inhalt</h6>
-             <p className="text-[9px] text-stone-500 leading-tight">Relevanz, Qualität,<br/>Verständlichkeit</p>
+             <p className="text-xs xl:text-[9px] text-stone-500 leading-tight">Relevanz, Qualität, <br className="hidden sm:block"/>Verständlichkeit</p>
            </div>
 
            {/* FACTOR 3: Emotions (Right Center) */}
-           <div className="absolute top-1/2 right-[5%] -translate-y-1/2 z-10 w-32 bg-orange-50/80 backdrop-blur-sm p-3 rounded-lg border border-orange-100 text-center animate-slide-up hover:bg-white hover:shadow-sm transition-all">
+           <div className="relative col-span-full sm:max-md:col-span-2 lg:col-span-2 xl:absolute xl:top-1/2 xl:right-[5%] xl:-translate-y-1/2 z-10 xl:w-32 bg-orange-50/80 backdrop-blur-sm p-3 rounded-lg border border-orange-100 text-center animate-slide-up hover:bg-white hover:shadow-sm transition-all">
              <div className="flex justify-center mb-1 text-orange-500"><Smile size={14} /></div>
              <h6 className="font-bold text-xs text-stone-800 uppercase tracking-wide mb-1">Emotionen</h6>
-             <p className="text-[9px] text-stone-500 leading-tight">Freude, Neugier,<br/>Erwartung</p>
+             <p className="text-xs xl:text-[9px] text-stone-500 leading-tight">Freude, Neugier, <br className="hidden sm:block"/>Erwartung</p>
            </div>
 
         </div>

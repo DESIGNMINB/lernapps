@@ -67,7 +67,7 @@ export const AccessibilityView: React.FC = () => {
          <div className="absolute inset-0 bg-[radial-gradient(#e7e5e4_1px,transparent_1px)] [background-size:20px_20px] opacity-50"></div>
          <h3 className="text-xl font-bold text-stone-900 mb-8 relative z-10 text-center">Gesetzliche Grundlagen & Standards</h3>
          
-         <div className="relative h-[700px] w-full max-w-4xl mx-auto hidden lg:block">
+         <div className="relative h-[700px] w-full max-w-4xl mx-auto hidden xl:block">
             {/* SVG Connections */}
             <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
                <defs>
@@ -107,7 +107,7 @@ export const AccessibilityView: React.FC = () => {
             </div>
 
             {/* TOP CENTER: BFSG */}
-            <div className="absolute top-5 left-1/2 -translate-x-1/2 w-64 bg-white p-4 rounded-xl border border-stone-300 shadow-md z-10">
+            <div className="absolute top-5 left-1/2 -translate-x-1/2 w-56 bg-white p-4 rounded-xl border border-stone-300 shadow-md z-10">
                <div className="flex items-start gap-3">
                  <div className="bg-stone-100 p-2 rounded text-stone-600 font-serif font-bold text-xl">§</div>
                  <div>
@@ -121,7 +121,7 @@ export const AccessibilityView: React.FC = () => {
             </div>
 
             {/* TOP RIGHT: BITV 2.0 */}
-            <div className="absolute top-10 right-0 w-64 bg-white p-4 rounded-xl border border-stone-300 shadow-md z-10">
+            <div className="absolute top-10 right-0 w-56 bg-white p-4 rounded-xl border border-stone-300 shadow-md z-10">
                <div className="flex items-start gap-3">
                  <div className="bg-stone-100 p-2 rounded text-stone-600 font-serif font-bold text-xl">§</div>
                  <div>
@@ -137,7 +137,7 @@ export const AccessibilityView: React.FC = () => {
 
 
             {/* BOTTOM RIGHT: BGG */}
-            <div className="absolute bottom-1/4 right-0 w-64 bg-white p-4 rounded-xl border border-stone-300 shadow-md z-10">
+            <div className="absolute bottom-1/4 right-0 w-56 bg-white p-4 rounded-xl border border-stone-300 shadow-md z-10">
                <div className="flex items-start gap-3">
                  <div className="bg-stone-100 p-2 rounded text-stone-600 font-serif font-bold text-xl">§</div>
                  <div>
@@ -165,7 +165,7 @@ export const AccessibilityView: React.FC = () => {
             </div>
 
             {/* BOTTOM LEFT: EU */}
-            <div className="absolute bottom-10 left-10 w-64 bg-white p-4 rounded-xl border border-blue-100 shadow-md z-10">
+            <div className="absolute bottom-10 left-10 w-56 bg-white p-4 rounded-xl border border-blue-100 shadow-md z-10">
                <div className="flex items-center gap-3 mb-2">
                  <div className="relative w-12 h-12 flex items-center justify-center">
                     {/* Simplified EU Stars */}
@@ -178,7 +178,7 @@ export const AccessibilityView: React.FC = () => {
             </div>
 
             {/* TOP LEFT: DIN Norms */}
-            <div className="absolute top-20 left-10 w-64 bg-stone-100 p-4 rounded-md border border-stone-300 shadow-inner z-10 font-mono">
+            <div className="absolute top-20 left-10 w-56 bg-stone-100 p-4 rounded-md border border-stone-300 shadow-inner z-10 font-mono">
                <div className="flex justify-between items-start mb-2 border-b border-stone-300 pb-2">
                  <span className="font-bold text-stone-900">DIN EN 301549</span>
                  <FileText size={16} className="text-stone-500"/>
@@ -201,7 +201,7 @@ export const AccessibilityView: React.FC = () => {
          </div>
 
          {/* Mobile Fallback (List View) */}
-         <div className="lg:hidden space-y-6">
+         <div className="xl:hidden space-y-6">
             <div className="bg-white p-4 rounded-xl border-l-4 border-stone-900 shadow-sm">
                <h4 className="font-bold text-stone-900">BFSG (Privatwirtschaft)</h4>
                <p className="text-sm text-stone-600 mt-1">Barrierefreiheitsstärkungsgesetz. Pflicht ab Juni 2025 für E-Commerce und Dienstleistungen.</p>

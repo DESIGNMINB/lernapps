@@ -415,9 +415,9 @@ export const EvaluationView: React.FC = () => {
                   </button>
                 </div>
 
-                <div className="flex items-center gap-3 mb-4 pr-20">
+                <div className="flex items-center gap-3 mb-4 mt-7">
                   <div className={`
-                    w-10 h-10 rounded-full flex items-center justify-center text-xl transition-colors
+                    w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-xl transition-colors
                     ${isSelected ? 'bg-white border border-stone-200' : 'bg-stone-100 group-hover:bg-stone-900 group-hover:text-white'}
                   `}>
                     {method.icon}
