@@ -506,7 +506,7 @@
 .fu-warn, .fu-cone-info { padding: 14px 18px; }
 @media (max-width: 520px) { .fu-scenario { padding: 18px 18px; } }
 
-/* ===== Kreativitäts- und Designmethoden (Lernmodul 15) ===== */
+/* ===== Kreativitäts- und Designmethoden (Lernmodul 01) ===== */
 .km-hero { display: grid; place-items: center; background: var(--bg-white); border: 1px solid var(--border-color); }
 .km-hero-svg { display: block; width: 100%; height: 100%; padding: 16px; }
 .km-tag-soon { background: var(--bg-white) !important; color: var(--text-secondary) !important; border: 1px solid var(--border-color); }

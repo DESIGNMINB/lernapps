@@ -89,7 +89,7 @@ function overview() {
     <section class="home-hero">
       <div>
         <div class="mod-chip" aria-hidden="true">ST</div>
-        <p class="hero-eyebrow">Lernmodul 11 · Dramaturgie, Bild &amp; Medien</p>
+        <p class="hero-eyebrow">Lernmodul 12 · Dramaturgie, Bild &amp; Medien</p>
         <h1>Storytelling</h1>
         <p class="hero-lead">Wie wird aus einer Folge von Ereignissen eine Geschichte? Entwickeln Sie Figuren und Konflikte, steuern Sie Spannung und Perspektive und entwerfen Sie ein Storyboard. Im transmedialen Labor erzählen Sie dieselbe Welt aus mehreren Richtungen.</p>
         <div class="hero-actions"><div class="hero-cta">
@@ -119,7 +119,7 @@ function overview() {
     <ul class="tiles">${referencePages.map((page) => tile(page, page.chip, 'Öffnen')).join('')}</ul>
     <div class="home-section-label"><h2>Wissenstest</h2><span>Quiz</span></div>
     <ul class="tiles">${tile(pages.at(-1), '?', 'Quiz starten')}</ul>
-    <p class="footer-note">Lernmodul 11 · Lern-Apps Gestaltung &amp; UX · Hochschule Karlsruhe, Fakultät IWI · Fotos KI-generiert</p>
+    <p class="footer-note">Lernmodul 12 · Lern-Apps Gestaltung &amp; UX · Hochschule Karlsruhe, Fakultät IWI · Fotos KI-generiert</p>
   </div>`;
 }
 
@@ -821,7 +821,7 @@ function route(focus = false) {
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  document.title = page.id === 'home' ? 'Storytelling · Lernmodul 11' : `${page.title} · Storytelling`;
+  document.title = page.id === 'home' ? 'Storytelling · Lernmodul 12' : `${page.title} · Storytelling`;
   setMenu(false);
   if (index >= 0) wireLesson(page);
   if (page.id === 'quiz') wireQuiz();

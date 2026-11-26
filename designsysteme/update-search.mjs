@@ -14,4 +14,4 @@ for(const p of [...chapters,...exercises]){
 for(const [term,description,id] of glossary)data.e.push({a:index,p:'Stichwortverzeichnis',t:term,u:`designsysteme/#${id}`,k:'Begriff',x:description});
 data.v='20261112d';
 writeFileSync(file,JSON.stringify(data));
-console.log(`${data.e.filter(e=>e.a===index).length} Such-Einträge für Modul 11 aktualisiert.`);
+console.log(`${data.e.filter(e=>e.a===index).length} Such-Einträge für Modul 13 aktualisiert.`);

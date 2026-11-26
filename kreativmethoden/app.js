@@ -7,7 +7,7 @@ import { makeDocx } from './docx.js?v=1';
 import { bilder, seitenBild } from './bilder.js?v=1';
 
 /* Modulnummer an einer Stelle (Übersicht, Titel, Exporte) */
-const MODUL = '15';
+const MODUL = '01';
 const NAME = 'Kreativitäts- und Designmethoden';
 const KUERZEL = 'KM';
 

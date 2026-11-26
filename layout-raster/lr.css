@@ -1,5 +1,5 @@
 /* ================================================================
-   Lernmodul 02 · Layout und Raster – Ergänzungen zu styles.css
+   Lernmodul 03 · Layout und Raster – Ergänzungen zu styles.css
    ================================================================ */
 :root { --lr-mod: #7D45AE; --lr-guide: rgba(200, 40, 200, .55); --lr-guide-soft: rgba(200, 40, 200, .10); --lr-cyan: #0E8FA8; --lr-paper: #FFFFFF; --lr-block: #2B2440; --lr-text: #B9B2C6; --lr-img: #C8A8DE; --lr-acc: #DE6A10; }
 :root[data-theme="dark"] { --lr-guide: rgba(240, 120, 240, .6); --lr-guide-soft: rgba(240, 120, 240, .12); --lr-cyan: #4CC3DA; --lr-paper: #ECE8F2; }

@@ -7,7 +7,7 @@ import { diagramme } from './diagramme.js?v=3';
 import { makeDocx } from './docx.js?v=1';
 
 /* Modulnummer an einer Stelle (Übersicht, Titel, Exporte) */
-const MODUL = '14';
+const MODUL = '15';
 const NAME = 'Futuring & Critical Design';
 
 const $ = (s) => document.querySelector(s);
