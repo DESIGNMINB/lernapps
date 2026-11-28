@@ -16,7 +16,24 @@
   var nc = function (s) { return String(s).toLowerCase().replace(/[äàáâöóôüúéèêíçñ]/g, function (c) { return ACC[c]; }); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var rel = location.href.indexOf(BASE) === 0 ? location.href.slice(BASE.length) : '';
-  var currentApp = rel.split(/[\/#?]/)[0] || '';
+  /* Englische Fassungen (Ordner en/): eigener Index search-index-en.json, App-Kürzel mit Präfix en/ */
+  var EN = (document.documentElement.getAttribute('lang') || '').slice(0, 2) === 'en';
+  var currentApp = EN ? (rel.indexOf('en/') === 0 ? 'en/' + (rel.slice(3).split(/[\/#?]/)[0] || '') : '') : (rel.split(/[\/#?]/)[0] || '');
+  if (EN) POPULAR = ['Diffusion', 'Prompt', 'MARE', 'Inpainting', 'Golden hour', 'Alt text', 'AI Act', 'Bias', 'Upscaling', 'Seed'];
+  var KIND_EN = { 'Kapitel': 'Chapter', 'Abschnitt': 'Section', 'Übung': 'Exercise', 'Begriff': 'Term', 'Test': 'Quiz' };
+  var L = EN ? {
+    all: 'Search the English learning modules', ph: 'Search the English modules, e.g. prompt', btn: 'Search', ctrl: 'Ctrl K',
+    term: 'Search term', phd: 'Search, e.g. prompt or inpainting', scope: 'Search scope', hits: 'results', sel: 'select', opn: 'open', cls: 'close',
+    allApps: 'All English modules', only: 'Only ', loading: 'Loading search index …', fail: 'Search could not be loaded. Please check your internet connection.',
+    pop: 'Frequently searched', sugg: 'Suggestions', none: 'No results for “', noneEnd: '”.', noHits: 'No results', mean: ' Did you mean ', shorter: ' Try a shorter or more general term.', inAll: 'Search all English modules',
+    stats: function (n, a) { return 'Searches ' + n + ' chapters, sections, exercises and terms from ' + a + ' English learning module' + (a === 1 ? '' : 's') + '.'; }
+  } : {
+    all: 'Alle Lern-Apps durchsuchen', ph: 'Alle Lern-Apps durchsuchen, z. B. Kontrast', btn: 'Suchen', ctrl: 'Strg K',
+    term: 'Suchbegriff', phd: 'Suchen, z. B. Kontrast oder Easing', scope: 'Suchbereich', hits: 'Treffer', sel: 'auswählen', opn: 'öffnen', cls: 'schließen',
+    allApps: 'Alle Lern-Apps', only: 'Nur ', loading: 'Suchindex wird geladen …', fail: 'Die Suche konnte nicht geladen werden. Bitte prüfen Sie Ihre Internetverbindung.',
+    pop: 'Häufig gesucht', sugg: 'Vorschläge', none: 'Keine Treffer für „', noneEnd: '“.', noHits: 'Keine Treffer', mean: ' Meinten Sie ', shorter: ' Versuchen Sie einen kürzeren oder allgemeineren Begriff.', inAll: 'In allen Lern-Apps suchen',
+    stats: function (n, a) { return 'Durchsucht ' + n + ' Kapitel, Abschnitte, Übungen und Fachbegriffe aus ' + a + ' Lern-Apps.'; }
+  };
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
   /* ---------- Stil ---------- */
@@ -83,7 +100,7 @@
   function load() {
     if (data) return Promise.resolve(data);
     if (loading) return loading;
-    loading = fetch(BASE + 'search-index.json?v=' + (window.LernSearchVersion || '1')).then(function (r) { return r.json(); }).then(function (d) {
+    loading = fetch(BASE + (EN ? 'search-index-en.json?v=' : 'search-index.json?v=') + (window.LernSearchVersion || '1')).then(function (r) { return r.json(); }).then(function (d) {
       d.e.forEach(function (e) {
         e.nt = norm(e.t); e.np = norm(e.p); e.nx = norm(e.x);
         e.w = e.nt.split(/[^a-z0-9]+/).filter(Boolean);
@@ -197,7 +214,7 @@
     var mag = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
     var inline = document.querySelector('[data-lernapps-search]');
     if (inline) {
-      inline.innerHTML = '<label class="ls-inline">' + mag + '<span class="ls-sr">Alle Lern-Apps durchsuchen</span><input type="search" placeholder="Alle Lern-Apps durchsuchen, z. B. Kontrast" autocomplete="off"><kbd class="ls-kbd" aria-hidden="true">' + (isMac ? '⌘ K' : 'Strg K') + '</kbd></label>';
+      inline.innerHTML = '<label class="ls-inline">' + mag + '<span class="ls-sr">' + L.all + '</span><input type="search" placeholder="' + L.ph + '" autocomplete="off"><kbd class="ls-kbd" aria-hidden="true">' + (isMac ? '⌘ K' : 'Strg K') + '</kbd></label>';
       var ii = inline.querySelector('input');
       ii.addEventListener('input', function () { var v = ii.value; ii.value = ''; open(ii, v); });
       ii.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); open(ii, ii.value); } });
@@ -205,19 +222,19 @@
     } else {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'ls-trigger'; b.setAttribute('aria-haspopup', 'dialog');
-      b.setAttribute('aria-label', 'Alle Lern-Apps durchsuchen');
-      b.innerHTML = mag + '<span>Suchen</span><kbd aria-hidden="true">' + (isMac ? '⌘K' : 'Strg K') + '</kbd>';
+      b.setAttribute('aria-label', L.all);
+      b.innerHTML = mag + '<span>' + L.btn + '</span><kbd aria-hidden="true">' + (isMac ? '⌘K' : L.ctrl) + '</kbd>';
       b.addEventListener('click', function () { open(b, ''); });
       document.body.appendChild(b);
     }
     ov = document.createElement('div');
     ov.className = 'ls-overlay'; ov.hidden = true;
     var appName = '';
-    ov.innerHTML = '<div class="ls-dialog" role="dialog" aria-modal="true" aria-label="Alle Lern-Apps durchsuchen">' +
-      '<div class="ls-bar">' + mag + '<input type="text" role="combobox" aria-expanded="false" aria-controls="ls-list" aria-autocomplete="list" aria-label="Suchbegriff" placeholder="Suchen, z. B. Kontrast oder Easing" autocomplete="off" spellcheck="false"><button type="button" class="ls-close">Esc<span class="ls-sr"> Suche schließen</span></button></div>' +
-      '<div class="ls-scope" role="group" aria-label="Suchbereich" hidden></div>' +
-      '<div class="ls-body"><div class="ls-sw"></div><ul class="ls-list" id="ls-list" role="listbox" aria-label="Treffer"></ul><div class="ls-msg" hidden></div></div>' +
-      '<div class="ls-foot"><span><kbd class="ls-kbd">↑</kbd><kbd class="ls-kbd">↓</kbd> auswählen</span><span><kbd class="ls-kbd">Enter</kbd> öffnen</span><span><kbd class="ls-kbd">Esc</kbd> schließen</span></div>' +
+    ov.innerHTML = '<div class="ls-dialog" role="dialog" aria-modal="true" aria-label="' + L.all + '">' +
+      '<div class="ls-bar">' + mag + '<input type="text" role="combobox" aria-expanded="false" aria-controls="ls-list" aria-autocomplete="list" aria-label="' + L.term + '" placeholder="' + L.phd + '" autocomplete="off" spellcheck="false"><button type="button" class="ls-close">Esc<span class="ls-sr"> Suche schließen</span></button></div>' +
+      '<div class="ls-scope" role="group" aria-label="' + L.scope + '" hidden></div>' +
+      '<div class="ls-body"><div class="ls-sw"></div><ul class="ls-list" id="ls-list" role="listbox" aria-label="' + L.hits + '"></ul><div class="ls-msg" hidden></div></div>' +
+      '<div class="ls-foot"><span><kbd class="ls-kbd">↑</kbd><kbd class="ls-kbd">↓</kbd> ' + L.sel + '</span><span><kbd class="ls-kbd">Enter</kbd> ' + L.opn + '</span><span><kbd class="ls-kbd">Esc</kbd> ' + L.cls + '</span></div>' +
       '<p class="ls-sr" aria-live="polite"></p></div>';
     document.body.appendChild(ov);
     input = ov.querySelector('.ls-bar input'); list = ov.querySelector('.ls-list'); sugg = ov.querySelector('.ls-sw');
@@ -246,15 +263,15 @@
     var me = data.apps.filter(function (a) { return a.s === currentApp; })[0];
     if (!me) { scopeBox.hidden = true; scope = 'all'; return; }
     scopeBox.hidden = false;
-    scopeBox.innerHTML = '<button type="button" class="ls-chip" data-scope="all" aria-pressed="' + (scope === 'all') + '">Alle Lern-Apps</button><button type="button" class="ls-chip" data-scope="' + me.s + '" aria-pressed="' + (scope === me.s) + '">Nur ' + esc(me.m + ' · ' + me.n) + '</button>';
+    scopeBox.innerHTML = '<button type="button" class="ls-chip" data-scope="all" aria-pressed="' + (scope === 'all') + '">' + L.allApps + '</button><button type="button" class="ls-chip" data-scope="' + me.s + '" aria-pressed="' + (scope === me.s) + '">' + L.only + esc(me.m + ' · ' + me.n) + '</button>';
   }
 
   function open(from, value) {
     opener = from;
     ov.hidden = false; document.documentElement.classList.add('ls-open');
     input.value = value || ''; input.focus();
-    list.innerHTML = ''; msg.hidden = false; msg.textContent = 'Suchindex wird geladen …';
-    load().then(function () { renderScope(); render(); }).catch(function () { msg.hidden = false; msg.textContent = 'Die Suche konnte nicht geladen werden. Bitte prüfen Sie Ihre Internetverbindung.'; });
+    list.innerHTML = ''; msg.hidden = false; msg.textContent = L.loading;
+    load().then(function () { renderScope(); render(); }).catch(function () { msg.hidden = false; msg.textContent = L.fail; });
     if (window.LernTrack) window.LernTrack.event('suche/open', 'Suche geöffnet');
   }
   function close() {
@@ -271,32 +288,32 @@
     if (!q) {
       results = [];
       var pop = POPULAR.filter(function (p) { return data.e.some(function (e) { return e.nt.indexOf(norm(p)) >= 0; }); });
-      sugg.innerHTML = '<p class="ls-label">Häufig gesucht</p><div class="ls-sugg">' + pop.map(function (p) { return '<button type="button" class="ls-chip" data-fill="' + esc(p) + '">' + esc(p) + '</button>'; }).join('') + '</div>';
+      sugg.innerHTML = '<p class="ls-label">' + L.pop + '</p><div class="ls-sugg">' + pop.map(function (p) { return '<button type="button" class="ls-chip" data-fill="' + esc(p) + '">' + esc(p) + '</button>'; }).join('') + '</div>';
       list.innerHTML = ''; msg.hidden = false;
-      msg.textContent = 'Durchsucht ' + data.e.length + ' Kapitel, Abschnitte, Übungen und Fachbegriffe aus ' + data.apps.length + ' Lern-Apps.';
+      msg.textContent = L.stats(data.e.length, data.apps.length);
       input.setAttribute('aria-expanded', 'false'); live.textContent = '';
       return;
     }
     var sg = suggestions(q);
-    sugg.innerHTML = sg.length ? '<p class="ls-label">Vorschläge</p><div class="ls-sugg">' + sg.map(function (s) { return '<button type="button" class="ls-chip" data-fill="' + esc(s) + '">' + mark(s, q) + '</button>'; }).join('') + '</div>' : '';
+    sugg.innerHTML = sg.length ? '<p class="ls-label">' + L.sugg + '</p><div class="ls-sugg">' + sg.map(function (s) { return '<button type="button" class="ls-chip" data-fill="' + esc(s) + '">' + mark(s, q) + '</button>'; }).join('') + '</div>' : '';
     results = search(q);
     if (!results.length) {
       list.innerHTML = '';
       var dm = didYouMean(q);
       msg.hidden = false;
-      msg.innerHTML = 'Keine Treffer für „' + esc(q) + '“.' + (dm ? ' Meinten Sie <button type="button" data-fill="' + esc(dm) + '">' + esc(dm) + '</button>?' : ' Versuchen Sie einen kürzeren oder allgemeineren Begriff.') + (scope !== 'all' ? ' <button type="button" data-scope="all">In allen Lern-Apps suchen</button>' : '');
-      input.setAttribute('aria-expanded', 'false'); live.textContent = 'Keine Treffer';
+      msg.innerHTML = L.none + esc(q) + L.noneEnd + (dm ? L.mean + '<button type="button" data-fill="' + esc(dm) + '">' + esc(dm) + '</button>?' : L.shorter) + (scope !== 'all' ? ' <button type="button" data-scope="all">' + L.inAll + '</button>' : '');
+      input.setAttribute('aria-expanded', 'false'); live.textContent = L.noHits;
       return;
     }
     msg.hidden = true;
-    list.innerHTML = '<li class="ls-label" role="presentation">' + results.length + (results.length === 40 ? '+' : '') + ' Treffer</li>' + results.map(function (e, i) {
+    list.innerHTML = '<li class="ls-label" role="presentation">' + results.length + (results.length === 40 ? '+' : '') + ' ' + L.hits + '</li>' + results.map(function (e, i) {
       var app = data.apps[e.a];
       return '<li class="ls-opt" role="option" id="ls-o' + i + '" data-i="' + i + '" aria-selected="false">' +
-        '<div class="m"><span class="app"><b>' + app.m + '</b>' + esc(app.n) + '</span>' + (e.p !== e.t ? '<span>' + esc(e.p) + '</span>' : '') + '<span class="k">' + esc(e.k) + '</span></div>' +
+        '<div class="m"><span class="app"><b>' + app.m + '</b>' + esc(app.n) + '</span>' + (e.p !== e.t ? '<span>' + esc(e.p) + '</span>' : '') + '<span class="k">' + esc(EN ? (KIND_EN[e.k] || e.k) : e.k) + '</span></div>' +
         '<div class="t">' + mark(e.t, q) + '</div>' + (e.x ? '<div class="x">' + snippet(e, q) + '</div>' : '') + '</li>';
     }).join('');
     input.setAttribute('aria-expanded', 'true');
-    live.textContent = results.length + ' Treffer';
+    live.textContent = results.length + ' ' + L.hits;
     setActive(0, false);
   }
 

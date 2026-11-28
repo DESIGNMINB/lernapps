@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script src="../../theme.js?v=28"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+<title>UX & AI Learning Module</title>
+<meta name="description" content="Interactive learning module UX and AI for media informatics students: image models, AI in the UX process, prompting, visual direction, judging images, generative image editing, workflows, app design, law and ethics – Prof. Dipl. Des. T. Hinz">
+<link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/ux-ki/">
+<link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/ux-ki/">
+<link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+<link rel="stylesheet" href="../../fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="../../ux-ki/styles.css?v=20261107g">
+<link rel="stylesheet" href="../../ux-ki/ki.css?v=20261126r">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Chapter navigation">
+    <a class="home-back" href="../" aria-label="Back to the overview of all learning modules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="home-back-logo">L</span><span class="home-back-text">Learning modules<small>All modules</small></span></a>
+    <a class="brand" href="#home">
+      <span class="brand-mark">AI</span>
+      <span class="brand-name">Learning module<small>11 · UX &amp; AI</small></span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <button type="button" class="dark-toggle" data-theme-toggle aria-pressed="false">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span class="dark-toggle-label">Dark mode</span>
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <a class="feedback-link" href="#" data-feedback><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Send feedback<small>Errors or suggestions</small></span></a>
+      <div style="display:flex;justify-content:space-between"><span>Exercises done</span><span id="side-count" class="mono">0/6</span></div>
+      <div class="side-progress"><span id="side-bar"></span></div>
+      <span>UX-AI v1.0 · As of 11/2026</span>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topbar">
+      <button type="button" id="menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <span class="brand-mark" style="width:28px;height:28px;font-size:10px" aria-hidden="true">AI</span>
+      <span class="t">UX &amp; AI</span>
+    </div>
+    <div class="content-head">
+      <a class="brand" href="#home">
+        <span class="brand-mark">AI</span>
+        <span class="brand-name">Learning module<small>11 · UX &amp; AI</small></span>
+      </a>
+    </div>
+
+    <!-- ================= HOME ================= -->
+    <section class="page" id="p-home" data-page="home" style="--mod:#7A2862">
+      <div class="wrap-wide">
+        <div class="home-hero" style="--mod:#7A2862">
+          <div>
+            <div class="mod-chip" aria-hidden="true">AI</div>
+            <p class="hero-eyebrow">Learning module 11 · Media Informatics programme</p>
+            <h1>UX &amp; AI</h1>
+            <p class="hero-lead">Generative AI creates images, screens and texts in seconds. Whether that becomes good design is still up to you: with a clear briefing, a trained eye and responsibility for the result. This module shows how image models work, where AI helps in the UX process, how to commission, check and edit images precisely, and what law and ethics require. All example images in this module were themselves made with AI, errors included.</p>
+            <div class="hero-actions">
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#einleitung">Start module <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn" href="#prompting">Go to the prompt builder</a>
+              </div>
+              <a class="btn btn-download" href="downloads/ux-ki-summary.pdf" download aria-label="Summary as PDF, 2 pages, 204 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Summary as PDF</a>
+            </div>
+            <p class="hero-meta"><span><b>10</b> chapters</span><span><b>6</b> exercises</span><span><b>15</b> quiz questions</span></p>
+          </div>
+          <figure class="hero-media ki-hero-media"><span class="ki-badge" aria-hidden="true">AI-generated</span>
+            <video id="hero-video" muted playsinline loop preload="metadata" poster="../../ux-ki/media/einleitung.webp" width="1280" height="720" aria-label="Short video: two students compare AI-generated image variants on a monitor. AI-generated with Magnific"><source src="../../ux-ki/media/hero.webm" type="video/webm"><source src="../../ux-ki/media/hero.mp4" type="video/mp4"></video>
+            <button type="button" class="ki-vid-btn" id="hero-video-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play video</span></button>
+          </figure>
+        </div>
+        <div class="progress-band" aria-live="polite">
+          <span class="label">Your progress</span>
+          <div class="bar"><span id="home-bar"></span></div>
+          <b id="home-count">0 / 6 exercises</b>
+        </div>
+        <div class="home-section-label"><h2>Foundations &amp; design</h2><span class="small muted">Chapters 01–10</span></div>
+        <div class="tiles" id="tiles-theory"></div>
+        <div class="home-section-label"><h2>Exercises</h2><span class="small muted">Assess · Brief · See · Check · Edit · Document</span></div>
+        <div class="tiles" id="tiles-ex"></div>
+        <div class="home-section-label"><h2>Knowledge</h2><span class="small muted">Quiz · Literature · Index</span></div>
+        <div class="tiles" id="tiles-know"></div>
+        <p class="footer-note">© 2026 Learning module 11 · UX &amp; AI · Photos and video AI-generated with Magnific (prompt log under “Literature”), all example apps are fictional. Content based on the lecture notes “Design und künstliche Intelligenz” (Design and Artificial Intelligence), as of 10/2026. Translated from German. Prof. Dipl. Des. T. Hinz · Karlsruhe University of Applied Sciences (HKA), Faculty IWI</p>
+      </div>
+    </section>
+
+    <!-- ================= 01 EINLEITUNG ================= -->
+    <section class="page" id="p-einleitung" data-page="einleitung">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 01 · Introduction</span>
+        <h1>AI as a partner in design</h1>
+        <p class="lead">Generative AI is not just another filter menu. It delivers variants in seconds that used to take hours. That shifts the work: away from pure production towards commissioning, selecting, checking and taking responsibility. The role changes from creation to creative direction.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-ki/media/einleitung.webp" alt="Two students at a bright workspace comparing AI-generated image variants on a monitor and a tablet" loading="lazy" width="1600" height="893"><figcaption>Generating is fast, selecting takes judgement. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Three phases of digital design tools</h2>
+        <div class="ki-eras">
+          <div class="ki-era"><span class="yr">1980s–2000s</span><h3>Tool</h3><p>Programs such as Photoshop, Illustrator and InDesign carry out what people specify pixel by pixel.</p></div>
+          <div class="ki-era"><span class="yr">2010–2021</span><h3>Assistance</h3><p>Automation takes over individual steps: content-aware fill (2010), auto layout, the first neural filters.</p></div>
+          <div class="ki-era now"><span class="yr">since 2022</span><h3>Co-creation</h3><p>Whole images and screens emerge in dialogue. The AI generates, people curate and take responsibility.</p></div>
+        </div>
+
+        <h2>What this module is about</h2>
+        <div class="grid g2">
+          <div class="card key"><h3>Images</h3><p>Generating, commissioning, judging and editing: from diffusion via the visual language of photography and film to inpainting and relighting.</p></div>
+          <div class="card key"><h3>Processes</h3><p>Where AI really helps in human-centred design, what workflows with several tools look like and how to check AI screens for accessibility.</p></div>
+          <div class="card key"><h3>Judgement</h3><p>How to tell good AI images from generic ones and which errors are typical, even when the result looks perfect.</p></div>
+          <div class="card key"><h3>Responsibility</h3><p>Copyright, labelling duties under the EU AI Act, provenance with C2PA, bias and clean documentation of your process.</p></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Further reading:</strong> An overview of how AI changes UX work as a whole is given in the chapter “Future of Design” in <a href="../../ux-grundlagen/#ai_ux" hreflang="de">learning module 08 · UX Fundamentals</a> (in German). How to test AI-supported designs with real people is shown in <a href="../../ux-evaluation/" hreflang="de">learning module 09 · UX &amp; Evaluation</a> (in German).</p></div>
+
+        <h2>Learning objectives</h2>
+        <p>After working through the module, you can …</p>
+        <ul class="list">
+          <li>explain how diffusion and language models create images and why errors are inherent to the system,</li>
+          <li>assess which tasks AI handles well and at which it is surprisingly weak (jagged frontier),</li>
+          <li>use AI at the right point in the human-centred design process,</li>
+          <li>commission images using the (R)MARE(Z) principle and technical terms from photography and film,</li>
+          <li>judge AI images by design and technical criteria and find typical errors,</li>
+          <li>use generative image editing deliberately without distorting what an image says,</li>
+          <li>choose suitable tools and workflows and check AI screens for accessibility,</li>
+          <li>know your legal obligations and document your use of AI in a traceable way.</li>
+        </ul>
+
+        <h2>How to work with this module</h2>
+        <div class="grid g3">
+          <div class="card soft"><div class="label">1 · Read and try out</div><p style="margin-top:10px">Every chapter has an interactive example: a diffusion slider, a prompt builder, a director’s desk for camera settings and before-and-after comparisons.</p></div>
+          <div class="card soft"><div class="label">2 · Practise</div><p style="margin-top:10px">Six exercises, from assessing AI’s strengths to finding errors in a real AI image. Each one ends with “Mark as done”.</p></div>
+          <div class="card soft"><div class="label">3 · Apply</div><p style="margin-top:10px">In exercise 6 you document an AI image from your own project and download the documentation as PDF or Markdown.</p></div>
+        </div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 02 MODELLE ================= -->
+    <section class="page" id="p-modelle" data-page="modelle">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 02 · Foundations</span>
+        <h1>How image models work</h1>
+        <p class="lead">AI systems do not understand what they show. They calculate probabilities. Image models learn from billions of image–text pairs, language models from trillions of text fragments. The result is plausible, but not automatically correct. Knowing this changes how you check.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-ki/media/modelle.webp" alt="A monitor shows a sequence of images in which a sharp picture of a mountain lake gradually emerges from colourful noise" loading="lazy" width="1600" height="893"><figcaption>From noise to image in many small steps. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Diffusion: an image emerges from noise</h2>
+        <p>Diffusion models start with random noise and remove it in 20 to 50 steps. In each step the model estimates which part is noise, guided by the text of your prompt. Rough shapes and areas of colour appear first, fine details last.</p>
+        <div class="demo">
+          <div class="ki-diff">
+            <canvas id="diff-canvas" width="600" height="400" role="img" aria-label="Simplified illustration: a photo appears more or less noisy depending on the step"></canvas>
+            <div class="info">
+              <label class="ki-range">Step <span><b class="big" id="diff-step">0</b> of 30</span><input type="range" id="diff-range" min="0" max="30" value="0"></label>
+              <p class="small" id="diff-text" role="status" style="margin:0"></p>
+              <div class="row-btns"><button type="button" class="btn btn-primary btn-sm" id="diff-play">Play denoising</button><button type="button" class="btn btn-sm" id="diff-reset">Back to noise</button></div>
+            </div>
+          </div>
+          <p class="small muted" style="margin:12px 0 0">Simplified illustration: a real model does not work with finished pixels but in latent space, and it does not know the target image in advance.</p>
+        </div>
+
+        <h2>Latent space</h2>
+        <p>Imagine a huge library in which books are sorted not by title but by content and mood. “Cat with hat” sits next to “animal with accessory” but far away from “industrial plant”. Latent space is this library as a high-dimensional vector space. Diffusion models such as Stable Diffusion work in a compressed version of this space, for example 64 × 64 instead of 512 × 512 values. That makes them fast.</p>
+        <div class="grid g3">
+          <div class="card"><h3>Neighbourhood</h3><p class="small muted">Similar prompts lead to similar images. Small changes to the prompt shift the result only slightly.</p></div>
+          <div class="card"><h3>Blending</h3><p class="small muted">You can interpolate between two concepts, for example “70% photo, 30% illustration”.</p></div>
+          <div class="card"><h3>Roles</h3><p class="small muted">“You are a photographer” steers into different regions of the space than “You are an illustrator”. Clear goals usually have a stronger effect than the role, though.</p></div>
+        </div>
+
+        <h2>Try it: the most likely next word</h2>
+        <p>Language models predict, token by token, what is most likely to come next. Autoregressive image models have existed since DALL·E 1 (2021) and Parti (2022). Since 2025, multimodal chat models such as GPT Image (OpenAI) or Gemini also create images this way: piece by piece instead of by denoising. Choose how the sentence continues. The probabilities are made up, the principle is not.</p>
+        <div class="demo">
+          <div class="ki-token">
+            <div class="sent" id="tok-sent" aria-live="polite"></div>
+            <div class="cands" id="tok-cands"></div>
+            <div class="row-btns"><button type="button" class="btn btn-sm" id="tok-reset">Start again</button></div>
+          </div>
+        </div>
+        <p>The most likely word is not always the right one. That is why AI answers often sound convincing even when they are wrong. For images this means: a picture can look perfect and still contain six fingers, an impossible reflection or invented text.</p>
+
+        <h2>The jagged frontier</h2>
+        <p>A Harvard Business School study with consultants from Boston Consulting Group (Dell’Acqua, Mollick et al., 2023) shows that the boundary of what AI can do is jagged. AI outperforms people at tasks that seem hard and fails at tasks that seem easy.</p>
+        <div class="ki-frontier">
+          <div class="card good"><h3>Surprisingly good</h3><ul class="list"><li>first drafts of briefings, concepts and prompts</li><li>many variants in a short time</li><li>simplifying and rephrasing texts</li><li>structuring and summarising large amounts of text</li><li>standard tasks such as wireframes and moodboards</li><li>code from a clear specification</li></ul></div>
+          <div class="card weak"><h3>Surprisingly weak</h3><ul class="list"><li>spatial reasoning and physical consistency</li><li>reliably counting letters or objects</li><li>creativity beyond the training average</li><li>judging whether something fits the brand and target group</li><li>tasks with no precedent in the training data</li><li>ethical judgement and responsibility</li></ul></div>
+        </div>
+
+        <h2>The four ground rules of working with AI</h2>
+        <div class="ki-rules">
+          <div class="ki-rule"><b>1</b><h3>A partner, not a pack mule</h3><p>Iterate in dialogue instead of sending off a single prompt.</p></div>
+          <div class="ki-rule"><b>2</b><h3>Clear intent</h3><p>Describe goal and context instead of giving micro-instructions.</p></div>
+          <div class="ki-rule"><b>3</b><h3>Always check</h3><p>Hallucinations and image errors are normal, not the exception.</p></div>
+          <div class="ki-rule"><b>4</b><h3>The right tool</h3><p>Every model has its strengths (chapter 08).</p></div>
+        </div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 03 PROZESS ================= -->
+    <section class="page" id="p-prozess" data-page="prozess">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 03 · Process</span>
+        <h1>AI in the UX process</h1>
+        <p class="lead">AI tools do not replace design methodology. Human-centred design determines what you generate something for, not the machine. If you create images without understanding the problem, you quickly get many results, but arbitrary ones.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-ki/media/prozess.webp" alt="Three students stand at a whiteboard wall with sticky notes, a hand-drawn Double Diamond diagram and persona cards" loading="lazy" width="1600" height="893"><figcaption>Understand the problem first, then generate. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Try it: AI in the Double Diamond</h2>
+        <p>Choose a phase. You will see where AI helps there and what you remain responsible for.</p>
+        <div class="demo">
+          <div class="ki-dd" role="group" aria-label="Phase in the Double Diamond" id="dd"></div>
+          <div class="ki-dd-legend" aria-hidden="true"><span>← Problem space</span><span>Solution space →</span></div>
+          <div class="ki-panel" id="dd-panel" aria-live="polite"></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Rule of thumb:</strong> image generation starts in the “Develop” phase. Only once the problem has been clearly defined in “Define” is it worth creating images. Using AI too early without this foundation leads to generic results.</p></div>
+
+        <h2>The mobile design workflow with AI</h2>
+        <p>The same applies on a small scale to apps. Apps are not scaled-down websites: they are used in short moments, on the move, often with one hand. AI supports on three levels: strategic (scenarios, flows), creative (variants, microcopy) and evaluative (accessibility, consistency).</p>
+        <div class="demo">
+          <div class="ki-flow" role="group" aria-label="Step in the mobile design workflow" id="mf"></div>
+          <div class="ki-panel" id="mf-panel" aria-live="polite"></div>
+        </div>
+
+        <h2>Good and bad questions to ask AI</h2>
+        <div class="grid g2">
+          <div class="card"><div class="label" style="color:var(--bad)">Bad question</div><p style="margin-top:8px">“How do we fit all the content onto the home screen?”</p><p class="small muted">The home screen becomes a dumping ground instead of an aid to decision-making.</p></div>
+          <div class="card"><div class="label" style="color:var(--ok)">Good question</div><p style="margin-top:8px">“What does the user need in the first five seconds to start her task?”</p><p class="small muted">Result: a clear priority and a better information rhythm.</p></div>
+        </div>
+        <p>AI generates flow variants in seconds. You have to check whether every screen is named, whether actions and system feedback are clear, whether error states exist and whether users can cancel and go back. This check is your job, just like testing with real people.</p>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 04 PROMPTING ================= -->
+    <section class="page" id="p-prompting" data-page="prompting">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 04 · Briefing</span>
+        <h1>Prompting as briefing</h1>
+        <p class="lead">Prompting is less a magic spell than precise creative direction. A good prompt is a good briefing: it says why something is being made, what exactly needs to be done, what the result should look like and what can serve as a reference.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-ki/media/prompting.webp?v=2" alt="Side view of a designer at a wooden table in the evening, typing a structured briefing into a chat window on a laptop, with a notebook of handwritten bullet points in front of her" loading="lazy" width="1600" height="893"><figcaption>Think first, then prompt. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>The (R)MARE(Z) principle</h2>
+        <p class="small muted">The acronym comes from the German terms: Rolle, Motivation, Aufgabe, Resultat, Exempel, Zusatzinfo.</p>
+        <div class="ki-mare">
+          <div class="mare-opt"><b class="c-r">R</b><h3>Role (optional)</h3><p>Which function should the AI take on?</p></div>
+          <div><b class="c-m">M</b><h3>Motivation</h3><p>Why am I doing this? Context and goal.</p></div>
+          <div><b class="c-a">A</b><h3>Assignment</h3><p>What exactly should the AI do?</p></div>
+          <div><b class="c-res">R</b><h3>Result</h3><p>Format, length and tone of the result.</p></div>
+          <div><b class="c-e">E</b><h3>Examples</h3><p>Examples or reference images for the style.</p></div>
+          <div class="mare-opt"><b class="c-z">Z</b><h3>Additional info (optional)</h3><p>Background, guidelines, material.</p></div>
+        </div>
+
+        <h2>Try it: prompt builder</h2>
+        <p>Fill in the building blocks or load the example from the lecture notes: an onboarding flow for an e-bike sharing app. On the right you see the assembled prompt, coloured by building block.</p>
+        <div class="demo">
+          <div class="row-btns" style="margin-bottom:14px"><button type="button" class="btn btn-sm" id="pb-example">Load example</button><button type="button" class="btn btn-sm" id="pb-clear">Clear</button></div>
+          <div class="ki-builder">
+            <div id="pb-form"></div>
+            <div class="ki-out">
+              <div class="label">Your prompt</div>
+              <div class="ki-meter" id="pb-meter" aria-hidden="true"></div>
+              <p class="small" id="pb-status" role="status" style="margin:0 0 10px"></p>
+              <div class="txt" id="pb-out"></div>
+              <div class="row-btns" style="margin-top:12px"><button type="button" class="btn btn-primary btn-sm" id="pb-copy">Copy prompt</button></div>
+            </div>
+          </div>
+        </div>
+
+        <h2>Prompting is changing</h2>
+        <p>Current models need fewer formulas and more context. Here the lecture notes draw on assessments from software development (N. Steenfatt, 2026) and on Anthropic’s guidance on “context engineering” (2025). Whether they apply to image models is best checked in your own comparison.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Before</th><th>Today</th><th>For design</th></tr></thead>
+          <tbody>
+            <tr><td>Specify every step precisely</td><td>Describe goal, context and quality criteria; the model chooses the route</td><td>State effect, target group and use first, add technical vocabulary where needed</td></tr>
+            <tr><td>Long prompt formulas</td><td>Start short, refine only when the result deviates</td><td>Compare a short and a long prompt before fixing a template</td></tr>
+            <tr><td>Everything in one chat</td><td>A separate thread for each topic</td><td>Moodboard, logo and screens in separate chats</td></tr>
+            <tr><td>Rules as ever longer running text</td><td>Few rules, anything checkable as fixed checks</td><td>Corporate design as tokens, templates and reference images</td></tr>
+            <tr><td>Check every line by hand</td><td>Check against criteria; responsibility stays with people</td><td>Check with checklists and decide what will not be implemented</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>How it works today: briefing in dialogue</h2>
+        <p>You provide the goal, the intended effect and hard constraints. A language model such as Claude can write the model-specific prompt and pass it directly to an image tool via interfaces (chapter 08).</p>
+        <div class="ki-chat">
+          <p class="you"><b>You</b>I need a hero image for the start screen of our banking app. Target group: students. Effect: calm and trustworthy. There must be space for the headline on the left.</p>
+          <p class="ai"><b>AI</b>Three questions: photo or illustration? Where will the image appear? Are there reference images or brand guidelines?</p>
+          <p class="you"><b>You</b>Photo, website header in 3:2 format. Attached are two images from our last campaign.</p>
+          <p class="ai"><b>AI</b>I’ll create four variants and use your images as a style reference. Variant 2 leaves the most space on the left; variant 4 has lettering in the background.</p>
+          <p class="you"><b>You</b>Variant 2, make the background a little warmer, change nothing else.</p>
+        </div>
+        <div class="grid g2">
+          <div class="card"><h3>Intent before instruction</h3><p class="small muted">Describe purpose, effect and target group. Use technical terms deliberately when the result misses the intended effect.</p></div>
+          <div class="card"><h3>Start lean, sharpen deliberately</h3><p class="small muted">First a short prompt, then evaluate and adjust. Make targeted changes (“only change X, leave everything else the same”) instead of regenerating.</p></div>
+          <div class="card"><h3>Make rules checkable</h3><p class="small muted">Whatever can be measured is measured: colour values as tokens, contrast with checking tools, reference images for style.</p></div>
+          <div class="card"><h3>Judge and take responsibility</h3><p class="small muted">You decide what is implemented and what is not, based on clear criteria.</p></div>
+        </div>
+
+        <h2>Phrasing by model type</h2>
+        <div class="ki-stand"><span class="label">As of 10/2026 · constantly changing</span>
+          <p><strong>GPT Image (OpenAI):</strong> state the purpose (ad, UI mock-up, infographic), put text in the image in quotation marks, and for changes say “only change X, leave everything else the same”.</p>
+          <p><strong>Nano Banana (Google Gemini):</strong> narrate the scene instead of listing keywords, use camera terms instead of “beautiful”, describe absence positively (“empty street” instead of “no cars”).</p>
+          <p><strong>Midjourney:</strong> precise, longer sentences; early words carry more weight; control style via style reference and moodboards.</p>
+          <p><strong>Local models:</strong> SDXL works with keywords, weighting and negative prompts, FLUX with natural sentences. Seed, sampler and steps control reproducibility.</p>
+          <p class="small muted">Conclusion: MARE remains the briefing. You adapt the phrasing to the model, and reference images are the strongest “example”.</p>
+        </div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 05 REGIE ================= -->
+    <section class="page" id="p-regie" data-page="regie">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 05 · Visual language</span>
+        <h1>Visual direction: photography and film in the prompt</h1>
+        <p class="lead">Good image prompts come from visual literacy. If you know how focal length, perspective and light work, you can request them deliberately. Technical terms are more precise than adjectives like “beautiful” or “modern”. They are tools for controlling view, space, mood and material.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-ki/media/regie.webp" alt="A small photo studio with a softbox, a camera on a tripod, lenses on a wooden table and reference photos on a pinboard" loading="lazy" width="1600" height="893"><figcaption>Prompting means directing. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Try it: the director’s desk</h2>
+        <p>The same subject, six instructions. Apart from the highlighted part, the prompt was identical every time: a young woman with short red hair in a yellow rain jacket next to her green bicycle.</p>
+        <div class="demo">
+          <div class="ki-tabs" role="group" aria-label="Choose camera setting" id="rg-tabs"></div>
+          <div class="ki-regie">
+            <img loading="lazy" id="rg-img" src="../../ux-ki/media/k-24.webp" alt="" width="1200" height="805">
+            <div class="ki-panel" id="rg-panel" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <h2>Technical terms from photography</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Area</th><th>Term in the prompt</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td>Camera and perspective</td><td>24mm · 35mm · 50mm · 85mm · low angle · top shot</td><td>spatial and dynamic · documentary · natural · portrait, compressed · heroic · analytical, graphic</td></tr>
+            <tr><td>Aperture and focus</td><td>f/1.4–f/1.8 · f/2.8 · f/8–f/11 · shallow depth of field · deep focus</td><td>strong blur · portrait look · lots of sharpness · guide focus · keep context</td></tr>
+            <tr><td>Light</td><td>soft window light · golden hour · rim light · low-key · high-key · studio softbox</td><td>natural, intimate · warm, emotional · contour and depth · dramatic · bright, clean · controlled</td></tr>
+            <tr><td>Look and material</td><td>film grain · macro photography · product photography · editorial photography</td><td>analogue · detail · factual · editorial</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Depth of field in four sentences:</strong> The wider the aperture (small f-number), the shallower the depth of field. The longer the focal length, the shallower the depth of field. The larger the sensor, the shallower the depth of field. The further away the subject, the greater the depth of field.</p></div>
+
+        <h2>Technical terms from film and video</h2>
+        <div class="grid g3">
+          <div class="card"><h3>Shot types</h3><p class="small muted">An <strong>establishing shot</strong> introduces place and situation, a <strong>close-up</strong> shows emotion and detail, a <strong>medium shot</strong> person and surroundings, <strong>over-the-shoulder</strong> dialogue and subjectivity.</p></div>
+          <div class="card"><h3>Camera and movement</h3><p class="small muted"><strong>handheld</strong> feels documentary, a <strong>tracking shot</strong> dynamic, an <strong>anamorphic lens</strong> cinematic, <strong>motion blur</strong> suggests speed.</p></div>
+          <div class="card"><h3>Colour dramaturgy</h3><p class="small muted"><strong>cinematic color grading</strong>, <strong>teal and orange</strong>, <strong>muted documentary palette</strong> or <strong>warm nostalgic grade</strong> set the basic mood.</p></div>
+        </div>
+        <p>For video AI, start and end state, camera and subject movement, timing, editing and continuity come into play as well. For more on motion in the interface, see <a href="../../ux-animation/" hreflang="de">learning module 10 · UX &amp; Animation</a> (in German).</p>
+
+        <h2>Ten building blocks for image prompts</h2>
+        <p>A checklist, not a mandatory form: start with goal and context and add deliberately.</p>
+        <ol class="steps">
+          <li class="step"><span class="n">01</span><div><h3>Goal and context</h3><p>What is the image needed for?</p></div></li>
+          <li class="step"><span class="n">02</span><div><h3>Subject and content</h3><p>What can be seen?</p></div></li>
+          <li class="step"><span class="n">03</span><div><h3>Scene and action</h3><p>What is happening?</p></div></li>
+          <li class="step"><span class="n">04</span><div><h3>Composition</h3><p>Framing, perspective, space for text.</p></div></li>
+          <li class="step"><span class="n">05</span><div><h3>Light, colour, mood</h3><p>Control the atmosphere.</p></div></li>
+          <li class="step"><span class="n">06</span><div><h3>Style and medium</h3><p>Photo, illustration, 3D, editorial.</p></div></li>
+          <li class="step"><span class="n">07</span><div><h3>Technique</h3><p>Camera, focal length, aperture, format.</p></div></li>
+          <li class="step"><span class="n">08</span><div><h3>Target group and brand</h3><p>Tone, values, visual language.</p></div></li>
+          <li class="step"><span class="n">09</span><div><h3>Exclusions</h3><p>No logos, no text, no artefacts.</p></div></li>
+          <li class="step"><span class="n">10</span><div><h3>Output</h3><p>Aspect ratio, variants, transparency.</p></div></li>
+        </ol>
+
+        <h2>Field test: one subject, three prompt styles</h2>
+        <p>Hero image for a banking app, tested on 21 October 2026 with Magnific, one run each. Choose a style.</p>
+        <div class="demo">
+          <div class="ki-tabs" role="group" aria-label="Choose prompt style" id="ps-tabs"></div>
+          <div class="ki-styles">
+            <img loading="lazy" id="ps-img" src="../../ux-ki/media/p-a.webp" alt="" width="1600" height="1067">
+            <div class="ki-panel" id="ps-panel" aria-live="polite"></div>
+          </div>
+        </div>
+        <p><strong>Conclusion:</strong> length is not what matters; intent plus hard constraints is. One run is not representative. A further attempt may turn out differently. Checking remains your job.</p>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 06 BEWERTUNG ================= -->
+    <section class="page" id="p-bewertung" data-page="bewertung">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 06 · Judgement</span>
+        <h1>Judging AI images</h1>
+        <p class="lead">Without judgement you get many variants but no better decisions. AI errors are becoming rarer but more subtle. An image can be technically perfect and still be wrong, generic or unsuitable for the brand.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-ki/media/bewertung.webp" alt="Two students look at large printed photos on a table; one examines a detail with a magnifying glass, the other marks something with a red pen" loading="lazy" width="1600" height="893"><figcaption>Selecting images means checking images. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Eight criteria for a good AI image</h2>
+        <div class="ki-crit">
+          <div><h3>Composition</h3><p>Is the structure of the image clear and full of tension?</p></div>
+          <div><h3>Hierarchy</h3><p>What is noticed first?</p></div>
+          <div><h3>Light</h3><p>Does the lighting support the message?</p></div>
+          <div><h3>Colour</h3><p>Does the colour dramaturgy fit the brand?</p></div>
+          <div><h3>Narrative</h3><p>Does the image tell a story?</p></div>
+          <div><h3>Originality</h3><p>Distinctive or generic AI look?</p></div>
+          <div><h3>Freedom from errors</h3><p>Anatomy, text, perspective, artefacts.</p></div>
+          <div><h3>Use</h3><p>Does the image work in the layout?</p></div>
+        </div>
+
+        <h2>Try it: the three-second test</h2>
+        <p>On a website or in an app, the first impression decides. Start the test, look at the image for three seconds and then answer the question.</p>
+        <div class="demo">
+          <div class="ki-two">
+            <div class="ki-3s" id="t3-stage"><p class="ph">The image appears for three seconds.</p></div>
+            <div>
+              <div class="row-btns"><button type="button" class="btn btn-primary" id="t3-start">Start test</button></div>
+              <div id="t3-q" style="margin-top:14px"></div>
+            </div>
+          </div>
+        </div>
+
+        <h2>Typical image errors</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Type of error</th><th>How to spot it</th><th>Check</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Anatomy</strong></td><td>Six fingers, wrongly connected joints, mirrored body parts, especially in close-ups and gestures</td><td>Look at hands and eyes one by one</td></tr>
+            <tr><td><strong>Text</strong></td><td>Legible letters mix with meaningless characters. Short headlines usually work today; long texts, small type and special characters such as umlauts less often</td><td>Read letter by letter</td></tr>
+            <tr><td><strong>Physics and scale</strong></td><td>Shadows in the wrong direction, floating objects, inconsistent proportions</td><td>Shadows, contact points, proportions</td></tr>
+            <tr><td><strong>Duplicated elements</strong></td><td>Two left hands, glasses with four lenses, merged objects</td><td>Check symmetry and number</td></tr>
+            <tr><td><strong>Artefacts</strong></td><td>Background looks painted, foreground photorealistic, breaks at edges</td><td>Zoom to 200%</td></tr>
+            <tr><td><strong>Series</strong></td><td>Same prompt but different light, a different person or a different product</td><td>Use seed and reference images</td></tr>
+          </tbody>
+        </table></div>
+        <div class="grid g3">
+          <div class="card"><div class="label" style="color:var(--ok)">Much better</div><p class="small" style="margin-top:8px">short texts and headlines, hands in standard poses, photorealism and light, targeted changes in dialogue</p></div>
+          <div class="card"><div class="label" style="color:var(--bad)">Still critical</div><p class="small" style="margin-top:8px">hands gripping things, the physics of contact and pouring, long texts and special characters, identity drift across several edits</p></div>
+          <div class="card"><div class="label">New focus</div><p class="small" style="margin-top:8px">factually wrong infographics with perfect typography, the AI look (smooth skin, studio light, symmetry), invented brands, clichés</p></div>
+        </div>
+
+        <h2>Checking in five steps</h2>
+        <ol class="steps">
+          <li class="step"><span class="n">01</span><div><h3>Look carefully</h3><p>First impression: effect, main subject, three-second test.</p></div></li>
+          <li class="step"><span class="n">02</span><div><h3>Go through the error types</h3><p>Anatomy, text, physics, duplicates, artefacts, series.</p></div></li>
+          <li class="step"><span class="n">03</span><div><h3>Zoom to 200%</h3><p>Check edges, textures and small type.</p></div></li>
+          <li class="step"><span class="n">04</span><div><h3>Compare with knowledge and references</h3><p>Are the product, the place and the facts right?</p></div></li>
+          <li class="step"><span class="n">05</span><div><h3>Only then process further</h3><p>Brand check, legal documentation, approval.</p></div></li>
+        </ol>
+        <p>In <a href="#ue-fehler">exercise 4</a> you look for the errors in an image that was generated for this module.</p>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 07 BEARBEITUNG ================= -->
+    <section class="page" id="p-bearbeitung" data-page="bearbeitung">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 07 · Image editing</span>
+        <h1>Generative image editing</h1>
+        <p class="lead">AI does not just change pixels; it creates new content that fits the image context. That makes retouching fast and powerful. Precisely for that reason: AI may improve an image, but it must not distort its essential message, the identity of a product or documentary truth.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-ki/media/bearbeitung.webp" alt="A hand with a stylus on a graphics tablet in front of a monitor showing a landscape photo with a selection mask and an extended image border" loading="lazy" width="1600" height="893"><figcaption>Mask, generate, check. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Try it: five edits to one photo</h2>
+        <p>The starting point was an AI-generated product photo of a teapot. Each edit was made with a different Magnific tool. Drag the slider to compare before and after. Pay attention to the notes below: not everything worked.</p>
+        <div class="demo">
+          <div class="ki-tabs" role="group" aria-label="Choose edit" id="ba-tabs"></div>
+          <div id="ba-stage"></div>
+          <div id="ba-info" aria-live="polite"></div>
+        </div>
+
+        <h2>Further techniques</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Technique</th><th>What happens</th><th>Typical use</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Inpainting</strong></td><td>A masked area is regenerated according to the prompt</td><td>replace a detail, swap an object</td></tr>
+            <tr><td><strong>Outpainting</strong></td><td>The image area is extended beyond the edge</td><td>different format, space for text</td></tr>
+            <tr><td><strong>Object removal</strong></td><td>Distracting elements are removed and the background is filled in</td><td>cables, bins, passers-by</td></tr>
+            <tr><td><strong>Background replacement</strong></td><td>The subject stays, the surroundings are regenerated</td><td>a product in different scenes</td></tr>
+            <tr><td><strong>Relighting</strong></td><td>Light direction and lighting mood are changed</td><td>a consistent mood across a series</td></tr>
+            <tr><td><strong>Upscaling</strong></td><td>Resolution and detail are increased, partly through invented details</td><td>print, large formats</td></tr>
+            <tr><td><strong>Style transfer</strong></td><td>The aesthetic direction of an image is transferred</td><td>moodboards, illustration style</td></tr>
+            <tr><td><strong>Compositing</strong></td><td>Several sources are combined into one image</td><td>campaign visuals</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>The editing workflow</h2>
+        <div class="grid g3">
+          <div class="card key"><div class="label">1 · Analysis and protection</div><ul class="list small" style="margin-top:8px"><li>check the original photo</li><li>protect the product, person or main subject</li><li>mask areas cleanly</li><li>clarify references and legal situation</li></ul></div>
+          <div class="card key"><div class="label">2 · Generative correction</div><ul class="list small" style="margin-top:8px"><li>replace the background</li><li>remove or add objects</li><li>extend the image</li><li>adjust light or atmosphere</li></ul></div>
+          <div class="card key"><div class="label">3 · Quality check</div><ul class="list small" style="margin-top:8px"><li>edges, masks, shadows, reflections</li><li>perspective and scale</li><li>compare product details with the original</li><li>export and documentation</li></ul></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">!</span><p><strong>Guiding principle:</strong> in product, people and documentary images, AI must not distort any relevant properties. The teapot from the example above must not appear beige in the shop if it is grey.</p></div>
+        <div class="note"><span class="badge-i" aria-hidden="true">→</span><p><strong>Excursion AI Image App:</strong> how to plan and check images for layouts is practised in four labs: copy space in the grid, structure with ControlNet, depth maps for parallax and in- and outpainting for responsive formats. <a href="../../kibildlab_exkurs/" hreflang="de">Go to the AI Image App excursion</a> (in German)</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 08 WORKFLOWS ================= -->
+    <section class="page" id="p-workflows" data-page="workflows">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 08 · Tools</span>
+        <h1>Tools and workflows</h1>
+        <p class="lead">The market changes weekly, so a list of the best tools is quickly out of date. It is more helpful to ask how a tool works and where it fits into your workflow. What matters is not the individual tool but the chain from briefing to finished asset.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-ki/media/workflows.webp" alt="Workstation with a powerful computer and a wide monitor showing a node-based workflow of connected boxes and image previews" loading="lazy" width="1600" height="893"><figcaption>Pipelines instead of single images. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Categories instead of tool lists</h2>
+        <div class="grid g3">
+          <div class="card"><h3>Conversational generators</h3><p class="small muted">Iterative prompting, understanding context, editing in chat. Examples: ChatGPT with GPT Image, Gemini.</p></div>
+          <div class="card"><h3>Aesthetic generators</h3><p class="small muted">Atmosphere, campaign look, moodboards. Example: Midjourney.</p></div>
+          <div class="card"><h3>Creative Cloud workflow</h3><p class="small muted">Retouching, Generative Fill, final artwork, Content Credentials. Example: Adobe Firefly in Photoshop and Illustrator.</p></div>
+          <div class="card"><h3>Open and local</h3><p class="small muted">Control, data protection, custom styles (LoRA). Examples: FLUX, Stable Diffusion with ComfyUI.</p></div>
+          <div class="card"><h3>Interfaces (API)</h3><p class="small muted">Automation and integration into the product. Examples: fal.ai, Replicate, OpenAI, Google.</p></div>
+          <div class="card"><h3>Platforms with a choice of models</h3><p class="small muted">Many models in one interface, good for comparisons. Example: Magnific (formerly Freepik).</p></div>
+        </div>
+
+        <h2>Which tool for which task?</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Task</th><th>Suitable</th><th>Reason</th></tr></thead>
+          <tbody>
+            <tr><td>Quick ideas</td><td>conversational generators</td><td>low barrier to entry, changes in conversation</td></tr>
+            <tr><td>High-quality moodboard</td><td>aesthetic generators</td><td>image quality and atmosphere</td></tr>
+            <tr><td>Professional retouching</td><td>Photoshop with Firefly</td><td>masks, layers, final artwork</td></tr>
+            <tr><td>UI and app screens</td><td>Figma AI, Figma Make, language models</td><td>layout ideas, components, prototypes</td></tr>
+            <tr><td>Local experiments</td><td>ComfyUI with SD or FLUX</td><td>parameters, LoRA, data protection</td></tr>
+            <tr><td>Automation</td><td>APIs</td><td>scaling, batch processing, product integration</td></tr>
+          </tbody>
+        </table></div>
+        <div class="ki-stand"><span class="label">As of 10/2026 · versions change constantly</span>
+          <p>Midjourney (V8.x) is considered strong for aesthetics, GPT Image 2 for text in images, Firefly Image 5 for the Adobe workflow, and FLUX 2 for realism and consistency. Adobe states that Firefly was trained on licensed and public-domain content. DALL·E 3 was switched off on 12 May 2026.</p>
+        </div>
+
+        <h2>Workflow A: from briefing to hero image</h2>
+        <ol class="steps">
+          <li class="step"><span class="n">01</span><div><h3>Clarify the briefing</h3><p>Goal, target group, medium, brand.</p></div></li>
+          <li class="step"><span class="n">02</span><div><h3>Image strategy</h3><p>Mood, composition, space for text.</p></div></li>
+          <li class="step"><span class="n">03</span><div><h3>Write the prompt</h3><p>Subject, camera, light, style, exclusions.</p></div></li>
+          <li class="step"><span class="n">04</span><div><h3>Generate variants</h3><p>Explore broadly, don’t optimise too early.</p></div></li>
+          <li class="step"><span class="n">05</span><div><h3>Evaluate</h3><p>Brand, target group, hierarchy, errors, originality.</p></div></li>
+          <li class="step"><span class="n">06</span><div><h3>Edit</h3><p>Inpainting, outpainting, retouching, colour look.</p></div></li>
+          <li class="step"><span class="n">07</span><div><h3>Finalise</h3><p>In Photoshop, Figma or the layout; bleed, export.</p></div></li>
+          <li class="step"><span class="n">08</span><div><h3>Document</h3><p>Tool, model, prompt, references, AI share.</p></div></li>
+        </ol>
+
+        <h2>Workflow C: local AI with ComfyUI</h2>
+        <p>ComfyUI is a node-based editor: you build the pipeline as a graph instead of filling in forms. That suits media informatics. Local models protect sensitive client data, cost nothing per image once you have the hardware and leave every parameter open. At least 8 GB of graphics memory is recommended, 12 to 16 GB is better. Apple Silicon works via the MPS backend, more slowly than NVIDIA.</p>
+        <div class="ki-pipe" aria-label="Example of a ComfyUI pipeline">
+          <div><b>Load checkpoint</b>Model, e.g. FLUX or SDXL</div><span aria-hidden="true">→</span>
+          <div><b>Text encoder</b>Prompt and negative prompt</div><span aria-hidden="true">→</span>
+          <div><b>Sampler</b>Seed, steps 20–30, CFG 5–7</div><span aria-hidden="true">→</span>
+          <div><b>VAE decoder</b>From latent space to image</div><span aria-hidden="true">→</span>
+          <div><b>Save</b>Upscale, export</div>
+        </div>
+        <p>For brand consistency you can train a <strong>LoRA</strong>, a small add-on model built from about 15 to 30 reference images. Note the model’s licence: some open weights may only be used non-commercially.</p>
+
+        <h2>Workflow D: a language model as control centre</h2>
+        <p>Language models such as Claude do not create photos themselves, but they can control other tools via the <strong>Model Context Protocol (MCP)</strong>, an open standard for connectors. You sign in to the provider with your own account, and costs are charged to that account. The images in this module were made following this pattern (see <a href="#bildnachweis">image credits</a>).</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Step</th><th>Who</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td>1 · Briefing</td><td><span class="ki-who c">Language model</span></td><td>describe goal, target group and intended effect according to MARE in the chat</td></tr>
+            <tr><td>2 · Prompt and model</td><td><span class="ki-who c">Language model</span></td><td>write a model-specific prompt, suggest a model</td></tr>
+            <tr><td>3 · Generate</td><td><span class="ki-who m">Image tool</span></td><td>create variants, check costs in advance</td></tr>
+            <tr><td>4 · Select and check</td><td><span class="ki-who h">Human</span></td><td>image error check: hands, text, physics, AI look, brand</td></tr>
+            <tr><td>5 · Post-process</td><td><span class="ki-who m">Image tool</span></td><td>upscale, cut out, crop</td></tr>
+            <tr><td>6 · Place</td><td><span class="ki-who p">Layout</span></td><td>place in a slide, screen or website</td></tr>
+            <tr><td>7 · Document</td><td><span class="ki-who h">Human</span></td><td>note tool, model, prompt and AI share, label if necessary</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>AI and corporate design</h2>
+        <p>Models generate in the style of the training average, not in the style of your brand. Four remedies, sorted by effort:</p>
+        <div class="grid g2">
+          <div class="card"><h3>Style reference</h3><p class="small muted">Provide brand images as a reference. The fastest method, no training needed. Effort: low.</p></div>
+          <div class="card"><h3>Prompt template with CI anchors</h3><p class="small muted">Fixed building blocks for colour, image style and tone in every prompt. Effort: low.</p></div>
+          <div class="card"><h3>LoRA training</h3><p class="small muted">Your own add-on model from brand images, reproducibly consistent. Effort: medium.</p></div>
+          <div class="card"><h3>Final artwork</h3><p class="small muted">AI delivers the rough version; colours, logos and fonts are redrawn to CI standard in Figma or Photoshop. Effort: high, but binding.</p></div>
+        </div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 09 APP-DESIGN ================= -->
+    <section class="page" id="p-appdesign" data-page="appdesign">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 09 · App design</span>
+        <h1>AI screens and accessibility</h1>
+        <p class="lead">AI-generated screens often look high-quality but are not automatically consistent, usable or accessible. AI can help to identify barriers. It does not, however, guarantee accessible use. Designers have to prove that something can be used, not just claim it.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-ki/media/appdesign.webp" alt="Hands holding a smartphone with an app interface with large buttons, next to wireframe sketches and a printed contrast checklist" loading="lazy" width="1600" height="893"><figcaption>Looking good is not enough; it has to be usable. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>What AI can and cannot do when checking</h2>
+        <div class="ki-frontier">
+          <div class="card good"><h3>AI is good at</h3><ul class="list"><li>finding obvious patterns</li><li>preparing checklists</li><li>drafting alt texts</li><li>improving error messages</li><li>describing semantics and reading order</li></ul></div>
+          <div class="card weak"><h3>AI cannot reliably</h3><ul class="list"><li>replace real screen reader experience</li><li>always understand context correctly</li><li>guarantee an understanding of the target group</li><li>verify complex ARIA implementations</li></ul></div>
+        </div>
+        <p>That is why <strong>human in the loop</strong> applies: AI provides diagnostic suggestions; you measure with tools, test with keyboard, VoiceOver and TalkBack, test with people and document the corrections. The basics of WCAG 2.2 are covered in learning modules <a href="../../ux-grundlagen/#accessibility" hreflang="de">08</a> and <a href="../../ux-evaluation/" hreflang="de">09</a> (in German).</p>
+
+        <h2>Prompt templates for an accessibility review</h2>
+        <p>Good prompts make criteria checkable. They tell the AI exactly what to look at.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Topic</th><th>Prompt</th></tr></thead>
+          <tbody>
+            <tr><td>Contrast</td><td>“Check text, button, icon and state contrasts against WCAG 2.2 AA.”</td></tr>
+            <tr><td>Focus</td><td>“Describe the tab order, focus states and possible focus traps.”</td></tr>
+            <tr><td>Touch</td><td>“Mark touch targets that are too small or too close together.”</td></tr>
+            <tr><td>Forms</td><td>“Check labels, required fields, error messages, autocomplete and keyboard types.”</td></tr>
+            <tr><td>Screen reader</td><td>“Simulate reading order, roles, labels and status messages.”</td></tr>
+            <tr><td>Language</td><td>“Phrase the texts simply, directly and with technical accuracy.”</td></tr>
+          </tbody>
+        </table></div>
+        <p>Important: afterwards, measure the AI’s suggestions, check them in the prototype and test with people.</p>
+
+        <h2>Try it: which alt text fits?</h2>
+        <p>Not every image needs the same description. What matters is its function in context. The guiding question is: what information or function would be missing if the image were not visible? Choose an example.</p>
+        <div class="demo">
+          <div class="ki-tabs" role="group" aria-label="Choose example image" id="alt-tabs"></div>
+          <div class="ki-panel" id="alt-panel" aria-live="polite"></div>
+        </div>
+
+        <h2>Plain language</h2>
+        <div class="grid g2">
+          <div class="card"><div class="label" style="color:var(--bad)">Before</div><p style="margin-top:8px">“The transaction could not be completed due to inconsistent authentication data.”</p></div>
+          <div class="card"><div class="label" style="color:var(--ok)">After</div><p style="margin-top:8px">“The payment didn’t go through. Please check the approval code in your banking app. Then try again.”</p></div>
+        </div>
+        <p>Short sentences, active voice, direct address, one statement per sentence, name the action clearly. Instead of “Invalid input.”, better: “Please enter the phone number with country code, e.g. +49 171 1234567.” Instead of “OK”, “More” or “Next”, use unambiguous names such as “Edit profile” or “Confirm payment”. This also helps with voice control.</p>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 10 RECHT ================= -->
+    <section class="page" id="p-recht" data-page="recht">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 10 · Responsibility</span>
+        <h1>Law, ethics and the new role</h1>
+        <p class="lead">With AI images, documenting the process is part of professional design. It helps determine whether a work is protected, whether labelling duties are met and whether you can prove your own contribution in a dispute.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-ki/media/recht.webp" alt="A student wearing a headscarf and an older lecturer discuss a printed image in a library, next to law books and a small pair of scales" loading="lazy" width="1600" height="893"><figcaption>Designing also means taking responsibility. AI-generated with Magnific.</figcaption></figure>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Note:</strong> This chapter reflects the lecture notes as of October 2026 and is not legal advice. It describes German copyright law and EU law; other countries have different rules. Laws and case law continue to develop.</p></div>
+
+        <h2>Copyright: who owns the AI image?</h2>
+        <p>Under section 2 of the German Copyright Act (UrhG), only personal intellectual creations are protected. An AI cannot be an author. Pure AI output is therefore generally not protected.</p>
+        <div class="ki-scale">
+          <div class="no"><span class="lvl">No protection</span><h3>Pure AI output</h3><p>Just a prompt. No copyright, but third-party rights must be respected.</p></div>
+          <div class="grey"><span class="lvl">Grey area</span><h3>Substantial editing</h3><p>A complex chain of instructions plus manual intervention. Possibly protected.</p></div>
+          <div class="yes"><span class="lvl">Protected</span><h3>Human contribution</h3><p>AI as a basis plus your own creative work that reaches the threshold of originality.</p></div>
+        </div>
+        <p><strong>Practical tip:</strong> document your creative process so that you can prove the human contribution.</p>
+
+        <h2>EU AI Act: labelling obligation</h2>
+        <ol class="ki-time">
+          <li><b>February 2025</b>Bans on unacceptable AI practices such as social scoring</li>
+          <li><b>August 2025</b>Governance and transparency obligations for providers of general-purpose AI models</li>
+          <li class="now"><b>August 2026</b>Transparency obligations under Art. 50 apply. High-risk rules were postponed by the “Digital Omnibus” (Annex III to 12/2027, Annex I to 08/2028)</li>
+          <li><b>August 2027</b>Transition period ends for models placed on the market before August 2025</li>
+        </ol>
+        <div class="grid g2">
+          <div class="card key"><h3>For you as a designer</h3><p class="small muted">Deepfakes, that is deceptively real depictions of real people, places or events, must be visibly disclosed (Art. 50(4)).</p></div>
+          <div class="card key"><h3>For tool providers</h3><p class="small muted">AI output must be marked in a machine-readable way, for example with C2PA metadata or watermarks (Art. 50(2)). Existing systems have a transition period until 2 December 2026.</p></div>
+        </div>
+        <p>Violations can be fined up to €15 million or 3% of worldwide annual turnover.</p>
+
+        <h2>C2PA and Content Credentials</h2>
+        <p>The Coalition for Content Provenance and Authenticity, founded in 2021 by Adobe, Arm, BBC, Intel, Microsoft and Truepic among others, has developed an open standard for provenance. Cryptographically signed metadata in the file records who created an image, with which tools, whether AI was involved and which edits followed. Tampering breaks the signature. The metadata can, however, be removed.</p>
+        <div class="grid g3">
+          <div class="card"><div class="label">Layer 1</div><h3>Metadata</h3><p class="small muted">Signed C2PA information directly in the file.</p></div>
+          <div class="card"><div class="label">Layer 2</div><h3>Invisible watermarks</h3><p class="small muted">Changes in the pixels that survive compression.</p></div>
+          <div class="card"><div class="label">Layer 3</div><h3>Fingerprints and logs</h3><p class="small muted">Fallback option for later verification.</p></div>
+        </div>
+
+        <h2>What you document and check</h2>
+        <div class="grid g3">
+          <div class="card"><h3>Document</h3><ul class="list small"><li>tool, model and date</li><li>prompt versions and variants</li><li>reference images and sources</li><li>manual editing steps</li><li>licences and rights of use</li></ul></div>
+          <div class="card"><h3>Check sensitively</h3><ul class="list small"><li>real people and personality rights</li><li>brand logos and protected designs</li><li>stylistic closeness to living artists</li><li>deepfake and deception risks</li><li>truth of product and documentation</li></ul></div>
+          <div class="card"><h3>Make transparent</h3><ul class="list small"><li>preserve Content Credentials</li><li>label the AI share where necessary</li><li>keep a list of sources in the project</li><li>keep provenance traceable</li></ul></div>
+        </div>
+
+        <h2>The dark side</h2>
+        <div class="grid g3">
+          <div class="card"><h3>Visual monoculture</h3><p class="small muted">If everyone uses the most likely average, everything looks the same. Good design lies in deviation.</p></div>
+          <div class="card"><h3>Bias</h3><p class="small muted">AI reflects prejudices from its data. “Professor” often yields an older white man. Counteract deliberately: origin, age, body.</p></div>
+          <div class="card"><h3>Resources</h3><p class="small muted">An AI request uses considerably more electricity than a web search. Weigh up when a conventional route is more efficient.</p></div>
+        </div>
+
+        <h2>The new role: from creation to creative direction</h2>
+        <div class="grid g2">
+          <div class="card"><div class="label">What AI takes over</div><p class="small" style="margin-top:8px">Cutting out, retouching, variants, technical optimisation, backgrounds.</p></div>
+          <div class="card key"><div class="label">What remains with people</div><p class="small" style="margin-top:8px">Empathy and understanding users, strategy, storytelling and brand management, ethical decisions, evaluating and checking, and deciding what will not be implemented.</p></div>
+        </div>
+        <p class="quote">“Will AI take your job? No. But someone who uses AI better than you might.”<cite>Frequently quoted saying, paraphrased and attributed to the economist Richard Baldwin</cite></p>
+        <p>In his essay “A Design Turn”, Jon Kolko describes how design is changing from a specialised craft into a cultural technique, comparable to writing. What remains valuable is judgement: knowing what is good and why.</p>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü1 FRONTIER ================= -->
+    <section class="page" id="p-ue-frontier" data-page="ue-frontier">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 1 · Assess</span>
+        <h1>Strong or weak?</h1>
+        <p class="lead">Ten tasks from an app project. Assess whether AI handles them reliably well or whether you need to check particularly carefully.</p>
+        <div class="ex-meta"><span><i></i>approx. 10 minutes</span><span><i></i>Ten tasks</span><span><i></i>Chapter 02</span></div>
+        <figure class="media media-ex"><img src="../../ux-ki/media/ue-frontier.webp" alt="A student sorts paper cards into two piles, one with a green and one with an orange sticker" loading="lazy" width="1600" height="893"><figcaption>What can AI do, and what not? AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Assign each task to one side of the jagged frontier. You pass the exercise with at least eight correct assessments.</p></div>
+        <div class="demo">
+          <div id="fr-list" class="ki-ex-list"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="fr-check">Check assessment</button><button type="button" class="btn" id="fr-reset">Reset</button></div>
+          <div id="fr-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-frontier"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü2 MARE ================= -->
+    <section class="page" id="p-ue-mare" data-page="ue-mare">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 2 · Brief</span>
+        <h1>Take a prompt apart</h1>
+        <p class="lead">A prompt for the hero image of a university cafeteria app, split into eight sentences. Which building block of the (R)MARE(Z) principle does each sentence belong to?</p>
+        <div class="ex-meta"><span><i></i>approx. 10 minutes</span><span><i></i>Eight sentences</span><span><i></i>Chapter 04</span></div>
+        <figure class="media media-ex"><img src="../../ux-ki/media/ue-mare.webp" alt="A young woman with glasses pins colourful paper strips with notes in columns onto a pinboard" loading="lazy" width="1600" height="893"><figcaption>A briefing has structure. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Choose the matching building block for each sentence. You pass the exercise with at least six correct assignments.</p></div>
+        <div class="demo">
+          <div id="mr-list" class="ki-ex-list"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="mr-check">Check assignment</button><button type="button" class="btn" id="mr-reset">Reset</button></div>
+          <div id="mr-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-mare"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü3 KAMERA ================= -->
+    <section class="page" id="p-ue-kamera" data-page="ue-kamera">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 3 · See</span>
+        <h1>Recognise camera language</h1>
+        <p class="lead">Six images, one subject. Each was generated with a different camera or lighting instruction. Which one was it?</p>
+        <div class="ex-meta"><span><i></i>approx. 10 minutes</span><span><i></i>Six images</span><span><i></i>Chapter 05</span></div>
+        <figure class="media media-ex"><img src="../../ux-ki/media/ue-kamera.webp" alt="Several camera lenses with different focal lengths on a dark wooden table next to a contact sheet" loading="lazy" width="1600" height="893"><figcaption>Focal length, perspective, light. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>For each image, choose the part of the prompt that shaped it. Each instruction occurs exactly once. You pass the exercise with at least five correct assignments.</p></div>
+        <div class="demo">
+          <div id="km-list" class="ki-ex-grid"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="km-check">Check assignment</button><button type="button" class="btn" id="km-reset">Reset</button></div>
+          <div id="km-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-kamera"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü4 FEHLER ================= -->
+    <section class="page" id="p-ue-fehler" data-page="ue-fehler">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 4 · Check</span>
+        <h1>Find the image errors</h1>
+        <p class="lead">This image was generated for the module with the following prompt: close-up of a barista’s hands pouring milk into a cappuccino; in the background a waiter carries three glasses, behind him a chalkboard with the German text “Frühstück täglich bis 14 Uhr – hausgemachte Brötchen, Müsli und Rührei mit Schnittlauch” (Breakfast daily until 2 pm – homemade rolls, muesli and scrambled eggs with chives).</p>
+        <div class="ex-meta"><span><i></i>approx. 15 minutes</span><span><i></i>Eight statements</span><span><i></i>Chapter 06</span></div>
+        <div class="task"><span class="label">Task</span><p>Look at the image carefully. Open it at full size and zoom in. Then tick all the statements that describe a real error. You pass the exercise if at least seven of your eight decisions are correct.</p></div>
+        <div class="demo">
+          <div class="ki-err" id="er-img"><img loading="lazy" src="../../ux-ki/media/fehler.webp" alt="Café scene: in the foreground a barista’s hands pour milk into a brown cup; on the left a waiter carries a glass on a plate; behind them a chalkboard with breakfast text and a red neon sign" width="1600" height="1073"></div>
+          <p class="small" style="margin:10px 0 0"><a href="../../ux-ki/media/fehler.webp" target="_blank" rel="noopener">Open image at full size (new tab)</a></p>
+          <div class="ki-checks" id="er-list"></div>
+          <div class="row-btns" style="margin-top:6px"><button type="button" class="btn btn-primary" id="er-check">Check selection</button><button type="button" class="btn" id="er-reset">Reset</button></div>
+          <div id="er-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-fehler"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü5 BEARBEITUNG ================= -->
+    <section class="page" id="p-ue-bearbeitung" data-page="ue-bearbeitung">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 5 · Edit</span>
+        <h1>Which edit fits?</h1>
+        <p class="lead">Seven requests from projects. Choose the suitable generative technique, or decline if the edit would distort what the image says.</p>
+        <div class="ex-meta"><span><i></i>approx. 10 minutes</span><span><i></i>Seven requests</span><span><i></i>Chapter 07</span></div>
+        <figure class="media media-ex"><img src="../../ux-ki/media/ue-bearbeitung.webp" alt="Two printed product photos of the same teapot, one against a neutral background and one in a kitchen scene; a hand with a pen compares them" loading="lazy" width="1600" height="893"><figcaption>Improve, don’t distort. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Choose a technique or “Decline” for each request. You pass the exercise with at least six correct answers.</p></div>
+        <div class="demo">
+          <div id="bb-list" class="ki-ex-list"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="bb-check">Check answers</button><button type="button" class="btn" id="bb-reset">Reset</button></div>
+          <div id="bb-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-bearbeitung"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü6 DOKU ================= -->
+    <section class="page" id="p-ue-doku" data-page="ue-doku">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 6 · Document</span>
+        <h1>AI image documentation</h1>
+        <p class="lead">Document an AI image from your own project so that another person can understand how it was made, what you contributed yourself and whether it needs to be labelled.</p>
+        <div class="ex-meta"><span><i></i>approx. 20 minutes</span><span><i></i>Your own project</span><span><i></i>Chapters 04–10</span></div>
+        <figure class="media media-ex"><img src="../../ux-ki/media/ue-doku.webp" alt="An open project folder with completed documentation sheets and attached image variants next to a laptop and a fountain pen" loading="lazy" width="1600" height="893"><figcaption>What is documented can be traced. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Fill in the form. “Check documentation” gives you feedback. Once everything is complete, the exercise counts as done. Your entries are only stored in this browser.</p></div>
+        <div class="demo">
+          <div id="dk-form" class="ki-doc"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="dk-check">Check documentation</button><button type="button" class="btn" id="dk-pdf">Download as PDF</button><button type="button" class="btn" id="dk-md">Download as Markdown</button><button type="button" class="btn" id="dk-copy">Copy</button></div>
+          <div id="dk-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-doku"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="page" id="p-quiz" data-page="quiz">
+      <div class="wrap">
+        <span class="eyebrow">Check your knowledge</span>
+        <h1>Knowledge test</h1>
+        <p class="lead">Fifteen questions covering the whole module. After each question you get a short explanation.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-ki/media/quiz.webp" alt="Students in a bright lecture hall answer a quiz on smartphones and laptops; one student raises her hand" loading="lazy" width="1600" height="893"><figcaption>Time for the knowledge test. AI-generated with Magnific.</figcaption></figure>
+        <div class="quiz-card" id="quiz"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= LITERATUR ================= -->
+    <section class="page" id="p-literatur" data-page="literatur">
+      <div class="wrap">
+        <span class="eyebrow">Further reading</span>
+        <h1>Literature</h1>
+        <p class="lead">Studies, standards and sources on generative AI in design, in chronological order. Plus the log of the images in this module.</p>
+        <figure class="media media-ex"><img src="../../ux-ki/media/literatur.webp" alt="A stack of specialist books with plum and orange spines on a library table, next to an open photo book and a tablet" loading="lazy" width="1600" height="893"><figcaption>For further reading. AI-generated with Magnific.</figcaption></figure>
+        <div class="lit" id="lit" style="margin-top:36px"></div>
+        <h2 id="bildnachweis">Image credits and prompt log</h2>
+        <p>This module practises what it teaches: here it is documented how the teaching images were made. All photos and the video were created with Magnific on 6 November 2026. A language model (Claude) commissioned, reviewed and selected them via the Magnific connector; the errors in exercise 4 and chapter 07 were deliberately left unretouched. Whoever publishes is responsible for the publication.</p>
+        <div class="table-wrap"><table class="ki-credits">
+          <thead><tr><th>Image</th><th>Tool</th><th>Prompt or edit</th></tr></thead>
+          <tbody id="credits"></tbody>
+        </table></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= GLOSSAR ================= -->
+    <section class="page" id="p-glossar" data-page="glossar">
+      <div class="wrap">
+        <span class="eyebrow">Knowledge from A to Z</span>
+        <h1>Index of terms</h1>
+        <p class="lead">All technical terms in the module, briefly explained and with a reference to the relevant chapter.</p>
+        <figure class="media media-ex"><img src="../../ux-ki/media/glossar.webp" alt="An open notebook with alphabetical index tabs in plum and orange next to a pencil and a smartphone" loading="lazy" width="1600" height="893"><figcaption>Technical terms from A to Z. AI-generated with Magnific.</figcaption></figure>
+        <div class="gl-tools">
+          <input type="search" id="gl-search" placeholder="Search for a term, e.g. diffusion" aria-label="Search for a term">
+          <div class="chips" id="gl-cats" role="group" aria-label="Filter by category"></div>
+          <nav class="az" id="gl-az" aria-label="Alphabet"></nav>
+        </div>
+        <p class="small muted" id="gl-count" role="status"></p>
+        <div id="gl-list"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js?v=20261128b"></script>
+</body>
+</html>

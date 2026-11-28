@@ -47,6 +47,7 @@
 
   /* Feedback per E-Mail: Die Adresse steht nicht im HTML, sondern wird erst beim Klick
      aus Zeichencodes zusammengesetzt (für Adress-Sammler nicht lesbar). */
+  function EN() { return (root.getAttribute('lang') || '').slice(0, 2) === 'en'; }
   var FB = [116,104,111,109,97,115,46,104,105,110,122,64,104,45,107,97,46,100,101];
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-feedback]');
@@ -54,10 +55,10 @@
     e.preventDefault();
     var to = String.fromCharCode.apply(null, FB);
     var title = document.title.replace(/\s+/g, ' ').trim();
-    var subject = 'Feedback Lern-Apps: ' + title;
-    var body = 'Seite: ' + title + '\n' + location.href + '\n\n'
-      + 'Art: [ ] Fehler   [ ] Verbesserungsvorschlag\n\n'
-      + 'Beschreibung:\n\n';
+    var en = EN();
+    var subject = (en ? 'Feedback learning modules: ' : 'Feedback Lern-Apps: ') + title;
+    var body = (en ? 'Page: ' : 'Seite: ') + title + '\n' + location.href + '\n\n'
+      + (en ? 'Type: [ ] Error   [ ] Suggestion\n\nDescription:\n\n' : 'Art: [ ] Fehler   [ ] Verbesserungsvorschlag\n\nBeschreibung:\n\n');
     location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
 
@@ -148,7 +149,7 @@
       if (!f.closest('[aria-live], [role="status"], [role="alert"], [role="log"]')) f.setAttribute('aria-live', 'polite');
     }
     var pres = root.querySelectorAll ? root.querySelectorAll('pre[tabindex]:not([aria-label]):not([aria-labelledby])') : [];
-    for (var k = 0; k < pres.length; k++) { pres[k].setAttribute('role', 'region'); pres[k].setAttribute('aria-label', 'Codebeispiel'); }
+    for (var k = 0; k < pres.length; k++) { pres[k].setAttribute('role', 'region'); pres[k].setAttribute('aria-label', EN() ? 'Code example' : 'Codebeispiel'); }
   }
   /* Datenschutz und Impressum: Links unter jedem Feedback-Link (Seitenleisten aller Apps, auch React) */
   var BASE = (document.currentScript && document.currentScript.src || '').replace(/theme\.js.*$/, '');
@@ -162,12 +163,50 @@
       var p = document.createElement('p');
       p.className = 'legal-links';
       p.style.cssText = 'margin:2px 0 6px;padding:0 12px;font-size:12px;line-height:1.5;opacity:.85';
-      p.innerHTML = '<a href="' + BASE + 'datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="' + BASE + 'impressum.html" style="color:inherit">Impressum</a>';
+      p.innerHTML = EN()
+        ? '<a href="' + BASE + 'datenschutz.html" hreflang="de" style="color:inherit">Privacy</a> · <a href="' + BASE + 'impressum.html" hreflang="de" style="color:inherit">Legal notice</a> <span style="opacity:.8">(in German)</span>'
+        : '<a href="' + BASE + 'datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="' + BASE + 'impressum.html" style="color:inherit">Impressum</a>';
       f.parentNode.insertBefore(p, f.nextSibling);
     }
   }
+  /* Sprachumschalter DE/EN neben jedem Dunkelmodus-Schalter. Englische Fassungen liegen unter en/
+     mit gleichem Pfad und gleichen Kapitel-Ankern. Nur Seiten aus EN_PAGES bekommen den Schalter. */
+  var EN_PAGES = ['', 'ux-ki/'];
+  function langTarget() {
+    if (!BASE) return null;
+    var here = location.href.split('#')[0].split('?')[0];
+    if (here.indexOf(BASE) !== 0) return null;
+    var rel = here.slice(BASE.length).replace(/index\.html$/, '');
+    var en = rel.indexOf('en/') === 0, key = en ? rel.slice(3) : rel;
+    if (EN_PAGES.indexOf(key) < 0) return null;
+    return { en: en, url: BASE + (en ? '' : 'en/') + key };
+  }
+  function langSwitch() {
+    var t = langTarget();
+    if (!t) return;
+    var tg = document.querySelectorAll('[data-theme-toggle]');
+    for (var i = 0; i < tg.length; i++) {
+      var b = tg[i], n = b.nextElementSibling;
+      if (n && n.classList.contains('lang-switch')) continue;
+      var nav = document.createElement('nav');
+      nav.className = 'lang-switch';
+      nav.setAttribute('aria-label', t.en ? 'Language' : 'Sprache');
+      nav.style.cssText = 'display:flex;gap:4px;margin:6px 0 2px;padding:0 12px;font-size:13px;font-weight:600;line-height:1';
+      var cur = 'padding:6px 10px;border:1px solid transparent;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;';
+      var lnk = 'padding:6px 10px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;';
+      nav.innerHTML = t.en
+        ? '<a href="' + t.url + '" hreflang="de" lang="de" data-lang-link style="' + lnk + '">DE<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> Deutsche Fassung</span></a><span aria-current="true" style="' + cur + '">EN</span>'
+        : '<span aria-current="true" style="' + cur + '">DE</span><a href="' + t.url + '" hreflang="en" lang="en" data-lang-link style="' + lnk + '">EN<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> English version</span></a>';
+      b.parentNode.insertBefore(nav, b.nextSibling);
+    }
+  }
+  // Beim Wechsel die aktuelle Stelle (Kapitel-Anker) mitnehmen
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-lang-link]');
+    if (a && location.hash) a.setAttribute('href', a.getAttribute('href').split('#')[0] + location.hash);
+  });
   function a11yInit() {
-    a11yScan(document); legalLinks();
+    a11yScan(document); legalLinks(); langSwitch();
     // Anzeige wird im selben Ereignis aktualisiert: Wert erst danach übernehmen
     document.addEventListener('input', function (e) { if (e.target && e.target.type === 'range') setTimeout(function () { syncRange(e.target); }, 0); });
     document.addEventListener('change', function (e) { if (e.target && e.target.type === 'range') setTimeout(function () { syncRange(e.target); }, 0); });
@@ -175,7 +214,7 @@
       var pending = false;
       new MutationObserver(function () {
         if (pending) return; pending = true;
-        setTimeout(function () { pending = false; a11yScan(document); legalLinks(); }, 50);
+        setTimeout(function () { pending = false; a11yScan(document); legalLinks(); langSwitch(); }, 50);
       }).observe(document.body, { childList: true, subtree: true });
     }
   }
@@ -185,7 +224,7 @@
   /* Suche über alle Lern-Apps: search.js liegt neben theme.js und wird nachgeladen */
   var me = document.currentScript;
   if (me && me.src && !window.LernSearch) {
-    window.LernSearchVersion = '20261126b';
+    window.LernSearchVersion = '20261128a';
     var ss = document.createElement('script');
     ss.src = me.src.replace(/theme\.js.*$/, 'search.js?v=' + window.LernSearchVersion);
     ss.async = true;
