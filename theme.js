@@ -171,7 +171,7 @@
   }
   /* Sprachumschalter DE/EN neben jedem Dunkelmodus-Schalter. Englische Fassungen liegen unter en/
      mit gleichem Pfad und gleichen Kapitel-Ankern. Nur Seiten aus EN_PAGES bekommen den Schalter. */
-  var EN_PAGES = ['', 'ux-evaluation/', 'ux-animation/', 'ux-ki/'];
+  var EN_PAGES = ['', 'layout-raster/', 'ux-evaluation/', 'ux-animation/', 'ux-ki/'];
   function langTarget() {
     if (!BASE) return null;
     var here = location.href.split('#')[0].split('?')[0];
@@ -224,7 +224,7 @@
   /* Suche über alle Lern-Apps: search.js liegt neben theme.js und wird nachgeladen */
   var me = document.currentScript;
   if (me && me.src && !window.LernSearch) {
-    window.LernSearchVersion = '20261129b';
+    window.LernSearchVersion = '20261129c';
     var ss = document.createElement('script');
     ss.src = me.src.replace(/theme\.js.*$/, 'search.js?v=' + window.LernSearchVersion);
     ss.async = true;

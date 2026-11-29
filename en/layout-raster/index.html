@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script src="../../theme.js?v=31"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+<title>Layout and Grid Learning Module</title>
+<meta name="description" content="Interactive learning module layout and grid for media informatics students: type area, column, baseline and modular grids, composition, responsive 12-column grid, the image in the layout and generating and editing images with AI – Prof. Dipl. Des. T. Hinz">
+<link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/layout-raster/">
+<link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/layout-raster/">
+<link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+<link rel="stylesheet" href="../../fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="../../layout-raster/styles.css?v=20261107g">
+<link rel="stylesheet" href="../../layout-raster/lr.css?v=20261126r">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Chapter navigation">
+    <a class="home-back" href="../" aria-label="Back to the overview of all learning modules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="home-back-logo">L</span><span class="home-back-text">Learning modules<small>All modules</small></span></a>
+    <a class="brand" href="#home">
+      <span class="brand-mark">LR</span>
+      <span class="brand-name">Learning module<small>03 · Layout and Grid</small></span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <button type="button" class="dark-toggle" data-theme-toggle aria-pressed="false">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span class="dark-toggle-label">Dark mode</span>
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <a class="feedback-link" href="#" data-feedback><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Send feedback<small>Errors or suggestions</small></span></a>
+      <div style="display:flex;justify-content:space-between"><span>Exercises done</span><span id="side-count" class="mono">0/6</span></div>
+      <div class="side-progress"><span id="side-bar"></span></div>
+      <span>Layout Lab v1.0 · as of 11/2026</span>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topbar">
+      <button type="button" id="menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <span class="brand-mark" style="width:28px;height:28px;font-size:10px" aria-hidden="true">LR</span>
+      <span class="t">Layout and Grid</span>
+    </div>
+    <div class="content-head">
+      <a class="brand" href="#home">
+        <span class="brand-mark">LR</span>
+        <span class="brand-name">Learning module<small>03 · Layout and Grid</small></span>
+      </a>
+    </div>
+
+    <!-- ================= HOME ================= -->
+    <section class="page" id="p-home" data-page="home" style="--mod:#7D45AE">
+      <div class="wrap-wide">
+        <div class="home-hero" style="--mod:#7D45AE">
+          <div>
+            <div class="mod-chip" aria-hidden="true">LR</div>
+            <p class="hero-eyebrow">Learning module 03 · Basics of media design</p>
+            <h1>Layout and Grid</h1>
+            <p class="hero-lead">A good layout hardly gets noticed: you immediately find what matters and read without effort. Behind it there is almost always a grid. This module leads from the type area in a book via column, baseline and modular grids to the responsive 12-column grid on the web. Then comes the image in the layout, including when you generate or edit it with AI. With six exercises in which you construct, calculate, place and crop.</p>
+            <div class="hero-actions">
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#einleitung">Start module <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn" href="#ue-raster">Go to the grid calculator</a>
+              </div>
+              <a class="btn btn-download" href="downloads/layout-raster-summary.pdf" download aria-label="Summary as PDF, 2 pages, 207 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Summary as PDF</a>
+            </div>
+            <p class="hero-meta"><span><b>10</b> chapters</span><span><b>6</b> exercises</span><span><b>15</b> quiz questions</span></p>
+          </div>
+          <figure class="hero-media"><span class="ki-badge" aria-hidden="true">AI-generated</span><img src="../../layout-raster/media/einleitung.webp" alt="" width="1600" height="900"></figure>
+        </div>
+        <div class="progress-band" aria-live="polite">
+          <span class="label">Your progress</span>
+          <div class="bar"><span id="home-bar"></span></div>
+          <b id="home-count">0 / 6 exercises</b>
+        </div>
+        <div class="home-section-label"><h2>Theory &amp; Basics</h2><span class="small muted">Chapters 01–10</span></div>
+        <div class="tiles" id="tiles-theory"></div>
+        <div class="home-section-label"><h2>Exercises</h2><span class="small muted">Construct · Calculate · Place</span></div>
+        <div class="tiles" id="tiles-ex"></div>
+        <div class="home-section-label"><h2>Knowledge</h2><span class="small muted">Quiz · Literature · Index</span></div>
+        <div class="tiles" id="tiles-know"></div>
+        <p class="footer-note">© 2026 Layout Lab · Learning module 03 · Photos and video AI-generated with Magnific, all grids and constructions calculated from exact measurements. Prof. Dipl. Des. T. Hinz</p>
+      </div>
+    </section>
+
+    <!-- ================= 01 EINLEITUNG ================= -->
+    <section class="page" id="p-einleitung" data-page="einleitung">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 01 · Introduction</span>
+        <h1>Why Layout and Grid?</h1>
+        <p class="lead">Layout means arranging text, image and space on a format so that a message gets across quickly and correctly. A grid is the invisible framework for it. It defines margins, columns and spacing before the first element is placed. That sounds like a restriction, but above all it is a relief: many decisions have already been made.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../layout-raster/media/einleitung.webp" alt="Desk from above with open magazines in multi-column layout, tracing paper with grid lines, steel ruler and pencil" loading="lazy" width="1600" height="900"><figcaption>Magazine pages, ruler and a grid drawn on tracing paper. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>The same elements, two effects</h2>
+        <p>Both designs contain exactly the same elements: headline, image, two blocks of text and an info line. Switch between them and notice how quickly you grasp the order.</p>
+        <div class="demo">
+          <div class="demo-head">
+            <span class="label">Demo · Without and with a grid</span>
+            <div class="toggle" role="group" aria-label="Choose design" id="intro-mode">
+              <button type="button" data-m="free" aria-pressed="true">Freely placed</button>
+              <button type="button" data-m="grid" aria-pressed="false">On the grid</button>
+            </div>
+          </div>
+          <svg class="lr-intro" id="intro-svg" viewBox="0 0 600 400" role="img" aria-labelledby="intro-cap"></svg>
+          <label class="check" style="margin-top:10px"><input type="checkbox" id="intro-guides"> Show grid lines</label>
+          <p class="small" id="intro-cap" role="status"></p>
+        </div>
+
+        <h2>Four tasks of a grid</h2>
+        <div class="grid g2">
+          <div class="card key"><h3>Order</h3><p>Shared edges and spacing connect what belongs together and separate what is different. The eye finds lines it can follow.</p></div>
+          <div class="card key"><h3>Weight</h3><p>Size and position in the grid show the ranking: whatever gets more columns is more important. This creates hierarchy without additional effects.</p></div>
+          <div class="card key"><h3>Repeat</h3><p>Across many pages, screens or slides the appearance stays the same. Readers and users learn where to find what.</p></div>
+          <div class="card key"><h3>Speed up</h3><p>In a team, everyone works with the same measurements. Design and code speak one language, for example with the 12-column grid and the 8 px grid.</p></div>
+        </div>
+
+        <h2>Learning objectives</h2>
+        <p>After working through the module, you can …</p>
+        <ul class="list">
+          <li>name formats, type areas and margins and construct a type area,</li>
+          <li>calculate column widths from type area, number of columns and gutter,</li>
+          <li>explain and apply baseline grids and register,</li>
+          <li>design different but related layouts with modular grids,</li>
+          <li>use white space, alignment and eye guidance deliberately,</li>
+          <li>build a responsive 12-column grid with breakpoints and 8 px spacing,</li>
+          <li>define crop, format and bleed of an image for a layout,</li>
+          <li>generate images with AI to suit the layout and edit them generatively, with an eye on quality, law and labelling.</li>
+        </ul>
+
+        <h2>How to work with the module</h2>
+        <div class="grid g3">
+          <div class="card soft"><div class="label">1 · Read</div><p style="margin-top:10px">Chapters 02–05 cover the classic grids, 06–07 composition and the web, 08–10 the image in the layout.</p></div>
+          <div class="card soft"><div class="label">2 · Practise</div><p style="margin-top:10px">Six exercises, from the type area to the AI image. Each ends with “Mark as done”.</p></div>
+          <div class="card soft"><div class="label">3 · Check</div><p style="margin-top:10px">The quiz with 15 questions sums up the module. Your progress is saved in this browser.</p></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Related modules:</strong> line length, column setting and spacing are covered in more depth in lessons 2 and 4 of <a href="../../typografie/exercise-02.html" hreflang="de">learning module 02 Typography</a> (in German). Prompting and generative image editing in detail can be found in <a href="../ux-ki/#prompting">learning module 11 UX &amp; AI</a>.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 02 FORMAT & SATZSPIEGEL ================= -->
+    <section class="page" id="p-satzspiegel" data-page="satzspiegel">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 02</span>
+        <h1>Format and Type Area</h1>
+        <p class="lead">Every layout starts with two decisions: what format does the surface have, and how much margin stays free? The printed or used area within the margins is called the type area. Its position determines whether a page looks calm, generous, economical or cramped.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../layout-raster/media/satzspiegel.webp" alt="Open book with wide margins, on the right page lies tracing paper with drawn diagonals and guide lines, next to it compasses and a pencil" loading="lazy" width="1600" height="900"><figcaption>Classic book page with construction lines on tracing paper. AI-generated with Magnific. The lines in the image are not to scale.</figcaption></figure>
+
+        <h2>Formats: the A series</h2>
+        <p>The paper formats according to ISO 216 have an aspect ratio of 1 : √2 (about 1 : 1.414). If you halve a sheet along the long side, you get the next smaller format with the same ratio. A0 has an area of exactly one square metre.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Format</th><th>Size in mm</th><th>Typical use</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A2</strong></td><td>420 × 594</td><td>Poster</td></tr>
+              <tr><td><strong>A3</strong></td><td>297 × 420</td><td>small poster, drawing</td></tr>
+              <tr><td><strong>A4</strong></td><td>210 × 297</td><td>letter, report, magazine</td></tr>
+              <tr><td><strong>A5</strong></td><td>148 × 210</td><td>flyer, brochure, notebook</td></tr>
+              <tr><td><strong>A6</strong></td><td>105 × 148</td><td>postcard</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:16px">On screen there is no fixed format. There, people speak of viewports and aspect ratios such as 16 : 9 or 9 : 16. Chapter 07 shows how to deal with them.</p>
+
+        <h2>Type area and margins</h2>
+        <p>The four margins of a page each have a name. In a spread they are mirrored: the inner margin (gutter) lies towards the binding, the outer margin towards the edge of the sheet.</p>
+        <div class="grid g2">
+          <div class="card"><h3>Inner margin</h3><p class="small muted">Margin at the binding. In a book usually the narrowest margin, because the two inner margins of a spread visually add up.</p></div>
+          <div class="card"><h3>Head margin</h3><p class="small muted">Top margin. This is often where the running head or the page number sits.</p></div>
+          <div class="card"><h3>Outer margin</h3><p class="small muted">Margin towards the edge of the sheet. It offers room for thumbs and marginal notes.</p></div>
+          <div class="card"><h3>Foot margin</h3><p class="small muted">Bottom margin, traditionally the widest. It gives the type area visual support so that it does not seem to “slide” down.</p></div>
+        </div>
+
+        <h2>Classic constructions</h2>
+        <p>Choose a construction. The spread shows an A4 format, the measurements are calculated exactly.</p>
+        <div class="demo">
+          <div class="demo-head">
+            <span class="label">Demo · Constructing the type area</span>
+            <div class="toggle" role="group" aria-label="Choose construction" id="ss-mode">
+              <button type="button" data-k="9" aria-pressed="true">Division into nine</button>
+              <button type="button" data-k="12" aria-pressed="false">Division into twelve</button>
+              <button type="button" data-k="mod" aria-pressed="false">Modern even</button>
+            </div>
+          </div>
+          <svg class="lr-spread" id="ss-svg" viewBox="0 0 460 330" role="img" aria-labelledby="ss-text"></svg>
+          <p class="small" id="ss-text" role="status"></p>
+          <dl class="lr-dl" id="ss-vals" aria-live="polite"></dl>
+        </div>
+        <div class="grid g3">
+          <div class="card"><h3>Division into nine</h3><p class="small">Width and height are divided into nine parts. Inner and head margin get one part each, outer and foot margin two each. The result matches the diagonal construction after Villard de Honnecourt and J. A. van de Graaf, made famous by Jan Tschichold.</p></div>
+          <div class="card"><h3>Division into twelve</h3><p class="small">Like the division into nine, but with twelve parts. The margins become narrower, the type area larger. This is more economical and suits non-fiction books and magazines.</p></div>
+          <div class="card"><h3>Modern even</h3><p class="small">Many brochures and reports use simple, almost equal margins, for example 20 mm, a little more at the bottom. This looks matter-of-fact and leaves room for bleed images.</p></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Practise:</strong> in <a href="#ue-satzspiegel">exercise 1</a> you construct the divisions into nine and twelve yourself with sliders.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 03 SPALTENRASTER ================= -->
+    <section class="page" id="p-spalten" data-page="spalten">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 03</span>
+        <h1>The Column Grid</h1>
+        <p class="lead">Within the type area, columns divide the surface vertically. The column grid is the most common grid of all: in newspapers, magazines, presentations and on almost every website. Three values determine it: the width of the type area, the number of columns and the space between them.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../layout-raster/media/spalten.webp" alt="Several open newspaper pages with five- and six-column layouts, photos and dark headline bars" loading="lazy" width="1600" height="900"><figcaption>Newspapers have always worked with many narrow columns. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Terms</h2>
+        <div class="grid g3">
+          <div class="card"><h3>Column</h3><p class="small muted">Vertical strip for text or image. Elements can span one or more columns.</p></div>
+          <div class="card"><h3>Gutter</h3><p class="small muted">Space between two columns. In print usually 4–6 mm, on the web 16–32 px.</p></div>
+          <div class="card"><h3>Marginal column</h3><p class="small muted">Narrow column at the edge for captions, notes or quotes. Typical of textbooks and reports.</p></div>
+        </div>
+
+        <h2>The column formula</h2>
+        <p>The width of a column is the width of the type area minus all gutters, divided by the number of columns:</p>
+        <p class="lr-formula">Column width = (type area width − (columns − 1) × gutter) ÷ columns</p>
+        <p>Example A4 with 20 mm margins left and right: the type area is 170 mm wide. With three columns and a 5 mm gutter this gives (170 − 2 × 5) ÷ 3 = 53.3 mm per column.</p>
+
+        <div class="demo">
+          <div class="demo-head"><span class="label">Demo · Columns and line length</span></div>
+          <div class="lr-two">
+            <div>
+              <div class="field"><label for="sp-n">Columns <output id="sp-n-o">2</output></label><input type="range" id="sp-n" min="1" max="6" value="2"></div>
+              <div class="field"><label for="sp-g">Gutter <output id="sp-g-o">5 mm</output></label><input type="range" id="sp-g" min="2" max="12" value="5"></div>
+              <div class="field"><label for="sp-f">Font size <output id="sp-f-o">9 pt</output></label><input type="range" id="sp-f" min="7" max="12" value="9"></div>
+              <dl class="lr-dl" id="sp-vals"></dl>
+              <p class="small" id="sp-rate" role="status"></p>
+            </div>
+            <svg class="lr-page" id="sp-svg" viewBox="0 0 210 297" role="img" aria-label="A4 page with the column grid as set"></svg>
+          </div>
+        </div>
+        <p class="small muted">The character count is an approximation: in a sans serif, an average character is about half the font size wide. 1 pt (DTP point) equals 0.353 mm. The classic Didot point measures about 0.376 mm.</p>
+
+        <h2>How many columns?</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Columns</th><th>Effect</th><th>Typical use</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td>calm, book-like, long lines</td><td>novel, letter, thesis</td></tr>
+              <tr><td><strong>2</strong></td><td>matter-of-fact, easy to read, symmetrical</td><td>journal, report</td></tr>
+              <tr><td><strong>3–4</strong></td><td>flexible, images across 1–4 columns</td><td>magazine, brochure, slides</td></tr>
+              <tr><td><strong>5–6</strong></td><td>dense, many combinations</td><td>newspaper, catalogue, poster series</td></tr>
+              <tr><td><strong>12</strong></td><td>maximally divisible (1, 2, 3, 4, 6, 12)</td><td>website, app, design system</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:16px">A professional trick: you set up <strong>more columns than you need for text</strong>. A six-column grid allows text across two or three columns and images across one to six columns. This keeps the text readable and the layout varied all the same.</p>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Line length:</strong> about 45–75 characters per line are easy to read. More on this in <a href="../../typografie/exercise-02.html" hreflang="de">lesson 2 of the typography module</a> (in German). In <a href="#ue-raster">exercise 2</a> you calculate column widths yourself.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 04 GRUNDLINIENRASTER ================= -->
+    <section class="page" id="p-grundlinie" data-page="grundlinie">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 04</span>
+        <h1>The Baseline Grid</h1>
+        <p class="lead">Columns divide the surface vertically, the baseline grid divides it horizontally. It consists of evenly spaced lines at the distance of the line spacing. All lines of text sit on these lines. That way the lines of neighbouring columns run at the same height, and the layout looks orderly, even if you do not immediately see why.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../layout-raster/media/grundlinie.webp" alt="Close-up of a printed page with illegible lines of text, above it a film with thin turquoise guide lines" loading="lazy" width="1600" height="900"><figcaption>Lines of text on guide lines. AI-generated with Magnific. The lines in the image are not to scale, in the demo below they are.</figcaption></figure>
+
+        <h2>Register</h2>
+        <p>Text is said to be <strong>in register</strong> when all lines sit on a common baseline grid. This has two advantages:</p>
+        <ul class="list">
+          <li><strong>Side by side:</strong> the lines of neighbouring columns align. The eye moves calmly from column to column.</li>
+          <li><strong>Front to back:</strong> with thin paper, the lines on the front and back lie on top of each other. The text on the back does not show through between the lines.</li>
+        </ul>
+
+        <div class="demo">
+          <div class="demo-head">
+            <span class="label">Demo · Subheading in the grid</span>
+            <div class="toggle" role="group" aria-label="Choose spacing" id="bl-mode">
+              <button type="button" data-m="off" aria-pressed="true">Free spacing</button>
+              <button type="button" data-m="on" aria-pressed="false">Spacing on the grid</button>
+            </div>
+          </div>
+          <div class="lr-bl" id="bl-stage">
+            <div class="lr-bl-col">
+              <p>Grids help to make decisions early. If you define margins, columns and line spacing, you have less to think about later and can concentrate on the content.</p>
+              <h3>Subheading</h3>
+              <p>If the heading sits in the text with free spacing, all following lines shift relative to the neighbouring column.</p>
+            </div>
+            <div class="lr-bl-col">
+              <p>This column has no heading. Its lines run on evenly and show where the grid lies. Compare the lines on the left and right at the same height.</p>
+              <p>With spacing on the grid, heading and paragraphs are always a multiple of the baseline high. Then the lines align again.</p>
+            </div>
+          </div>
+          <label class="check" style="margin-top:12px"><input type="checkbox" id="bl-lines" checked> Show baselines</label>
+          <p class="small" id="bl-cap" role="status"></p>
+        </div>
+
+        <h2>How to set up a baseline grid</h2>
+        <ol class="lr-steps">
+          <li><b>Set the base font.</b> For example 9 pt with 12 pt line spacing. The line spacing is the grid unit.</li>
+          <li><b>Adjust the type area height.</b> It should be a whole multiple of the grid unit, so that the last line sits exactly on the foot margin.</li>
+          <li><b>Fit the headings.</b> Their line spacing and their spacing above and below together add up to a multiple of the grid unit, e.g. 24 pt.</li>
+          <li><b>Fit the images.</b> Top edges of images sit on the cap height of the first line, bottom edges on a baseline.</li>
+          <li><b>Allow half steps.</b> Captions and footnotes may use half a grid unit. They then hit every second line.</li>
+        </ol>
+
+        <h2>On the web: the 4 and 8 px grid</h2>
+        <p>Browsers do not have a real baseline grid. Many design systems therefore work with a <strong>vertical rhythm</strong>: line heights and spacing are multiples of 4 or 8 px, for example 16 px text with 24 px line height and 24 or 32 px between paragraphs. With <code class="mono">text-box-trim</code> and <code class="mono">lh</code> units, CSS offers new tools for setting text more precisely on a grid.</p>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 05 MODULARES RASTER ================= -->
+    <section class="page" id="p-modular" data-page="modular">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 05</span>
+        <h1>The Modular Grid</h1>
+        <p class="lead">Combining columns with horizontal divisions creates grid fields, also called modules. Each element occupies one or more fields. The modular grid became a method in Swiss typography in the 1950s and 1960s, above all through Josef Müller-Brockmann. It is strict and yet allows a surprising number of variations.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../layout-raster/media/modular.webp" alt="Gallery wall with a series of Swiss-style posters: areas in black, red and purple and black-and-white photos in a strict field grid" loading="lazy" width="1600" height="900"><figcaption>One poster series, one grid, many compositions. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Structure</h2>
+        <div class="grid g2">
+          <div class="card"><h3>Grid field</h3><p class="small">Smallest unit, bounded by columns and rows, separated by gutters. In Müller-Brockmann’s work the field height is a multiple of the line height, so the field is also linked to the baseline grid.</p></div>
+          <div class="card"><h3>Field combination</h3><p class="small">Images and text blocks occupy 1, 2, 4, 6 … fields. Because all edges lie on field boundaries, different sizes fit together.</p></div>
+          <div class="card"><h3>Number of fields</h3><p class="small">Few fields (e.g. 4 or 6) create calm, bold layouts. Many fields (e.g. 20 or 32) allow fine gradations but require more discipline.</p></div>
+          <div class="card"><h3>White space as an element</h3><p class="small">Empty fields are not gaps but part of the composition. They give the filled fields tension.</p></div>
+        </div>
+
+        <h2>Try it: many layouts, one grid</h2>
+        <p>Choose a grid and create new compositions. Each consists of headline, image, text and accent, and each sticks exactly to the fields.</p>
+        <div class="demo">
+          <div class="demo-head">
+            <div class="toggle" role="group" aria-label="Choose grid" id="mod-grid">
+              <button type="button" data-g="2x3" aria-pressed="false">2 × 3 fields</button>
+              <button type="button" data-g="3x4" aria-pressed="true">3 × 4 fields</button>
+              <button type="button" data-g="4x6" aria-pressed="false">4 × 6 fields</button>
+            </div>
+            <button class="btn btn-dark" type="button" id="mod-new">New composition</button>
+          </div>
+          <div class="lr-mod-row" id="mod-row"></div>
+          <label class="check" style="margin-top:10px"><input type="checkbox" id="mod-guides" checked> Show grid fields</label>
+        </div>
+        <blockquote class="quote">“The use of the grid as an ordering system is the expression of a certain mental attitude.”<cite>Josef Müller-Brockmann, Grid Systems in Graphic Design (1981)</cite></blockquote>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Practise:</strong> in <a href="#ue-platzieren">exercise 3</a> you place elements on a modular poster grid yourself.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 06 KOMPOSITION ================= -->
+    <section class="page" id="p-komposition" data-page="komposition">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 06</span>
+        <h1>Composition and Hierarchy</h1>
+        <p class="lead">The grid says where elements may stand. Composition decides where they actually stand. Good compositions have a clear entry point, a recognisable ranking and enough white space. Many of these rules are Gestalt laws that you know from the psychology of perception.</p>
+        <hr class="rule">
+        <figure class="media lr-video">
+          <video id="komp-video" muted loop playsinline controls preload="metadata" poster="../../layout-raster/media/layout-legen-poster.webp" width="1280" height="720" aria-label="Hands place paper shapes, a black bar, grey strips and a photo one after another on grid paper until a balanced composition emerges"><source src="../../layout-raster/media/layout-legen.webm" type="video/webm"><source src="../../layout-raster/media/layout-legen.mp4" type="video/mp4"></video>
+          <figcaption>Composing with paper on a grid: first the large areas, then the details. AI-generated video with Magnific, without sound.</figcaption>
+        </figure>
+
+        <h2>Five tools of composition</h2>
+        <div class="grid g2">
+          <div class="card key"><h3>White space</h3><p>Free space draws the eye to what is there. Lots of white space looks high-quality and calm, little white space dense and loud. White space does not have to be white; it means any unfilled area.</p></div>
+          <div class="card key"><h3>Proximity</h3><p>What stands close together belongs together (law of proximity). The space between image and caption must be clearly smaller than the space to the next element.</p></div>
+          <div class="card key"><h3>Alignment</h3><p>Shared edges connect elements across distances. The fewer different edges a layout has, the calmer it looks.</p></div>
+          <div class="card key"><h3>Contrast</h3><p>Size, weight, colour and area show the ranking. A clear contrast between first and second rank is more effective than many small gradations.</p></div>
+          <div class="card key"><h3>Repetition</h3><p>The same spacing, image formats and emphasis make a layout learnable. Deviations then stand out and can be used for deliberate emphasis.</p></div>
+          <div class="card key"><h3>Breaking the grid</h3><p>If you master the rules, you may break them: an image that deliberately sticks out of the grid only works because everything else is on the grid.</p></div>
+        </div>
+
+        <h2>Eye guidance</h2>
+        <p>In the reading direction from top left to bottom right, the eye scans a surface in typical patterns. They help to place important content correctly.</p>
+        <div class="demo">
+          <div class="demo-head">
+            <span class="label">Demo · Reading patterns</span>
+            <div class="toggle" role="group" aria-label="Choose pattern" id="eye-mode">
+              <button type="button" data-m="z" aria-pressed="true">Z pattern</button>
+              <button type="button" data-m="f" aria-pressed="false">F pattern</button>
+              <button type="button" data-m="third" aria-pressed="false">Rule of thirds</button>
+            </div>
+          </div>
+          <svg class="lr-eye" id="eye-svg" viewBox="0 0 600 340" role="img" aria-labelledby="eye-cap"></svg>
+          <p class="small" id="eye-cap" role="status"></p>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Golden ratio and rule of thirds:</strong> the golden ratio divides a line in the ratio 1 : 1.618. The rule of thirds is its simple approximation. Both are starting points for divisions full of tension, not laws. A centred subject can be just as strong when calm and symmetry are wanted.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 07 RESPONSIVE ================= -->
+    <section class="page" id="p-responsive" data-page="responsive">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 07</span>
+        <h1>The Responsive 12-Column Grid</h1>
+        <p class="lead">A website has no fixed format. It is read on smartphones 360 px wide just as on monitors with 2,560 px. A responsive grid therefore changes the number of columns and the spacing at defined widths, the breakpoints. The content reflows, the order stays.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../layout-raster/media/responsive.webp" alt="Laptop, tablet and smartphone side by side show the same website with cards in three, two and one column" loading="lazy" width="1600" height="900"><figcaption>One content, three grids: three columns on the laptop, two on the tablet, one on the smartphone. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Why twelve columns?</h2>
+        <p>Twelve is divisible by 1, 2, 3, 4, 6 and 12. An element can therefore occupy the full width, half, a third, a quarter or a sixth without any remainder. That is why Bootstrap, many design systems and templates in Figma use a 12-column grid. Material Design reduces the number of columns on small screens.</p>
+
+        <div class="demo">
+          <div class="demo-head"><span class="label">Demo · Change the viewport width</span><span class="small muted" id="rw-bp" role="status"></span></div>
+          <div class="field"><label for="rw-w">Viewport width <output id="rw-w-o">1280 px</output></label><input type="range" id="rw-w" min="320" max="1440" step="8" value="1280"></div>
+          <div class="lr-rw-frame"><div class="lr-rw" id="rw-stage"></div></div>
+          <dl class="lr-dl" id="rw-vals"></dl>
+        </div>
+
+        <h2>Building blocks of a web grid</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Breakpoint</th><th>Width from</th><th>Columns</th><th>Gutter</th><th>Margin</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Mobile</strong></td><td>0 px</td><td>4</td><td>16 px</td><td>16 px</td></tr>
+              <tr><td><strong>Tablet</strong></td><td>600 px</td><td>8</td><td>24 px</td><td>32 px</td></tr>
+              <tr><td><strong>Desktop</strong></td><td>1024 px</td><td>12</td><td>24 px</td><td>auto, content max. 1200 px</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top:10px">Example values, based on Material Design 3 and common design systems. Every project defines its own values.</p>
+
+        <h2>The 8 px grid</h2>
+        <p>For spacing and sizes, many teams use a base unit of 8 px: 8, 16, 24, 32, 48, 64 … For fine spacing within components, 4 px is allowed. The advantage: fewer values, less discussion, and the measurements scale cleanly on displays with 1.5 and 2 times the pixel density.</p>
+
+        <h2>In code: CSS Grid</h2>
+        <pre class="fg-code" tabindex="0"><code>.layout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);   /* mobile */
+  gap: 16px;
+  padding-inline: 16px;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+@media (min-width: 600px) {
+  .layout { grid-template-columns: repeat(8, 1fr); gap: 24px; padding-inline: 32px; }
+}
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: repeat(12, 1fr); }
+}
+.hero   { grid-column: 1 / -1; }      /* full width */
+.teaser { grid-column: span 4; }      /* 1 of 3 on desktop */</code></pre>
+
+        <h2>Bento grid</h2>
+        <p>A current trend is <strong>bento grids</strong>: tiles of different sizes that fill a rectangle like the compartments of a Japanese bento box. They too follow a modular grid. On a smartphone they usually become a single-column list, so the order of the tiles must also make sense linearly.</p>
+        <div class="lr-bento" aria-hidden="true"><span class="a">Main feature</span><span class="b">Number</span><span class="c">Image</span><span class="d">Quote</span><span class="e">Action</span></div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Practise:</strong> in <a href="#ue-responsive">exercise 4</a> you define how many columns the hero and cards occupy at three breakpoints.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 08 BILD IM LAYOUT ================= -->
+    <section class="page" id="p-bild" data-page="bild">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 08</span>
+        <h1>The Image in the Layout</h1>
+        <p class="lead">Images are seen before text. They set the tone, arouse interest and guide the eye. In a layout, what counts is not only what an image shows but also how: which crop, which format, how large, in which direction and whether it bleeds off the edge.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../layout-raster/media/bild.webp" alt="Open magazine: on the left a bleed photo of a mountain landscape, on the right an image of a hut and a narrow text column with lots of white space" loading="lazy" width="1600" height="900"><figcaption>On the left a bleed image, on the right an image within the type area. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Crop and format</h2>
+        <p>A photo is rarely exactly as the layout needs it. The <strong>crop</strong> decides on message and effect: cropped tightly, a subject feels close and emotional; cropped wide, it shows the context. The <strong>format</strong> should suit the grid area, not the other way round.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Aspect ratio</th><th>Effect</th><th>Typical use</th></tr></thead>
+            <tbody>
+              <tr><td><strong>16 : 9</strong></td><td>wide, cinematic, calm</td><td>website hero, video, presentation</td></tr>
+              <tr><td><strong>3 : 2 / 4 : 3</strong></td><td>classically photographic</td><td>magazine, report, gallery</td></tr>
+              <tr><td><strong>1 : 1</strong></td><td>neutral, static, focused</td><td>profile picture, social media post, tile grid</td></tr>
+              <tr><td><strong>4 : 5</strong></td><td>tall, close, present</td><td>Instagram feed, portrait</td></tr>
+              <tr><td><strong>9 : 16</strong></td><td>very tall, fills a mobile screen</td><td>story, reel, mobile full screen</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="demo" style="margin-top:20px">
+          <div class="demo-head">
+            <span class="label">Demo · One image, different frames</span>
+            <div class="toggle" role="group" aria-label="Choose display" id="fit-mode">
+              <button type="button" data-f="cover" aria-pressed="true">Fill (cover)</button>
+              <button type="button" data-f="contain" aria-pressed="false">Fit (contain)</button>
+            </div>
+          </div>
+          <div class="field"><label for="fit-x">Horizontal focal point (object-position) <output id="fit-x-o">50 %</output></label><input type="range" id="fit-x" min="0" max="100" value="50"></div>
+          <div class="lr-fit" id="fit-row"></div>
+          <p class="small" id="fit-cap" role="status"></p>
+        </div>
+
+        <h2>Rules for images in the layout</h2>
+        <div class="grid g2">
+          <div class="card"><h3>Direction of gaze</h3><p class="small">People, vehicles and animals should look or move into the layout, not out of it. A subject needs more space in the direction of movement than behind it.</p></div>
+          <div class="card"><h3>Bleed</h3><p class="small">Bleed images reach the edge of the sheet and look generous. In print they are extended 3 mm beyond the final format (bleed allowance) so that no white sliver remains after trimming.</p></div>
+          <div class="card"><h3>Size shows rank</h3><p class="small">One large image and several small ones are stronger than many images of the same size. The lead image of a page should be clearly recognisable.</p></div>
+          <div class="card"><h3>Edges on the grid</h3><p class="small">Image edges lie on column and field boundaries. Then images and text relate to each other, even if they differ in size.</p></div>
+          <div class="card"><h3>Text on images</h3><p class="small">Only on calm image areas or with a gradient, darkening or a panel behind it. The contrast must meet the WCAG values (learning module 04, chapter 10).</p></div>
+          <div class="card"><h3>Resolution</h3><p class="small">Print: about 300 ppi at final size. Web: deliver images for high-resolution displays at double the pixel width, with <code class="mono">srcset</code> and modern formats such as WebP or AVIF.</p></div>
+        </div>
+
+        <h2>Relating image and text</h2>
+        <ul class="list">
+          <li><strong>Caption</strong> directly at the image, in a smaller size, with little space. It is often read before the body text.</li>
+          <li><strong>Alt text</strong> for all images on the web that carry content: it describes what the image says in this context.</li>
+          <li><strong>Keep the visual language consistent:</strong> the same lighting mood, a similar colour world, the same perspective in a series.</li>
+        </ul>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Practise:</strong> in <a href="#ue-ausschnitt">exercise 5</a> you crop a photo for three formats, paying attention to the rule of thirds and the direction of gaze.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 09 KI-GENERIERUNG ================= -->
+    <section class="page" id="p-ki-generierung" data-page="ki-generierung">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 09</span>
+        <h1>Generating Images for the Layout</h1>
+        <p class="lead">Image generators deliver subjects in seconds that do not exist or would be too expensive. For a layout, though, a beautiful image is not enough: it has to fit a particular grid area, leave room for text and match the other images. If you plan the layout first, you get better images.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../layout-raster/media/ki-generierung.webp" alt="Designer in front of a monitor with four generated variants of the same coastal landscape, next to it a sketchbook with layout sketches" loading="lazy" width="1600" height="900"><figcaption>Four variants, one choice: the layout decides which one fits. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Layout first, then the image</h2>
+        <ol class="lr-steps">
+          <li><b>Define the grid area.</b> Which columns and fields does the image occupy? This gives the aspect ratio, for example 16 : 9 for a hero across 12 columns.</li>
+          <li><b>Mark the text zone.</b> Where do the headline and button go? This area must remain calm and low in contrast in the image.</li>
+          <li><b>Position the subject.</b> Put the main subject on the opposite side of the text zone, ideally on a third point, gaze towards the text.</li>
+          <li><b>Define the visual language.</b> Describe light, colour world, perspective and style so that a whole series fits together.</li>
+          <li><b>Generate, select, check.</b> Create several variants, test them in the real layout, check for errors (hands, lettering, perspective, details).</li>
+        </ol>
+
+        <h2>Layout requirements in prompt language</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>The layout needs …</th><th>in the prompt</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Format of the grid area</strong></td><td>Aspect ratio as a setting, e.g. 16 : 9</td><td>Do not just mention it in the text: most tools have a separate field for it.</td></tr>
+              <tr><td><strong>Room for text</strong></td><td>“lots of calm, empty sky in the left half of the image”, “negative space on the left”</td><td>Describe what should be visible there, not only that it should be empty.</td></tr>
+              <tr><td><strong>Subject position</strong></td><td>“person in the right third of the image, looking left”</td><td>Direction of gaze and movement towards the text zone.</td></tr>
+              <tr><td><strong>Consistent series</strong></td><td>the same wording for light, colour, perspective; reference image or style reference</td><td>Define a prompt building block for the visual language once and reuse it.</td></tr>
+              <tr><td><strong>No lettering in the image</strong></td><td>“no text, no letters, no logos”</td><td>Type belongs in the layout: legible, translatable, accessible, editable.</td></tr>
+              <tr><td><strong>Print or retina</strong></td><td>choose the highest resolution, then upscale</td><td>For print, check 300 ppi at final size.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Example: hero for a university website</h2>
+        <p>Layout: hero across 12 columns, 16 : 9. Headline and button are on the left above columns 1–5.</p>
+        <pre class="lr-pre" tabindex="0">Wide photo in 16:9 format: a student with a laptop sits on the steps
+in front of a modern university building, in the right third of the
+image, looking slightly to the left. The left half of the image shows
+a calm, light concrete surface and a blurred background. Soft morning
+light, warm natural colours, eye level, 35 mm. No text, no logos.</pre>
+        <p>The prompt follows the structure of subject, action, frame and settings described by the <a href="../ux-ki/#prompting">MARE principle in learning module 11</a>, and adds the requirements of the layout.</p>
+
+        <h2>Check before it goes into the layout</h2>
+        <ul class="list">
+          <li>Does the image fit the grid area without cropping anything important?</li>
+          <li>Does the text on the text zone have sufficient contrast?</li>
+          <li>Are there image errors: hands, faces, perspective, pseudo-lettering, duplicated objects?</li>
+          <li>Does the image match the other images on the page or in the series?</li>
+          <li>Is it labelled as AI-generated where necessary (chapter 10)?</li>
+        </ul>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 10 KI-BEARBEITUNG ================= -->
+    <section class="page" id="p-ki-bearbeitung" data-page="ki-bearbeitung">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 10</span>
+        <h1>Editing Images with AI</h1>
+        <p class="lead">Often there is already a suitable photo, it just has the wrong format, a distracting object or too little resolution. Generative image editing solves such layout problems quickly. But it always invents new pixels. So: check the result, know the limits, stay transparent.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../layout-raster/media/ki-bearbeitung.webp" alt="Monitor with an image editing program: a portrait-format lake photo sits in a wide canvas, the empty areas on the left and right are shown as a checkerboard pattern" loading="lazy" width="1600" height="900"><figcaption>A portrait format is to become landscape: generative expansion fills the empty areas. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>The most important techniques</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Technique</th><th>What happens</th><th>Layout problem it solves</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Expanding (outpainting)</strong></td><td>The image is continued beyond its edges.</td><td>Portrait format needs to become landscape, room for text is missing, bleed needs an allowance.</td></tr>
+              <tr><td><strong>Retouching (inpainting)</strong></td><td>A marked area is regenerated or removed.</td><td>Distracting objects, cables, signs or passers-by in the text zone.</td></tr>
+              <tr><td><strong>Cutting out</strong></td><td>The subject is separated from the background.</td><td>Subject is meant to break out of grid edges or stand on a coloured area.</td></tr>
+              <tr><td><strong>Upscaling</strong></td><td>The resolution is increased, details are added.</td><td>Image is too small for print or a large format.</td></tr>
+              <tr><td><strong>Matching light and colour (relighting)</strong></td><td>Light direction and colour mood are changed.</td><td>Images in a series do not match.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Before and after: 4 : 5 becomes 16 : 9</h2>
+        <p>The portrait below was intended for a social media post. For a website hero it was expanded to 16 : 9 with Magnific. Drag the slider and check what the AI has added.</p>
+        <div class="demo">
+          <div class="lr-ba" id="ba">
+            <img src="../../layout-raster/media/outpaint-nachher.webp" alt="After: the student stands on the left of the image, on the right the AI has added brick buildings, trees, tables and planters" width="1312" height="736" loading="lazy">
+            <div class="lr-ba-before" id="ba-before"><img src="../../layout-raster/media/outpaint-vorher.webp" alt="" width="725" height="900" loading="lazy"></div>
+            <span class="lr-ba-tag l">Before 4 : 5</span><span class="lr-ba-tag r">After 16 : 9</span>
+          </div>
+          <div class="field" style="margin-top:12px"><label for="ba-r">Show original <output id="ba-r-o">0 %</output></label><input type="range" id="ba-r" min="0" max="100" value="0"></div>
+          <label class="check"><input type="checkbox" id="ba-grid"> Show 12-column grid and text zone</label>
+          <p class="small" id="ba-cap" role="status"></p>
+        </div>
+        <div class="grid g2">
+          <div class="card"><h3>What works well</h3><p class="small">Light, shadow direction and perspective continue believably. The person remains unchanged because the original pixels are preserved.</p></div>
+          <div class="card"><h3>What you need to check</h3><p class="small">The added right-hand side is busy: facades, tables, planters. Text on it is only legible with darkening (show the grid). A second pass with a prompt would be better, for example “calm, blurred green space”.</p></div>
+        </div>
+
+        <h2>Law and labelling (Germany and EU)</h2>
+        <ul class="list">
+          <li><strong>Rights to the source image:</strong> only edit images for which you hold the necessary rights. Editing does not turn someone else’s image into yours.</li>
+          <li><strong>People:</strong> do not falsify faces, bodies and surroundings of real people. For images of people, the right to one’s own image applies.</li>
+          <li><strong>Labelling:</strong> the EU AI Regulation (AI Act, Art. 50) requires deceptively realistic AI content to be recognisable. Label generated and heavily edited images in the caption or the image credits, as in this module.</li>
+          <li><strong>Provenance data:</strong> many tools write Content Credentials (C2PA) into the file. Do not remove them.</li>
+        </ul>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>In depth:</strong> inpainting, outpainting and relighting with your own examples, plus copyright and ethics, are covered in <a href="../ux-ki/#bearbeitung">learning module 11 UX &amp; AI</a>. In <a href="#ue-ki">exercise 6</a> you apply both to a layout.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü1 SATZSPIEGEL ================= -->
+    <section class="page" id="p-ue-satzspiegel" data-page="ue-satzspiegel">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 1 · Type area</span>
+        <h1>Constructing a Type Area</h1>
+        <p class="lead">Set the four margins of a right-hand A4 page (210 × 297 mm) so that two classic type areas result. The diagonals help with checking: with the division into nine, two corners of the type area lie exactly on them.</p>
+        <div class="ex-meta"><span><i></i>approx. 15 minutes</span><span><i></i>2 constructions</span><span><i></i>Tolerance ± 1.5 mm</span></div>
+        <figure class="media media-ex"><img src="../../layout-raster/media/ue-satzspiegel.webp" alt="Hands drawing diagonals across an empty spread with a steel ruler and pencil" loading="lazy" width="1600" height="900"><figcaption>Constructing with ruler and pencil. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Choose the target, calculate the margins and set them with the sliders. Only when all four margins are right does the construction count as solved. Solve both.</p></div>
+        <div class="demo">
+          <div class="demo-head">
+            <div class="toggle" role="group" aria-label="Choose target" id="u1-target">
+              <button type="button" data-t="9" aria-pressed="true">Target A · Division into nine</button>
+              <button type="button" data-t="12" aria-pressed="false">Target B · Division into twelve</button>
+            </div>
+            <span class="small muted" id="u1-score" role="status">Solved: 0 of 2</span>
+          </div>
+          <div class="lr-two">
+            <div>
+              <div class="field"><label for="u1-in">Inner margin (left) <output id="u1-in-o"></output></label><input type="range" id="u1-in" min="5" max="60" step="0.5" value="20"></div>
+              <div class="field"><label for="u1-top">Head margin (top) <output id="u1-top-o"></output></label><input type="range" id="u1-top" min="5" max="80" step="0.5" value="20"></div>
+              <div class="field"><label for="u1-out">Outer margin (right) <output id="u1-out-o"></output></label><input type="range" id="u1-out" min="5" max="80" step="0.5" value="20"></div>
+              <div class="field"><label for="u1-bot">Foot margin (bottom) <output id="u1-bot-o"></output></label><input type="range" id="u1-bot" min="5" max="100" step="0.5" value="20"></div>
+              <label class="check"><input type="checkbox" id="u1-diag" checked> Show diagonals</label>
+              <ul class="fg-checks lr-checks" id="u1-checks" style="margin-top:14px"></ul>
+              <div class="row-btns" style="margin-top:12px"><button class="btn btn-dark" type="button" id="u1-check">Check construction</button><button class="btn" type="button" id="u1-hint">Show calculation</button></div>
+            </div>
+            <svg class="lr-page" id="u1-svg" viewBox="0 0 210 297" role="img" aria-label="A4 page with the type area as set"></svg>
+          </div>
+          <div id="u1-fb" role="status"></div>
+        </div>
+        <div class="task"><span class="label">Reflection</span><p>What percentage of the page area does the type area take up in each case? For which publication would you choose which division?</p></div>
+        <div class="ex-done" data-ex="ue-satzspiegel"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü2 RASTER RECHNEN ================= -->
+    <section class="page" id="p-ue-raster" data-page="ue-raster">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 2 · Column grid</span>
+        <h1>Calculating a Grid</h1>
+        <p class="lead">Design programs calculate column widths automatically. But if you know the formula, you understand why a grid works or not, and you can transfer it to CSS. Three briefs, three calculations.</p>
+        <div class="ex-meta"><span><i></i>approx. 15 minutes</span><span><i></i>3 tasks</span><span><i></i>Column formula</span></div>
+        <figure class="media media-ex"><img src="../../layout-raster/media/ue-raster.webp" alt="Monitor with a layout program showing an empty A4 page with magenta column and margin guides" loading="lazy" width="1600" height="900"><figcaption>Guides in the layout program. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>For each brief, calculate the value asked for and enter it (to one decimal place, with a point or comma). The preview shows the grid as soon as your value is right. All three correct: exercise passed.</p>
+          <details class="fg-tip"><summary>Show formula</summary><p class="small">Column width = (type area width − (columns − 1) × gutter) ÷ columns. Type area width = format width − inner margin − outer margin.</p></details>
+        </div>
+        <div class="lr-calc" id="u2-list"></div>
+        <p class="small lr-checks" id="u2-status" role="status" style="margin-top:12px"></p>
+
+        <h2>Grid generator</h2>
+        <p>Transfer your grid to the web. The generator converts a print grid into a CSS grid.</p>
+        <div class="demo">
+          <div class="lr-two">
+            <div>
+              <div class="field"><label for="g-w">Type area or container <output id="g-w-o"></output></label><input type="range" id="g-w" min="320" max="1440" step="8" value="1200"></div>
+              <div class="field"><label for="g-n">Columns <output id="g-n-o"></output></label><input type="range" id="g-n" min="2" max="16" value="12"></div>
+              <div class="field"><label for="g-g">Gutter <output id="g-g-o"></output></label><input type="range" id="g-g" min="0" max="48" step="4" value="24"></div>
+              <dl class="lr-dl" id="g-vals" aria-live="polite"></dl>
+            </div>
+            <div class="lr-gen-prev" id="g-prev" aria-hidden="true"></div>
+          </div>
+          <label for="g-css" class="visually-hidden">CSS code of the grid</label>
+          <textarea id="g-css" class="mono small fg-export" readonly style="height:150px;margin-top:14px"></textarea>
+          <div class="row-btns" style="margin-top:10px"><button class="btn" type="button" id="g-copy">Copy CSS</button></div>
+        </div>
+        <div class="ex-done" data-ex="ue-raster"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü3 PLATZIEREN ================= -->
+    <section class="page" id="p-ue-platzieren" data-page="ue-platzieren">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 3 · Modular grid</span>
+        <h1>Placing a Poster on the Grid</h1>
+        <p class="lead">A poster for the faculty’s open day. The grid has 6 columns and 8 rows. Place four elements so that all rules are met. There are many correct solutions.</p>
+        <div class="ex-meta"><span><i></i>approx. 20 minutes</span><span><i></i>4 elements · 6 rules</span><span><i></i>Draft is saved in the browser</span></div>
+        <figure class="media media-ex"><img src="../../layout-raster/media/ue-platzieren.webp" alt="Poster draft on a table: photo, black bar and grey text strips on a drawn field grid, hands push the photo into a field" loading="lazy" width="1600" height="900"><figcaption>Pushing elements into grid fields. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Choose an element and set start column, width, start row and height. The rules on the right are checked immediately. “Shuffle” starts afresh.</p></div>
+        <div class="lr-pl">
+          <div class="card">
+            <div class="chips" role="group" aria-label="Choose element" id="u3-pick"></div>
+            <div class="lr-pl-ctrl" id="u3-ctrl"></div>
+            <div class="row-btns" style="margin-top:12px"><button class="btn" type="button" id="u3-shuffle">Shuffle</button><button class="btn" type="button" id="u3-sample">Sample solution</button></div>
+            <h3 style="margin-top:18px">Rules</h3>
+            <ul class="fg-checks lr-checks" id="u3-checks"></ul>
+          </div>
+          <div>
+            <div class="lr-poster" id="u3-poster" role="img" aria-label="Poster draft on a grid with 6 columns and 8 rows"></div>
+            <label class="check" style="margin-top:10px"><input type="checkbox" id="u3-guides" checked> Show grid</label>
+            <p class="small lr-checks" id="u3-status" role="status"></p>
+          </div>
+        </div>
+        <div class="task"><span class="label">Reflection</span><p>Compare your solution with the sample solution. Which looks more dynamic, which calmer, and why?</p></div>
+        <div class="ex-done" data-ex="ue-platzieren"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü4 RESPONSIVE ================= -->
+    <section class="page" id="p-ue-responsive" data-page="ue-responsive">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 4 · Responsive grid</span>
+        <h1>Planning Breakpoints</h1>
+        <p class="lead">The start page of a canteen app has a hero and four cards. Define for mobile, tablet and desktop how many columns each element occupies.</p>
+        <div class="ex-meta"><span><i></i>approx. 15 minutes</span><span><i></i>3 breakpoints</span><span><i></i>4 · 8 · 12 columns</span></div>
+        <figure class="media media-ex"><img src="../../layout-raster/media/ue-responsive.webp" alt="Paper wireframes for desktop, tablet and smartphone side by side on a table, with a smartphone, tablet and sticky notes" loading="lazy" width="1600" height="900"><figcaption>Sketch first, then implement: three breakpoints. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Meet these rules at every breakpoint: the hero occupies the full width. Each card is between 260 and 480 px wide. The cards are equally wide and fill their rows without gaps.</p></div>
+        <div class="demo">
+          <div class="demo-head">
+            <div class="toggle" role="group" aria-label="Choose breakpoint" id="u4-bp"></div>
+            <span class="small muted" id="u4-score" role="status"></span>
+          </div>
+          <div class="lr-two lr-two-wide">
+            <div>
+              <div class="lr-u4-ctrl" id="u4-ctrl"></div>
+              <ul class="fg-checks lr-checks" id="u4-checks" style="margin-top:14px"></ul>
+            </div>
+            <div><div class="lr-u4-frame" id="u4-frame"><div class="lr-u4" id="u4-stage"></div></div><p class="small muted" id="u4-meta" style="margin-top:8px"></p></div>
+          </div>
+        </div>
+        <div class="ex-done" data-ex="ue-responsive"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü5 AUSSCHNITT ================= -->
+    <section class="page" id="p-ue-ausschnitt" data-page="ue-ausschnitt">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 5 · Image in the layout</span>
+        <h1>Choosing a Crop</h1>
+        <p class="lead">A landscape image is to be turned into three portrait and square formats for social media. Crop it so that the cyclist is well placed and has room in the direction of travel.</p>
+        <div class="ex-meta"><span><i></i>approx. 15 minutes</span><span><i></i>3 formats</span><span><i></i>Rule of thirds · direction of gaze</span></div>
+        <figure class="media media-ex"><img src="../../layout-raster/media/ue-ausschnitt.webp" alt="Contact sheet on a light table with crops marked in red and a magnifying glass" loading="lazy" width="1600" height="900"><figcaption>Marking crops as on a contact sheet. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Choose a format and move and enlarge the crop. The cyclist should (1) be completely in the picture, (2) be close to a third point and (3) have more space in front than behind. He is riding to the left. Save every successful crop.</p></div>
+        <div class="demo">
+          <div class="demo-head">
+            <div class="toggle" role="group" aria-label="Choose format" id="u5-fmt"></div>
+            <span class="small muted" id="u5-score" role="status"></span>
+          </div>
+          <div class="lr-two">
+            <div>
+              <div class="field"><label for="u5-z">Zoom <output id="u5-z-o"></output></label><input type="range" id="u5-z" min="100" max="260" value="100"></div>
+              <div class="field"><label for="u5-x">Crop horizontal <output id="u5-x-o"></output></label><input type="range" id="u5-x" min="0" max="100" value="50"></div>
+              <div class="field"><label for="u5-y">Crop vertical <output id="u5-y-o"></output></label><input type="range" id="u5-y" min="0" max="100" value="50"></div>
+              <label class="check"><input type="checkbox" id="u5-thirds" checked> Show third lines</label>
+              <ul class="fg-checks lr-checks" id="u5-checks" style="margin-top:14px"></ul>
+              <div class="row-btns" style="margin-top:12px"><button class="btn btn-dark" type="button" id="u5-save">Save crop</button></div>
+            </div>
+            <div class="lr-crop-wrap"><div class="lr-crop" id="u5-crop"><img loading="lazy" id="u5-img" src="../../layout-raster/media/ue-crop-motiv.webp" alt="Crop of the photo: a cyclist in an orange jacket on a long bridge over a river at sunrise" width="1920" height="1080"><svg class="lr-crop-thirds" id="u5-th" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M33.33 0V100M66.67 0V100M0 33.33H100M0 66.67H100"/></svg></div></div>
+          </div>
+          <div class="lr-crop-saved" id="u5-saved"></div>
+          <div id="u5-fb" role="status"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-ausschnitt"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü6 KI-BILD ================= -->
+    <section class="page" id="p-ue-ki" data-page="ue-ki">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 6 · AI in the layout</span>
+        <h1>An AI Image for the Layout</h1>
+        <p class="lead">The degree programme’s website needs a hero image across 12 columns. Headline and button are on the left above columns 1–5. In part A you build the prompt, in part B you choose the right edit for typical layout problems.</p>
+        <div class="ex-meta"><span><i></i>approx. 20 minutes</span><span><i></i>Prompt builder</span><span><i></i>5 editing cases</span></div>
+        <figure class="media media-ex"><img src="../../layout-raster/media/ue-ki.webp" alt="Person at a laptop working on a wide website banner with a landscape photo and an overlaid column grid, next to it a layout sketch" loading="lazy" width="1600" height="900"><figcaption>Grid first, then the image. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Part A · Build a prompt</span><p>In each row, choose the building block that best suits the layout. The prompt is assembled below. Check once all rows are chosen.</p></div>
+        <div class="lr-pb" id="u6-pb"></div>
+        <label for="u6-prompt" class="visually-hidden">Assembled prompt</label>
+        <textarea id="u6-prompt" class="mono small fg-export" readonly style="height:120px;margin-top:14px"></textarea>
+        <div class="row-btns" style="margin-top:10px"><button class="btn btn-dark" type="button" id="u6-check">Check prompt</button><button class="btn" type="button" id="u6-copy">Copy prompt</button></div>
+        <div id="u6-fb" role="status"></div>
+
+        <div class="task" style="margin-top:28px"><span class="label">Part B · Choose the edit</span><p>Which technique best solves each problem? With 4 of 5 correct assignments, part B is passed.</p></div>
+        <div class="fg-kq" id="u6-cases"></div>
+        <div class="row-btns" style="margin-top:14px"><button class="btn btn-dark" type="button" id="u6-bcheck">Check assignment</button><button class="btn" type="button" id="u6-breset">Reset</button></div>
+        <div id="u6-bfb" role="status"></div>
+        <div class="task"><span class="label">Reflection</span><p>Generate the prompt from part A with a tool of your choice. Place the image in a 12-column grid and check text zone, contrast and image errors. How do you label the image?</p></div>
+        <div class="ex-done" data-ex="ue-ki"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="page" id="p-quiz" data-page="quiz">
+      <div class="wrap">
+        <span class="eyebrow">Knowledge check</span>
+        <h1>Quiz</h1>
+        <p class="lead">Fifteen questions from across the module. After each question you get a short explanation.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../layout-raster/media/quiz.webp" alt="Desk with a multiple-choice answer sheet, a purple pencil, a squared notebook and a cup of tea" loading="lazy" width="1600" height="900"><figcaption>Time for the quiz. AI-generated with Magnific.</figcaption></figure>
+        <div class="quiz-card" id="quiz"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= LITERATUR ================= -->
+    <section class="page" id="p-literatur" data-page="literatur">
+      <div class="wrap">
+        <span class="eyebrow">Library</span>
+        <h1>Literature and Sources</h1>
+        <p class="lead">Foundational works and standards on layout and grids, in chronological order. For further study and for term papers.</p>
+        <figure class="media media-ex"><img src="../../layout-raster/media/literatur.webp" alt="Library table with a stack of books and an open book with a grid-based layout and black-and-white photos" loading="lazy" width="1600" height="900"><figcaption>Foundational works for further reading. AI-generated with Magnific.</figcaption></figure>
+        <div class="lit" id="lit" style="margin-top:36px"></div>
+        <h2>Image credits</h2>
+        <p class="small">All photos and the video in this module are AI-generated with Magnific (formerly Freepik), the before-and-after example in chapter 10 with the “Expand” function. All grids, type areas and diagrams are calculated in the browser from exact measurements.</p>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= GLOSSAR ================= -->
+    <section class="page" id="p-glossar" data-page="glossar">
+      <div class="wrap">
+        <span class="eyebrow">Knowledge from A to Z</span>
+        <h1>Index of Terms</h1>
+        <p class="lead">All technical terms of the module, briefly explained and with a reference to the relevant chapter.</p>
+        <figure class="media media-ex"><img src="../../layout-raster/media/glossar.webp" alt="Old wooden card index box with colourful index tabs, next to it a magnifying glass, ruler and set square on a light table" loading="lazy" width="1600" height="900"><figcaption>Technical terms from A to Z. AI-generated with Magnific.</figcaption></figure>
+        <div class="gl-tools">
+          <input type="search" id="gl-search" placeholder="Search for a term, e.g. type area" aria-label="Search for a term">
+          <div class="chips" id="gl-cats" role="group" aria-label="Filter by category"></div>
+          <nav class="az" id="gl-az" aria-label="Alphabet"></nav>
+        </div>
+        <p class="small muted" id="gl-count" role="status"></p>
+        <div id="gl-list"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js?v=20261129a"></script>
+</body>
+</html>
