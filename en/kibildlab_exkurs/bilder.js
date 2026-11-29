@@ -1,0 +1,80 @@
+/* Example images: AI-generated with Magnific (November 2026), without a real model. Schematic drawings: own illustration */
+const STUFE_CAP = 'Level re-enacted, not generated with ControlNet weights';
+export const bilder = {
+  skizze: { file: 'skizze.webp', w: 1000, h: 746,
+    caption: 'From sketch to image: on the left a pencil draft, on the right a rendering with the same arrangement',
+    alt: 'Wooden table from above: on the left a pencil sketch with house, tree and horizon line on paper, on the right a tablet with a photographic image showing house and tree in exactly the same arrangement; around them pencils, eraser and rulers' },
+  fluss: { file: 'fluss.webp', w: 1600, h: 893,
+    caption: 'Lots of copy space: the subject stands small in the right third, on the left calm sky and water remain',
+    alt: 'Riverside promenade in the morning light in landscape format: on the right a cyclist rides small on the riverside path with railing, lanterns and trees; the left half shows a calm, pink-orange sky and mirror-smooth water' },
+  fluss916: { file: 'fluss916.webp', w: 720, h: 1279,
+    caption: 'The same image extended to 9:16 by outpainting: the sky at the top and the water at the bottom are generated',
+    alt: 'Portrait version of the riverside promenade: the original image lies as a band in the middle, above it a lot of additional sky with a cloud and a branch at the top edge, below it additional water and riverside path' },
+  /* Lab 2: test series for the “house and tree” template, levels 0 free to 3 overcontrolled */
+  cn0: { file: 'cn-landschaft-0.webp', w: 800, h: 800,
+    caption: 'Level free: generated without a sketch. House and tree stand small and far away, the arrangement is open',
+    note: 'Generated without a sketch as reference, only with the image prompt',
+    alt: 'Photo of a flat grassy landscape under a bright sky: in the middle, small and far away, a weathered wooden house with a gable roof, directly to its right a spreading deciduous tree. Size and position differ clearly from the sketch' },
+  cn1: { file: 'cn-landschaft-1.webp', w: 800, h: 800,
+    caption: 'Level weak: house on the left, tree on the right as in the sketch, sizes and spacing are free',
+    note: `Sketch as a loose reference. ${STUFE_CAP}`,
+    alt: 'Photo of a meadow: on the left a wooden hut with a gable roof and open door, on the right at a distance a round deciduous tree, behind them a flat horizon line. The rough arrangement of the sketch is recognisable, the shapes are free' },
+  cn2: { file: 'cn-landschaft-2.webp', w: 800, h: 800,
+    caption: 'Level close: position, size and outline of house, door, tree and horizon follow the sketch',
+    note: `Sketch as a close reference. ${STUFE_CAP}`,
+    alt: 'Photo of a meadow: on the left a white-painted little house with a gable roof and a central door, on the right a tree with a spherical crown on a thin trunk, straight horizon line. Position and proportions correspond to the sketch' },
+  cn3: { file: 'cn-landschaft-3.webp', w: 800, h: 800,
+    caption: 'Level overcontrolled: the shapes stick to the lines of the sketch and look stiff',
+    note: `Sketch as a rigid specification. ${STUFE_CAP}`,
+    alt: 'Photo of a meadow: on the left a white little house as a rigid box with a door, on the right a tree with a lumpy, angular crown and a black, line-like trunk. The shapes look artificial, as if traced' },
+  /* Lab 2: “hero layout” template (only in the simulator) */
+  wf0: { caption: 'Hero layout, level free', file: 'cn-wireframe-0.webp', w: 800, h: 800, note: 'Generated without a sketch as reference, only with the image prompt',
+    alt: 'Photo of a bright, empty room across a corner: on the left a smooth light wall with a wooden bench, on the right a floor-to-ceiling glass front with trees. Window and bench are positioned differently from the layout' },
+  wf1: { caption: 'Hero layout, level weak', file: 'cn-wireframe-1.webp', w: 800, h: 800, note: `Sketch as a loose reference. ${STUFE_CAP}`,
+    alt: 'Photo of a bright room: on the left a free wall, on the right a tall, narrow window with trees, at the bottom left a wooden bench. The rough division of the layout is recognisable' },
+  wf2: { caption: 'Hero layout, level close', file: 'cn-wireframe-2.webp', w: 800, h: 800, note: `Sketch as a close reference. ${STUFE_CAP}`,
+    alt: 'Light wall photographed head-on: on the right a rectangular window with trees exactly where the image frame is in the layout, at the bottom left a wooden bench, at the top left a calm free wall area for text' },
+  wf3: { caption: 'Hero layout, level overcontrolled', file: 'cn-wireframe-3.webp', w: 800, h: 800, note: `Sketch as a rigid specification. ${STUFE_CAP}`,
+    alt: 'The same wall, but the lines of the sketch have been taken into the image: a dark frame around the whole image, four dark lines as text lines on the wall, window and bench with dark outlines' },
+  /* Lab 2: “figure in motion” template (only in the simulator), mannequin instead of a person */
+  fg0: { caption: 'Figure in motion (mannequin), level free', file: 'cn-figur-0.webp', w: 800, h: 800, note: 'Generated without a sketch as reference, only with the image prompt',
+    alt: 'Wooden mannequin walking in front of a grey background, one arm stretched out to the left. Posture and direction differ from the sketch' },
+  fg1: { caption: 'Figure in motion (mannequin), level weak', file: 'cn-figur-1.webp', w: 800, h: 800, note: `Sketch as a loose reference. ${STUFE_CAP}`,
+    alt: 'Wooden mannequin walking, right arm stretched up to the right. The pose resembles the sketch, angle and size are free' },
+  fg2: { caption: 'Figure in motion (mannequin), level close', file: 'cn-figur-2.webp', w: 800, h: 800, note: `Sketch as a close reference. ${STUFE_CAP}`,
+    alt: 'Wooden mannequin in exactly the pose of the sketch: one arm forward to the right, one down to the left, legs in stride, on a grey floor' },
+  fg3: { caption: 'Figure in motion (mannequin), level overcontrolled', file: 'cn-figur-3.webp', w: 800, h: 800, note: `Sketch as a rigid specification. ${STUFE_CAP}`,
+    alt: 'Stick figure made of thin wooden slats with a diamond-shaped head on a table: the sketch is literally rebuilt, without joints, stiff and artificial' },
+  /* Lab 3: photo and depth map, same size, light = near */
+  tiefeFoto: { file: 'tiefe-foto.webp', w: 1280, h: 720,
+    caption: 'Landscape with a clear foreground, middle ground and background for the depth map in lab 3',
+    alt: 'Hilly landscape in the evening light: on the left in the foreground a large deciduous tree on a meadow, in the middle green hills with a farmhouse with a red roof, behind them a mountain range, at the top a clear sky with a low sun on the right' },
+  tiefeKarte: { file: 'tiefe-karte.webp', w: 1280, h: 720,
+    caption: 'Depth map for it, estimated with Depth Anything 3 in Magnific: light is near, dark is far',
+    alt: 'Depth map of the same landscape in greyscale: tree and meadow in the foreground almost white, hills and house medium grey, mountains dark grey, sky almost black' },
+  tiefePlate: { file: 'tiefe-ohne-baum.webp', w: 1280, h: 720,
+    caption: 'The same landscape without the tree: Magnific filled in the hidden area by inpainting; it fills the gap during parallax',
+    alt: 'The hilly landscape in the evening light without the large tree: in its place sky, mountains, hills and meadow' },
+  /* Tiles quiz and glossary */
+  quiz: { file: 'quiz.webp', w: 1000, h: 750,
+    caption: 'Tile image quiz: index cards with a drawn question mark',
+    alt: 'Dark wooden table from above: a stack of blank index cards, in front of it a card with a question mark drawn in pencil, next to it a pencil, colourful sticky dots and a cup of coffee' },
+  glossar: { file: 'glossar.webp', w: 1000, h: 750,
+    caption: 'Tile image glossary: open reference book with index tabs',
+    alt: 'Dark wooden table from above: an open book with blank pages and colourful index tabs on the edge, on the right a wooden card index box with cards, a pencil and an eraser' },
+  /* Lab 4: inpainting */
+  tischVorher: { file: 'inpaint-vorher.webp', w: 1600, h: 1073,
+    caption: 'Before: coffee cup in the middle of the table',
+    alt: 'Light wooden table in front of a light wall: on the left an open notebook with a pencil, in the middle a white coffee cup on a saucer, on the right a small potted plant' },
+  tischMaske: { file: 'inpaint-maske.webp', w: 1600, h: 1073, ki: false,
+    note: 'Own illustration: mask created myself and passed to Magnific',
+    caption: 'Mask: only the white area is regenerated, everything black stays',
+    alt: 'Mask for inpainting: black area with a white, rounded rectangle exactly where cup and saucer are' },
+  tischNachher: { file: 'inpaint-nachher.webp', w: 1600, h: 1073,
+    caption: 'After: where the cup was there is a glass vase with yellow tulips; the rest remains practically unchanged',
+    alt: 'The same wooden table: notebook, pencil and potted plant unchanged, in the middle instead of the cup a small glass vase with yellow tulips' }
+};
+/* Position of the original in the extended image (measured): top edge and height as a share */
+export const outpaint = { top: 0.454, height: 0.311 };
+/* Subject in landscape format (cyclist), shares of the image width and height */
+export const motiv = { x: 0.77, y: 0.57, w: 0.08, h: 0.22 };
