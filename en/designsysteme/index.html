@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script src="../../theme.js?v=41"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+<title>Design Systems & Styleguides · Learning Module 13</title>
+<meta name="description" content="Design systems and styleguides: eleven chapters, six interactive exercises, token builder and quiz for the media project.">
+<link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/designsysteme/">
+<link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/designsysteme/">
+<link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+<link rel="stylesheet" href="../../fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="../../fonts/source-serif-4.css">
+<link rel="stylesheet" href="../../ux-ki/styles.css?v=30261107g">
+<link rel="stylesheet" href="../../designsysteme/styles.css?v=3">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Chapter navigation">
+    <a class="home-back" href="../" aria-label="Back to the overview of all learning apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="home-back-logo">L</span><span class="home-back-text">Learning Apps<small>All modules</small></span></a>
+    <a class="brand" href="#home">
+      <span class="brand-mark">DS</span>
+      <span class="brand-name">Learning module<small>13 · Design systems</small></span>
+    </a>
+    <button class="btn ds-nav-close" id="nav-close" type="button">Close menu ×</button>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <button type="button" class="dark-toggle" data-theme-toggle aria-pressed="false">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span class="dark-toggle-label">Dark mode</span>
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <a class="feedback-link" href="#" data-feedback><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Send feedback<small>Errors or suggestions</small></span></a>
+      <div style="display:flex;justify-content:space-between"><span>Exercises done</span><span id="side-count" class="mono">0/6</span></div>
+      <div class="side-progress"><span id="side-bar"></span></div>
+      <span>Design systems v1.0 · as of 11/2026</span>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topbar">
+      <button type="button" id="menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <span class="brand-mark" style="width:28px;height:28px;font-size:10px" aria-hidden="true">DS</span>
+      <span class="t">Design Systems</span>
+    </div>
+    <div class="content-head">
+      <a class="brand" href="#home">
+        <span class="brand-mark">DS</span>
+        <span class="brand-name">Learning module<small>13 · Design systems</small></span>
+      </a>
+    </div>
+
+    <div id="module-content"></div>
+    <noscript><section class="page active"><div class="wrap"><h1>Design Systems &amp; Styleguides</h1><p>Please enable JavaScript for the interactive exercises and the knowledge test.</p><a href="downloads/designsysteme-summary.pdf">Read the summary as PDF</a></div></section></noscript>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.js?v=20261126r"></script>
+</body></html>

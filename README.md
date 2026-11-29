@@ -31,7 +31,7 @@ Nach inhaltlichen Änderungen neu erzeugen und in `theme.js` die `LernSearchVers
 
 ## Englische Fassungen (`en/`)
 
-Englische Seiten liegen unter `en/` mit demselben Pfad wie das deutsche Original (z. B. `en/ux-ki/` zu `ux-ki/`). Stand: Übersicht, Kreativmethoden, Layout und Raster, Farbgestaltung, Logogestaltung, Designgeschichte, Scrollytelling, UX & Evaluation, UX & Animation, Emotional Design, Futuring, Storytelling und UX & KI (November 2026). Verweise auf übersetzte Module stellt `python3 ../summaries/relink_en.py` um.
+Englische Seiten liegen unter `en/` mit demselben Pfad wie das deutsche Original (z. B. `en/ux-ki/` zu `ux-ki/`). Stand: Übersicht, Kreativmethoden, Layout und Raster, Farbgestaltung, Logogestaltung, Designgeschichte, Scrollytelling, UX & Evaluation, UX & Animation, Emotional Design, Futuring, Storytelling, KI-Bild-App, Designsysteme und UX & KI (November 2026). Verweise auf übersetzte Module stellt `python3 ../summaries/relink_en.py` um.
 
 - **Umschalter:** `theme.js` setzt neben jeden Dunkelmodus-Schalter DE/EN, aber nur für Seiten in der Liste `EN_PAGES`. Kapitel-Anker (`#regie` usw.) bleiben in beiden Sprachen gleich, der Wechsel landet an derselben Stelle.
 - **Pfade:** Englische Module verwenden Medien, `styles.css` und Modul-CSS aus dem deutschen Ordner (`../../ux-ki/media/`), nur `index.html` und `app.js` sind eigene Dateien.
