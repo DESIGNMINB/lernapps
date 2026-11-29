@@ -171,7 +171,7 @@
   }
   /* Sprachumschalter DE/EN neben jedem Dunkelmodus-Schalter. Englische Fassungen liegen unter en/
      mit gleichem Pfad und gleichen Kapitel-Ankern. Nur Seiten aus EN_PAGES bekommen den Schalter. */
-  var EN_PAGES = ['', 'kreativmethoden/', 'layout-raster/', 'farbgestaltung/', 'logogestaltung/', 'ux-evaluation/', 'ux-animation/', 'ux-ki/'];
+  var EN_PAGES = ['', 'kreativmethoden/', 'layout-raster/', 'farbgestaltung/', 'logogestaltung/', 'designgeschichte/', 'ux-evaluation/', 'ux-animation/', 'ux-ki/'];
   function langTarget() {
     if (!BASE) return null;
     var here = location.href.split('#')[0].split('?')[0];
