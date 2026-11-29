@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script src="../../theme.js?v=30"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+<title>UX & Animation Learning Module</title>
+<meta name="description" content="Interactive learning module UX and animation for media informatics students: purpose, timing, easing, micro-interactions, transitions, accessibility and implementation – Prof. Dipl. Des. T. Hinz">
+<link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/ux-animation/">
+<link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/ux-animation/">
+<link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+<link rel="stylesheet" href="../../fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="../../ux-animation/styles.css?v=20261107g">
+<link rel="stylesheet" href="../../ux-animation/an.css?v=20261126r">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Chapter navigation">
+    <a class="home-back" href="../" aria-label="Back to the overview of all learning modules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="home-back-logo">L</span><span class="home-back-text">Learning modules<small>All modules</small></span></a>
+    <a class="brand" href="#home">
+      <span class="brand-mark">AN</span>
+      <span class="brand-name">Learning module<small>10 · UX &amp; Animation</small></span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <button type="button" class="dark-toggle" data-theme-toggle aria-pressed="false">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span class="dark-toggle-label">Dark mode</span>
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <a class="feedback-link" href="#" data-feedback><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Send feedback<small>Errors or suggestions</small></span></a>
+      <div style="display:flex;justify-content:space-between"><span>Exercises done</span><span id="side-count" class="mono">0/6</span></div>
+      <div class="side-progress"><span id="side-bar"></span></div>
+      <span>UX Animation v1.0</span>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topbar">
+      <button type="button" id="menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <span class="brand-mark" style="width:28px;height:28px;font-size:10px" aria-hidden="true">AN</span>
+      <span class="t">UX &amp; Animation</span>
+    </div>
+    <div class="content-head">
+      <a class="brand" href="#home">
+        <span class="brand-mark">AN</span>
+        <span class="brand-name">Learning module<small>10 · UX &amp; Animation</small></span>
+      </a>
+    </div>
+
+
+    <!-- ================= HOME ================= -->
+    <section class="page" id="p-home" data-page="home" style="--mod:#47307F">
+      <div class="wrap-wide">
+        <div class="home-hero" style="--mod:#47307F">
+          <div>
+            <div class="mod-chip" aria-hidden="true">AN</div>
+            <p class="hero-eyebrow">Learning module 10 · Media informatics degree programme</p>
+            <h1>UX &amp; Animation</h1>
+            <p class="hero-lead">Motion is part of the interface. Done well, it shows what is happening, where an element comes from and whether an input has been received. Done badly, it costs time, distracts or even makes people dizzy. This module shows how to use animation in apps and websites with purpose: with timing, easing, micro-interactions, transitions, consideration for reduced motion and a clean handover to development. You can try out and change all examples directly.</p>
+            <div class="hero-actions">
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#einleitung">Start module <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn" href="#easing">Go to the easing editor</a>
+              </div>
+              <a class="btn btn-download" href="downloads/ux-animation-summary.pdf" download aria-label="Summary as PDF, 2 pages, 197 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Summary as PDF</a>
+            </div>
+            <p class="hero-meta"><span><b>10</b> chapters</span><span><b>6</b> exercises</span><span><b>15</b> quiz questions</span></p>
+          </div>
+          <figure class="hero-media an-hero-media"><span class="ki-badge" aria-hidden="true">AI-generated</span>
+            <video id="hero-video" muted playsinline loop preload="metadata" poster="../../ux-animation/media/einleitung.jpg" width="1280" height="720" aria-label="Short video: two students smiling at an animation on a smartphone. AI-generated with Magnific"><source src="../../ux-animation/media/hero.webm" type="video/webm"><source src="../../ux-animation/media/hero.mp4" type="video/mp4"></video>
+            <button type="button" class="an-vid-btn" id="hero-video-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play video</span></button>
+          </figure>
+        </div>
+        <p class="an-rm-note" data-rm-note hidden><strong>Reduced motion is switched on on your device.</strong> The video stays still, and all examples only run when you start them yourself.</p>
+        <div class="progress-band" aria-live="polite">
+          <span class="label">Your progress</span>
+          <div class="bar"><span id="home-bar"></span></div>
+          <b id="home-count">0 / 6 exercises</b>
+        </div>
+        <div class="home-section-label"><h2>Basics &amp; Design</h2><span class="small muted">Chapters 01–10</span></div>
+        <div class="tiles" id="tiles-theory"></div>
+        <div class="home-section-label"><h2>Exercises</h2><span class="small muted">Match · Time · Break down · Specify</span></div>
+        <div class="tiles" id="tiles-ex"></div>
+        <div class="home-section-label"><h2>Knowledge</h2><span class="small muted">Quiz · Literature · Index</span></div>
+        <div class="tiles" id="tiles-know"></div>
+        <p class="footer-note">© 2026 Learning module 10 · UX &amp; Animation · Photos and videos AI-generated with Magnific, all example apps are fictional. Prof. Dipl. Des. T. Hinz · Karlsruhe University of Applied Sciences, Faculty IWI</p>
+      </div>
+    </section>
+
+    <!-- ================= 01 EINLEITUNG ================= -->
+    <section class="page" id="p-einleitung" data-page="einleitung">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 01 · Introduction</span>
+        <h1>Why Interfaces Move</h1>
+        <p class="lead">On screen, nothing simply disappears and nothing appears out of nowhere, at least not in a good app. Motion connects two states and explains what happened in between. That makes animation a tool of user experience, not decoration.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-animation/media/einleitung.jpg" alt="Two students at a bright desk smiling at an animation on a smartphone, a laptop with a timeline in the background" loading="lazy" width="1600" height="900"><figcaption>Animation is created where design and technology meet. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Try it: with and without motion</h2>
+        <p>Add an item to the shopping list and delete one. Then switch the animation off and repeat. Pay attention to whether you can still tell <em>what</em> has changed.</p>
+        <div class="demo">
+          <div class="demo-head">
+            <div class="toggle" role="group" aria-label="Animation"><button type="button" aria-pressed="true" data-intro-anim="1">With animation</button><button type="button" aria-pressed="false" data-intro-anim="0">Without animation</button></div>
+            <button type="button" class="btn btn-primary btn-sm" id="intro-add">+ Add item</button>
+          </div>
+          <div class="an-phone an-phone-sm"><div class="an-screen"><div class="an-appbar">Shopping list</div><ul class="an-list" id="intro-list" aria-live="polite"></ul></div></div>
+          <p class="small muted" style="margin-top:12px">Tap the × next to an item to delete it.</p>
+        </div>
+        <p>Without animation, the list jumps. The eye has to search again for what was added or removed. With animation, you can see it: the new item gently pushes the others down, the deleted one drops out and the gap closes. That is the core of this module.</p>
+
+        <h2>Terms</h2>
+        <div class="grid g2">
+          <div class="card key"><h3>UI animation</h3><p>Any change of an interface over time: position, size, colour, opacity or shape change over a certain <strong>duration</strong> with a certain <strong>curve</strong> (easing).</p></div>
+          <div class="card key"><h3>Motion design</h3><p>The design discipline behind it: it determines <em>what</em> moves when, how fast and why, and makes sure that all the movements of an app fit together.</p></div>
+          <div class="card key"><h3>Micro-interaction</h3><p>A small, self-contained moment with a single task: flipping a switch, saving something, refreshing a list (chapter 06).</p></div>
+          <div class="card key"><h3>Transition</h3><p>The movement between two states or screens, for example from the list to the detail view (chapter 07).</p></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Further reading:</strong> Basic terms such as usability, heuristics and the Laws of UX can be found in <a href="../../ux-grundlagen/" hreflang="de">learning module 08 · UX Fundamentals</a> (in German). How to test your animations with real people is shown in <a href="../ux-evaluation/">learning module 09 · UX &amp; Evaluation</a>.</p></div>
+
+        <h2>Learning objectives</h2>
+        <p>After working through the module, you can …</p>
+        <ul class="list">
+          <li>justify for every animation which task it performs for users,</li>
+          <li>apply the classic principles of animation to user interfaces,</li>
+          <li>choose duration and easing to suit the size, distance and direction of a movement,</li>
+          <li>design and describe micro-interactions using Dan Saffer’s model,</li>
+          <li>design transitions between screens that are spatially consistent and staggered,</li>
+          <li>make waiting times feel shorter with progress indicators and skeleton screens,</li>
+          <li>design motion accessibly and take “reduced motion” into account,</li>
+          <li>implement animations with good performance and hand them over to development as a specification.</li>
+        </ul>
+
+        <h2>How to work with the module</h2>
+        <div class="grid g3">
+          <div class="card soft"><div class="label">1 · Read and play</div><p style="margin-top:10px">Every chapter has examples you can start and change. Feel free to change values until it looks “wrong”. That is how you learn the limits.</p></div>
+          <div class="card soft"><div class="label">2 · Practise</div><p style="margin-top:10px">Six exercises, from matching easing curves to the reduced motion check. Each ends with “Mark as done”.</p></div>
+          <div class="card soft"><div class="label">3 · Apply</div><p style="margin-top:10px">In exercise 6 you write a motion specification for your own project and download it as PDF or Markdown.</p></div>
+        </div>
+        <p class="an-rm-note" data-rm-note hidden><strong>Note:</strong> your device reports “reduced motion”. The examples therefore never start by themselves, only when you click. They are necessary for understanding this module.</p>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 02 ZWECK ================= -->
+    <section class="page" id="p-zweck" data-page="zweck">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 02</span>
+        <h1>What Is Animation For?</h1>
+        <p class="lead">Every movement in an interface needs a reason. The good news: there are only a handful of reasons. If you cannot name one of them, leave the animation out.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-animation/media/zweck.jpg" alt="A finger taps a smartphone screen, a bright circle spreads out from the point of contact" loading="lazy" width="1600" height="900"><figcaption>Feedback in milliseconds: the app shows that the tap has been received. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Six tasks of motion</h2>
+        <p>Start the examples one by one. Each shows a task that animation can take on in an interface.</p>
+        <div class="an-purpose" id="d-zweck"></div>
+
+        <h2>The control question</h2>
+        <div class="card dark key"><p style="font-size:18px;margin:0">“Would anyone miss something or find their way around less well if this animation were missing?”</p><p class="muted" style="margin-top:10px">If the answer is “no”, the animation is decoration. Decoration is not forbidden, but it has to be short, must not delay anything and must be possible to switch off.</p></div>
+
+        <h2>When you should not animate</h2>
+        <div class="grid g2">
+          <div class="card"><h3>For frequent actions</h3><p class="small muted">What people do a hundred times a day, such as archiving an email, must react immediately. A beautiful animation gets annoying by the tenth time.</p></div>
+          <div class="card"><h3>When it holds back content</h3><p class="small muted">An intro animation after which the content only appears is pure waiting time. Content should be usable immediately, motion runs alongside it.</p></div>
+          <div class="card"><h3>In an endless loop</h3><p class="small muted">Whatever moves all the time constantly draws attention away, especially from people with concentration difficulties. And it drains the battery.</p></div>
+          <div class="card"><h3>During text input</h3><p class="small muted">While someone is typing, nothing near the input field should move except the feedback on the input itself.</p></div>
+        </div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 03 PRINZIPIEN ================= -->
+    <section class="page" id="p-prinzipien" data-page="prinzipien">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 03</span>
+        <h1>Principles of Animation</h1>
+        <p class="lead">In 1981, the Disney animators Frank Thomas and Ollie Johnston described twelve principles in “The Illusion of Life” that make drawn characters seem alive. Many of them also apply to buttons, cards and screens, because our brain always compares motion with the physics of the real world.</p>
+        <hr class="rule">
+        <figure class="media">
+          <img src="../../ux-animation/media/prinzipien.webp" loading="lazy" alt="A hand leafs through drawing sheets on a light table, on which an orange ball bounces in several phases and squashes on impact" width="1600" height="900">
+          <figcaption>Flip book on the light table: a ball bounces frame by frame. AI-generated with Magnific.</figcaption>
+        </figure>
+
+        <h2>Try it: a ball with and without principles</h2>
+        <p>The ball bounces from left to right. Switch the principles on one by one and compare. With all principles the ball looks heavy and alive, without them like a diagram.</p>
+        <div class="demo">
+          <fieldset class="an-checks" id="ball-opts">
+            <legend class="label">Principles</legend>
+            <label><input type="checkbox" value="slow" checked> Slow in and slow out</label>
+            <label><input type="checkbox" value="arc" checked> Arcs</label>
+            <label><input type="checkbox" value="squash"> Squash and stretch</label>
+            <label><input type="checkbox" value="antic"> Anticipation</label>
+            <label><input type="checkbox" value="follow"> Follow through</label>
+          </fieldset>
+          <div class="an-stage an-ball-stage" id="ball-stage" aria-hidden="true"><div class="an-floor"></div><div class="an-ball" id="ball"></div></div>
+          <div class="row-btns" style="margin-top:14px"><button type="button" class="btn btn-primary" id="ball-play">Play</button><button type="button" class="btn" id="ball-all">All principles on</button><button type="button" class="btn" id="ball-none">All off</button></div>
+        </div>
+
+        <h2>The twelve principles in the interface</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Principle</th><th>Meaning</th><th>In the interface</th><th>Relevance</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Squash and stretch</strong></td><td>A body deforms on impact and during fast movement, the volume stays the same.</td><td>Elastic button when pressed, rubber-band effect at the end of a list.</td><td>medium</td></tr>
+            <tr><td><strong>Anticipation</strong></td><td>Before a movement, the character briefly winds up.</td><td>An element contracts slightly before it flies away. Hint at a swipe gesture.</td><td>medium</td></tr>
+            <tr><td><strong>Staging</strong></td><td>One action at a time, clearly staged.</td><td>With a dialog the background is dimmed, only what matters moves.</td><td>high</td></tr>
+            <tr><td><strong>Straight ahead and pose to pose</strong></td><td>Drawing frame by frame, or defining key poses and filling in between.</td><td>In UI tools almost always key poses: start and end state plus transition.</td><td>medium</td></tr>
+            <tr><td><strong>Follow through and overlapping action</strong></td><td>Parts of a character do not come to rest at the same time.</td><td>A slight spring-back, list items arriving staggered (chapter 07).</td><td>high</td></tr>
+            <tr><td><strong>Slow in and slow out</strong></td><td>Movements start and end more slowly.</td><td>Easing: the most important principle of all (chapter 05).</td><td>very high</td></tr>
+            <tr><td><strong>Arcs</strong></td><td>Natural movements follow arcs rather than straight lines.</td><td>An item flies into the basket in an arc.</td><td>medium</td></tr>
+            <tr><td><strong>Secondary action</strong></td><td>A smaller movement supports the main movement.</td><td>The arrow icon rotates while a section expands.</td><td>medium</td></tr>
+            <tr><td><strong>Timing</strong></td><td>The number of frames determines weight, mood and character.</td><td>Duration in milliseconds (chapter 04).</td><td>very high</td></tr>
+            <tr><td><strong>Exaggeration</strong></td><td>Movement is overdrawn so that it becomes clear.</td><td>A password field shakes after a wrong entry. Use sparingly.</td><td>low</td></tr>
+            <tr><td><strong>Solid drawing</strong></td><td>Characters have volume, weight and perspective.</td><td>A consistent layer model: what lies on top casts shadows and moves over other things.</td><td>medium</td></tr>
+            <tr><td><strong>Appeal</strong></td><td>The character is pleasant to look at and has personality.</td><td>A distinct motion personality that fits the brand: calm, playful, precise.</td><td>medium</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p>As early as 1993, Bay-Wei Chang and David Ungar showed that these principles can be transferred to user interfaces. Their argument: when objects move believably, people understand more easily what they are and where they belong.</p></div>
+
+        <h2>The twelve principles in examples</h2>
+        <p>For each principle there are two short examples: “How it works” shows the principle itself, “In the app” a typical application on a smartphone. At first you see the final frame. “Play” starts the movement.</p>
+        <div class="an-pr-list" id="pr-examples"></div>
+        <p class="visually-hidden" id="pr-live" role="status" aria-live="polite"></p>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 04 TIMING ================= -->
+    <section class="page" id="p-timing" data-page="timing">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 04</span>
+        <h1>Timing and Duration</h1>
+        <p class="lead">Too fast, and nobody sees what happened. Too slow, and the app feels sluggish. Most interface animations are between 100 and 500 milliseconds. Exactly where depends on the size, distance and meaning of the movement.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-animation/media/timing.jpg" alt="Analogue stopwatch on a bright desk next to a laptop with an animation timeline" loading="lazy" width="1600" height="900"><figcaption>Milliseconds decide whether an app feels nimble or sluggish. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Three time limits of perception</h2>
+        <p>In 1993, Jakob Nielsen summarised three limits for response times. They also help with animations:</p>
+        <div class="grid g3">
+          <div class="card"><div class="label">0.1 seconds</div><h3 style="margin-top:8px">Instantaneous</h3><p class="small muted">Up to this point, a reaction feels like direct manipulation. Feedback to a tap should start within this time.</p></div>
+          <div class="card"><div class="label">1 second</div><h3 style="margin-top:8px">Flow of thought</h3><p class="small muted">The person notices the delay but stays on task. No animation should block use for longer.</p></div>
+          <div class="card"><div class="label">10 seconds</div><h3 style="margin-top:8px">Attention</h3><p class="small muted">After that, people turn away. Longer processes need a progress indicator (chapter 08).</p></div>
+        </div>
+
+        <h2>Try it: three durations compared</h2>
+        <p>The same card, the same distance, three different durations. Set your own duration in the fourth lane.</p>
+        <div class="demo">
+          <div class="an-race" id="race"></div>
+          <div class="an-slider-row"><label for="race-dur">Your duration</label><input type="range" id="race-dur" min="0" max="1500" step="25" value="450"><output id="race-out" class="mono">450 ms</output></div>
+          <div class="row-btns" style="margin-top:14px"><button type="button" class="btn btn-primary" id="race-play">Start all</button></div>
+        </div>
+
+        <h2>Guide values</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Type of movement</th><th>Example</th><th>Duration</th></tr></thead>
+          <tbody>
+            <tr><td>Feedback, small change of state</td><td>Pressing a button, switch, checkmark</td><td class="mono">100–200 ms</td></tr>
+            <tr><td>Small element appears or disappears</td><td>Tooltip, snackbar, menu</td><td class="mono">150–250 ms</td></tr>
+            <tr><td>Medium-sized area moves</td><td>Bottom sheet, accordion, dialog</td><td class="mono">250–400 ms</td></tr>
+            <tr><td>Large transition across the whole screen</td><td>Page change, card becomes detail view</td><td class="mono">300–500 ms</td></tr>
+          </tbody>
+        </table></div>
+        <div class="grid g2">
+          <div class="card key"><h3>Distance and size</h3><p>The larger the area and the longer the distance, the more time the movement needs so it does not look jerky. On a tablet, transitions may therefore be a little longer than on a smartphone, and shorter on a smartwatch.</p></div>
+          <div class="card key"><h3>In slower than out</h3><p>What appears needs time to be perceived. What disappears has done its job: fading out may be shorter than fading in, often by a quarter to a third.</p></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Design tokens instead of single values:</strong> Material Design 3 defines durations as levels: <span class="mono">short</span> (50–200 ms), <span class="mono">medium</span> (250–400 ms), <span class="mono">long</span> (450–600 ms) and <span class="mono">extra-long</span> (700–1000 ms). Using levels instead of arbitrary numbers gives you an app whose movements fit together.</p></div>
+
+        <h2>Frames per second</h2>
+        <p>A 60 Hz display shows a new frame every 16.7 milliseconds, a 120 Hz display every 8.3 milliseconds. A 200 ms animation on a 60 Hz display therefore consists of only 12 frames. If one drops out because the browser is too busy, you see a stutter. Chapter 10 shows how to avoid this.</p>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 05 EASING ================= -->
+    <section class="page" id="p-easing" data-page="easing">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 05</span>
+        <h1>Easing and Springs</h1>
+        <p class="lead">Nothing in the real world starts at full speed immediately and stops abruptly. Easing describes how speed changes during an animation. It decides more about how a movement feels than the duration does.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-animation/media/easing.jpg" alt="Tablet with an orange S-curve on a grid, a hand pulls a handle with a stylus" loading="lazy" width="1600" height="900"><figcaption>An easing curve shows progress over time. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>The four basic forms</h2>
+        <div class="grid g2 an-ease-cards" id="ease-cards"></div>
+        <div class="card dark key"><p style="margin:0"><strong>Rule of thumb:</strong> what comes in decelerates (<span class="mono">ease-out</span>). What goes out accelerates (<span class="mono">ease-in</span>). What moves within the screen does both (<span class="mono">ease-in-out</span>). Linear is reserved for things without mass: progress bars, rotation of a loading icon, colour transitions.</p></div>
+
+        <h2>Try it: the curve editor</h2>
+        <p>A curve <span class="mono">cubic-bezier(x1, y1, x2, y2)</span> always runs from (0, 0) to (1, 1). The horizontal axis is time, the vertical axis progress. Drag the two handles or enter values. Values for y above 1 or below 0 create an overshoot.</p>
+        <div class="demo">
+          <div class="an-bez">
+            <div>
+              <svg id="bez-svg" class="an-bez-svg" viewBox="-20 -60 340 420" role="img" aria-label="Diagram of the easing curve with two movable handles"></svg>
+            </div>
+            <div>
+              <div class="chips" id="bez-presets" role="group" aria-label="Presets"></div>
+              <div class="an-bez-in">
+                <label>x1 <input type="number" step="0.01" min="0" max="1" id="bz-x1"></label>
+                <label>y1 <input type="number" step="0.01" min="-1" max="2" id="bz-y1"></label>
+                <label>x2 <input type="number" step="0.01" min="0" max="1" id="bz-x2"></label>
+                <label>y2 <input type="number" step="0.01" min="-1" max="2" id="bz-y2"></label>
+              </div>
+              <div class="an-slider-row"><label for="bez-dur">Duration</label><input type="range" id="bez-dur" min="100" max="2000" step="50" value="600"><output id="bez-dur-out" class="mono">600 ms</output></div>
+              <div class="an-track" aria-hidden="true"><div class="an-dot" id="bez-dot"></div></div>
+              <div class="an-track" aria-hidden="true"><div class="an-dot an-dot-lin" id="bez-lin"></div></div>
+              <p class="small muted" style="margin:6px 0 0">Top: your curve; bottom: linear, for comparison.</p>
+              <code class="an-code" id="bez-code"></code>
+              <div class="row-btns" style="margin-top:12px"><button type="button" class="btn btn-primary" id="bez-play">Play</button><button type="button" class="btn" id="bez-copy">Copy CSS</button></div>
+            </div>
+          </div>
+        </div>
+
+        <h2>Easing in design systems</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Name</th><th>Values</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td>CSS <span class="mono">ease</span></td><td class="mono">0.25, 0.1, 0.25, 1</td><td>Browser default if nothing is specified</td></tr>
+            <tr><td>CSS <span class="mono">ease-in-out</span></td><td class="mono">0.42, 0, 0.58, 1</td><td>Symmetrical, often feels a little sluggish</td></tr>
+            <tr><td>Material 3 Standard</td><td class="mono">0.2, 0, 0, 1</td><td>Most movements within a screen</td></tr>
+            <tr><td>Material 3 Emphasized Decelerate</td><td class="mono">0.05, 0.7, 0.1, 1</td><td>Emphasised elements coming in</td></tr>
+            <tr><td>Material 3 Emphasized Accelerate</td><td class="mono">0.3, 0, 0.8, 0.15</td><td>Emphasised elements going out</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small muted">Material Design 3 actually describes the emphasised curve as a compound path. The values above are the common approximations for CSS. Newer versions of Material increasingly rely on springs.</p>
+
+        <h2>Springs instead of curves</h2>
+        <p>A spring describes motion physically with <strong>stiffness</strong>, <strong>damping</strong> and <strong>mass</strong>. The duration follows from these by itself. The big advantage: a spring can be redirected in mid-movement and keeps its current velocity. If a bottom sheet is grabbed again while closing, it does not jump but follows the finger. That is why SwiftUI and Jetpack Compose use springs by default.</p>
+        <div class="demo">
+          <div class="an-spring">
+            <div>
+              <div class="an-slider-row"><label for="sp-k">Stiffness</label><input type="range" id="sp-k" min="50" max="600" step="10" value="200"><output id="sp-k-out" class="mono">200</output></div>
+              <div class="an-slider-row"><label for="sp-d">Damping</label><input type="range" id="sp-d" min="2" max="40" step="1" value="12"><output id="sp-d-out" class="mono">12</output></div>
+              <div class="an-slider-row"><label for="sp-m">Mass</label><input type="range" id="sp-m" min="0.5" max="4" step="0.1" value="1"><output id="sp-m-out" class="mono">1.0</output></div>
+              <p class="small" id="sp-info" role="status"></p>
+              <div class="row-btns"><button type="button" class="btn btn-primary" id="sp-play">Play</button><button type="button" class="btn" id="sp-copy">Copy CSS linear()</button></div>
+            </div>
+            <div>
+              <svg id="sp-svg" class="an-sp-svg" viewBox="0 0 300 180" role="img" aria-label="Course of the spring movement over time"></svg>
+              <div class="an-track" aria-hidden="true"><div class="an-dot" id="sp-dot"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p>CSS has no real springs. With the function <span class="mono">linear()</span>, which all current browsers support, a spring can be approximated as a series of points. The button above generates exactly this code.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 06 MIKRO ================= -->
+    <section class="page" id="p-mikro" data-page="mikro">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 06</span>
+        <h1>Micro-Interactions</h1>
+        <p class="lead">Tapping a heart, flipping a switch, entering a password: micro-interactions are the small moments that most of an app consists of. In 2013, Dan Saffer described a simple model for designing them deliberately.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-animation/media/mikro.jpg" alt="Close-up of a smartphone with a large orange switch, a thumb is about to tap" loading="lazy" width="1600" height="900"><figcaption>A switch is the smallest complete interaction. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Saffer’s model</h2>
+        <ol class="steps">
+          <li class="step"><span class="n">01</span><div><h3>Trigger</h3><p>What starts the micro-interaction? Either the person (a tap, a gesture) or the system (a new message, a low battery).</p></div></li>
+          <li class="step"><span class="n">02</span><div><h3>Rules</h3><p>What happens, and what is allowed to happen? The rules are invisible but determine the behaviour: when loading starts, what happens with errors.</p></div></li>
+          <li class="step"><span class="n">03</span><div><h3>Feedback</h3><p>How does the person find out what is happening? This is where animation comes in, together with colour, text, sound and vibration.</p></div></li>
+          <li class="step"><span class="n">04</span><div><h3>Loops and modes</h3><p>What happens on repetition, after a longer time or in special cases? For example a hint that no longer appears after the third time, or an offline mode.</p></div></li>
+        </ol>
+
+        <h2>Try it: three micro-interactions, taken apart</h2>
+        <p>Operate the three elements. Next to them you can see which part of the model is currently active.</p>
+        <div class="an-micro" id="d-mikro"></div>
+
+        <h2>Good feedback</h2>
+        <div class="grid g2">
+          <div class="card"><h3>Start immediately</h3><p class="small muted">Feedback starts within 100 ms of the tap, even if the result is still waiting for the server.</p></div>
+          <div class="card"><h3>Where it happens</h3><p class="small muted">Feedback appears where the person is looking: at the button, not in a corner of the screen.</p></div>
+          <div class="card"><h3>Appropriately strong</h3><p class="small muted">A “like” may bounce. A bank transfer should be confirmed calmly and unambiguously.</p></div>
+          <div class="card"><h3>Not only motion</h3><p class="small muted">States can also be recognised by colour, shape or text. Anyone who has switched off motion or cannot see it must still know what happened.</p></div>
+        </div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 07 ÜBERGÄNGE ================= -->
+    <section class="page" id="p-uebergaenge" data-page="uebergaenge">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 07</span>
+        <h1>Transitions and Choreography</h1>
+        <p class="lead">A transition explains how two screens relate: is the new screen “below”, “beside” or “on top”? If all transitions of an app follow the same spatial model, people find their way around faster.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-animation/media/uebergaenge.jpg" alt="A student points at a storyboard on a wall, drawn smartphone screens are connected with orange arrows" loading="lazy" width="1600" height="900"><figcaption>Transitions are created in the storyboard long before they are programmed. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Four transition patterns</h2>
+        <p>Material Design describes four patterns that also work well on iOS and the web:</p>
+        <div class="grid g2">
+          <div class="card key"><h3>Container transform</h3><p class="small">An element grows into the new screen, such as a card into the detail view. Shows: “This is the same thing, only bigger.”</p></div>
+          <div class="card key"><h3>Shared axis</h3><p class="small">Both screens move along the same axis, for example when going back and forth in a wizard or between tabs.</p></div>
+          <div class="card key"><h3>Fade through</h3><p class="small">The old content fades out, the new one fades in slightly enlarged. For screens without a direct relationship, such as in the tab bar.</p></div>
+          <div class="card key"><h3>Fade</h3><p class="small">An element appears within the screen: a dialog, a menu, a snackbar.</p></div>
+        </div>
+
+        <h2>Try it: list and detail view</h2>
+        <p>Choose a pattern and tap a card. “Back” runs the transition in reverse. Pay attention to whether you know where you are.</p>
+        <div class="demo">
+          <div class="toggle" role="group" aria-label="Transition pattern" id="tr-mode">
+            <button type="button" aria-pressed="true" data-mode="container">Container</button><button type="button" aria-pressed="false" data-mode="axis">Axis</button><button type="button" aria-pressed="false" data-mode="fade">Fade through</button><button type="button" aria-pressed="false" data-mode="none">None</button>
+          </div>
+          <div class="an-phone" style="margin-top:16px"><div class="an-screen" id="tr-screen"></div></div>
+          <p class="visually-hidden" id="tr-status" role="status"></p>
+          <p class="an-rm-note" data-rm-note hidden style="margin-top:12px"><strong>Reduced motion is switched on.</strong> That is why a short crossfade replaces all four patterns, as an app should do in this case.</p>
+        </div>
+
+        <h2>Choreography: who moves first?</h2>
+        <p>If many elements move at the same time, the eye does not know where to look. Choreography sets an order: the most important element leads, the others follow with a short <strong>offset</strong> (staggering). 20 to 50 ms per element is common. The whole sequence should still not take much longer than half a second. That is why only the first items of long lists are staggered.</p>
+        <div class="demo">
+          <div class="an-slider-row"><label for="st-delay">Offset</label><input type="range" id="st-delay" min="0" max="150" step="5" value="40"><output id="st-out" class="mono">40 ms</output></div>
+          <div class="toggle" role="group" aria-label="Order" id="st-order" style="margin-top:6px">
+            <button type="button" aria-pressed="true" data-order="row">Row by row</button><button type="button" aria-pressed="false" data-order="center">From the centre</button><button type="button" aria-pressed="false" data-order="random">Random</button>
+          </div>
+          <div class="an-stagger" id="st-grid" aria-hidden="true"></div>
+          <p class="small" id="st-total" role="status"></p>
+          <div class="row-btns"><button type="button" class="btn btn-primary" id="st-play">Play</button></div>
+        </div>
+
+        <h2>Transitions on the web: view transitions</h2>
+        <p>With the View Transition API, the browser can create a transition between two states of a page by itself. It takes a snapshot of the old state, carries out your change and crossfades to the new one. Elements with the same <span class="mono">view-transition-name</span> are morphed into each other, as with the container transform.</p>
+<pre class="an-pre"><code>// Change the state and let the browser animate
+if (document.startViewTransition) {
+  document.startViewTransition(() =&gt; showDetail(id));
+} else {
+  showDetail(id); // older browsers: without a transition
+}
+
+/* CSS: the image in the list and in the detail view belong together */
+.card-image, .detail-image { view-transition-name: product-image; }</code></pre>
+        <p class="small muted">Transitions within a page are supported by Chrome, Edge, Safari from version 18 and Firefox from version 144. Transitions between two pages (cross-document) are available in Chrome from 126 and Safari from 18.2. A fallback without a transition is therefore mandatory.</p>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 08 LADEN ================= -->
+    <section class="page" id="p-laden" data-page="laden">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 08</span>
+        <h1>Loading and Waiting Times</h1>
+        <p class="lead">Waiting time cannot always be shortened. How long it feels can. Good loading animations show that something is happening, how long it will take and what is about to come.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-animation/media/laden.jpg" alt="Smartphone on a wooden table with grey placeholder areas and a thin orange progress bar, next to it a cup of coffee" loading="lazy" width="1600" height="900"><figcaption>Placeholders already show the shape of the content before it arrives. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Which indicator when?</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Waiting time</th><th>Indicator</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">under 1 s</td><td>No separate loading indicator, only feedback on the button</td><td>A spinner that flashes briefly looks more restless than none at all.</td></tr>
+            <tr><td class="mono">1–3 s</td><td>Skeleton screen or subtle indicator</td><td>The person sees that something is coming and where it will appear.</td></tr>
+            <tr><td class="mono">3–10 s</td><td>Progress bar, if the progress is known</td><td>A filling bar is easier to estimate than a spinning icon.</td></tr>
+            <tr><td class="mono">over 10 s</td><td>Progress with percentage or remaining time, cancelling possible</td><td>According to Nielsen, people now turn to other things and want to know when to come back.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>Try it: three seconds, three times</h2>
+        <p>All three variants load for exactly the same time. Start them and pay attention to which one feels shortest.</p>
+        <div class="demo">
+          <div class="an-load" id="load-grid"></div>
+          <div class="row-btns" style="margin-top:14px"><button type="button" class="btn btn-primary" id="load-play">Start loading</button></div>
+        </div>
+        <p>Most people perceive the skeleton screen as the fastest: it shows the structure immediately, and the content only fills it in. The term comes from Luke Wroblewski (2013). It is important that the placeholders really match the shape of the content. A shimmer effect should be slow and pale.</p>
+
+        <h2>Optimistic UI</h2>
+        <p>Some actions almost always succeed, such as a “like”. An optimistic UI therefore shows the result immediately and sends the request in the background. Only if the server reports an error is the change visibly undone and explained.</p>
+        <div class="demo">
+          <label class="an-inline"><input type="checkbox" id="opt-fail"> Server reports an error</label>
+          <div class="an-opt" id="opt-demo"></div>
+        </div>
+
+        <h2>Tricks that actually work</h2>
+        <div class="grid g2">
+          <div class="card"><h3>Progress that speeds up towards the end</h3><p class="small muted">In 2010, Chris Harrison and his research team showed that bars that accelerate towards the end are perceived as shorter than steady ones.</p></div>
+          <div class="card"><h3>Show step by step</h3><p class="small muted">Whatever is already there is shown immediately: text first, then low-resolution images, then sharp ones.</p></div>
+          <div class="card"><h3>Preloading</h3><p class="small muted">What the person is likely to open next can already be loaded while they are still reading.</p></div>
+          <div class="card"><h3>Stay honest</h3><p class="small muted">A bar that stops at 99 % destroys trust. Better an indeterminate indicator than a false percentage.</p></div>
+        </div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 09 ZUGANG ================= -->
+    <section class="page" id="p-zugang" data-page="zugang">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 09</span>
+        <h1>Accessible Motion</h1>
+        <p class="lead">For many people, motion on screen is more than a matter of taste. Large movements, zoom and parallax effects can trigger dizziness, nausea or migraine, for example in people with vestibular disorders. Constant motion makes reading harder for people with concentration difficulties.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-animation/media/zugang.jpg" alt="An older woman sits relaxed on a sofa and changes the accessibility settings on her smartphone" loading="lazy" width="1600" height="900"><figcaption>“Reduce motion” is a system setting that apps must respect. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>What the WCAG require</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Criterion</th><th>Level</th><th>Content</th></tr></thead>
+          <tbody>
+            <tr><td><strong>2.2.2 Pause, stop, hide</strong></td><td>A</td><td>If something moves automatically for more than five seconds alongside other content, such as a carousel or background video, it must be possible to pause or hide it.</td></tr>
+            <tr><td><strong>2.3.1 Three flashes or below threshold</strong></td><td>A</td><td>Nothing may flash more than three times per second. Flashes can trigger epileptic seizures.</td></tr>
+            <tr><td><strong>2.3.3 Animation from interactions</strong></td><td>AAA</td><td>Motion triggered by an interaction can be switched off, unless it is essential to the function.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Criterion 2.3.3 is only level AAA, but it can be met with a single system query: every operating system has a setting for reduced motion, and apps and websites can read it. In addition, since 28 June 2025 the German Accessibility Strengthening Act (BFSG) has applied to many apps and online shops in Germany. More on this in <a href="../ux-evaluation/#zugang">learning module 09</a>.</p>
+
+        <h2>Reducing does not mean removing</h2>
+        <div class="grid g3">
+          <div class="card"><div class="label">Replace</div><p style="margin-top:8px">Large movements such as sliding, zooming or rotating become a short <strong>crossfade</strong>. The change of state remains visible.</p></div>
+          <div class="card"><div class="label">Remove</div><p style="margin-top:8px">Parallax, background videos, endless loops and purely decorative effects are dropped or become a <strong>still image</strong>.</p></div>
+          <div class="card"><div class="label">Keep</div><p style="margin-top:8px">Colour changes, small feedback and progress indicators stay. They move little and <strong>carry information</strong>.</p></div>
+        </div>
+
+        <h2>Try it: the same transition, twice</h2>
+        <p class="small" id="rm-status" role="status"></p>
+        <div class="demo">
+          <div class="toggle" role="group" aria-label="Motion setting" id="rm-mode"><button type="button" aria-pressed="true" data-rm="0">Standard</button><button type="button" aria-pressed="false" data-rm="1">Reduced motion</button></div>
+          <div class="an-rm-wrap">
+            <div class="an-phone an-phone-sm"><div class="an-screen" id="rm-screen"></div></div>
+            <div class="an-rm-legend" id="rm-legend"></div>
+          </div>
+          <div class="row-btns" style="margin-top:14px"><button type="button" class="btn btn-primary" id="rm-play">Play transition</button></div>
+        </div>
+
+        <h2>Implementation</h2>
+<pre class="an-pre"><code>/* CSS: motion is the default, reduce it when needed */
+@media (prefers-reduced-motion: reduce) {
+  .page-new { animation: fade-in 150ms ease-out; } /* instead of sliding */
+  .parallax { transform: none; }
+}
+
+// JavaScript: query the setting and listen for changes
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+reduced.addEventListener('change', () =&gt; adaptAnimations(reduced.matches));</code></pre>
+        <div class="grid g2">
+          <div class="card"><h3>iOS</h3><p class="small muted">Setting “Reduce Motion”. In SwiftUI via <span class="mono">@Environment(\.accessibilityReduceMotion)</span>, in UIKit via <span class="mono">UIAccessibility.isReduceMotionEnabled</span>.</p></div>
+          <div class="card"><h3>Android</h3><p class="small muted">Setting “Remove animations”. It sets the system value <span class="mono">ANIMATOR_DURATION_SCALE</span> to 0. Many standard animations react to it automatically; custom ones should query it.</p></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Even without the system setting:</strong> offer your own option in the app for conspicuous effects. Not everyone affected knows the system setting, and some only want to reduce motion in a particular app.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 10 UMSETZUNG ================= -->
+    <section class="page" id="p-umsetzung" data-page="umsetzung">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 10</span>
+        <h1>Implementation and Handover</h1>
+        <p class="lead">An animation is only good when it runs smoothly on the device and is built exactly as it was designed. For that you need two things: knowledge of what can be animated cheaply, and a specification that leaves no questions open.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-animation/media/umsetzung.jpg" alt="Person at a desk with two monitors, program code on the left, an app preview with an orange card floating in on the right" loading="lazy" width="1600" height="900"><figcaption>Design and code have to speak the same language. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>What can be animated cheaply</h2>
+        <p>The browser calculates every frame in steps: style, <strong>layout</strong> (sizes and positions), <strong>paint</strong> (drawing pixels) and <strong>composite</strong> (putting layers together). If you change <span class="mono">width</span>, <span class="mono">height</span>, <span class="mono">top</span> or <span class="mono">left</span>, the layout has to be recalculated for every frame. <span class="mono">transform</span> and <span class="mono">opacity</span>, on the other hand, can be handled by the graphics card alone, even when the program is busy. Native platforms work in a similar way.</p>
+        <div class="demo">
+          <div class="an-perf" id="perf"></div>
+          <div class="row-btns" style="margin-top:14px"><button type="button" class="btn btn-primary" id="perf-play">Play</button><button type="button" class="btn" id="perf-busy" aria-pressed="false">Load the main thread: off</button></div>
+          <p class="small muted" style="margin-top:10px">With load, a script regularly blocks the main thread for 150 ms. The upper ball is moved via <span class="mono">left</span> and stutters, the lower one via <span class="mono">transform</span> and keeps running smoothly in most browsers.</p>
+        </div>
+        <div class="grid g2">
+          <div class="card key"><h3>FLIP technique</h3><p class="small">If an element is to change size or position, you change the layout immediately and only animate the difference with <span class="mono">transform</span>: <strong>F</strong>irst, <strong>L</strong>ast, <strong>I</strong>nvert, <strong>P</strong>lay. Paul Lewis described this in 2015. The shopping list in chapter 01 works this way.</p></div>
+          <div class="card key"><h3>Use will-change sparingly</h3><p class="small"><span class="mono">will-change: transform</span> prepares a separate layer. Helpful for a few animations that start right away; set permanently on many elements, it costs memory.</p></div>
+        </div>
+
+        <h2>Tools</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Area</th><th>Tools</th><th>What for</th></tr></thead>
+          <tbody>
+            <tr><td>Prototyping</td><td>Figma (Smart Animate), ProtoPie</td><td>Show and test transitions and micro-interactions before any code is written</td></tr>
+            <tr><td>Web</td><td>CSS transitions and animations, Web Animations API, view transitions, libraries such as GSAP or Motion</td><td>From a simple hover to a controlled sequence</td></tr>
+            <tr><td>Native</td><td>SwiftUI (<span class="mono">withAnimation</span>), Jetpack Compose (<span class="mono">animate*AsState</span>), Flutter (<span class="mono">AnimatedContainer</span>)</td><td>Platform-typical movements and springs</td></tr>
+            <tr><td>Illustrated animation</td><td>Lottie (from After Effects), Rive</td><td>Icons, empty states, onboarding, interactive characters</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>The motion specification</h2>
+        <p>“It should somehow come in softly” leads to five different implementations. A specification describes every animation so precisely that it can be built without asking. This includes tokens for duration and easing that the whole app uses.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Element and trigger</th><th>Property</th><th>From → To</th><th>Duration</th><th>Easing</th><th>Reduced motion</th></tr></thead>
+          <tbody>
+            <tr><td>Bottom sheet, tap on “Filter”</td><td>translateY</td><td>100 % → 0</td><td class="mono">medium (300 ms)</td><td class="mono">decelerate</td><td>Fade in 150 ms</td></tr>
+            <tr><td>Background behind it</td><td>opacity</td><td>0 → 0.4</td><td class="mono">medium (300 ms)</td><td class="mono">standard</td><td>unchanged</td></tr>
+            <tr><td>Closing the bottom sheet</td><td>translateY</td><td>0 → 100 %</td><td class="mono">short (200 ms)</td><td class="mono">accelerate</td><td>Fade out 100 ms</td></tr>
+          </tbody>
+        </table></div>
+        <p>In exercise 6 you create such a specification for your own project.</p>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Do not forget to test:</strong> whether an animation helps only becomes clear with real users. Observe in usability tests whether people know where they are after a transition. How to plan such tests is shown in <a href="../ux-evaluation/">learning module 09 · UX &amp; Evaluation</a>.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü1 EASING ================= -->
+    <section class="page" id="p-ue-easing" data-page="ue-easing">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 1 · Match</span>
+        <h1>Matching Easing</h1>
+        <p class="lead">Five movements from a shopping app need the right easing curve. Choose a curve for each and look at the result in the preview.</p>
+        <div class="ex-meta"><span><i></i>approx. 10 minutes</span><span><i></i>Five situations</span><span><i></i>Chapter 05</span></div>
+        <figure class="media media-ex"><img src="../../ux-animation/media/ue-easing.jpg" alt="Open sketchbook with hand-drawn motion curves in orange and purple, next to it pens and a small ball" loading="lazy" width="1600" height="900"><figcaption>Every movement has its curve. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Assign a curve to each situation. “Preview” shows the movement with the chosen curve. You pass the exercise with at least four correct assignments.</p></div>
+        <div class="demo">
+          <div id="ee-list" class="an-ex-list"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="ee-check">Check assignment</button><button type="button" class="btn" id="ee-reset">Reset</button></div>
+          <div id="ee-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-easing"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü2 TIMING ================= -->
+    <section class="page" id="p-ue-timing" data-page="ue-timing">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 2 · Time</span>
+        <h1>Setting Durations</h1>
+        <p class="lead">Five animations are all set to the same length, a sluggish second. Set a suitable duration for each.</p>
+        <div class="ex-meta"><span><i></i>approx. 10 minutes</span><span><i></i>Five animations</span><span><i></i>Chapter 04</span></div>
+        <figure class="media media-ex"><img src="../../ux-animation/media/ue-timing.jpg" alt="Wooden metronome next to a smartphone on which a card is just sliding in" loading="lazy" width="1600" height="900"><figcaption>Good timing has a rhythm. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Set the sliders so that each animation suits its task, and check them in the preview. You pass the exercise if at least four durations are within the recommended range.</p></div>
+        <div class="demo">
+          <div id="et-list" class="an-ex-list"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="et-check">Check durations</button><button type="button" class="btn" id="et-reset">Reset</button></div>
+          <div id="et-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-timing"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü3 ZWECK ================= -->
+    <section class="page" id="p-ue-zweck" data-page="ue-zweck">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 3 · Judge</span>
+        <h1>Meaningful or Decoration?</h1>
+        <p class="lead">Six animations from different apps. Play each one and decide which task it performs, or whether it merely decorates and gets in the way.</p>
+        <div class="ex-meta"><span><i></i>approx. 10 minutes</span><span><i></i>Six examples</span><span><i></i>Chapter 02</span></div>
+        <figure class="media media-ex"><img src="../../ux-animation/media/ue-zweck.jpg" alt="Three students sitting in front of a large monitor discussing an animation" loading="lazy" width="1600" height="900"><figcaption>Animation is a good thing to argue about, with the right terms. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Choose the main purpose for each example. You pass the exercise with at least five correct answers.</p></div>
+        <div class="demo">
+          <div id="ez-list" class="an-ez"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="ez-check">Check answers</button><button type="button" class="btn" id="ez-reset">Reset</button></div>
+          <div id="ez-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-zweck"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü4 MIKRO ================= -->
+    <section class="page" id="p-ue-mikro" data-page="ue-mikro">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 4 · Break down</span>
+        <h1>Breaking Down a Micro-Interaction</h1>
+        <p class="lead">Everybody knows pull to refresh from news and mail apps. Try the gesture and then break it down with Saffer’s model.</p>
+        <div class="ex-meta"><span><i></i>approx. 15 minutes</span><span><i></i>Eight statements</span><span><i></i>Chapter 06</span></div>
+        <figure class="media media-ex"><img src="../../ux-animation/media/ue-mikro.jpg" alt="Whiteboard with four columns of blank orange and purple sticky notes, in front of it a hand holds a smartphone" loading="lazy" width="1600" height="900"><figcaption>Four columns: trigger, rules, feedback, loops and modes. AI-generated with Magnific.</figcaption></figure>
+        <h2>Try it</h2>
+        <p>Drag the list down with the mouse or your finger and let go. With the keyboard: focus the list and hold down the down arrow.</p>
+        <div class="demo">
+          <div class="an-phone an-phone-sm"><div class="an-screen an-ptr" id="ptr" tabindex="0" aria-label="Message list. Pull down or hold the down arrow to refresh"></div></div>
+          <p class="small" id="ptr-status" role="status" style="text-align:center;margin-top:10px"></p>
+        </div>
+        <div class="task"><span class="label">Task</span><p>Assign each statement to a part of the model. You pass the exercise with at least six of eight correct assignments.</p></div>
+        <div class="demo">
+          <div id="em-list" class="an-ex-list"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="em-check">Check assignment</button><button type="button" class="btn" id="em-reset">Reset</button></div>
+          <div id="em-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-mikro"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü5 REDUCE ================= -->
+    <section class="page" id="p-ue-reduce" data-page="ue-reduce">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 5 · Adapt</span>
+        <h1>Reduced Motion Check</h1>
+        <p class="lead">A travel app is meant to respect “reduced motion”. For seven animations, decide what should happen to them when the setting is switched on.</p>
+        <div class="ex-meta"><span><i></i>approx. 10 minutes</span><span><i></i>Seven animations</span><span><i></i>Chapter 09</span></div>
+        <figure class="media media-ex"><img src="../../ux-animation/media/ue-reduce.webp" alt="A hand switches off an orange switch in the settings of a smartphone" loading="lazy" width="1600" height="900"><figcaption>One switch in the settings, many decisions in the app. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Choose “Keep”, “Replace with crossfade” or “Remove” for each animation. You pass the exercise with at least six of seven correct decisions.</p></div>
+        <div class="demo">
+          <div id="er-list" class="an-ex-list"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="er-check">Check decisions</button><button type="button" class="btn" id="er-reset">Reset</button></div>
+          <div id="er-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-reduce"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü6 SPEC ================= -->
+    <section class="page" id="p-ue-spec" data-page="ue-spec">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 6 · Apply</span>
+        <h1>Motion Specification</h1>
+        <p class="lead">Now for your own project: define the motion language of your app and describe three important animations so that your team can build them without asking. Your entries are saved in this browser.</p>
+        <div class="ex-meta"><span><i></i>approx. 30 minutes</span><span><i></i>Fill in as a team</span><span><i></i>Chapters 04–10</span></div>
+        <figure class="media media-ex"><img src="../../ux-animation/media/ue-spec.jpg" alt="A student writes notes in a notebook, next to it a laptop with a table of motion curves and small app screens" loading="lazy" width="1600" height="900"><figcaption>What is written down gets built that way. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Fill in the basics and three animations. “Check specification” gives you hints. Once everything is complete and consistent, the exercise counts as done.</p></div>
+        <div class="demo">
+          <div id="sp-form" class="an-spec"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="spec-check">Check specification</button><button type="button" class="btn" id="spec-pdf">Download as PDF</button><button type="button" class="btn" id="spec-md">Download as Markdown</button><button type="button" class="btn" id="spec-copy">Copy</button></div>
+          <div id="spec-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-spec"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="page" id="p-quiz" data-page="quiz">
+      <div class="wrap">
+        <span class="eyebrow">Knowledge check</span>
+        <h1>Quiz</h1>
+        <p class="lead">Fifteen questions from across the module. After each question you get a short explanation.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-animation/media/quiz.jpg" alt="Students in a bright seminar room answering a quiz on their smartphones" loading="lazy" width="1600" height="900"><figcaption>Time for the quiz. AI-generated with Magnific.</figcaption></figure>
+        <div class="quiz-card" id="quiz"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= LITERATUR ================= -->
+    <section class="page" id="p-literatur" data-page="literatur">
+      <div class="wrap">
+        <span class="eyebrow">Further reading</span>
+        <h1>Literature</h1>
+        <p class="lead">Foundational works, studies and guidelines on animation and motion design in the interface, in chronological order.</p>
+        <figure class="media media-ex"><img src="../../ux-animation/media/literatur.webp" alt="Stack of books with purple and orange spines on a library table, next to it a flip book and a tablet" loading="lazy" width="1600" height="900"><figcaption>For further reading. AI-generated with Magnific.</figcaption></figure>
+        <div class="lit" id="lit" style="margin-top:36px"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= GLOSSAR ================= -->
+    <section class="page" id="p-glossar" data-page="glossar">
+      <div class="wrap">
+        <span class="eyebrow">Knowledge from A to Z</span>
+        <h1>Index of Terms</h1>
+        <p class="lead">All technical terms of the module, briefly explained and with a reference to the relevant chapter.</p>
+        <figure class="media media-ex"><img src="../../ux-animation/media/glossar.jpg" alt="Open notebook with an alphabetical index and handwritten terms next to a smartphone and an orange pen" loading="lazy" width="1600" height="900"><figcaption>Technical terms from A to Z. AI-generated with Magnific.</figcaption></figure>
+        <div class="gl-tools">
+          <input type="search" id="gl-search" placeholder="Search for a term, e.g. easing" aria-label="Search for a term">
+          <div class="chips" id="gl-cats" role="group" aria-label="Filter by category"></div>
+          <nav class="az" id="gl-az" aria-label="Alphabet"></nav>
+        </div>
+        <p class="small muted" id="gl-count" role="status"></p>
+        <div id="gl-list"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js?v=20261129a"></script>
+</body>
+</html>
