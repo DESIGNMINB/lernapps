@@ -635,7 +635,7 @@ function wissenPage(p) {
   if (p.id === 'literatur') return head + section('Literature and sources', `<ul class="dg-lit">${literature.map(([a, t, v, y, n, u]) => `<li><b>${a}:</b> ${u ? `<a href="${u}"><cite>${t}</cite></a>` : `<cite>${t}</cite>`}. ${v}, ${y}. <span class="story-note">${n}</span></li>`).join('')}</ul>`, true)
     + section('Image credits', `<p>All photos are AI-generated mood images (Magnific) without a real model and are labelled as such. Deliberately, there are no images of real people with “recognised” feelings. Schematic drawings, dashboard and diagrams are own illustrations.</p>
       <ul class="dg-lit">${Object.values(bilder).map((b) => `<li>${esc(b.caption)}: AI-generated</li>`).join('')}</ul>`)
-    + section('Further modules', '<p>You deepen questionnaires such as the UEQ in <a href="../ux-evaluation/#messen">UX &amp; Evaluation</a>, motion and transitions in <a href="../ux-animation/">UX &amp; Animation</a>, dark patterns and speculative futures in <a href="../../futuring/" hreflang="de">Futuring &amp; Critical Design</a> (in German).</p>');
+    + section('Further modules', '<p>You deepen questionnaires such as the UEQ in <a href="../ux-evaluation/#messen">UX &amp; Evaluation</a>, motion and transitions in <a href="../ux-animation/">UX &amp; Animation</a>, dark patterns and speculative futures in <a href="../futuring/">Futuring &amp; Critical Design</a>.</p>');
   return head;
 }
 
