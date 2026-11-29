@@ -23,13 +23,13 @@
   var KIND_EN = { 'Kapitel': 'Chapter', 'Abschnitt': 'Section', 'Übung': 'Exercise', 'Begriff': 'Term', 'Test': 'Quiz' };
   var L = EN ? {
     all: 'Search the English learning modules', ph: 'Search the English modules, e.g. prompt', btn: 'Search', ctrl: 'Ctrl K',
-    term: 'Search term', phd: 'Search, e.g. prompt or inpainting', scope: 'Search scope', hits: 'results', sel: 'select', opn: 'open', cls: 'close',
+    term: 'Search term', phd: 'Search, e.g. prompt or inpainting', scope: 'Search scope', hits: 'results', sel: 'select', opn: 'open', cls: 'close', clsSr: ' Close search',
     allApps: 'All English modules', only: 'Only ', loading: 'Loading search index …', fail: 'Search could not be loaded. Please check your internet connection.',
     pop: 'Frequently searched', sugg: 'Suggestions', none: 'No results for “', noneEnd: '”.', noHits: 'No results', mean: ' Did you mean ', shorter: ' Try a shorter or more general term.', inAll: 'Search all English modules',
     stats: function (n, a) { return 'Searches ' + n + ' chapters, sections, exercises and terms from ' + a + ' English learning module' + (a === 1 ? '' : 's') + '.'; }
   } : {
     all: 'Alle Lern-Apps durchsuchen', ph: 'Alle Lern-Apps durchsuchen, z. B. Kontrast', btn: 'Suchen', ctrl: 'Strg K',
-    term: 'Suchbegriff', phd: 'Suchen, z. B. Kontrast oder Easing', scope: 'Suchbereich', hits: 'Treffer', sel: 'auswählen', opn: 'öffnen', cls: 'schließen',
+    term: 'Suchbegriff', phd: 'Suchen, z. B. Kontrast oder Easing', scope: 'Suchbereich', hits: 'Treffer', sel: 'auswählen', opn: 'öffnen', cls: 'schließen', clsSr: ' Suche schließen',
     allApps: 'Alle Lern-Apps', only: 'Nur ', loading: 'Suchindex wird geladen …', fail: 'Die Suche konnte nicht geladen werden. Bitte prüfen Sie Ihre Internetverbindung.',
     pop: 'Häufig gesucht', sugg: 'Vorschläge', none: 'Keine Treffer für „', noneEnd: '“.', noHits: 'Keine Treffer', mean: ' Meinten Sie ', shorter: ' Versuchen Sie einen kürzeren oder allgemeineren Begriff.', inAll: 'In allen Lern-Apps suchen',
     stats: function (n, a) { return 'Durchsucht ' + n + ' Kapitel, Abschnitte, Übungen und Fachbegriffe aus ' + a + ' Lern-Apps.'; }
@@ -231,7 +231,7 @@
     ov.className = 'ls-overlay'; ov.hidden = true;
     var appName = '';
     ov.innerHTML = '<div class="ls-dialog" role="dialog" aria-modal="true" aria-label="' + L.all + '">' +
-      '<div class="ls-bar">' + mag + '<input type="text" role="combobox" aria-expanded="false" aria-controls="ls-list" aria-autocomplete="list" aria-label="' + L.term + '" placeholder="' + L.phd + '" autocomplete="off" spellcheck="false"><button type="button" class="ls-close">Esc<span class="ls-sr"> Suche schließen</span></button></div>' +
+      '<div class="ls-bar">' + mag + '<input type="text" role="combobox" aria-expanded="false" aria-controls="ls-list" aria-autocomplete="list" aria-label="' + L.term + '" placeholder="' + L.phd + '" autocomplete="off" spellcheck="false"><button type="button" class="ls-close">Esc<span class="ls-sr">' + L.clsSr + '</span></button></div>' +
       '<div class="ls-scope" role="group" aria-label="' + L.scope + '" hidden></div>' +
       '<div class="ls-body"><div class="ls-sw"></div><ul class="ls-list" id="ls-list" role="listbox" aria-label="' + L.hits + '"></ul><div class="ls-msg" hidden></div></div>' +
       '<div class="ls-foot"><span><kbd class="ls-kbd">↑</kbd><kbd class="ls-kbd">↓</kbd> ' + L.sel + '</span><span><kbd class="ls-kbd">Enter</kbd> ' + L.opn + '</span><span><kbd class="ls-kbd">Esc</kbd> ' + L.cls + '</span></div>' +

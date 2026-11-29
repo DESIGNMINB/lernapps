@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script src="../../theme.js?v=29"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+<title>UX & Evaluation Learning Module</title>
+<meta name="description" content="Interactive learning module UX and evaluation of mobile apps for the 3rd semester of media informatics (Media Project 1) – Prof. Dipl. Des. T. Hinz">
+<link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/ux-evaluation/">
+<link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/ux-evaluation/">
+<link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+<link rel="stylesheet" href="../../fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="../../ux-evaluation/styles.css?v=20261107g">
+<link rel="stylesheet" href="../../ux-evaluation/ue.css?v=20261126r">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Chapter navigation">
+    <a class="home-back" href="../" aria-label="Back to the overview of all learning modules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="home-back-logo">L</span><span class="home-back-text">Learning modules<small>All modules</small></span></a>
+    <a class="brand" href="#home">
+      <span class="brand-mark">EV</span>
+      <span class="brand-name">Learning module<small>09 · UX &amp; Evaluation</small></span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <button type="button" class="dark-toggle" data-theme-toggle aria-pressed="false">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span class="dark-toggle-label">Dark mode</span>
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <a class="feedback-link" href="#" data-feedback><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Send feedback<small>Errors or suggestions</small></span></a>
+      <div style="display:flex;justify-content:space-between"><span>Exercises done</span><span id="side-count" class="mono">0/6</span></div>
+      <div class="side-progress"><span id="side-bar"></span></div>
+      <span>UX Evaluation v1.0</span>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topbar">
+      <button type="button" id="menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <span class="brand-mark" style="width:28px;height:28px;font-size:10px" aria-hidden="true">EV</span>
+      <span class="t">UX &amp; Evaluation</span>
+    </div>
+    <div class="content-head">
+      <a class="brand" href="#home">
+        <span class="brand-mark">EV</span>
+        <span class="brand-name">Learning module<small>09 · UX &amp; Evaluation</small></span>
+      </a>
+    </div>
+
+
+    <!-- ================= HOME ================= -->
+    <section class="page" id="p-home" data-page="home" style="--mod:#5A2576">
+      <div class="wrap-wide">
+        <div class="home-hero" style="--mod:#5A2576">
+          <div>
+            <div class="mod-chip" aria-hidden="true">EV</div>
+            <p class="hero-eyebrow">Learning module 09 · Media Project 1 · 3rd semester media informatics</p>
+            <h1>UX &amp; Evaluation of Mobile Apps</h1>
+            <p class="hero-lead">In the media project you develop your own app. This module shows how to design it for real people from the start and how to check it with them: understanding users, thinking mobile, building accessibly, applying heuristics, running usability tests, measuring results and reporting so that your team acts on them. With six interactive exercises, ending with a finished test plan for your project.</p>
+            <div class="hero-actions">
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#einleitung">Start module <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn" href="#ue-testplan">Go to test plan</a>
+              </div>
+              <a class="btn btn-download" href="downloads/ux-evaluation-summary.pdf" download aria-label="Summary as PDF, 2 pages, 202 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Summary as PDF</a>
+            </div>
+            <p class="hero-meta"><span><b>10</b> chapters</span><span><b>6</b> exercises</span><span><b>15</b> quiz questions</span></p>
+          </div>
+          <figure class="hero-media"><span class="ki-badge" aria-hidden="true">AI-generated</span><img src="../../ux-evaluation/media/einleitung.jpg" alt="" width="1600" height="900"></figure>
+        </div>
+        <div class="progress-band" aria-live="polite">
+          <span class="label">Your progress</span>
+          <div class="bar"><span id="home-bar"></span></div>
+          <b id="home-count">0 / 6 exercises</b>
+        </div>
+        <div class="home-section-label"><h2>Design &amp; Evaluate</h2><span class="small muted">Chapters 01–10</span></div>
+        <div class="tiles" id="tiles-theory"></div>
+        <div class="home-section-label"><h2>Exercises</h2><span class="small muted">Place · Check · Test · Measure</span></div>
+        <div class="tiles" id="tiles-ex"></div>
+        <div class="home-section-label"><h2>Knowledge</h2><span class="small muted">Quiz · Literature · Index</span></div>
+        <div class="tiles" id="tiles-know"></div>
+        <p class="footer-note">© 2026 Learning module 09 · UX &amp; Evaluation · Photos AI-generated with Magnific, all example apps and people are fictional. Prof. Dipl. Des. T. Hinz · Karlsruhe University of Applied Sciences, Faculty IWI</p>
+      </div>
+    </section>
+
+    <!-- ================= 01 EINLEITUNG ================= -->
+    <section class="page" id="p-einleitung" data-page="einleitung">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 01 · Introduction</span>
+        <h1>UX in the Media Project</h1>
+        <p class="lead">An app can be technically flawless and still fail: because nobody finds the most important function, because the button disappears under the keyboard, or because it solves a problem nobody has. User experience (UX) and evaluation make sure your team notices in time.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-evaluation/media/einleitung.jpg" alt="Students at a table testing an app prototype on a smartphone, one person observes and takes notes" loading="lazy" width="1600" height="900"><figcaption>Testing as a team: one person operates, one observes. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Usability and user experience</h2>
+        <div class="grid g2">
+          <div class="card key"><h3>Usability</h3><p>Fitness for use according to ISO 9241-11: how <strong>effectively</strong>, <strong>efficiently</strong> and <strong>satisfactorily</strong> can specific users achieve their goals in a specific context? Usability can be observed and measured.</p></div>
+          <div class="card key"><h3>User experience</h3><p>All perceptions and responses before, during and after use (ISO 9241-210): expectations, trust, joy, annoyance. Usability is part of it, but an app can be easy to use and still feel boring.</p></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Further reading:</strong> The basic terms, the ten heuristics, the ISO standards and the Gestalt laws are explained in detail in <a href="../../ux-grundlagen/" hreflang="de">learning module 08 · UX Fundamentals</a> (in German). This module builds on them and applies them to your app in the media project. How to design the transitions, feedback and micro-interactions of your app is shown in <a href="../../ux-animation/" hreflang="de">learning module 10 · UX &amp; Animation</a> (in German).</p></div>
+
+        <h2>Why evaluate when you test it yourself anyway?</h2>
+        <p>If you develop an app, you know every screen. That is exactly what makes you blind: you know where the button is because you put it there yourself. Users arrive without that knowledge. Three typical traps:</p>
+        <div class="grid g3">
+          <div class="card"><h3>“I am not the user”</h3><p class="small muted">The team is tech-savvy, knows the jargon and has seen the app a hundred times. It is the worst test group for its own app.</p></div>
+          <div class="card"><h3>Testing too late</h3><p class="small muted">A structural error that costs five minutes in a paper prototype costs days after implementation.</p></div>
+          <div class="card"><h3>Opinion instead of behaviour</h3><p class="small muted">“Do you like it?” gets you politeness. Only when people solve a task do you see where they fail.</p></div>
+        </div>
+
+        <h2>Learning objectives</h2>
+        <p>After working through the module, you can …</p>
+        <ul class="list">
+          <li>apply the human-centred design process to your media project,</li>
+          <li>describe users and their mobile context of use with interviews and personas,</li>
+          <li>design controls for thumbs, gestures and platform conventions,</li>
+          <li>check your app against the most important accessibility requirements,</li>
+          <li>choose suitable evaluation methods for each project phase,</li>
+          <li>carry out a heuristic evaluation as a team,</li>
+          <li>plan, moderate and record a usability test,</li>
+          <li>measure results with success rates, SUS and UEQ,</li>
+          <li>prioritise findings by severity and document them in a report.</li>
+        </ul>
+
+        <h2>How to work with the module</h2>
+        <div class="grid g3">
+          <div class="card soft"><div class="label">1 · Read</div><p style="margin-top:10px">Chapters 01–05 help with designing, chapters 06–10 with checking. They follow the course of your project.</p></div>
+          <div class="card soft"><div class="label">2 · Practise</div><p style="margin-top:10px">Six exercises, from the thumb zone check to the test plan. Each ends with “Mark as done”.</p></div>
+          <div class="card soft"><div class="label">3 · Apply</div><p style="margin-top:10px">The test plan from exercise 6 is meant directly for your project. Download it and use it in your team.</p></div>
+        </div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 02 PROZESS ================= -->
+    <section class="page" id="p-prozess" data-page="prozess">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 02</span>
+        <h1>User-Centred Process</h1>
+        <p class="lead">Good apps are not made in one go. They are made in loops: understand, design, let people try, improve. The standard ISO 9241-210 describes this process, and it fits the sprints in your media project well.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-evaluation/media/prozess.jpg" alt="Whiteboard with a cycle of sticky notes and arrows, in front of it smartphones with paper prototypes" loading="lazy" width="1600" height="900"><figcaption>Iterating means: rather five small steps than one big one. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>The four activities according to ISO 9241-210</h2>
+        <ol class="steps">
+          <li class="step"><span class="n">01</span><div><h3>Understand the context of use</h3><p>Who uses the app, for what, where and with which device? On the train, in the lecture hall, in the kitchen with wet hands?</p></div></li>
+          <li class="step"><span class="n">02</span><div><h3>Specify requirements</h3><p>Goals and requirements follow from the context: “A person with little time should see in under 30 seconds what the canteen is serving today.”</p></div></li>
+          <li class="step"><span class="n">03</span><div><h3>Design solutions</h3><p>Sketches, wireframes, clickable prototypes. Rough early on, refined later.</p></div></li>
+          <li class="step"><span class="n">04</span><div><h3>Evaluate against the requirements</h3><p>Check with experts and with users. The results lead back to step 1, 2 or 3.</p></div></li>
+        </ol>
+        <p>The arrow back is what matters: evaluation is not the end but the engine of the process. The standard also requires that users are involved throughout the process and that the team works across disciplines. That is exactly the case in a media project with design, development and concept.</p>
+
+        <h2>The process in the media project</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Project phase</th><th>What you do</th><th>Evaluation</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Weeks 1–3</strong> Idea</td><td>Clarify problem and target group, interviews, personas</td><td>Check assumptions: does the problem really exist?</td></tr>
+              <tr><td><strong>Weeks 4–6</strong> Concept</td><td>Flow chart, wireframes, clickable wireframe prototype of the core user path</td><td>Paper prototype test, cognitive walkthrough, <a href="#peer-test">peer test of the wireframes</a> (assignment 02)</td></tr>
+              <tr><td><strong>Weeks 7–10</strong> Prototype</td><td>Clickable prototype in Figma, first implementation</td><td>Heuristic evaluation, usability test with 5 people</td></tr>
+              <tr><td><strong>Weeks 11–14</strong> Implementation</td><td>Develop the app, work in the findings</td><td>Second test, SUS or UEQ, accessibility check</td></tr>
+              <tr><td><strong>Submission</strong></td><td>Presentation and documentation</td><td>Evaluation chapter in the report</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top:10px">The weeks are a suggestion. Your project’s schedule is what counts.</p>
+
+        <h2>Fidelity: how finished does a prototype need to be?</h2>
+        <div class="grid g3">
+          <div class="card"><h3>Low fidelity</h3><p class="small muted">Paper, sketches, grey boxes. Changed in minutes. Ideal for testing structure and flows, because nobody discusses colours.</p></div>
+          <div class="card"><h3>Mid fidelity</h3><p class="small muted">Clickable wireframes with real texts. Good for navigation and wording. This is how you test each other’s: <a href="#peer-test">peer test in chapter 08</a>.</p></div>
+          <div class="card"><h3>High fidelity</h3><p class="small muted">Almost like the real app, with design and animations. For detail questions, trust and impact.</p></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Rule of thumb:</strong> test as early as possible with the lowest fidelity that answers your question. If you want to know whether the navigation is understood, you do not need finished icons.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 03 NUTZENDE ================= -->
+    <section class="page" id="p-nutzende" data-page="nutzende">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 03</span>
+        <h1>Understanding Users</h1>
+        <p class="lead">Before you design a screen, you should know who it is for. Not “all students”, but people with concrete goals, habits and situations. With apps, context comes on top: on the move, distracted, one-handed.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-evaluation/media/nutzende.jpg" alt="Two students conducting an interview in a café, one holds a notebook, a smartphone lies on the table" loading="lazy" width="1600" height="900"><figcaption>Listen, ask, take notes: the interview as a starting point. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Methods for getting to know users</h2>
+        <div class="grid g2">
+          <div class="card key"><h3>Semi-structured interview</h3><p>5–8 conversations of 20–40 minutes each with people from the target group. Open questions about experiences: “Tell me how you last …”. Do not ask whether someone would want an app.</p></div>
+          <div class="card key"><h3>Contextual observation</h3><p>Look where the app will be used later: at the bus stop, in the canteen queue, at the gym. What people do reveals more than what they say.</p></div>
+          <div class="card key"><h3>Short survey</h3><p>Adds numbers to interviews: how many use the service and how often? Good for checking assumptions from the conversations, not for replacing them.</p></div>
+          <div class="card key"><h3>Competitor analysis</h3><p>How do existing apps solve the problem? What do reviews in the app store praise and criticise? You find pain points there for free.</p></div>
+        </div>
+
+        <h2>Good interview questions</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Instead of …</th><th>better …</th><th>why</th></tr></thead>
+            <tbody>
+              <tr><td>“Would you use an app that …?”</td><td>“How did you solve this the last time?”</td><td>People say yes out of politeness. Past behaviour is more reliable.</td></tr>
+              <tr><td>“Do you find the canteen website awkward?”</td><td>“How do you find out what is on today?”</td><td>Leading questions dictate the answer.</td></tr>
+              <tr><td>“Do you use push notifications?”</td><td>“Which notifications did you last open immediately, which did you swipe away?”</td><td>Concrete memories instead of yes/no.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>From data to personas</h2>
+        <p>The interviews give rise to <strong>personas</strong>: condensed models of typical user groups with goals, frustrations, behaviour and context. For a media project, one primary and one secondary persona are usually enough. What matters is that every statement goes back to your data. A persona invented at a desk only confirms the team’s assumptions.</p>
+        <div class="grid g2">
+          <div class="card soft"><div class="label">Persona profile</div><p style="margin-top:10px"><strong>Lena, 20, first-year mechanical engineering student.</strong> Eats in the canteen four times a week, has a 25-minute break between two lectures. Goal: something vegetarian, quickly, without a long queue. Frustration: the menu is only online as a PDF. Context: smartphone in hand on the way from the lecture hall.</p></div>
+          <div class="card soft"><div class="label">Scenario</div><p style="margin-top:10px">Tuesday, 11:50. Lena leaves the lecture and wants to have eaten before 12:15. She opens the app while walking, sees the two vegetarian dishes and the estimated waiting time, pre-orders and picks up the food at the counter.</p></div>
+        </div>
+        <p style="margin-top:16px">The scenario is also the template for a test task in chapter 08. More on personas and journey maps can be found in <a href="../../ux-grundlagen/" hreflang="de">learning module UX Fundamentals</a> (in German) under “Design Methods”.</p>
+
+        <h2>The mobile context of use</h2>
+        <div class="grid g3">
+          <div class="card"><h3>Interruption</h3><p class="small muted">Mobile use happens in short episodes. A task must be easy to resume after an interruption.</p></div>
+          <div class="card"><h3>Environment</h3><p class="small muted">Sunlight, noise, weak network, gloves. Do not only test at your desk.</p></div>
+          <div class="card"><h3>Attention</h3><p class="small muted">Anyone who is walking, waiting or talking at the same time has little attention to spare. Less is more.</p></div>
+        </div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 04 MOBILE UX ================= -->
+    <section class="page" id="p-mobile" data-page="mobile">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 04</span>
+        <h1>Mobile UX</h1>
+        <p class="lead">A smartphone is not a small desktop. It is operated with the thumb, often with one hand, and it follows the conventions of its platform. If you know these rules, you avoid the most common problems before anyone tests.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-evaluation/media/mobile.webp" alt="Hand holding a smartphone one-handed, the thumb reaches the lower part of the screen" loading="lazy" width="1600" height="900"><figcaption>The thumb determines what is easy to reach. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Thumb zones</h2>
+        <p>In 2013, Steven Hoober observed more than 1,300 people using smartphones: about half operated the device with one hand. The thumb reaches the lower and middle area well and the upper corners poorly. With large displays, this effect becomes stronger.</p>
+        <div class="grid g3">
+          <div class="card"><h3 style="color:#166534">Easy</h3><p class="small muted">Bottom, especially bottom centre. This is where the tab bar, the main action and frequent functions belong.</p></div>
+          <div class="card"><h3 style="color:#92400E">Medium</h3><p class="small muted">Middle and sides. Good for content, lists and less frequently used actions.</p></div>
+          <div class="card"><h3 style="color:#991B1B">Hard</h3><p class="small muted">Upper corners. Suitable for rare actions such as settings and for destructive actions that should not be triggered by accident.</p></div>
+        </div>
+
+        <h2>Touch targets</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Source</th><th>Minimum size</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Apple</strong> Human Interface Guidelines</td><td>44 × 44 pt</td><td>Applies to all tappable elements.</td></tr>
+              <tr><td><strong>Google</strong> Material Design</td><td>48 × 48 dp</td><td>With at least 8 dp spacing between targets.</td></tr>
+              <tr><td><strong>WCAG 2.2</strong> criterion 2.5.8 (AA)</td><td>24 × 24 CSS px</td><td>Legal minimum. 2.5.5 (AAA) requires 44 × 44.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px">The visible area may be smaller than the tappable one: a 24 px icon can have a 44 pt hit area.</p>
+
+        <h2>Platform conventions</h2>
+        <div class="grid g2">
+          <div class="card"><h3>iOS</h3><p class="small muted">Tab bar at the bottom for 3–5 main areas, back gesture from the left edge, title at the top, confirmations as an action sheet from below. SF Symbols as icon language.</p></div>
+          <div class="card"><h3>Android</h3><p class="small muted">Navigation bar at the bottom (Material 3), system back gesture on both edges, floating action button for the main action, snackbars for short feedback.</p></div>
+        </div>
+        <p style="margin-top:14px">Users spend most of their time in other apps and transfer their expectations (Jakob’s Law). A custom, unusual navigation has to earn this learning effort.</p>
+
+        <h2>Gestures, keyboard, feedback</h2>
+        <div class="grid g3">
+          <div class="card"><h3>Make gestures visible</h3><p class="small muted">Swipe to delete is handy but invisible. Always offer a visible way as well.</p></div>
+          <div class="card"><h3>Matching keyboard</h3><p class="small muted">Number pad for postcode and card number, email keyboard with @. On the web via <code>inputmode</code>, natively via keyboard type.</p></div>
+          <div class="card"><h3>Immediate feedback</h3><p class="small muted">Every touch needs a response: state, loading indicator, haptics. Otherwise people tap several times.</p></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Try it:</strong> in exercise 1 you place controls on a smartphone and check whether they are in the right thumb zone and big enough.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 05 BARRIEREFREIHEIT ================= -->
+    <section class="page" id="p-zugang" data-page="zugang">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 05</span>
+        <h1>Accessible Apps</h1>
+        <p class="lead">Around one in ten people in Germany lives with a recognised severe disability, and many more with poor eyesight, tremor or temporary impairments such as a broken arm. Accessibility makes apps better for everyone, and since 2025 it has been mandatory for many services in the EU.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-evaluation/media/zugang.jpg" alt="Person using a smartphone with enlarged text, next to it headphones for the screen reader" loading="lazy" width="1600" height="900"><figcaption>Large text and speech output are built-in tools on every smartphone. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Legal framework (Germany and EU)</h2>
+        <div class="grid g2">
+          <div class="card key"><h3>BFSG</h3><p>The German Accessibility Strengthening Act (Barrierefreiheitsstärkungsgesetz) has applied since 28 June 2025. It implements the European Accessibility Act and covers online shops, banking, ticketing and passenger transport, among others, including apps.</p></div>
+          <div class="card key"><h3>WCAG 2.2</h3><p>The Web Content Accessibility Guidelines are the technical benchmark. The European standard EN 301 549 refers to them and also applies them to native apps. The target is level AA.</p></div>
+        </div>
+
+        <h2>The most important checkpoints for your app</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Checkpoint</th><th>Requirement</th><th>How to check</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Contrast</strong></td><td>Text at least 4.5 : 1, large text and controls at least 3 : 1</td><td>Contrast checker, e.g. in Figma</td></tr>
+              <tr><td><strong>Text size</strong></td><td>Layout survives the system setting “larger text”</td><td>Dynamic Type (iOS) or font size (Android) at maximum</td></tr>
+              <tr><td><strong>Screen reader</strong></td><td>Every element has a meaningful label and role</td><td>Turn on VoiceOver or TalkBack and use the app without looking</td></tr>
+              <tr><td><strong>Touch targets</strong></td><td>at least 24 × 24 px, better 44 pt</td><td>Measure spacing in the design</td></tr>
+              <tr><td><strong>Not colour alone</strong></td><td>Errors and states also shown with text or a symbol</td><td>View a screenshot in greyscale</td></tr>
+              <tr><td><strong>Motion</strong></td><td>Animations can be reduced, no gestures required</td><td>Test the setting “Reduce motion”</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Try a screen reader in five minutes</h2>
+        <ol class="list">
+          <li>Turn on VoiceOver (iOS: Settings → Accessibility) or TalkBack (Android: Settings → Accessibility).</li>
+          <li>Swipe right to jump from element to element. Double-tap activates.</li>
+          <li>Open your app and try to complete the main task without looking.</li>
+          <li>Note every element that is read out as “button” without a name or as a file name.</li>
+        </ol>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>In depth:</strong> contrast and colour vision deficiencies are covered in <a href="../../farbgestaltung/#barrierefreiheit" hreflang="de">learning module Colour Design</a>, legal basics and alt texts in <a href="../../typografie/exercise-09.html" hreflang="de">typography lesson 09</a> (both in German).</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 06 METHODEN ================= -->
+    <section class="page" id="p-methoden" data-page="methoden">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 06</span>
+        <h1>Evaluation Methods</h1>
+        <p class="lead">There is no single right method. Which one fits depends on what you want to know, how far along your app is and how much time you have. This overview helps you choose.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-evaluation/media/methoden.jpg" alt="Table with index cards of different methods, a smartphone with a prototype and a printed questionnaire" loading="lazy" width="1600" height="900"><figcaption>The method follows the question. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Three distinctions</h2>
+        <div class="grid g3">
+          <div class="card key"><h3>Formative or summative</h3><p><strong>Formative</strong> means: during development, in order to improve. <strong>Summative</strong> means: at the end, in order to assess. In the media project you mostly evaluate formatively.</p></div>
+          <div class="card key"><h3>Qualitative or quantitative</h3><p><strong>Qualitative</strong> asks why: observations, quotes. <strong>Quantitative</strong> measures: success rates, times, questionnaire scores.</p></div>
+          <div class="card key"><h3>With or without users</h3><p><strong>Expert-based</strong>: specialists check, quickly and cheaply. <strong>User-based</strong>: real people show what really happens.</p></div>
+        </div>
+
+        <h2>Methods at a glance</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Type</th><th>When</th><th>Effort</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Heuristic evaluation</strong></td><td>expert-based, qualitative</td><td>from wireframe</td><td>2–4 hours in the team</td></tr>
+              <tr><td><strong>Cognitive walkthrough</strong></td><td>expert-based, qualitative</td><td>from paper prototype</td><td>1–2 hours</td></tr>
+              <tr><td><strong>Usability test with thinking aloud</strong></td><td>user-based, qualitative</td><td>from paper prototype</td><td>5 × 30 minutes plus analysis</td></tr>
+              <tr><td><strong>Questionnaire (SUS, UEQ)</strong></td><td>user-based, quantitative</td><td>after every test</td><td>5 minutes per person</td></tr>
+              <tr><td><strong>A/B test</strong></td><td>user-based, quantitative</td><td>published app</td><td>many users needed</td></tr>
+              <tr><td><strong>Analytics</strong></td><td>user-based, quantitative</td><td>published app</td><td>setup, mind data protection</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Method finder</h2>
+        <div class="demo"><div id="mf"></div></div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Combining pays off:</strong> a heuristic evaluation before the usability test clears away the obvious errors. Then your test participants spend their time on the interesting problems.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 07 HEURISTISCHE EVALUATION ================= -->
+    <section class="page" id="p-experten" data-page="experten">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 07</span>
+        <h1>Heuristic Evaluation</h1>
+        <p class="lead">In a heuristic evaluation, experts check an interface against proven rules. It is fast, needs no test participants and finds many obvious errors. But it does not replace a test with real users.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-evaluation/media/experten.jpg" alt="Three students jointly reviewing screenshots of an app hanging on a wall and marking problems with sticky notes" loading="lazy" width="1600" height="900"><figcaption>First check alone, then merge together. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Nielsen’s ten heuristics, thought through for mobile</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Heuristic</th><th>Typical error in apps</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1 Visibility of system status</strong></td><td>Nothing visible happens after tapping, no loading indicator.</td></tr>
+              <tr><td><strong>2 Match between system and the real world</strong></td><td>Jargon from development: “Sync failed”, “Entity”.</td></tr>
+              <tr><td><strong>3 User control and freedom</strong></td><td>No back, no undo after deleting.</td></tr>
+              <tr><td><strong>4 Consistency and standards</strong></td><td>Custom navigation that ignores iOS or Android conventions.</td></tr>
+              <tr><td><strong>5 Error prevention</strong></td><td>Wrong keyboard for numbers, destructive action without confirmation.</td></tr>
+              <tr><td><strong>6 Recognition rather than recall</strong></td><td>A code from a text message has to be typed in by hand.</td></tr>
+              <tr><td><strong>7 Flexibility and efficiency of use</strong></td><td>No favourites, no autofill, everything re-entered every time.</td></tr>
+              <tr><td><strong>8 Aesthetic and minimalist design</strong></td><td>Overloaded start screen with ten equally loud elements.</td></tr>
+              <tr><td><strong>9 Help users recognise, diagnose and recover from errors</strong></td><td>“Error 500” instead of an understandable solution.</td></tr>
+              <tr><td><strong>10 Help and documentation</strong></td><td>Complex function without explanation at the moment of use.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Procedure in the project team</h2>
+        <ol class="steps">
+          <li class="step"><span class="n">01</span><div><h3>Prepare</h3><p>Define screens or prototype, persona and 2–3 typical tasks. Set up a shared log.</p></div></li>
+          <li class="step"><span class="n">02</span><div><h3>Check independently</h3><p>3–5 people go through the tasks individually, ideally twice: once for the flow, once for details. Each finding is noted with screen, heuristic and description.</p></div></li>
+          <li class="step"><span class="n">03</span><div><h3>Merge</h3><p>Combine duplicate findings. Each person assigns a severity from 0 to 4, then the ratings are averaged.</p></div></li>
+          <li class="step"><span class="n">04</span><div><h3>Derive actions</h3><p>Formulate concrete solutions for the findings with severity 3 and 4 and assign responsibilities.</p></div></li>
+        </ol>
+        <p>Why individually? According to Nielsen, a single person finds only about a third of the problems. Several evaluators complement each other, as long as they do not agree beforehand.</p>
+
+        <h2>Cognitive walkthrough</h2>
+        <p>A related method for new users: the team goes through a task step by step from the persona’s point of view and asks four questions at each step:</p>
+        <ul class="list">
+          <li>Will the person try to do the right thing at this point?</li>
+          <li>Will they notice that the correct action is available?</li>
+          <li>Will they recognise that this action leads to their goal?</li>
+          <li>After the action, will they see that they are making progress?</li>
+        </ul>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Try it:</strong> in exercise 2 you find six problems in a payment screen and assign them to the heuristics.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 08 USABILITY-TESTS ================= -->
+    <section class="page" id="p-testen" data-page="testen">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 08</span>
+        <h1>Usability Tests with Apps</h1>
+        <p class="lead">Nothing replaces the moment when a stranger picks up your app and gets stuck at a point you took for granted. A usability test makes these moments visible, with surprisingly little effort.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-evaluation/media/testen.jpg" alt="Test participant using an app on a smartphone, a camera above the table films the hands, a student moderates next to them" loading="lazy" width="1600" height="900"><figcaption>A simple test setup: device, recording, moderation. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>How many people?</h2>
+        <p>In 1993, Nielsen and Landauer showed that about five people uncover around 85 % of usability problems. The calculation assumes that the people belong to one target group and that the problems occur often enough. For your project this means: rather two or three rounds with five people each, improving in between, than one large round at the end.</p>
+
+        <h2>Procedure of a test</h2>
+        <ol class="steps">
+          <li class="step"><span class="n">01</span><div><h3>Welcome and consent</h3><p>Explain the goal: “We are testing the app, not you.” Have the consent for recording and data storage signed.</p></div></li>
+          <li class="step"><span class="n">02</span><div><h3>Pre-interview</h3><p>Two or three questions about the person and their habits. This loosens things up and helps with the analysis.</p></div></li>
+          <li class="step"><span class="n">03</span><div><h3>Tasks with thinking aloud</h3><p>3–5 tasks one after the other, presented in writing. The person says what they are thinking. The moderator does not help.</p></div></li>
+          <li class="step"><span class="n">04</span><div><h3>Questionnaire</h3><p>Directly after the tasks, e.g. SUS or UEQ. Print-ready <a href="#messen">questionnaire templates</a> can be found in chapter 09.</p></div></li>
+          <li class="step"><span class="n">05</span><div><h3>Debriefing</h3><p>“What was the most difficult?”, “What would you change?” Then say thank you.</p></div></li>
+        </ol>
+
+        <h2>Roles in the team</h2>
+        <div class="grid g3">
+          <div class="card"><h3>Moderation</h3><p class="small muted">Guides through the test, reads out tasks, asks neutral follow-up questions: “What do you expect now?” instead of “Do you see the button?”</p></div>
+          <div class="card"><h3>Note-taking</h3><p class="small muted">Records observations with timestamps, quotes, errors, abandonments. Separates observation (“taps the logo three times”) from interpretation.</p></div>
+          <div class="card"><h3>Technology</h3><p class="small muted">Prepares device and recording, resets the prototype between participants.</p></div>
+        </div>
+
+        <h2>Testing on mobile: the setup</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Variant</th><th>Advantage</th><th>Disadvantage</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Screen recording</strong> on the device (built into iOS, Android)</td><td>No accessories, shows every tap</td><td>Face and hands are missing, device must belong to the team or be prepared</td></tr>
+              <tr><td><strong>Document camera</strong> or smartphone mount above the table</td><td>Hands and gestures visible</td><td>Person has to hold the device on the table</td></tr>
+              <tr><td><strong>Remote</strong> via video call with screen sharing</td><td>People can be reached anywhere</td><td>Less context, technical hurdles</td></tr>
+              <tr><td><strong>Paper prototype</strong></td><td>Very early, very cheap</td><td>Moderator plays “computer” and swaps sheets</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="peer-test">Intermediate step: test each other’s clickable wireframes</h2>
+        <p>In assignment 02 (concept, flow chart and wireframes) you link the <strong>core user path</strong> of your app as a clickable wireframe prototype. After the presentation, the groups swap prototypes and test each other. This is a small usability test: a person from another group does not know your app and shows you whether the path from entry to goal works without explanation.</p>
+        <div class="grid g3">
+          <div class="card key"><h3>What is checked</h3><p class="small">Is the core user path fully linked and understandable on its own? Are navigation, labels and controls clear? Are screens, steps or states missing?</p></div>
+          <div class="card key"><h3>What is not checked</h3><p class="small">Colours, images and visual design only come in the next assignment. Side paths may remain static and do not count as errors.</p></div>
+          <div class="card key"><h3>What comes out of it</h3><p class="small">Two logs per group and, from them, two or three concrete changes to arrangement, navigation or interaction. The screen numbers stay the same.</p></div>
+        </div>
+
+        <h3 style="margin-top:28px">Preparation</h3>
+        <ul class="list">
+          <li>Open the prototype link in a <strong>private browser window</strong>: does it start on the entry screen without logging in?</li>
+          <li>Click through the core user path once yourself. Every screen on the path needs a link to the next.</li>
+          <li>Write a <strong>test task</strong> on a card (see below) and note the target screen with its number, for the group only.</li>
+          <li>Have the right device ready: smartphone for an app, laptop for a web application. Print log sheets, two per group.</li>
+        </ul>
+
+        <h3 style="margin-top:28px">Procedure of one round (about 12 minutes)</h3>
+        <p>In each round, every group sends one person as a test participant to another group. The other members stay with their own prototype, moderate and take notes. In two rounds, every prototype is tested by two different people.</p>
+        <ol class="steps">
+          <li class="step"><span class="n">01</span><div><h3>Start · 1 min.</h3><p>The moderator presents the card with the test task and opens the prototype on the entry screen.</p></div></li>
+          <li class="step"><span class="n">02</span><div><h3>Test · 6 min. at most</h3><p>The test participant solves the task and thinks aloud. The group stays silent and logs the path taken with screen numbers.</p></div></li>
+          <li class="step"><span class="n">03</span><div><h3>Debriefing · 3 min.</h3><p>Only now may the group ask and explain. Ask questions instead of defending yourselves.</p></div></li>
+          <li class="step"><span class="n">04</span><div><h3>Switch · 2 min.</h3><p>The test participants go back or on to the next group.</p></div></li>
+        </ol>
+
+        <h3 style="margin-top:28px">Rules during the test</h3>
+        <div class="grid g2">
+          <div class="card"><h3>Do not help</h3><p class="small muted">Do not explain, do not show, do not point at the screen. Return questions: “What would you do now?” The only thing allowed is: “What are you thinking right now?”</p></div>
+          <div class="card"><h3>Giving up is a result</h3><p class="small muted">After 6 minutes or when the test participant gives up, it is over. That is not a failure but the most important hint for the revision.</p></div>
+          <div class="card"><h3>Side paths</h3><p class="small muted">If the test participant ends up in an unlinked area, the moderator may say: “This area is not part of the prototype.” This is logged.</p></div>
+          <div class="card"><h3>Write it down verbatim</h3><p class="small muted">Record hesitation, misclicks and dead ends with the screen number, statements of the test participant as quotes. Separate observation and interpretation.</p></div>
+        </div>
+
+        <h3 style="margin-top:28px">The test task</h3>
+        <p>One or two sentences describing the <strong>goal</strong> of the core user path, never the path. Do not use terms from your buttons or menus, otherwise you only test whether someone can find words again. A small everyday situation that fits your target group makes the task tangible. You can practise this in <a href="#ue-aufgaben">exercise 3 · Writing test tasks</a>.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Bad</th><th>Better</th></tr></thead>
+          <tbody>
+            <tr><td>“Go to ‘Repair’ and then to ‘Front wheel’.”</td><td>“Your front wheel has a loose spoke. Find out how to tighten it yourself.”</td></tr>
+            <tr><td>“Book an appointment via the calendar.”</td><td>“You would like to come for advice next week. Arrange a suitable appointment.”</td></tr>
+          </tbody>        </table></div>
+
+        <h3 style="margin-top:28px">Debriefing and analysis</h3>
+        <div class="grid g2">
+          <div class="card soft"><div class="label">Ask in the debriefing</div><ul class="list" style="margin-top:10px"><li>“What did you expect on screen ___?”</li><li>“Where were you unsure, and why?”</li><li>“What would you have looked for next?”</li></ul></div>
+          <div class="card soft"><div class="label">Afterwards in the group</div><ul class="list" style="margin-top:10px"><li>Put both logs side by side. Whatever appears in both tests has priority.</li><li>Derive two or three changes: screen number, problem, change.</li><li>Check: does the path taken match the flow chart?</li></ul></div>
+        </div>
+        <div class="dl-card" style="margin-top:20px">
+          <div><span class="label">Template to download</span><h3 style="margin:6px 0 4px">Log sheet for the peer test</h3><p class="small muted" style="margin:0">Page 1: log with goal, time, path taken, misclicks, dead links and feedback. Page 2: card for the test task and table for analysing both logs.</p></div>
+          <div class="ue-dl-btns"><a class="btn btn-download" href="downloads/ux-peertest-wireframes-log.pdf" download aria-label="PDF, 2 pages, 262 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>PDF</a><a class="btn btn-download" href="downloads/ux-peertest-wireframes-log.docx" download aria-label="Word, 5 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Word</a></div>
+        </div>
+
+        <h2>Ethics and data protection</h2>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Fellow students have rights too.</strong> Recordings of face, voice or screen are personal data under the GDPR. Obtain written, voluntary consent in advance, explain purpose, storage location and deletion period, store recordings only on the project drive and delete them after the analysis. Participation may be stopped at any time without any disadvantage.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 09 MESSEN ================= -->
+    <section class="page" id="p-messen" data-page="messen">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 09</span>
+        <h1>Measuring and Questionnaires</h1>
+        <p class="lead">Observations show why something goes wrong. Numbers show how often and how badly, and whether the next version is better. Three measures from ISO 9241-11 provide the structure.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-evaluation/media/messen.jpg" alt="Laptop with a simple table of test results, next to it a stopwatch and completed questionnaires" loading="lazy" width="1600" height="900"><figcaption>Success rates, times and questionnaires make improvements comparable. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Effectiveness, efficiency, satisfaction</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Measure</th><th>Metric</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Effectiveness</strong></td><td>Success rate per task, number of errors</td><td>4 out of 5 people pre-order without help: 80 %</td></tr>
+              <tr><td><strong>Efficiency</strong></td><td>Time per task, number of steps</td><td>Median 48 seconds to the order</td></tr>
+              <tr><td><strong>Satisfaction</strong></td><td>Questionnaire (SUS, UEQ), quotes</td><td>SUS mean 74</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px">With five people, numbers are tendencies, not statistical proof. Always state the number (n = 5) and use the median for times, because a single slow person strongly distorts the mean.</p>
+
+        <h2>System Usability Scale (SUS)</h2>
+        <p>John Brooke’s SUS (1996) is the most widely used usability questionnaire: ten statements, each with five levels from “strongly disagree” (1) to “strongly agree” (5). Odd-numbered statements are worded positively, even-numbered ones negatively.</p>
+        <div class="grid g2">
+          <div class="card soft"><div class="label">Calculation</div><p style="margin-top:10px">Odd statements: answer − 1.<br>Even statements: 5 − answer.<br>Sum of all ten values × 2.5 = SUS score from 0 to 100.</p></div>
+          <div class="card soft"><div class="label">Interpretation</div><p style="margin-top:10px">About 68 is average (Sauro). According to Bangor et al. (2009), values around 71 count as “good”, from about 85 as “excellent”. The score is not a percentage.</p></div>
+        </div>
+        <h3 style="margin-top:28px">Worked example</h3>
+        <p>Jonas (P2) filled in the questionnaire like this after testing the CampusMensa app. Convert each answer into a value from 0 to 4, add them up and calculate the SUS score from the sum. Then transfer the example into the analysis below and compare.</p>
+        <div class="demo">
+          <div class="table-wrap"><table class="ue-sx-table" id="sx-table"></table></div>
+          <div class="ue-sx-sum">
+            <label>Sum <input type="text" inputmode="decimal" autocomplete="off" class="ue-num" id="sx-sum" aria-label="Sum of the ten converted values"></label>
+            <span aria-hidden="true">× 2.5 =</span>
+            <label>SUS score <input type="text" inputmode="decimal" autocomplete="off" class="ue-num" id="sx-score" aria-label="SUS score"></label>
+          </div>
+          <div class="row-btns" style="margin-top:16px"><button class="btn btn-primary" type="button" id="sx-check">Check calculation</button><button class="btn" type="button" id="sx-take">Transfer to the analysis</button><button class="btn" type="button" id="sx-reset">Reset</button></div>
+          <div id="sx-fb" style="margin-top:14px"></div>
+        </div>
+
+        <h3 style="margin-top:28px" id="sus-rechner">Analyse your test data: SUS</h3>
+        <p>Enter the questionnaires from your own test here, one row per person. You can also copy the answers from Excel or Numbers and paste them. The tool calculates the scores, the mean and the median, compares two test rounds and highlights conspicuous values. The data stays in your browser only.</p>
+        <div class="demo"><div id="at-sus" class="ue-at"></div></div>
+
+        <h2>User Experience Questionnaire (UEQ)</h2>
+        <p>The UEQ (Laugwitz, Held and Schrepp, 2008) uses 26 pairs of opposites such as “boring – exciting” or “complicated – easy” to measure six scales: attractiveness, perspicuity, efficiency, dependability, stimulation and novelty. This way it captures not only ease of use but also how stimulating an app feels. Questionnaire and analysis spreadsheet are available free of charge at ueq-online.org, in many languages. For short tests, the short version UEQ-S with eight pairs is suitable.</p>
+
+        <h3 style="margin-top:28px">The short version UEQ-S</h3>
+        <p>The UEQ-S consists of eight pairs of opposites on a scale from 1 to 7. The first four measure <strong>pragmatic quality</strong> (is the app efficient and understandable?), the last four <strong>hedonic quality</strong> (is it stimulating and novel?).</p>
+        <div class="grid g2">
+          <div class="card soft"><div class="label">Calculation</div><p style="margin-top:10px">Each answer minus 4 gives a value from −3 to +3.<br>Pragmatic: mean of pairs 1–4.<br>Hedonic: mean of pairs 5–8.<br>Overall: mean of all eight pairs.</p></div>
+          <div class="card soft"><div class="label">Interpretation</div><p style="margin-top:10px">Above +0.8 counts as positive, below −0.8 as negative, in between as neutral. Values above +2 are rare because people avoid extreme answers.</p></div>
+        </div>
+
+        <h3 style="margin-top:28px">Worked example</h3>
+        <p>Lena (P1) rated the CampusMensa app like this after the test. Calculate the three values and check them. Then transfer the example into the analysis below.</p>
+        <div class="demo">
+          <div class="table-wrap"><table class="ue-sx-table" id="uq-table"></table></div>
+          <div class="ue-sx-sum">
+            <label>Pragmatic <input type="text" inputmode="decimal" autocomplete="off" class="ue-num" id="uq-pq" aria-label="Pragmatic quality"></label>
+            <label>Hedonic <input type="text" inputmode="decimal" autocomplete="off" class="ue-num" id="uq-hq" aria-label="Hedonic quality"></label>
+            <label>Overall <input type="text" inputmode="decimal" autocomplete="off" class="ue-num" id="uq-all" aria-label="Overall value"></label>
+          </div>
+          <div class="row-btns" style="margin-top:16px"><button class="btn btn-primary" type="button" id="uq-check">Check calculation</button><button class="btn" type="button" id="uq-take">Transfer to the analysis</button><button class="btn" type="button" id="uq-reset">Reset</button></div>
+          <div id="uq-fb" style="margin-top:14px"></div>
+        </div>
+
+        <h3 style="margin-top:28px" id="ueq-rechner">Analyse your test data: UEQ-S</h3>
+        <p>As with the SUS: one row per person, answers from 1 to 7 in the order of the questionnaire. For benchmark comparisons and confidence intervals, also use the Excel tool from ueq-online.org.</p>
+        <div class="demo"><div id="at-ueq" class="ue-at"></div></div>
+
+        <h2>Which questionnaire when?</h2>
+        <div class="grid g2">
+          <div class="card"><h3>SUS</h3><p class="small muted">Fast, easy to compare, focused on ease of use. Ideal for comparing version 1 and version 2 of your app.</p></div>
+          <div class="card"><h3>UEQ</h3><p class="small muted">Broader, includes emotional quality. Good if your app is meant to delight, for example a game or a culture app.</p></div>
+        </div>
+
+        <h2>Templates to download</h2>
+        <p>Templates 1 to 4 cover a complete usability test, in the order of the test procedure from chapter 08. Template 5 (UEQ-S) can be used instead of or in addition to the SUS. Replace “[Name of your app]” and the placeholders with your project, delete what you do not need and print one set per test participant.</p>
+        <div class="dl-card">
+          <div><strong>Questionnaire pack</strong><p class="small muted">All five templates in one file. You can edit the Word version for your project.</p></div>
+          <div class="ue-dl-btns">
+            <a class="btn btn-download" href="downloads/ux-questionnaire-pack.pdf" download aria-label="PDF, 5 pages, 313 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>PDF</a>
+            <a class="btn" href="downloads/ux-questionnaire-pack.docx" download aria-label="Word document, editable, 7 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Word document</a>
+          </div>
+        </div>
+        <ul class="ue-dl">
+            <li><a href="downloads/ux-questionnaire-1-pre-test.pdf" download><span class="ue-dl-t">Template 1 · Pre-test questionnaire</span><span class="ue-dl-d">Age, smartphone use, prior experience and accessibility features. Fill in before the test.</span><span class="ue-dl-m">PDF · 1 page, 112 KB</span></a></li>
+            <li><a href="downloads/ux-questionnaire-2-after-task.pdf" download><span class="ue-dl-t">Template 2 · After each task</span><span class="ue-dl-d">Single Ease Question (SEQ) with 7 levels for up to four tasks, plus a notes field.</span><span class="ue-dl-m">PDF · 1 page, 133 KB</span></a></li>
+            <li><a href="downloads/ux-questionnaire-3-sus.pdf" download><span class="ue-dl-t">Template 3 · System Usability Scale</span><span class="ue-dl-d">The ten SUS statements as in this module, with an analysis aid for the team.</span><span class="ue-dl-m">PDF · 1 page, 143 KB</span></a></li>
+            <li><a href="downloads/ux-questionnaire-4-final.pdf" download><span class="ue-dl-t">Template 4 · Final questions</span><span class="ue-dl-d">Open questions for the debriefing: what was difficult, what is missing, what would you change?</span><span class="ue-dl-m">PDF · 1 page, 81 KB</span></a></li>
+            <li><a href="downloads/ux-questionnaire-5-ueq-s.pdf" download><span class="ue-dl-t">Template 5 · UEQ-S</span><span class="ue-dl-d">The eight pairs of opposites of the short UEQ with an analysis aid for pragmatic and hedonic quality.</span><span class="ue-dl-m">PDF · 1 page, 144 KB</span></a></li>
+        </ul>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>The full UEQ</strong> with 26 pairs and an Excel tool for the analysis is offered free of charge by its authors in many languages: <a href="https://www.ueq-online.org/" target="_blank" rel="noopener">ueq-online.org</a>. There you will also find comparison values (benchmark) and confidence intervals. Do not change the wording of the UEQ and SUS, so that your values remain comparable. At most, replace “app” with the name of your app.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 10 AUSWERTEN ================= -->
+    <section class="page" id="p-auswerten" data-page="auswerten">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 10</span>
+        <h1>Analysing and Reporting</h1>
+        <p class="lead">After five tests you have pages full of notes and hours of video. The value only arises when this becomes a short, prioritised list your team can work with.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-evaluation/media/auswerten.jpg" alt="Wall with grouped sticky notes in several colours, in front of it a team sorting findings" loading="lazy" width="1600" height="900"><figcaption>Many observations become a few clear findings. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>From notes to findings</h2>
+        <ol class="steps">
+          <li class="step"><span class="n">01</span><div><h3>Collect observations</h3><p>Each observation on its own card: what, who, in which task. Do not interpret yet.</p></div></li>
+          <li class="step"><span class="n">02</span><div><h3>Group</h3><p>Put similar cards together (affinity mapping). “P2 looks for the button at the top” and “P4 scrolls up” become one finding.</p></div></li>
+          <li class="step"><span class="n">03</span><div><h3>Rate</h3><p>For each finding: how many people were affected, how badly, and does it keep recurring? This gives the severity.</p></div></li>
+          <li class="step"><span class="n">04</span><div><h3>Derive actions</h3><p>For each important finding, a concrete solution and a person responsible.</p></div></li>
+        </ol>
+
+        <h2>Severity ratings according to Nielsen</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rating</th><th>Meaning</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><strong>0</strong></td><td>Not a usability problem</td><td>Do nothing or note as an idea</td></tr>
+              <tr><td><strong>1</strong></td><td>Cosmetic</td><td>Fix if there is time</td></tr>
+              <tr><td><strong>2</strong></td><td>Minor</td><td>Low priority</td></tr>
+              <tr><td><strong>3</strong></td><td>Major</td><td>High priority, fix soon</td></tr>
+              <tr><td><strong>4</strong></td><td>Catastrophe</td><td>Must be fixed before release</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px">Nielsen names three factors: <strong>frequency</strong> (how many are affected), <strong>impact</strong> (is the problem easy to overcome?) and <strong>persistence</strong> (does it bother once or with every use?).</p>
+
+        <h2>A good finding</h2>
+        <div class="grid g2">
+          <div class="card"><h3 style="color:#B91C1C">Weak</h3><p class="small muted">“The checkout is confusing.”</p></div>
+          <div class="card"><h3 style="color:#166534">Strong</h3><p class="small muted">“4 out of 5 people could not find the ‘Continue’ button in the checkout because the keyboard covers it (task 2, screen 3). Severity 4. Action: pin the button above the keyboard. Responsible: Jonas.”</p></div>
+        </div>
+
+        <h2>The evaluation chapter in the project report</h2>
+        <ul class="list">
+          <li><strong>Goal and research question</strong> of the test</li>
+          <li><strong>Method:</strong> prototype status, participants (n, recruitment), tasks, measures, location</li>
+          <li><strong>Results:</strong> success rates and times per task, SUS or UEQ, most important findings with severity and evidence (quotes, screenshots)</li>
+          <li><strong>Actions:</strong> what was changed, what remains open and why</li>
+          <li><strong>Reflection:</strong> limits of the test, e.g. fellow students instead of the real target group</li>
+          <li><strong>Appendix:</strong> test plan, consent template (without personal data), questionnaires</li>
+        </ul>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü1 DAUMEN ================= -->
+    <section class="page" id="p-ue-daumen" data-page="ue-daumen">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 1 · Place</span>
+        <h1>Thumb Zone Check</h1>
+        <p class="lead">A booking screen is badly laid out. Move four controls and adjust their size until they suit the thumb and the platform conventions.</p>
+        <div class="ex-meta"><span><i></i>approx. 10 minutes</span><span><i></i>Right-handed, one-handed use</span><span><i></i>Chapter 04</span></div>
+        <figure class="media media-ex"><img src="../../ux-evaluation/media/ue-daumen.webp" alt="Close-up of a thumb tapping a button at the bottom of a smartphone screen" loading="lazy" width="1600" height="900"><figcaption>What the thumb cannot reach is used less often. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Meet all four criteria: the main action is in the easy zone and at least 44 pt high. The tab bar sits at the bottom. “Delete account” is outside the easy zone. All elements are at least 44 pt high. The coloured areas show the thumb zones.</p></div>
+        <div class="demo">
+          <div class="ue-dz">
+            <svg id="dz-phone" class="ue-dz-phone" viewBox="0 0 300 600" role="img" aria-label="Smartphone with thumb zones: green bottom right easy, yellow in the middle medium, red top left hard, and the four placed elements"></svg>
+            <div>
+              <div id="dz-controls"></div>
+              <div class="row-btns" style="margin-top:14px"><button class="btn btn-primary" type="button" id="dz-check">Check layout</button><button class="btn" type="button" id="dz-reset">Reset</button></div>
+            </div>
+          </div>
+          <div id="dz-fb"></div>
+        </div>
+        <div class="task"><span class="label">Reflection</span><p>Does your solution also work for left-handed people and on tablets? What would you change for an app that is mostly used lying on the sofa?</p></div>
+        <div class="ex-done" data-ex="ue-daumen"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü2 HEURISTIK ================= -->
+    <section class="page" id="p-ue-heuristik" data-page="ue-heuristik">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 2 · Check</span>
+        <h1>Heuristics Detective</h1>
+        <p class="lead">The payment screen of a ticket app has at least six usability problems. Find them and assign each one to the heuristic it violates most clearly.</p>
+        <div class="ex-meta"><span><i></i>approx. 15 minutes</span><span><i></i>Nielsen’s 10 heuristics</span><span><i></i>Chapter 07</span></div>
+        <figure class="media media-ex"><img src="../../ux-evaluation/media/ue-heuristik.jpg" alt="Magnifying glass over a printed app screenshot on which problems are circled in red" loading="lazy" width="1600" height="900"><figcaption>Look closely, name the heuristic, suggest a solution. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Tap the areas of the screen or use the list below. Choose a heuristic for each problem. You pass the exercise with at least five correct assignments.</p></div>
+        <div class="demo">
+          <div class="ue-hd">
+            <div class="ue-hd-phone" id="hd-phone"></div>
+            <div class="ue-hd-panel" id="hd-panel"><p class="muted">Select an area of the screen.</p></div>
+          </div>
+          <p class="label" style="margin-top:18px">All areas as a list</p>
+          <ul class="ue-hd-list" id="hd-list"></ul>
+          <p class="small" id="hd-count" role="status" style="margin-top:12px"></p>
+        </div>
+        <div class="ex-done" data-ex="ue-heuristik"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü3 AUFGABEN ================= -->
+    <section class="page" id="p-ue-aufgaben" data-page="ue-aufgaben">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 3 · Test</span>
+        <h1>Writing Test Tasks</h1>
+        <p class="lead">The task decides what a test can show. A task that gives away the path only measures whether someone can read. Rate eight formulations.</p>
+        <div class="ex-meta"><span><i></i>approx. 10 minutes</span><span><i></i>Scenario instead of instructions</span><span><i></i>Chapter 08</span></div>
+        <figure class="media media-ex"><img src="../../ux-evaluation/media/ue-aufgaben.jpg" alt="Index cards with handwritten test tasks next to a smartphone on a wooden table" loading="lazy" width="1600" height="900"><figcaption>Good tasks describe a goal, not the path. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Decide for each task whether it is well formulated or problematic. Then check. You pass the exercise with at least seven correct ratings.</p></div>
+        <div class="demo">
+          <div id="tq-list"></div>
+          <button class="btn btn-primary" type="button" id="tq-check" style="margin-top:16px">Check ratings</button>
+          <div id="tq-fb"></div>
+        </div>
+        <div class="task"><span class="label">Transfer</span><p>Write three tasks for your own app. Check: does a task contain a word that also appears on a button? Then rephrase it.</p></div>
+        <div class="ex-done" data-ex="ue-aufgaben"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü4 SUS ================= -->
+    <section class="page" id="p-ue-sus" data-page="ue-sus">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 4 · Measure</span>
+        <h1>Scoring the SUS</h1>
+        <p class="lead">Five people filled in the SUS questionnaire after testing a bike-sharing app. Calculate the scores by hand, the way you will later do it with your own data.</p>
+        <div class="ex-meta"><span><i></i>approx. 15 minutes</span><span><i></i>System Usability Scale</span><span><i></i>Chapter 09</span></div>
+        <figure class="media media-ex"><img src="../../ux-evaluation/media/ue-sus.jpg" alt="Completed questionnaires with tick-box scales, a calculator and a pen on a desk" loading="lazy" width="1600" height="900"><figcaption>Ten ticks, one number. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Calculate the SUS score for each person and enter it. Q1 to Q10 are the answers to the ten statements (1 = strongly disagree, 5 = strongly agree).</p></div>
+        <div class="demo">
+          <div class="table-wrap ue-sus-table" id="sus-data"></div>
+          <div class="row-btns" style="margin-top:14px"><button class="btn btn-primary" type="button" id="sus-check">Check scores</button><button class="btn" type="button" id="sus-solve">Show solution</button></div>
+          <div id="sus-fb"></div>
+        </div>
+        <h2>Fill in the questionnaire yourself</h2>
+        <p>This is what the SUS looks like for your test participants. Fill it in for an app you use every day.</p>
+        <div class="demo">
+          <div id="sus-form"></div>
+          <div id="sus-out"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-sus"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü5 SCHWERE ================= -->
+    <section class="page" id="p-ue-schwere" data-page="ue-schwere">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 5 · Analyse</span>
+        <h1>Prioritising Findings</h1>
+        <p class="lead">After a test with six people, six findings are on the table. Your team only has time for three changes. Which ones first?</p>
+        <div class="ex-meta"><span><i></i>approx. 10 minutes</span><span><i></i>Nielsen’s severity ratings 0–4</span><span><i></i>Chapter 10</span></div>
+        <figure class="media media-ex"><img src="../../ux-evaluation/media/ue-schwere.webp" alt="Sticky notes in a priority matrix on a whiteboard, a hand moves a note upwards" loading="lazy" width="1600" height="900"><figcaption>Not everything is equally important. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Assign a severity from 0 to 4 to each finding. Take frequency, impact and persistence into account. A deviation of one level from the lecturer’s rating counts as correct.</p></div>
+        <div class="demo">
+          <div id="sev-list"></div>
+          <button class="btn btn-primary" type="button" id="sev-check" style="margin-top:16px">Check rating</button>
+          <div id="sev-fb"></div>
+          <div id="sev-sorted" class="ue-sev-sorted"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-schwere"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü6 TESTPLAN ================= -->
+    <section class="page" id="p-ue-testplan" data-page="ue-testplan">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 6 · Apply</span>
+        <h1>Creating a Test Plan</h1>
+        <p class="lead">Now for your own project: plan the first usability test of your app. Your entries are saved in this browser and can be downloaded as a Word document, PDF or Markdown file.</p>
+        <div class="ex-meta"><span><i></i>approx. 30 minutes</span><span><i></i>Fill in as a team</span><span><i></i>Chapters 08–10</span></div>
+        <figure class="media media-ex"><img src="../../ux-evaluation/media/ue-testplan.jpg" alt="Clipboard with a checklist, next to it a smartphone with an app prototype and a consent form" loading="lazy" width="1600" height="900"><figcaption>A good test starts with a plan. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Fill in all fields and plan at least three tasks. “Check plan” gives you hints. Once the plan is complete, the exercise counts as done.</p></div>
+        <div class="demo">
+          <div id="tp-form" class="ue-tp"></div>
+          <div class="row-btns" style="margin-top:16px"><button class="btn btn-primary" type="button" id="tp-check">Check plan</button><button class="btn btn-download" type="button" id="tp-docx" aria-label="Download test plan as a Word document, .docx, editable"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Word document</button><button class="btn btn-download" type="button" id="tp-pdf" aria-label="Download test plan as PDF, A4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>PDF</button><button class="btn btn-download" type="button" id="tp-dl" aria-label="Download test plan as a Markdown file, .md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Markdown</button><button class="btn" type="button" id="tp-copy">Copy</button></div>
+          <div id="tp-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-testplan"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="page" id="p-quiz" data-page="quiz">
+      <div class="wrap">
+        <span class="eyebrow">Knowledge check</span>
+        <h1>Quiz</h1>
+        <p class="lead">Fifteen questions from across the module. After each question you get a short explanation.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../ux-evaluation/media/quiz.jpg" alt="Smartphone with a quiz app on a desk next to index cards and a cup of coffee" loading="lazy" width="1600" height="900"><figcaption>Time for the quiz. AI-generated with Magnific.</figcaption></figure>
+        <div class="quiz-card" id="quiz"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= LITERATUR ================= -->
+    <section class="page" id="p-literatur" data-page="literatur">
+      <div class="wrap">
+        <span class="eyebrow">Library</span>
+        <h1>Literature and Sources</h1>
+        <p class="lead">Foundational works, studies and standards on usability and evaluation, in chronological order. For further study and for your project report.</p>
+        <figure class="media media-ex"><img src="../../ux-evaluation/media/literatur.jpg" alt="Stack of books on usability and interaction design on a library table next to a tablet" loading="lazy" width="1600" height="900"><figcaption>For further reading. AI-generated with Magnific.</figcaption></figure>
+        <div class="lit" id="lit" style="margin-top:36px"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= GLOSSAR ================= -->
+    <section class="page" id="p-glossar" data-page="glossar">
+      <div class="wrap">
+        <span class="eyebrow">Knowledge from A to Z</span>
+        <h1>Index of Terms</h1>
+        <p class="lead">All technical terms of the module, briefly explained and with a reference to the relevant chapter.</p>
+        <figure class="media media-ex"><img src="../../ux-evaluation/media/glossar.jpg" alt="Open notebook with an alphabetical index and handwritten terms next to a smartphone" loading="lazy" width="1600" height="900"><figcaption>Technical terms from A to Z. AI-generated with Magnific.</figcaption></figure>
+        <div class="gl-tools">
+          <input type="search" id="gl-search" placeholder="Search for a term, e.g. persona" aria-label="Search for a term">
+          <div class="chips" id="gl-cats" role="group" aria-label="Filter by category"></div>
+          <nav class="az" id="gl-az" aria-label="Alphabet"></nav>
+        </div>
+        <p class="small muted" id="gl-count" role="status"></p>
+        <div id="gl-list"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js?v=20261129a"></script>
+</body>
+</html>
