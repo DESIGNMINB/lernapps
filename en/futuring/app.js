@@ -487,7 +487,7 @@ function wissenPage(p) {
   if (p.id === 'literatur') return head + section('Literature and sources', `<ul class="dg-lit">${literature.map(([a, t, v, y, n, u]) => `<li><b>${a}:</b> ${u ? `<a href="${u}"><cite>${t}</cite></a>` : `<cite>${t}</cite>`}. ${v}, ${y}. <span class="story-note">${n}</span></li>`).join('')}</ul>`, true)
     + section('Image credits', `<p>All photos are AI-generated mood images (Magnific) without a real model and are labelled as such. They do not show real works. The case studies are protected by copyright and are only described and linked. Schematic drawings and the interactive cone are own illustrations.</p>
       <ul class="dg-lit">${Object.values(bilder).map((b) => `<li>${esc(b.caption)}: AI-generated</li>`).join('')}</ul>`)
-    + section('Further modules', '<p>You deepen dramaturgy and worldbuilding in the <a href="../../storytelling/" hreflang="de">Storytelling</a> module (in German), AI in the design process in <a href="../ux-ki/">UX &amp; AI</a>, attitudes from design history in <a href="../designgeschichte/">Design History</a>, feelings, emotion recognition and emotional manipulation in <a href="../emotional-design/">Emotional Design &amp; Affective Computing</a>.</p>');
+    + section('Further modules', '<p>You deepen dramaturgy and worldbuilding in the <a href="../storytelling/">Storytelling</a> module, AI in the design process in <a href="../ux-ki/">UX &amp; AI</a>, attitudes from design history in <a href="../designgeschichte/">Design History</a>, feelings, emotion recognition and emotional manipulation in <a href="../emotional-design/">Emotional Design &amp; Affective Computing</a>.</p>');
   return head;
 }
 

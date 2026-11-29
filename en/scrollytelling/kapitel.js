@@ -20,7 +20,7 @@ export const chapters = [
       ], fig: 'muster' },
       { h: 'When is scrollytelling worthwhile?', p: [
         'Scrollytelling is worthwhile when something changes: a process, a development over time, a path through a space or a connection that builds up step by step. Then scrolling translates this change into experience.',
-        'It is less suitable for content that people want to skim quickly or look up specifically, such as price lists, forms or help pages. There effects only slow things down. The dramaturgy behind good stories, i.e. dramatic arc, character and conflict, is covered in the <a href="../../storytelling/" hreflang="de">Storytelling</a> module (in German).'
+        'It is less suitable for content that people want to skim quickly or look up specifically, such as price lists, forms or help pages. There effects only slow things down. The dramaturgy behind good stories, i.e. dramatic arc, character and conflict, is covered in the <a href="../storytelling/">Storytelling</a> module.'
       ] }
     ],
     task: { title: 'Your observation', text: 'Look for a scrollytelling page, for example from a newspaper or The Pudding, and note which patterns it uses.', fields: ['Page and topic', 'Which patterns do you recognise? Where exactly?', 'What does the effect contribute to the story, what tends to distract?'] },

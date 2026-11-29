@@ -442,7 +442,7 @@ function wissenPage(p) {
     + section('Sources and further reading', `<ul class="dg-lit">${quellen.map(([t, u, n]) => `<li><a href="${u}">${t}</a> <span class="story-note">${n}</span></li>`).join('')}</ul>`, true)
     + section('Image credits', `<p>All photos in this module are AI-generated mood images (Magnific and OpenAI Imagegen) without a real model and are labelled as such. Software interfaces shown are illustrative examples, not faithful screenshots or evidence of specific Figma functions. The schematic drawings are own illustrations.</p>
       <ul class="dg-lit">${Object.values(bilder).map((b) => `<li>${esc(b.caption)}: AI-generated with ${esc(b.generator || 'Magnific')}</li>`).join('')}</ul>`)
-    + section('Further modules', '<p>You deepen the dramaturgy of stories in the <a href="../../storytelling/" hreflang="de">Storytelling</a> module (in German), motion and easing in <a href="../ux-animation/">UX &amp; Animation</a>, grids for long pages in <a href="../layout-raster/">Layout and Grid</a>.</p>');
+    + section('Further modules', '<p>You deepen the dramaturgy of stories in the <a href="../storytelling/">Storytelling</a> module, motion and easing in <a href="../ux-animation/">UX &amp; Animation</a>, grids for long pages in <a href="../layout-raster/">Layout and Grid</a>.</p>');
   return head;
 }
 function wirePlugins() {
