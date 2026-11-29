@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script src="../../theme.js?v=32"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+<title>Colour Design Learning Module</title>
+<meta name="description" content="Interactive learning module colour design for the first semester of media design – Prof. Dipl. Des. T. Hinz">
+<link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/farbgestaltung/">
+<link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/farbgestaltung/">
+<link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+<link rel="stylesheet" href="../../fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="../../farbgestaltung/styles.css?v=20261107g">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Chapter navigation">
+    <a class="home-back" href="../" aria-label="Back to the overview of all learning modules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="home-back-logo">L</span><span class="home-back-text">Learning modules<small>All modules</small></span></a>
+    <a class="brand" href="#home">
+      <span class="brand-mark">FG</span>
+      <span class="brand-name">Learning module<small>04 · Colour Design</small></span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <button type="button" class="dark-toggle" data-theme-toggle aria-pressed="false">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span class="dark-toggle-label">Dark mode</span>
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <a class="feedback-link" href="#" data-feedback><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Send feedback<small>Errors or suggestions</small></span></a>
+      <div style="display:flex;justify-content:space-between"><span>Exercises done</span><span id="side-count" class="mono">0/6</span></div>
+      <div class="side-progress"><span id="side-bar"></span></div>
+      <span>Colour learning platform v1.0</span>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topbar">
+      <button type="button" id="menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <span class="brand-mark" style="width:28px;height:28px;font-size:10px" aria-hidden="true">FG</span>
+      <span class="t">Colour Design</span>
+    </div>
+    <div class="content-head">
+      <a class="brand" href="#home">
+        <span class="brand-mark">FG</span>
+        <span class="brand-name">Learning module<small>04 · Colour Design</small></span>
+      </a>
+    </div>
+
+    <!-- ================= HOME ================= -->
+    <section class="page" id="p-home" data-page="home" style="--mod:#925FC0">
+      <div class="wrap-wide">
+        <div class="home-hero" style="--mod:#925FC0">
+          <div>
+            <div class="mod-chip" aria-hidden="true">FG</div>
+            <p class="hero-eyebrow">Learning module 04 · Basics of media design</p>
+            <h1>Colour Design</h1>
+            <p class="hero-lead">How does colour come about, how do you mix and describe it, and how do you use it with purpose? From light and perception via colour models, contrasts and harmonies to colour in the interface and accessibility. With six interactive exercises in which you mix, measure and test your own palettes.</p>
+            <div class="hero-actions">
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#einleitung">Start module <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn" href="#ue-mischer">Go to the colour mixer</a>
+              </div>
+              <a class="btn btn-download" href="downloads/farbgestaltung-summary.pdf" download aria-label="Summary as PDF, 2 pages, 205 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Summary as PDF</a>
+            </div>
+            <p class="hero-meta"><span><b>10</b> chapters</span><span><b>6</b> exercises</span><span><b>15</b> quiz questions</span></p>
+          </div>
+          <figure class="hero-media"><span class="ki-badge" aria-hidden="true">AI-generated</span><img src="../../farbgestaltung/media/einleitung.webp" alt="" width="1600" height="900"></figure>
+        </div>
+        <div class="progress-band" aria-live="polite">
+          <span class="label">Your progress</span>
+          <div class="bar"><span id="home-bar"></span></div>
+          <b id="home-count">0 / 6 exercises</b>
+        </div>
+        <div class="home-section-label"><h2>Theory &amp; Basics</h2><span class="small muted">Chapters 01–10</span></div>
+        <div class="tiles" id="tiles-theory"></div>
+        <div class="home-section-label"><h2>Exercises</h2><span class="small muted">Mix · Measure · Design</span></div>
+        <div class="tiles" id="tiles-ex"></div>
+        <div class="home-section-label"><h2>Knowledge</h2><span class="small muted">Quiz · Literature · Index</span></div>
+        <div class="tiles" id="tiles-know"></div>
+        <p class="footer-note">© 2026 Colour learning platform · Learning module 04 · Photos AI-generated with Magnific, all colour graphics calculated from exact colour values. Prof. Dipl. Des. T. Hinz</p>
+      </div>
+    </section>
+
+    <!-- ================= 01 EINLEITUNG ================= -->
+    <section class="page" id="p-einleitung" data-page="einleitung">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 01 · Introduction</span>
+        <h1>Why Design with Colour?</h1>
+        <p class="lead">Colour is usually the first thing we notice about a poster, an app or a package, even before we read text or interpret shapes. It organises, guides the eye, conveys mood and carries meaning. If you design with colour, you should know how it comes about, how to describe it precisely and how it works.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../farbgestaltung/media/einleitung.webp" alt="Desk from above with a fanned-out colour fan, colour sample cards, gouache tubes and a sketchbook with colour studies" loading="lazy" width="1600" height="900"><figcaption>Colour fan, samples and first studies: the tools of colour design. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Four tasks of colour</h2>
+        <div class="grid g2">
+          <div class="card key"><h3>Organise</h3><p>Colour groups what belongs together and separates what is different: lines in a transport network, categories in a chart, areas of a website.</p></div>
+          <div class="card key"><h3>Emphasise</h3><p>An accent colour draws the eye to what matters most, such as the “Buy now” button or a warning. This only works if it is used sparingly.</p></div>
+          <div class="card key"><h3>Affect</h3><p>Colours trigger associations and moods: calm or loud, cool or warm, luxurious or cheap. This effect is partly learned and culturally shaped.</p></div>
+          <div class="card key"><h3>Be recognised</h3><p>Corporate colours make brands distinguishable. Many companies are recognisable by their colour long before you can read the logo.</p></div>
+        </div>
+
+        <h2>Learning objectives</h2>
+        <p>After working through the module, you can …</p>
+        <ul class="list">
+          <li>explain how colour arises physically and physiologically,</li>
+          <li>distinguish and apply additive and subtractive colour mixing,</li>
+          <li>read, write and convert colours in RGB, HEX, HSL and CMYK,</li>
+          <li>place the most important colour systems from Goethe to NCS,</li>
+          <li>recognise and deliberately use Itten’s seven colour contrasts,</li>
+          <li>form harmonious colour schemes on the colour wheel,</li>
+          <li>reflect on the effect and cultural meaning of colours,</li>
+          <li>build a colour palette for an interface with light and dark mode,</li>
+          <li>check contrasts according to WCAG and make designs robust for people with colour vision deficiency.</li>
+        </ul>
+
+        <h2>How to work with the module</h2>
+        <div class="grid g3">
+          <div class="card soft"><div class="label">1 · Read</div><p style="margin-top:10px">Chapters 01–10 build on each other. Many contain small demos to try out.</p></div>
+          <div class="card soft"><div class="label">2 · Practise</div><p style="margin-top:10px">Six exercises, from the colour mixer to your own palette. Each ends with “Mark as done”.</p></div>
+          <div class="card soft"><div class="label">3 · Check</div><p style="margin-top:10px">The quiz with 15 questions sums up the module. Your progress is saved in this browser.</p></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>A note on colours on screen:</strong> every monitor displays colours slightly differently. The colour areas in this module are calculated from exact values, but how they look depends on the screen, brightness and ambient light. That is exactly what chapter 04 is about.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 02 LICHT & WAHRNEHMUNG ================= -->
+    <section class="page" id="p-wahrnehmung" data-page="wahrnehmung">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 02</span>
+        <h1>Light and Perception</h1>
+        <p class="lead">Colour is not a property of things but a sensation. It arises when light hits our eye and the brain interprets the signals. Three factors work together: the light source, the surface that absorbs or reflects light, and the perceiving eye.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../farbgestaltung/media/wahrnehmung.webp" alt="Glass prism splits a beam of white sunlight into a rainbow spectrum on a white wall" loading="lazy" width="1600" height="900"><figcaption>Newton’s experiment: a prism splits white light into the spectral colours. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>The visible spectrum</h2>
+        <p>Light is electromagnetic radiation. Only a narrow range with wavelengths of about 380 to 780 nanometres is visible to us. We perceive short waves as violet and blue, long ones as orange and red. In 1666, Isaac Newton showed with a prism that white light contains all these colours, and described it in 1704 in his work <em>Opticks</em>.</p>
+        <div class="demo">
+          <div class="fg-spectrum" id="spectrum" role="img" aria-label="Visible spectrum from 380 to 780 nanometres, from violet via blue, green, yellow and orange to red"></div>
+          <div class="fg-spectrum-scale" aria-hidden="true"><span>380 nm</span><span>500</span><span>600</span><span>700</span><span>780 nm</span></div>
+          <div class="fg-spectrum-labels" aria-hidden="true"><span>UV</span><span>Violet · Blue</span><span>Green</span><span>Yellow · Orange</span><span>Red</span><span>IR</span></div>
+        </div>
+
+        <h2>Surface colour: what a surface does with light</h2>
+        <p>A tomato “is” not red. Its surface absorbs most of the short- and medium-wave light and mainly reflects long-wave light. Only this reflected light reaches our eye. White surfaces reflect almost all light, black ones absorb almost all of it.</p>
+        <div class="grid g3">
+          <div class="card"><h3>Light colour</h3><p class="small muted">Colour that comes from a light source: screen, LED, sun. Basis of additive mixing.</p></div>
+          <div class="card"><h3>Surface colour</h3><p class="small muted">Colour that arises through absorption and reflection at a surface: paper, paint, fabric. Basis of subtractive mixing.</p></div>
+          <div class="card"><h3>Colour stimulus</h3><p class="small muted">The light that actually enters the eye. It depends equally on light source and surface.</p></div>
+        </div>
+
+        <h2>The eye: cones and rods</h2>
+        <p>The retina contains two kinds of light-sensitive cells. Around 120 million <strong>rods</strong> are very sensitive to light but do not distinguish colours. They take over vision at dusk. About 6 million <strong>cones</strong> enable colour vision in daylight. There are three types of cone, each responding most strongly to a different range of wavelengths:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Cone type</th><th>Peak sensitivity at</th><th>simplified</th></tr></thead>
+            <tbody>
+              <tr><td><strong>S cones</strong> (short)</td><td>approx. 420 nm</td><td>Blue</td></tr>
+              <tr><td><strong>M cones</strong> (medium)</td><td>approx. 530 nm</td><td>Green</td></tr>
+              <tr><td><strong>L cones</strong> (long)</td><td>approx. 560 nm</td><td>Yellow-green to red</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:16px">From the ratio of the three signals, the brain calculates a hue. This <strong>trichromatic theory</strong> (Young and Helmholtz, 19th century) explains why screens can display almost all colours with only three light colours, red, green and blue. Ewald Hering’s <strong>opponent process theory</strong> adds that the signals are processed into opposing pairs in the nerve pathways: red against green, yellow against blue and light against dark. This explains afterimages and simultaneous contrast.</p>
+
+        <h2>Try it: the afterimage</h2>
+        <p>Look at the dot in the middle of the coloured area for about 20 seconds. Then click “Show white” and keep looking at the dot. The fatigued cones briefly produce the opposite colour.</p>
+        <div class="demo">
+          <div class="fg-after" id="after-stage"><span class="fg-after-dot" aria-hidden="true"></span></div>
+          <div class="row-btns" style="margin-top:14px">
+            <button class="btn btn-dark" type="button" id="after-toggle" aria-pressed="false">Show white</button>
+            <div class="chips" role="group" aria-label="Choose the colour of the area" id="after-colors"></div>
+          </div>
+          <p class="small muted" id="after-hint" role="status" style="margin-top:10px">Area: red (#E0301E). Expected afterimage: blue-green.</p>
+        </div>
+
+        <h2>Metamerism and colour constancy</h2>
+        <div class="grid g2">
+          <div class="card"><h3>Metamerism</h3><p class="small">Two colour samples look the same under one type of light and different under another. Their light is physically composed differently but triggers the same cone signals under the first illumination. That is why print samples are checked under standard light (D50).</p></div>
+          <div class="card"><h3>Colour constancy</h3><p class="small">A white sheet looks white in yellowish lamplight and in bluish daylight, even though different light enters the eye. The brain compensates for the colour of the light. Cameras need a white balance for this.</p></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Colour vision deficiency:</strong> around 8 % of men and 0.5 % of women in Europe see colours differently, usually with limited discrimination of red and green. More on this in chapter 10 and in exercise 5.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 03 FARBMISCHUNG ================= -->
+    <section class="page" id="p-mischung" data-page="mischung">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 03</span>
+        <h1>Colour Mixing</h1>
+        <p class="lead">There are two fundamentally different ways of mixing colours. On screen we add light; in print and painting, pigments take light away. If you design for screen and paper, you need to know both systems.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../farbgestaltung/media/mischung.webp" alt="Three overlapping coloured spotlight beams in red, green and blue on a white stage" loading="lazy" width="1600" height="900"><figcaption>Additive mixing with spotlights: where light beams overlap, it gets brighter. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Additive mixing: light plus light</h2>
+        <p>In additive mixing, light colours overlap. Each additional colour adds light, the result gets brighter. The primaries are <strong>red, green and blue</strong> (RGB). Red and green make yellow, all three together make white. This is how monitors, smartphones, projectors and LED walls work.</p>
+
+        <h2>Subtractive mixing: pigment takes light away</h2>
+        <p>In subtractive mixing, layers of colour filter out parts of the light. Each additional colour takes light away, the result gets darker. The primaries of printing are <strong>cyan, magenta and yellow</strong> (CMY). Cyan and yellow make green, all three together theoretically make black. In practice a muddy dark brown results, which is why black is printed in addition (K, for <em>key</em>).</p>
+
+        <div class="demo">
+          <div class="demo-head">
+            <span class="label">Demo · Comparing mixing systems</span>
+            <div class="toggle" role="group" aria-label="Choose mixing system" id="mix-mode">
+              <button type="button" data-mode="add" aria-pressed="true">Additive (RGB)</button>
+              <button type="button" data-mode="sub" aria-pressed="false">Subtractive (CMY)</button>
+            </div>
+          </div>
+          <div class="fg-venn-wrap">
+            <svg class="fg-venn" id="venn" viewBox="0 0 300 280" role="img" aria-labelledby="venn-desc"></svg>
+            <div>
+              <p id="venn-desc" class="small"></p>
+              <div class="fg-venn-legend" id="venn-legend"></div>
+            </div>
+          </div>
+        </div>
+
+        <h2>Comparison</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>Additive</th><th>Subtractive</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Medium</strong></td><td>Light (screen, projection)</td><td>Pigment, printing ink, filter</td></tr>
+              <tr><td><strong>Primaries</strong></td><td>Red, green, blue</td><td>Cyan, magenta, yellow (+ black)</td></tr>
+              <tr><td><strong>Starting point</strong></td><td>Black (no light)</td><td>White (unprinted paper)</td></tr>
+              <tr><td><strong>All primaries</strong></td><td>make white</td><td>make (almost) black</td></tr>
+              <tr><td><strong>Mixing makes it</strong></td><td>lighter</td><td>darker</td></tr>
+              <tr><td><strong>Colour model</strong></td><td>RGB, HEX, HSL</td><td>CMYK</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:16px">The two systems are cross-linked: the mixed colours of one are the primaries of the other. Red + green make yellow additively, magenta + yellow make red subtractively.</p>
+
+        <h2>Other kinds of mixing</h2>
+        <div class="grid g2">
+          <div class="card"><h3>Optical mixing</h3><p class="small">Small dots of colour merge in the eye beyond a certain distance. This is how halftone printing, pixels and pointillist painting (Georges Seurat) work.</p></div>
+          <div class="card"><h3>Itten’s painter’s colour wheel</h3><p class="small">In painting, red, yellow and blue are traditionally taught as primaries. For pigments this is a usable rule of thumb; physically, cyan, magenta and yellow are more precise.</p></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Practise:</strong> in <a href="#ue-mischer">exercise 1</a> you mix target colours with RGB and CMY sliders.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 04 FARBMODELLE ================= -->
+    <section class="page" id="p-modelle" data-page="modelle">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 04</span>
+        <h1>Colour Models and Colour Spaces</h1>
+        <p class="lead">To pass on colours exactly, we need numbers. A colour model defines how a colour is described, for example as proportions of red, green and blue. A colour space additionally defines which concrete colours these numbers mean.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../farbgestaltung/media/modelle.webp" alt="Workplace with a monitor showing a colour picker, in front of it a printed proof with CMYK colour bars and a loupe" loading="lazy" width="1600" height="900"><figcaption>Screen and print speak different colour languages. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>RGB and HEX</h2>
+        <p>In the RGB model, each channel has a value from 0 to 255 (8 bits). <code class="mono">rgb(255, 0, 0)</code> is pure red, <code class="mono">rgb(0, 0, 0)</code> black, <code class="mono">rgb(255, 255, 255)</code> white. That gives 256³, or about 16.7 million combinations.</p>
+        <p><strong>HEX notation</strong> writes the same three values in hexadecimal, two digits each from 00 to FF. <code class="mono">#FF8000</code> means red FF (255), green 80 (128), blue 00 (0), i.e. orange. If both digits of each pair are the same, you may shorten it: <code class="mono">#FFAA00</code> becomes <code class="mono">#FA0</code>.</p>
+
+        <h2>HSL: hue, saturation, lightness</h2>
+        <p>RGB is meant for machines. People tend to describe colours like this: which hue? How strong? How light? That is exactly what <strong>HSL</strong> represents:</p>
+        <div class="grid g3">
+          <div class="card"><h3>H · Hue</h3><p class="small muted">Hue as an angle on the colour wheel, 0° to 360°. 0° red, 120° green, 240° blue.</p></div>
+          <div class="card"><h3>S · Saturation</h3><p class="small muted">Saturation from 0 % (grey) to 100 % (full colourfulness).</p></div>
+          <div class="card"><h3>L · Lightness</h3><p class="small muted">Lightness from 0 % (black) via 50 % (pure colour) to 100 % (white).</p></div>
+        </div>
+
+        <div class="demo" style="margin-top:20px">
+          <div class="demo-head"><span class="label">Demo · Colour picker with all notations</span></div>
+          <div class="fg-picker">
+            <div class="fg-picker-swatch" id="pk-swatch"><span id="pk-swatch-label"></span></div>
+            <div class="fg-picker-ctrl">
+              <div class="field"><label for="pk-h">Hue H <output id="pk-h-o">210°</output></label><input type="range" id="pk-h" min="0" max="360" value="210" class="fg-range-hue"></div>
+              <div class="field"><label for="pk-s">Saturation S <output id="pk-s-o">70 %</output></label><input type="range" id="pk-s" min="0" max="100" value="70"></div>
+              <div class="field"><label for="pk-l">Lightness L <output id="pk-l-o">45 %</output></label><input type="range" id="pk-l" min="0" max="100" value="45"></div>
+              <dl class="fg-codes" id="pk-codes"></dl>
+            </div>
+          </div>
+        </div>
+
+        <h2>CMYK</h2>
+        <p>CMYK describes printing inks as area coverage from 0 to 100 % per ink: <code class="mono">C 0 · M 60 · Y 100 · K 0</code> is a strong orange. Because printing inks take light away, CMYK can display fewer luminous colours than a screen. A vivid RGB green or blue often looks duller in print.</p>
+
+        <h2>Lab and OKLCH: colours as we see them</h2>
+        <p>In 1931, the CIE (International Commission on Illumination) defined a colour space that encompasses all colours visible to humans. From this, <strong>CIELAB</strong> emerged in 1976 with L* for lightness, a* for the green–red axis and b* for blue–yellow. Lab is <em>perceptually uniform</em>: equal numerical distances are meant to correspond to roughly equal perceived differences. The colour difference ΔE (delta E) measures how different two colours appear. From about ΔE 2, trained eyes notice a difference.</p>
+        <p>On the web, <strong>OKLCH</strong> is gaining importance (lightness, chroma, hue). It works like HSL, but two colours with the same L look approximately equally light. In HSL, yellow at L 50 % is much lighter than blue at L 50 %. Try it in the colour picker above.</p>
+
+        <h2>Colour space, gamut and colour management</h2>
+        <div class="grid g2">
+          <div class="card"><h3>Gamut</h3><p class="small">The range of colours a device or process can display. A monitor has a different gamut from a newspaper printing press.</p></div>
+          <div class="card"><h3>sRGB and Display P3</h3><p class="small">sRGB (1996) is the standard colour space of the web. Display P3 is larger and common on modern smartphones and laptops: red and green can glow more intensely there.</p></div>
+          <div class="card"><h3>ICC profile</h3><p class="small">Describes the colour space of a device or printing process, e.g. <em>PSO Coated v3</em> for coated paper. Colour management converts colours from one profile to another.</p></div>
+          <div class="card"><h3>Soft proof</h3><p class="small">On-screen simulation of how a file will look in print. Only meaningful on a calibrated monitor.</p></div>
+        </div>
+        <div class="table-wrap" style="margin-top:20px">
+          <table>
+            <thead><tr><th>Model</th><th>Notation (example orange)</th><th>Typical use</th></tr></thead>
+            <tbody>
+              <tr><td><strong>HEX</strong></td><td class="mono">#F28C28</td><td>Web, CSS, style guides</td></tr>
+              <tr><td><strong>RGB</strong></td><td class="mono">rgb(242 140 40)</td><td>Screen, image editing</td></tr>
+              <tr><td><strong>HSL</strong></td><td class="mono">hsl(30 89% 55%)</td><td>CSS, deriving colour variants</td></tr>
+              <tr><td><strong>CMYK</strong></td><td class="mono">C 0 · M 50 · Y 90 · K 0</td><td>Offset printing, digital printing</td></tr>
+              <tr><td><strong>Lab</strong></td><td class="mono">L 68 · a 34 · b 66</td><td>Colour measurement, conversion, quality control</td></tr>
+              <tr><td><strong>OKLCH</strong></td><td class="mono">oklch(0.72 0.16 58)</td><td>Modern CSS, even palettes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top:10px">CMYK and Lab values are rounded approximations; the exact values depend on the profile used.</p>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Practise:</strong> in <a href="#ue-codes">exercise 2</a> you learn to read HEX and HSL values without seeing the colour.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 05 FARBORDNUNGEN ================= -->
+    <section class="page" id="p-ordnungen" data-page="ordnungen">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 05</span>
+        <h1>Colour Systems</h1>
+        <p class="lead">For centuries, scientists and artists have tried to bring order to the variety of colours: as a circle, triangle, sphere or solid. Each order answers a different question, and many are still used today in design, industry and teaching.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../farbgestaltung/media/ordnungen.webp" alt="Archive table with old books on colour theory, a hand-painted watercolour colour wheel, colour scales and sphere studies" loading="lazy" width="1600" height="900"><figcaption>Historical colour studies: the attempt to order colours. AI-generated with Magnific. The colours in the image are not colour-accurate.</figcaption></figure>
+
+        <ol class="timeline">
+          <li><span class="yr">1704</span><div><h3>Isaac Newton</h3><p>Arranges the spectral colours in a circle, thus connecting the red with the violet end of the spectrum. The basis of all later colour wheels.</p></div></li>
+          <li><span class="yr">1810</span><div><h3>Johann Wolfgang von Goethe</h3><p>His <em>Theory of Colours</em> describes colour as an experience. His six-part colour wheel and his teaching on the “sensory-moral effect” of colours still shape thinking about the effect of colour today.</p></div></li>
+          <li><span class="yr">1810</span><div><h3>Philipp Otto Runge</h3><p>With the <em>colour sphere</em>, the painter designs the first three-dimensional colour system: the equator shows the pure colours, the poles white and black.</p></div></li>
+          <li><span class="yr">1905</span><div><h3>Albert H. Munsell</h3><p>Orders colours by hue, value and chroma in perceptually equal steps. The Munsell system is still used today, for example in geology and medicine.</p></div></li>
+          <li><span class="yr">1927</span><div><h3>RAL colours</h3><p>The German RAL register standardises colour shades for industry and authorities with four-digit numbers, such as RAL 3020 traffic red.</p></div></li>
+          <li><span class="yr">1961</span><div><h3>Johannes Itten</h3><p>The Bauhaus teacher publishes <em>The Art of Color</em> with his twelve-part colour wheel and the seven colour contrasts (chapter 06). Formative for design education.</p></div></li>
+          <li><span class="yr">1963</span><div><h3>Josef Albers · Pantone</h3><p>In <em>Interaction of Color</em>, Albers shows how strongly colours depend on each other. In the same year, Pantone introduces its Matching System for spot colours.</p></div></li>
+          <li><span class="yr">1979</span><div><h3>NCS · Harald Küppers</h3><p>The Swedish Natural Color System describes colours by their resemblance to six elementary colours. From the 1970s onwards, Küppers develops a colour theory with eight basic colours that links additive and subtractive mixing.</p></div></li>
+        </ol>
+
+        <h2>Itten’s twelve-part colour wheel</h2>
+        <p>Itten builds his wheel from the three <strong>primary colours</strong> yellow, red and blue. Two each mix into the <strong>secondary colours</strong> orange, violet and green. A primary and a secondary colour give six <strong>tertiary colours</strong>. Opposite colours are <strong>complementary colours</strong>.</p>
+        <div class="demo">
+          <div class="fg-itten-wrap">
+            <svg class="fg-itten" id="itten-wheel" viewBox="-160 -160 320 320" role="img" aria-label="Twelve-part colour wheel after Itten with primary, secondary and tertiary colours"></svg>
+            <div>
+              <div class="toggle" role="group" aria-label="Highlight colour level" id="itten-filter">
+                <button type="button" data-lvl="all" aria-pressed="true">All</button>
+                <button type="button" data-lvl="1" aria-pressed="false">Primary</button>
+                <button type="button" data-lvl="2" aria-pressed="false">Secondary</button>
+                <button type="button" data-lvl="3" aria-pressed="false">Tertiary</button>
+              </div>
+              <p class="small" id="itten-text" role="status" style="margin-top:14px">All twelve colours of the wheel. The numbers 1, 2 and 3 mark primary, secondary and tertiary colours.</p>
+              <p class="small muted">The colour values are digital approximations of Itten’s paints.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2>Colour systems in practice</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>System</th><th>Principle</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Pantone (PMS)</strong></td><td>Numbered spot colours with a fixed recipe, e.g. Pantone 286 C</td><td>Logos, packaging, corporate design</td></tr>
+              <tr><td><strong>HKS</strong></td><td>German spot colour system with 88 base shades</td><td>Printing in German-speaking countries</td></tr>
+              <tr><td><strong>RAL</strong></td><td>Register of standardised colour shades (RAL Classic, RAL Design)</td><td>Paints, industry, architecture, traffic</td></tr>
+              <tr><td><strong>NCS</strong></td><td>Proportions of blackness, chromaticness and hue, e.g. S 2050-Y90R</td><td>Architecture, interiors, textiles</td></tr>
+              <tr><td><strong>Munsell</strong></td><td>Hue, value, chroma in perceptually equal steps</td><td>Science, soil science, teaching</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 06 KONTRASTE ================= -->
+    <section class="page" id="p-kontraste" data-page="kontraste">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 06</span>
+        <h1>The Seven Colour Contrasts</h1>
+        <p class="lead">Colours never work alone but always in relation to their surroundings. Johannes Itten described seven ways in which colours intensify or weaken each other. They are still a toolkit today for analysing colour effects and designing them deliberately.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../farbgestaltung/media/kontraste.webp" alt="Bauhaus-style colour study: painted paper squares in strongly contrasting colours on a white table" loading="lazy" width="1600" height="900"><figcaption>Contrast studies in paper: light and dark, warm and cool, complementary. AI-generated with Magnific.</figcaption></figure>
+        <p>Choose a contrast. Each sample area is drawn from exact colour values.</p>
+        <div class="chips" role="group" aria-label="Choose contrast" id="kt-pick"></div>
+        <div class="fg-kt" id="kt-view" aria-live="polite"></div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Practise:</strong> in <a href="#ue-kontraste">exercise 3</a> you assign examples to the contrasts and experience simultaneous contrast yourself.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 07 HARMONIEN ================= -->
+    <section class="page" id="p-harmonien" data-page="harmonien">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 07</span>
+        <h1>Colour Harmonies</h1>
+        <p class="lead">A colour scheme looks harmonious when its colours stand in a recognisable relationship to each other. The colour wheel helps to find such relationships: through neighbourhood, opposition or even spacing. Harmony is not a law of nature, but a starting point.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../farbgestaltung/media/harmonien.webp" alt="Flat lay of paper and fabric samples in neighbouring blue and green tones with a single orange accent" loading="lazy" width="1600" height="900"><figcaption>Analogous blue-green tones with a complementary accent in orange. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>The classic colour schemes</h2>
+        <div class="fg-harm-grid" id="harm-grid"></div>
+
+        <h2>More than the hue</h2>
+        <p>The colour wheel only shows the hue. Whether a palette works is decided just as much by <strong>lightness</strong> and <strong>saturation</strong>. Three rules of thumb:</p>
+        <ul class="list">
+          <li><strong>One colour leads.</strong> One main colour dominates, the others accompany it. Equally strong, saturated colours compete.</li>
+          <li><strong>Stagger lightness.</strong> A good palette also works in greyscale: light, medium and dark must remain clearly distinguishable.</li>
+          <li><strong>Dose saturation.</strong> Muted tones as areas, saturated ones as accents. The 60-30-10 rule in chapter 09 shows a proven distribution.</li>
+        </ul>
+        <blockquote class="quote">“In visual perception a color is almost never seen as it really is – as it physically is.”<cite>Josef Albers, Interaction of Color (1963)</cite></blockquote>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Practise:</strong> with the <a href="#ue-harmonie">harmony colour wheel in exercise 4</a> you create colour schemes and test them on a poster draft.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 08 WIRKUNG ================= -->
+    <section class="page" id="p-wirkung" data-page="wirkung">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 08</span>
+        <h1>Colour Effect and Culture</h1>
+        <p class="lead">Colours trigger feelings and associations. Some effects have a physical basis, such as the signal effect of red. Many are learned and depend on culture, era and context. Good colour design knows these meanings and checks them for the target group in question.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../farbgestaltung/media/wirkung.webp" alt="Market stall with mounds of colourful spices and stacked dyed fabrics in red, saffron yellow and indigo" loading="lazy" width="1600" height="900"><figcaption>Colours carry cultural meaning, at the market as in design. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Warm and cool, heavy and light</h2>
+        <div class="grid g2">
+          <div class="card"><h3>Temperature</h3><p class="small">Red, orange and yellow look warm and seem to advance. Blue, blue-green and blue-violet look cool and recede. This is used for spatial depth.</p></div>
+          <div class="card"><h3>Weight</h3><p class="small">Dark, saturated colours look heavy, light ones light. A dark area at the top of a format feels oppressive, at the bottom stable.</p></div>
+        </div>
+
+        <h2>Colours and their meanings</h2>
+        <p>For her book <em>Wie Farben wirken</em> (Psychology of Colour), Eva Heller asked around 2,000 people in Germany about their favourite colours and associations. The following overview summarises typical meanings in a European context and gives counter-examples from other cultures.</p>
+        <div class="fg-meaning" id="meaning"></div>
+
+        <h2>Context decides</h2>
+        <p>The same colour can mean opposite things depending on its surroundings. Red stands for love, danger, sale or error. Only shape, text, image and convention make the meaning unambiguous. Ask yourself with every colour decision:</p>
+        <ul class="list">
+          <li>What does the colour mean in my industry? Green means something different for banks, organic products and traffic lights.</li>
+          <li>For which cultures am I designing? White is a wedding colour in Europe, but traditionally a colour of mourning in parts of East Asia.</li>
+          <li>Which colours do competitors use? Standing out is often more important than “the right” colour.</li>
+        </ul>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Be careful with colour psychology lists:</strong> many popular claims such as “blue increases productivity” are hardly backed by science. Use such associations as a starting point for ideas, not as proof.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 09 INTERFACE ================= -->
+    <section class="page" id="p-interface" data-page="interface">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 09</span>
+        <h1>Colour in the Interface</h1>
+        <p class="lead">In websites and apps, colour has one main task: orientation. It shows what is clickable, what is currently active and whether something worked. To keep this consistent across hundreds of screens, you work with fixed roles and named colour values.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../farbgestaltung/media/interface.webp" alt="Laptop and tablet on a desk show the same dashboard in purple and orange, once in light and once in dark mode" loading="lazy" width="1600" height="900"><figcaption>One palette, two modes: light and dark need their own, matched values. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>The 60-30-10 rule</h2>
+        <p>A proven rule of thumb from interior design: about <strong>60 %</strong> of the area in a calm base colour, <strong>30 %</strong> in a secondary colour and <strong>10 %</strong> in an accent colour. In the interface, the base colour is usually a light or dark neutral, the accent colour marks actions.</p>
+        <div class="demo">
+          <div class="fg-6030" id="r6030" role="img" aria-label="Example interface: 60 percent light background, 30 percent dark blue navigation and cards, 10 percent orange accent for the main button"></div>
+          <div class="fg-6030-bar" aria-hidden="true"><span style="flex:60;background:#F4F1EC">60 % base colour</span><span style="flex:30;background:#1E3A5F;color:#fff">30 %</span><span style="flex:10;background:#C2410C;color:#fff">10 %</span></div>
+        </div>
+
+        <h2>Colour roles instead of colour names</h2>
+        <p>Professional interfaces assign colours by their <strong>role</strong>, not by their appearance. Instead of “orange” it is “primary”, instead of “light grey” “surface”. This way the palette can be changed without adjusting every single place.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Role</th><th>Task</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Primary</strong></td><td>Main actions, active states, brand colour</td><td>“Save” button</td></tr>
+              <tr><td><strong>Secondary</strong></td><td>Supplementary actions, highlights</td><td>Filter chip</td></tr>
+              <tr><td><strong>Neutral</strong></td><td>Backgrounds, surfaces, lines, text</td><td>Page background, body text</td></tr>
+              <tr><td><strong>Success</strong></td><td>Confirmation</td><td>“Saved”</td></tr>
+              <tr><td><strong>Warning</strong></td><td>Attention, reversible problems</td><td>“Battery low”</td></tr>
+              <tr><td><strong>Error</strong></td><td>Errors, destructive actions</td><td>“Wrong password”, “Delete”</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Design tokens</h2>
+        <p>Design tokens are named variables for design decisions. In CSS they are written as custom properties. A two-tier system separates raw values from roles:</p>
+        <pre class="fg-code" tabindex="0"><code>/* Tier 1: base palette */
+--blue-700: #1E3A5F;
+--orange-600: #C2410C;
+--gray-50: #F9FAFB;
+
+/* Tier 2: roles, referring to the base */
+--color-primary: var(--orange-600);
+--color-surface: var(--gray-50);
+--color-text: var(--blue-700);
+
+/* Dark mode: only the roles change */
+[data-theme="dark"] {
+  --color-surface: #111827;
+  --color-text: #F3F4F6;
+}</code></pre>
+
+        <h2>Dark mode</h2>
+        <p>A good dark mode is more than inverted colours:</p>
+        <ul class="list">
+          <li><strong>No pure black:</strong> dark grey (e.g. #121212 to #1F2937) looks calmer and lets shadows and layers become visible.</li>
+          <li><strong>Lighten saturated colours:</strong> strong colours flicker on dark backgrounds. Lighter, slightly desaturated variants read better.</li>
+          <li><strong>Layers through lightness:</strong> whatever is further forward becomes slightly lighter instead of being separated by shadow.</li>
+          <li><strong>Check contrasts again:</strong> every combination needs sufficient contrast in both modes.</li>
+        </ul>
+        <div class="demo">
+          <div class="demo-head"><span class="label">Demo · Same roles, two modes</span>
+            <div class="toggle" role="group" aria-label="Choose mode" id="dm-toggle"><button type="button" data-m="light" aria-pressed="true">Light</button><button type="button" data-m="dark" aria-pressed="false">Dark</button></div>
+          </div>
+          <div class="fg-ui" id="dm-ui"></div>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Practise:</strong> in <a href="#ue-palette">exercise 6</a> you build your own palette with roles and test it in both modes.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 10 BARRIEREFREIHEIT ================= -->
+    <section class="page" id="p-barrierefreiheit" data-page="barrierefreiheit">
+      <div class="wrap">
+        <span class="eyebrow">Chapter 10</span>
+        <h1>Colour and Accessibility</h1>
+        <p class="lead">Around 8 % of men see colours differently; many people read in sunlight, with poor eyesight or on bad screens. Accessible colour design makes sure that content stays legible and understandable for everyone. In Germany, BITV 2.0 and, since 2025, the Accessibility Strengthening Act require the WCAG guidelines for this; across the EU, the European Accessibility Act applies.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../farbgestaltung/media/barrierefreiheit.webp" alt="Test workplace with a tablet showing a high-contrast interface, printed colour vision test plates made of coloured dots and reading glasses" loading="lazy" width="1600" height="900"><figcaption>Checking accessibility: contrast, colour vision, legibility. AI-generated with Magnific.</figcaption></figure>
+
+        <h2>Contrast ratio according to WCAG</h2>
+        <p>The Web Content Accessibility Guidelines (WCAG 2.2) measure the luminance contrast between foreground and background as a ratio from 1 : 1 (no contrast) to 21 : 1 (black on white). The hue plays no role here, only the relative luminance.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Element</th><th>Level AA</th><th>Level AAA</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Body text</strong></td><td>at least 4.5 : 1</td><td>at least 7 : 1</td></tr>
+              <tr><td><strong>Large text</strong> (from 24 px or 18.66 px bold)</td><td>at least 3 : 1</td><td>at least 4.5 : 1</td></tr>
+              <tr><td><strong>Controls, icons, chart lines</strong></td><td>at least 3 : 1</td><td>–</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="demo" style="margin-top:20px">
+          <div class="demo-head"><span class="label">Demo · How much is 4.5 : 1?</span></div>
+          <div class="fg-ramp" id="ramp"></div>
+          <p class="small muted" style="margin-top:10px">Grey tones on white. From #767676, normal text is allowed according to AA.</p>
+        </div>
+
+        <h2>Try it yourself: the contrast lab</h2>
+        <p>Set the text colour, background and accent colour yourself. The lab measures every combination according to WCAG 2.2 and shows immediately which requirements are met.</p>
+        <div class="demo fg-lab">
+          <div class="demo-head">
+            <div class="toggle" role="group" aria-label="Which colour to edit?" id="lab-target"><button type="button" data-k="fg" aria-pressed="true">Text</button><button type="button" data-k="bg" aria-pressed="false">Background</button><button type="button" data-k="ac" aria-pressed="false">Accent</button></div>
+            <button class="btn" type="button" id="lab-reset">Reset</button>
+          </div>
+          <div class="fg-cc">
+            <div class="fg-cc-in">
+              <div class="field"><label for="lab-hex"><span id="lab-name">Text colour</span> as HEX</label><div class="fg-colorrow"><input type="color" id="lab-pick" aria-label="Set colour in the colour picker"><input type="text" id="lab-hex" maxlength="7" spellcheck="false" class="mono"></div></div>
+              <div class="field"><label for="lab-h">Hue <output id="lab-h-o"></output></label><input type="range" id="lab-h" min="0" max="359" style="--track:#ccc"></div>
+              <div class="field"><label for="lab-s">Saturation <output id="lab-s-o"></output></label><input type="range" id="lab-s" min="0" max="100" style="--track:#ccc"></div>
+              <div class="field"><label for="lab-l">Lightness <output id="lab-l-o"></output></label><input type="range" id="lab-l" min="0" max="100" style="--track:#ccc"></div>
+            </div>
+            <div class="fg-cc-out">
+              <div class="fg-cc-sample fg-lab-sample" id="lab-sample">
+                <b>Registration open</b>
+                <span>Register for the project module by Friday. You will find all information in the <u>module handbook</u>.</span>
+                <span class="fg-lab-ui"><i class="fg-lab-btn">Register now</i><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke-width="2.4"/><path d="M8 12.5l3 3 5-6" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <div class="fg-cc-ratio"><b id="lab-ratio">–</b><span class="label">Text : background</span></div>
+              <ul class="fg-cc-res" id="lab-res"></ul>
+            </div>
+          </div>
+          <div class="fg-lab-tasks">
+            <span class="label">Tasks</span>
+            <ul class="fg-cc-res fg-lab-list" id="lab-tasks"></ul>
+            <p class="small" id="lab-status" role="status"></p>
+          </div>
+        </div>
+
+        <h2>Never colour as the only cue</h2>
+        <p>WCAG criterion 1.4.1 requires that information must not be conveyed by colour alone. A required field marked in red also needs an asterisk or a text, a chart also needs labels or patterns, a link in body text also needs an underline.</p>
+        <div class="grid g2">
+          <div class="card"><div class="label" style="color:var(--bad)">Colour only</div>
+            <div class="fg-field-demo"><span class="fg-in" style="border-color:#D9372B">Email</span><span class="fg-in" style="border-color:#2E9E4F">Name</span></div>
+            <p class="small muted">Anyone who cannot distinguish red and green cannot tell which field has an error.</p></div>
+          <div class="card"><div class="label" style="color:var(--ok)">Colour + symbol + text</div>
+            <div class="fg-field-demo"><span class="fg-in" style="border-color:#B91C1C;border-width:2px">Email <b style="color:#B91C1C">✕ Please enter a valid address</b></span><span class="fg-in" style="border-color:#15803D">Name <b style="color:#15803D">✓</b></span></div>
+            <p class="small muted">The error is unambiguous even without colour vision.</p></div>
+        </div>
+
+        <h2>Types of colour vision deficiency</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Type</th><th>Affected</th><th>Effect</th><th>Frequency (men, Europe)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Deuteranomaly / deuteranopia</strong></td><td>M cones (green)</td><td>Red and green hard to tell apart</td><td>approx. 6 %</td></tr>
+              <tr><td><strong>Protanomaly / protanopia</strong></td><td>L cones (red)</td><td>Red–green confusion, red looks darker</td><td>approx. 2 %</td></tr>
+              <tr><td><strong>Tritanopia</strong></td><td>S cones (blue)</td><td>Blue–yellow confusion</td><td>below 0.01 %</td></tr>
+              <tr><td><strong>Achromatopsia</strong></td><td>all cones</td><td>only lightness, no colour</td><td>approx. 0.003 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:16px">The ending <em>-anomaly</em> denotes a weakness, <em>-anopia</em> the complete absence of one cone type. Tools such as the developer tools of Chrome and Firefox, Figma plugins or the screen filters of macOS and Windows simulate these ways of seeing.</p>
+
+        <h2>Checklist</h2>
+        <ul class="list">
+          <li>Text reaches at least 4.5 : 1, large text and controls 3 : 1.</li>
+          <li>No information is conveyed by colour alone.</li>
+          <li>Links are recognisable without colour too, for example underlined.</li>
+          <li>Charts work in greyscale too, thanks to labels, patterns or shapes.</li>
+          <li>Red–green combinations as the only distinguishing feature are avoided.</li>
+          <li>Light and dark mode have both been checked.</li>
+        </ul>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Practise:</strong> in <a href="#ue-check">exercise 5</a> you measure contrasts and see an interface through the eyes of people with colour vision deficiency.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü1 FARBMISCHER ================= -->
+    <section class="page" id="p-ue-mischer" data-page="ue-mischer">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 1 · Mix</span>
+        <h1>Colour Mixer</h1>
+        <p class="lead">Mix a given target colour, once with light (RGB) and once with printing inks (CMY). This gives you a feel for how the channels work together.</p>
+        <div class="ex-meta"><span><i></i>approx. 15 minutes</span><span><i></i>Additive · subtractive</span><span><i></i>Measured with ΔE</span></div>
+        <figure class="media media-ex"><img src="../../farbgestaltung/media/ue-mischer.webp" alt="Hands mixing gouache paints on a white ceramic palette, three primary colours run into each other" loading="lazy" width="1600" height="900"><figcaption>Mixing takes practice, with a brush as with a slider. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Set the sliders so that your colour comes as close as possible to the target colour. The colour difference ΔE shows how far away you are: below 10 is very close, below 3 hardly distinguishable. Hit three target colours with ΔE below 10, at least one of them in CMY mode.</p></div>
+        <div class="demo">
+          <div class="demo-head">
+            <div class="toggle" role="group" aria-label="Choose mixing system" id="mx-mode">
+              <button type="button" data-mode="rgb" aria-pressed="true">Light · RGB</button>
+              <button type="button" data-mode="cmy" aria-pressed="false">Print · CMY</button>
+            </div>
+            <span class="small muted" id="mx-score" role="status">Hit: 0 of 3</span>
+          </div>
+          <div class="fg-mix">
+            <div class="fg-mix-pair">
+              <div class="fg-mix-sw"><div class="fg-mix-box" id="mx-target"></div><span class="label">Target colour</span></div>
+              <div class="fg-mix-sw"><div class="fg-mix-box" id="mx-mine"></div><span class="label">Your mix</span></div>
+            </div>
+            <div>
+              <div id="mx-sliders"></div>
+              <div class="fg-delta"><span class="label">Colour difference</span><b id="mx-de">ΔE –</b><span id="mx-hint" class="small"></span></div>
+              <div class="row-btns" style="margin-top:12px"><button class="btn btn-dark" type="button" id="mx-check">Check mix</button><button class="btn" type="button" id="mx-next">New target colour</button><button class="btn" type="button" id="mx-reveal">Show solution</button></div>
+            </div>
+          </div>
+          <div id="mx-fb" role="status"></div>
+        </div>
+        <div class="task"><span class="label">Reflection</span><p>Which mode did you find easier? Describe what happens when you raise all sliders at the same time in RGB mode, and in CMY mode.</p></div>
+        <div class="ex-done" data-ex="ue-mischer"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü2 FARBCODES ================= -->
+    <section class="page" id="p-ue-codes" data-page="ue-codes">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 2 · Colour models</span>
+        <h1>Reading Colour Codes</h1>
+        <p class="lead">Professionals can roughly tell from a HEX or HSL value which colour is meant, without seeing it. This helps when reading style guides and CSS. Ten codes, ten descriptions.</p>
+        <div class="ex-meta"><span><i></i>approx. 10 minutes</span><span><i></i>10 questions</span><span><i></i>HEX · RGB · HSL</span></div>
+        <figure class="media media-ex"><img src="../../farbgestaltung/media/ue-codes.webp" alt="Small colour sample chips in a gradient grid on a white desk next to a laptop" loading="lazy" width="1600" height="900"><figcaption>A code for every colour. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Choose the description that matches the colour code. You only see the colour after answering. With 7 correct answers the exercise is passed.</p>
+          <details class="fg-tip"><summary>Show cheat sheet</summary>
+            <ul class="list small">
+              <li><strong>HEX:</strong> the largest pair of digits determines the hue. High values in all three pairs mean light, low values dark. Three similar pairs give grey.</li>
+              <li><strong>HSL:</strong> H 0 red, 30 orange, 60 yellow, 120 green, 180 cyan, 240 blue, 300 magenta. S below 20 % looks grey. L below 30 % dark, above 75 % light.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="demo" id="cq"></div>
+        <div class="ex-done" data-ex="ue-codes"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü3 KONTRASTE ================= -->
+    <section class="page" id="p-ue-kontraste" data-page="ue-kontraste">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 3 · Contrasts</span>
+        <h1>Recognising Contrasts</h1>
+        <p class="lead">First you experience how strongly the surroundings change a colour. Then you assign seven examples to Itten’s colour contrasts.</p>
+        <div class="ex-meta"><span><i></i>approx. 15 minutes</span><span><i></i>7 examples</span><span><i></i>Simultaneous contrast · Itten</span></div>
+        <figure class="media media-ex"><img src="../../farbgestaltung/media/ue-kontraste.webp" alt="Collage colour study: identical grey paper squares lie on large sheets of yellow, blue, red and black" loading="lazy" width="1600" height="900"><figcaption>The same grey, different surroundings. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Part A · Experience</span><p>The two small squares have exactly the same colour value. Do they look the same? Connect the squares with a bridge or remove the surroundings to check.</p></div>
+        <div class="demo">
+          <div class="chips" role="group" aria-label="Choose example" id="sim-pick"></div>
+          <svg class="fg-sim" id="sim-svg" viewBox="0 0 600 260" role="img" aria-labelledby="sim-cap"></svg>
+          <p class="small" id="sim-cap" role="status"></p>
+          <div class="row-btns"><button class="btn" type="button" id="sim-bridge" aria-pressed="false">Show bridge</button><button class="btn" type="button" id="sim-bg" aria-pressed="false">Remove surroundings</button></div>
+        </div>
+        <div class="task"><span class="label">Part B · Assign</span><p>Which contrast shapes each example most strongly? Choose a contrast for each example and then check. With 5 of 7 correct assignments the exercise is passed.</p></div>
+        <div class="fg-kq" id="kq"></div>
+        <div class="row-btns" style="margin-top:14px"><button class="btn btn-dark" type="button" id="kq-check">Check assignment</button><button class="btn" type="button" id="kq-reset">Reset</button></div>
+        <div id="kq-fb" role="status"></div>
+        <div class="ex-done" data-ex="ue-kontraste"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü4 HARMONIE ================= -->
+    <section class="page" id="p-ue-harmonie" data-page="ue-harmonie">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 4 · Harmonies</span>
+        <h1>Harmony Colour Wheel</h1>
+        <p class="lead">Choose a base hue and a harmony rule. The colour wheel shows the relationship, the poster next to it the effect. Then you refine lightness and saturation.</p>
+        <div class="ex-meta"><span><i></i>approx. 20 minutes</span><span><i></i>6 colour schemes</span><span><i></i>Draft is saved in the browser</span></div>
+        <figure class="media media-ex"><img src="../../farbgestaltung/media/ue-harmonie.webp" alt="Art school studio with a large, hand-painted twelve-part colour wheel on the wall, in front of it brushes and paint jars" loading="lazy" width="1600" height="900"><figcaption>The colour wheel as a tool for colour schemes. AI-generated with Magnific. The colours in the image are not colour-accurate.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Design a poster for the <strong id="hb-brief">university summer party</strong>. Try at least three harmony rules and decide on one. Make sure the title remains easy to read: the contrast value below the poster helps.</p>
+          <div class="row-btns" style="margin-top:8px"><label for="hb-select" class="small muted" style="align-self:center">Other topic:</label><select id="hb-select" style="width:auto"></select></div>
+        </div>
+        <div class="fg-hw">
+          <div class="card">
+            <svg class="fg-wheel" id="hw-wheel" viewBox="-150 -150 300 300" role="img" aria-label="Colour wheel with the hues of the chosen harmony marked"></svg>
+            <div class="field"><label for="hw-h">Base hue <output id="hw-h-o"></output></label><input type="range" id="hw-h" min="0" max="359" value="200" class="fg-range-hue"></div>
+            <div class="field"><label for="hw-s">Saturation <output id="hw-s-o"></output></label><input type="range" id="hw-s" min="10" max="100" value="70"></div>
+            <div class="field"><label for="hw-l">Lightness of base hue <output id="hw-l-o"></output></label><input type="range" id="hw-l" min="15" max="85" value="40"></div>
+            <div class="chips" role="group" aria-label="Choose harmony rule" id="hw-rule"></div>
+          </div>
+          <div>
+            <div class="fg-poster" id="hw-poster"></div>
+            <p class="small" id="hw-contrast" role="status" style="margin-top:10px"></p>
+            <div class="fg-pal" id="hw-pal"></div>
+            <p class="small muted" id="hw-rule-text" style="margin-top:10px"></p>
+            <div class="row-btns"><button class="btn" type="button" id="hw-swap">Swap roles</button><button class="btn" type="button" id="hw-copy">Copy HEX values</button></div>
+          </div>
+        </div>
+        <div class="task"><span class="label">Reflection</span><p>Which rule suits the topic best, and why? How does the effect change if you only lower the saturation?</p></div>
+        <div class="ex-done" data-ex="ue-harmonie"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü5 KONTRAST-CHECK ================= -->
+    <section class="page" id="p-ue-check" data-page="ue-check">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 5 · Accessibility</span>
+        <h1>Contrast Check and Colour Vision Deficiency</h1>
+        <p class="lead">Measure contrasts like a testing tool, repair colour combinations that are too weak and see an interface as people with colour vision deficiency perceive it.</p>
+        <div class="ex-meta"><span><i></i>approx. 20 minutes</span><span><i></i>WCAG 2.2</span><span><i></i>Simulation</span></div>
+        <figure class="media media-ex"><img src="../../farbgestaltung/media/ue-check.webp" alt="Designer checking text on coloured buttons on a monitor with a magnifying glass" loading="lazy" width="1600" height="900"><figcaption>Look closely: is the text legible? AI-generated with Magnific.</figcaption></figure>
+
+        <div class="task"><span class="label">Part A · Measure</span><p>Choose text and background colour. The tool calculates the contrast ratio according to WCAG.</p></div>
+        <div class="demo">
+          <div class="fg-cc">
+            <div class="fg-cc-in">
+              <div class="field"><label for="cc-fg-t">Text colour</label><div class="fg-colorrow"><input type="color" id="cc-fg" value="#64378c" aria-label="Choose text colour"><input type="text" id="cc-fg-t" value="#64378C" maxlength="7" spellcheck="false" class="mono"></div></div>
+              <div class="field"><label for="cc-bg-t">Background</label><div class="fg-colorrow"><input type="color" id="cc-bg" value="#f1eef4" aria-label="Choose background colour"><input type="text" id="cc-bg-t" value="#F1EEF4" maxlength="7" spellcheck="false" class="mono"></div></div>
+              <button class="btn" type="button" id="cc-swap">Swap colours</button>
+            </div>
+            <div class="fg-cc-out">
+              <div class="fg-cc-sample" id="cc-sample"><b>Large heading</b><span>Body text in normal size. This is how your text reads on this background.</span><i class="fg-cc-btn">Button</i></div>
+              <div class="fg-cc-ratio"><b id="cc-ratio">–</b><span class="label">Contrast</span></div>
+              <ul class="fg-cc-res" id="cc-res"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="task"><span class="label">Part B · Repair</span><p>These four combinations fail. Only change the lightness of the text colour until each reaches at least AA (4.5 : 1). The hue is preserved.</p></div>
+        <div class="fg-fix" id="fix"></div>
+        <p class="small" id="fix-status" role="status" style="margin-top:10px"></p>
+
+        <div class="task"><span class="label">Part C · Simulate</span><p>Switch the simulation. Which information is lost? Then activate “Additional cues” and compare.</p></div>
+        <div class="demo">
+          <div class="demo-head">
+            <div class="field" style="margin:0"><label for="cvd-sel">Way of seeing</label>
+              <select id="cvd-sel" style="width:auto">
+                <option value="none">Normal colour vision</option>
+                <option value="protan">Protanopia (no red)</option>
+                <option value="deutan">Deuteranopia (no green)</option>
+                <option value="tritan">Tritanopia (no blue)</option>
+                <option value="achro">Achromatopsia (no colours)</option>
+              </select></div>
+            <label class="check"><input type="checkbox" id="cvd-fix"> Additional cues (shape, text, pattern)</label>
+          </div>
+          <div class="fg-cvd" id="cvd-stage"></div>
+          <p class="small muted" style="margin-top:10px">Simulation after Machado, Oliveira &amp; Fernandes (2009), complete absence. It is an approximation; individual colour vision varies greatly.</p>
+        </div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+          <filter id="f-protan"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+          <filter id="f-deutan"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+          <filter id="f-tritan"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+          <filter id="f-achro"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/></filter>
+        </svg>
+        <div class="ex-done" data-ex="ue-check"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü6 PALETTE ================= -->
+    <section class="page" id="p-ue-palette" data-page="ue-palette">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 6 · Interface</span>
+        <h1>Building a Palette</h1>
+        <p class="lead">Develop a colour palette for an app: with roles, a light and a dark variant and automatic contrast checking. At the end you export your palette as CSS variables.</p>
+        <div class="ex-meta"><span><i></i>approx. 25 minutes</span><span><i></i>Design tokens</span><span><i></i>Draft is saved in the browser</span></div>
+        <figure class="media media-ex"><img src="../../farbgestaltung/media/ue-palette.webp" alt="Mood board on a studio wall with colour samples, fabric swatches and photos, a hand pins up a colour sample" loading="lazy" width="1600" height="900"><figcaption>From mood board to palette. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Design the palette for the app <strong id="pl-brief-name">“Canteen today”</strong>. <span id="pl-brief-hint" class="muted"></span> All checks on the right should be passed, in light and in dark mode.</p>
+          <div class="row-btns" style="margin-top:8px"><label for="pl-brief" class="small muted" style="align-self:center">Other app:</label><select id="pl-brief" style="width:auto"></select></div>
+        </div>
+        <div class="fg-pl">
+          <div class="card">
+            <div class="field"><label for="pl-primary-t">Primary colour</label><div class="fg-colorrow"><input type="color" id="pl-primary" aria-label="Choose primary colour"><input type="text" id="pl-primary-t" maxlength="7" spellcheck="false" class="mono"></div></div>
+            <div class="field"><label for="pl-accent-t">Accent colour</label><div class="fg-colorrow"><input type="color" id="pl-accent" aria-label="Choose accent colour"><input type="text" id="pl-accent-t" maxlength="7" spellcheck="false" class="mono"></div></div>
+            <div class="field"><label for="pl-tint">Tint of the neutrals <output id="pl-tint-o"></output></label><input type="range" id="pl-tint" min="0" max="30" value="8"></div>
+            <div class="field"><label for="pl-radius">Corner radius <output id="pl-radius-o"></output></label><input type="range" id="pl-radius" min="0" max="24" value="12"></div>
+            <div class="row-btns"><button class="btn" type="button" id="pl-harm">Accent: complementary</button><button class="btn" type="button" id="pl-reset">Reset</button></div>
+            <h3 style="margin-top:20px">Checks</h3>
+            <ul class="fg-checks" id="pl-checks"></ul>
+          </div>
+          <div>
+            <div class="demo-head" style="margin-bottom:10px">
+              <div class="toggle" role="group" aria-label="Preview mode" id="pl-mode"><button type="button" data-m="light" aria-pressed="true">Light</button><button type="button" data-m="dark" aria-pressed="false">Dark</button></div>
+            </div>
+            <div class="fg-ui" id="pl-ui"></div>
+            <div class="fg-roles" id="pl-roles"></div>
+          </div>
+        </div>
+        <h3 style="margin-top:28px">Export as CSS variables</h3>
+        <label for="pl-css" class="visually-hidden">CSS variables of the palette</label>
+        <textarea id="pl-css" class="mono small fg-export" readonly></textarea>
+        <div class="row-btns" style="margin-top:10px"><button class="btn btn-dark" type="button" id="pl-copy">Copy CSS</button></div>
+        <div class="ex-done" data-ex="ue-palette"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="page" id="p-quiz" data-page="quiz">
+      <div class="wrap">
+        <span class="eyebrow">Knowledge check</span>
+        <h1>Quiz</h1>
+        <p class="lead">Fifteen questions from across the module. After each question you get a short explanation.</p>
+        <hr class="rule">
+        <figure class="media"><img src="../../farbgestaltung/media/quiz.webp" alt="Desk with coloured pencils sorted by spectrum, a multiple-choice answer sheet, index cards and a cup of tea" loading="lazy" width="1600" height="900"><figcaption>Time for the quiz. AI-generated with Magnific.</figcaption></figure>
+        <div class="quiz-card" id="quiz"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= LITERATUR ================= -->
+    <section class="page" id="p-literatur" data-page="literatur">
+      <div class="wrap">
+        <span class="eyebrow">Library</span>
+        <h1>Literature and Sources</h1>
+        <p class="lead">Foundational works and standards on colour, in chronological order. For further study and for term papers.</p>
+        <figure class="media media-ex"><img src="../../farbgestaltung/media/literatur.webp" alt="Stack of books on colour theory and design on a library table, an open book shows colour plates" loading="lazy" width="1600" height="900"><figcaption>Foundational works for further reading. AI-generated with Magnific.</figcaption></figure>
+        <div class="lit" id="lit" style="margin-top:36px"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= GLOSSAR ================= -->
+    <section class="page" id="p-glossar" data-page="glossar">
+      <div class="wrap">
+        <span class="eyebrow">Knowledge from A to Z</span>
+        <h1>Index of Terms</h1>
+        <p class="lead">All technical terms of the module, briefly explained and with a reference to the relevant chapter.</p>
+        <figure class="media media-ex"><img src="../../farbgestaltung/media/glossar.webp" alt="Old card index box with colourful index tabs and a magnifying glass on a wooden table" loading="lazy" width="1600" height="900"><figcaption>Technical terms from A to Z. AI-generated with Magnific.</figcaption></figure>
+        <div class="gl-tools">
+          <input type="search" id="gl-search" placeholder="Search for a term, e.g. complementary" aria-label="Search for a term">
+          <div class="chips" id="gl-cats" role="group" aria-label="Filter by category"></div>
+          <nav class="az" id="gl-az" aria-label="Alphabet"></nav>
+        </div>
+        <p class="small muted" id="gl-count" role="status"></p>
+        <div id="gl-list"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js?v=20261129a"></script>
+</body>
+</html>
