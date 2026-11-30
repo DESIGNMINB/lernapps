@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="../../theme.js?v=42"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+  <title>Line Spacing (Leading) – TypoLab</title>
+  <link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/typografie/exercise-01.html">
+  <link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/typografie/exercise-01.html">
+  <link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+  <link rel="stylesheet" href="../../typografie/css/style.css?v=20261107f">
+</head>
+<body>
+  <nav id="sidebar" class="sidebar"></nav>
+  <main class="main">
+    <div class="content-card">
+      <div class="lektion-badge">
+        <span class="lektion-number">1</span>
+        <span class="lektion-label">Lesson</span>
+      </div>
+      <h1 class="page-title">Line Spacing (Leading)</h1>
+      <p class="page-intro">Line spacing that is too tight turns the text into an illegible mass. Spacing that is too loose tears the sentences apart. Ideal line spacing guides the eye safely to the next line while reading.</p>
+
+      <div class="two-col">
+        <!-- Left: Task Panel -->
+        <div class="task-panel">
+          <h3>Your task</h3>
+          <p>Set the slider so that the line spacing (line-height) in the preview text is optimal for good legibility. Watch how the flow of the text changes.</p>
+
+          <div class="slider-group">
+            <div class="slider-labels">
+              <span class="red">Squeezed (1.0)</span>
+              <span class="green" id="slider-value-display">1.10</span>
+              <span class="red">Torn apart (2.5)</span>
+            </div>
+            <input type="range" id="line-height-slider" aria-label="Line spacing (line-height)" min="1.0" max="2.5" step="0.05" value="1.1">
+          </div>
+
+          <div class="slider-value" id="current-value">line-height: 1.10</div>
+
+          <div class="feedback-box error" id="feedback-box">
+            The text looks cramped. The ascenders and descenders of the letters come dangerously close.
+          </div>
+        </div>
+
+        <!-- Right: Preview Panel -->
+        <div class="preview-panel" id="preview-panel">
+          <p id="preview-text" style="font-size: 15px; line-height: 1.1; color: var(--text-secondary);">
+            Typography in interaction design is far more than choosing a pretty typeface. It is a central tool for structuring information, making hierarchies visible and guiding users intuitively through an interface. Well-set text reduces cognitive load, improves legibility and allows users to concentrate on what matters. Factors such as line spacing, line length, type size and contrast play a decisive role. Those who master these basics design digital products that are not only aesthetically pleasing but above all functional and accessible. The art lies in using typography in such a way that it supports readers without stepping into the foreground itself.
+          </p>
+          <div style="margin-top: 20px;">
+            <span class="status-badge pending" id="status-badge">Visual check: correction needed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="js/sidebar.js?v=20261107g"></script>
+  <script>renderSidebar('ex1');</script>
+  <script>
+    const slider = document.getElementById('line-height-slider');
+    const previewText = document.getElementById('preview-text');
+    const feedbackBox = document.getElementById('feedback-box');
+    const currentValue = document.getElementById('current-value');
+    const sliderValueDisplay = document.getElementById('slider-value-display');
+    const statusBadge = document.getElementById('status-badge');
+    const previewPanel = document.getElementById('preview-panel');
+
+    function updatePreview() {
+      const val = parseFloat(slider.value);
+      previewText.style.lineHeight = val.toString();
+      currentValue.textContent = 'line-height: ' + val.toFixed(2);
+      sliderValueDisplay.textContent = val.toFixed(2);
+
+      // Remove existing border classes
+      previewPanel.classList.remove('error-border', 'success-border');
+
+      if (val < 1.2) {
+        feedbackBox.className = 'feedback-box error';
+        feedbackBox.textContent = 'The text looks cramped. The ascenders and descenders of the letters come dangerously close.';
+        statusBadge.className = 'status-badge pending';
+        statusBadge.textContent = 'Visual check: correction needed';
+        previewPanel.classList.add('error-border');
+      } else if (val < 1.4) {
+        feedbackBox.className = 'feedback-box warning';
+        feedbackBox.textContent = 'Better, but still a little tight for longer texts.';
+        statusBadge.className = 'status-badge pending';
+        statusBadge.textContent = 'Visual check: correction needed';
+      } else if (val <= 1.6) {
+        feedbackBox.className = 'feedback-box success';
+        feedbackBox.textContent = 'Optimal line spacing for body text!';
+        statusBadge.className = 'status-badge success';
+        statusBadge.textContent = 'Optimal line spacing!';
+        previewPanel.classList.add('success-border');
+      } else if (val <= 2.0) {
+        feedbackBox.className = 'feedback-box warning';
+        feedbackBox.textContent = 'A little generous, but can work for short texts.';
+        statusBadge.className = 'status-badge pending';
+        statusBadge.textContent = 'Visual check: correction needed';
+      } else {
+        feedbackBox.className = 'feedback-box error';
+        feedbackBox.textContent = 'The text falls apart visually. The connection is lost.';
+        statusBadge.className = 'status-badge pending';
+        statusBadge.textContent = 'Visual check: correction needed';
+        previewPanel.classList.add('error-border');
+      }
+    }
+
+    slider.addEventListener('input', updatePreview);
+    updatePreview();
+  </script>
+</body>
+</html>

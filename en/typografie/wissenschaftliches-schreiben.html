@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="../../theme.js?v=42"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+  <title>Academic Writing – TypoLab</title>
+  <link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/typografie/wissenschaftliches-schreiben.html">
+  <link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/typografie/wissenschaftliches-schreiben.html">
+  <link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+  <link rel="stylesheet" href="../../typografie/css/style.css?v=20261107f">
+  <style>
+    .meta-row { display:flex; gap:32px; margin-bottom:28px; }
+    .meta-row .item { text-align:center; }
+    .meta-row .label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); }
+    .meta-row .val { font-size:18px; font-weight:700; }
+    .section-label {
+      font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em;
+      color:var(--text-muted); margin:28px 0 12px; padding-bottom:8px;
+      border-bottom:1px solid var(--border-color);
+    }
+    .example-box {
+      background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:8px;
+      padding:12px 16px; margin:8px 0; font-size:13px; font-family:monospace;
+      line-height:1.6; color:var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <nav id="sidebar" class="sidebar"></nav>
+  <main class="main">
+    <div class="content-card">
+      <h1 class="page-title">Academic Writing</h1>
+      <p class="page-intro">Basics of academic citation: giving sources correctly – also for websites, videos and social media. The examples follow APA 7 as commonly used in English; German style guides differ in details (e.g. “S.” for page, “vgl.” for cf.).</p>
+
+      <div class="meta-row">
+        <div class="item"><div class="label">Topic areas</div><div class="val">6</div></div>
+        <div class="item"><div class="label">Rules</div><div class="val">23</div></div>
+        <div class="item"><div class="label">Citation styles</div><div class="val">APA, Harvard, Chicago, IEEE</div></div>
+      </div>
+
+      <div class="filter-tags">
+        <button type="button" class="filter-tag active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-tag" data-filter="zitieren" aria-pressed="false">Citing correctly</button>
+        <button type="button" class="filter-tag" data-filter="quellen" aria-pressed="false">References</button>
+        <button type="button" class="filter-tag" data-filter="web" aria-pressed="false">Web sources</button>
+        <button type="button" class="filter-tag" data-filter="stile" aria-pressed="false">Citation styles</button>
+        <button type="button" class="filter-tag" data-filter="verzeichnis" aria-pressed="false">Reference list</button>
+        <button type="button" class="filter-tag" data-filter="formal" aria-pressed="false">Formal notes</button>
+      </div>
+
+      <!-- RICHTIG ZITIEREN -->
+      <div class="section-label filterable" data-category="zitieren">Citing correctly</div>
+      <div class="rule-card filterable" data-category="zitieren"><h4>1. Direct (verbatim) quotation</h4><p>Exact wording in quotation marks. Source with page number directly afterwards.</p><div class="example-box">“Text” (Surname, year, p. xx)</div></div>
+      <div class="rule-card filterable" data-category="zitieren"><h4>2. Indirect quotation (paraphrase)</h4><p>Render the content in your own words; in German texts mark it with “vgl.” (cf.).</p><div class="example-box">Paraphrase (cf. Surname, year, p. xx)</div></div>
+      <div class="rule-card filterable" data-category="zitieren"><h4>3. Quotation within a quotation</h4><p>A quotation within a quotation is marked with single quotation marks.</p><div class="example-box">“He said: ‘This is important.’ and left.”</div></div>
+      <div class="rule-card filterable" data-category="zitieren"><h4>4. Block quotation</h4><p>Longer quotations (from 3 lines / 40+ words) indented, without quotation marks.</p></div>
+
+      <!-- QUELLENANGABEN -->
+      <div class="section-label filterable" data-category="quellen">References / print media</div>
+      <div class="rule-card filterable" data-category="quellen"><h4>1. Monograph (single work)</h4><p>Surname, I. (Year). <em>Title</em>. Publisher.</p></div>
+      <div class="rule-card filterable" data-category="quellen"><h4>2. Edited volume</h4><p>Surname, I. (Year). Chapter title. In I. Editor (Ed.), <em>Book title</em> (pp. xx–yy). Publisher.</p></div>
+      <div class="rule-card filterable" data-category="quellen"><h4>3. Journal article</h4><p>Surname, I. (Year). Title. <em>Journal</em>, volume(issue), pp. xx–yy.</p></div>
+      <div class="rule-card filterable" data-category="quellen"><h4>4. Theses</h4><p>Surname, I. (Year). <em>Title</em> [Doctoral dissertation / Master’s thesis]. University.</p></div>
+
+      <!-- WEBQUELLEN -->
+      <div class="section-label filterable" data-category="web">Web sources and digital media</div>
+      <div class="rule-card filterable" data-category="web"><h4>1. Website with author</h4><p>Surname, I. (Year, date). Title. <em>Website</em>. URL (accessed: date)</p></div>
+      <div class="rule-card filterable" data-category="web"><h4>2. Website without author</h4><p>Title (Year). <em>Website</em>. URL (accessed: date)</p></div>
+      <div class="rule-card filterable" data-category="web"><h4>3. Wikipedia article</h4><p>Title (Year, date of version). In <em>Wikipedia</em>. Give the version URL.</p></div>
+      <div class="rule-card filterable" data-category="web"><h4>4. Social media posts</h4><p>@username (Date). Text of post [Platform]. URL</p></div>
+      <div class="rule-card filterable" data-category="web"><h4>5. Online video (YouTube etc.)</h4><p>Surname/channel (Year, date). <em>Title</em> [Video]. Platform. URL</p></div>
+      <div class="rule-card filterable" data-category="web"><h4>6. PDF document online</h4><p>Like a print source, supplemented by URL and access date.</p></div>
+
+      <!-- ZITIERSTILE -->
+      <div class="section-label filterable" data-category="stile">Common citation styles compared</div>
+      <div class="rule-card filterable" data-category="stile"><h4>APA (American Psychological Association)</h4><p>Author–date system. Standard style in psychology, social sciences and education.</p><div class="example-box">(Müller, 2023, p. 45)</div></div>
+      <div class="rule-card filterable" data-category="stile"><h4>Harvard referencing</h4><p>Author–date system like APA, but without a fixed set of rules. In German often with a colon before the page number.</p><div class="example-box">(Müller 2023: 45)</div></div>
+      <div class="rule-card filterable" data-category="stile"><h4>Chicago Manual of Style</h4><p>Known above all for the footnote system (notes and bibliography); there is also an author–date variant. Standard in the humanities and history.</p><div class="example-box">¹ Müller, First name. Title. Place: Publisher, 2023, p. 45.</div></div>
+      <div class="rule-card filterable" data-category="stile"><h4>IEEE</h4><p>Numeric system with square brackets. Standard in engineering and computer science.</p><div class="example-box">[1] V. Müller, “Title”, Journal, vol. 5, no. 2, pp. 45–50, 2023.</div></div>
+
+      <!-- LITERATURVERZEICHNIS -->
+      <div class="section-label filterable" data-category="verzeichnis">Reference list</div>
+      <div class="rule-card filterable" data-category="verzeichnis"><h4>1. Structure and sorting</h4><p>Alphabetical by surname, hanging indent, consistent style. Every source cited in the text must be listed.</p></div>
+      <div class="rule-card filterable" data-category="verzeichnis"><h4>2. Special cases</h4><p>Several authors (APA 7): in the text “et al.” from three people, in the reference list name up to 20 authors. Missing data: n.d. (no date), in German o. J.; o. O. (no place). Institutions can be named instead of people.</p></div>
+
+      <!-- FORMALE HINWEISE -->
+      <div class="section-label filterable" data-category="formal">Formal notes</div>
+      <div class="rule-card filterable" data-category="formal"><h4>1. Plagiarism and the duty to acknowledge</h4><p>Every idea or wording taken from others must be acknowledged. Plagiarism is a serious offence.</p></div>
+      <div class="rule-card filterable" data-category="formal"><h4>2. Page references and locations</h4><p>f. = following page, ff. = following pages. Use page references that are as precise as possible.</p></div>
+      <div class="rule-card filterable" data-category="formal"><h4>3. Figures and tables</h4><p>Numbering (Fig. 1, Table 1), descriptive caption, source directly below the figure.</p></div>
+    </div>
+  </main>
+  <script src="js/sidebar.js?v=20261107g"></script>
+  <script>renderSidebar('wiss');</script>
+</body>
+</html>

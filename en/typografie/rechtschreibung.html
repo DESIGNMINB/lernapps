@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="../../theme.js?v=42"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+  <title>German Orthography – TypoLab</title>
+  <link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/typografie/rechtschreibung.html">
+  <link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/typografie/rechtschreibung.html">
+  <link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+  <link rel="stylesheet" href="../../typografie/css/style.css?v=20261107f">
+  <style>
+    .meta-row { display:flex; gap:32px; margin-bottom:28px; }
+    .meta-row .item { text-align:center; }
+    .meta-row .label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); }
+    .meta-row .val { font-size:18px; font-weight:700; }
+    .rule-group-label {
+      font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em;
+      color:var(--text-muted); margin:28px 0 12px; padding-bottom:8px;
+      border-bottom:1px solid var(--border-color);
+    }
+    .abbr-list { font-size:14px; line-height:2; color:var(--text-secondary); }
+    .abbr-list code { background:var(--bg-muted); padding:2px 6px; border-radius:4px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <nav id="sidebar" class="sidebar"></nav>
+  <main class="main">
+    <div class="content-card">
+      <h1 class="page-title">German Orthography &amp; Abbreviations</h1>
+      <p class="page-intro">Important rules of official German orthography (1996 reform, current version 2024) and frequently used abbreviations. Relevant whenever you set or proofread German texts; the examples are therefore in German.</p>
+
+      <div class="meta-row">
+        <div class="item"><div class="label">Basis</div><div class="val">Rules 2024</div></div>
+        <div class="item"><div class="label">Rule groups</div><div class="val">5</div></div>
+        <div class="item"><div class="label">Rules</div><div class="val">15</div></div>
+        <div class="item"><div class="label">Abbreviations</div><div class="val">53</div></div>
+      </div>
+
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tab-regeln">Spelling rules</button>
+          <button class="tab-btn" data-tab="tab-abk">Abbreviations</button>
+        </div>
+
+        <div id="tab-regeln" class="tab-content active">
+          <div class="rule-group-label">Sound–letter correspondence</div>
+          <div class="rule-card"><h4>1. ss instead of ß after a short vowel</h4><p>After a short vowel, ss is always used: Fluss, dass, Schloss, Fass. After a long vowel or diphthong, ß remains: Straße, Fuß, Maß.</p></div>
+          <div class="rule-card"><h4>2. ß remains after a long vowel and diphthong</h4><p>Examples: Straße, Grüße, außen, heißen. In Switzerland ss is generally used.</p></div>
+          <div class="rule-card"><h4>3. Stem principle for derivations</h4><p>The spelling follows the word stem: Bändel from Band, behände from Hand, Stängel from Stange.</p></div>
+
+          <div class="rule-group-label">Writing words separately or together</div>
+          <div class="rule-card"><h4>4. Verb + verb: usually separate</h4><p>spazieren gehen, schwimmen lernen, laufen lassen. With <em>bleiben</em> und <em>lassen</em> with a figurative meaning, writing as one word is also possible: sitzen bleiben / sitzenbleiben (to repeat a school year). Likewise: kennen lernen / kennenlernen.</p></div>
+          <div class="rule-card"><h4>5. Adjective + verb: separate if the meaning is unchanged</h4><p>gut schreiben (= to write well), but: gutschreiben (= to credit an account).</p></div>
+          <div class="rule-card"><h4>6. Compounds with nouns</h4><p>Rad fahren, Auto fahren, Schlange stehen. But as a noun: das Radfahren. Exceptions with a faded noun are written as one word: eislaufen, kopfstehen, leidtun.</p></div>
+
+          <div class="rule-group-label">Capitalisation</div>
+          <div class="rule-card"><h4>7. Nominalised adjectives and participles</h4><p>Capitalised: das Gute, im Allgemeinen, alles Mögliche, nichts Neues.</p></div>
+          <div class="rule-card"><h4>8. Pronouns of address: Sie capitalised, du lowercase</h4><p>Sie/Ihnen always capitalised. du/dein in letters optionally capitalised or lowercase: Du/du, Dein/dein.</p></div>
+          <div class="rule-card"><h4>9. Street names</h4><p>Adjectives in street names are capitalised: Lange Gasse, Alte Brücke.</p></div>
+
+          <div class="rule-group-label">Punctuation</div>
+          <div class="rule-card"><h4>10. Comma with infinitive groups</h4><p>Mandatory with: um zu, ohne zu, anstatt zu, außer zu, als zu. Example: Er ging, um einzukaufen.</p></div>
+          <div class="rule-card"><h4>11. Comma in lists</h4><p>Separate elements of equal rank without “und/oder” with a comma. No comma before “und” (exception: clarity).</p></div>
+          <div class="rule-card"><h4>12. Dash instead of comma</h4><p>For insertions, the dash (–) can be used instead of a comma: Die Lösung – falls es eine gibt – liegt nahe.</p></div>
+
+          <div class="rule-group-label">Hyphenation</div>
+          <div class="rule-card"><h4>13. Hyphenation by spoken syllables</h4><p>Words are divided by spoken syllables: Freun-de, Bal-kon, Fens-ter.</p></div>
+          <div class="rule-card"><h4>14. ck is no longer divided</h4><p>New: Zu-cker (no longer: Zuk-ker). The ck stays together.</p></div>
+          <div class="rule-card"><h4>15. st may be divided</h4><p>Newly allowed: Fens-ter, Küs-te, Kas-ten. Dividing st used to be forbidden.</p></div>
+        </div>
+
+        <div id="tab-abk" class="tab-content">
+          <div class="rule-group-label">Commonly used abbreviations</div>
+          <div class="info-card" style="margin-bottom:16px;">
+            <p class="abbr-list"><code>bzw.</code> <code>d. h.</code> <code>etc.</code> <code>f.</code> <code>ff.</code> <code>ggf.</code> <code>i. d. R.</code> <code>i. e. S.</code> <code>i. w. S.</code> <code>o. g.</code> <code>s. o.</code> <code>s. u.</code> <code>sog.</code> <code>u. a.</code> <code>u. U.</code> <code>usw.</code> <code>v. a.</code> <code>vgl.</code> <code>z. B.</code> <code>z. T.</code></p>
+          </div>
+
+          <div class="rule-group-label">Academic</div>
+          <div class="info-card" style="margin-bottom:16px;">
+            <p class="abbr-list"><code>Abb.</code> <code>Anm.</code> <code>Aufl.</code> <code>Bd.</code> <code>ebd.</code> <code>ed./Hg.</code> <code>Hrsg.</code> <code>Jh.</code> <code>Kap.</code> <code>o. J.</code> <code>o. O.</code> <code>S.</code> <code>Tab.</code> <code>u. ä.</code> <code>URL</code></p>
+          </div>
+
+          <div class="rule-group-label">Typography &amp; media</div>
+          <div class="info-card" style="margin-bottom:16px;">
+            <p class="abbr-list"><code>DIN</code> <code>DTP</code> <code>em</code> <code>dpi</code> <code>px</code> <code>ppi</code> <code>ISO</code> <code>OTF</code> <code>pt</code> <code>RGB</code> <code>CMYK</code> <code>PDF</code> <code>SVG</code></p>
+          </div>
+
+          <div class="rule-group-label">Rules for writing abbreviations</div>
+          <div class="rule-card"><h4>1. Full stop after abbreviations</h4><p>Abbreviations that are spoken in full get a full stop: z. B. (“zum Beispiel”, for example), usw., vgl.</p></div>
+          <div class="rule-card"><h4>2. No full stop with symbols</h4><p>Units of measurement and symbols without a full stop: m, kg, km, MHz, €.</p></div>
+          <div class="rule-card"><h4>3. Spaces in multi-part abbreviations</h4><p>Non-breaking space between the parts: z.&nbsp;B., d.&nbsp;h., i.&nbsp;d.&nbsp;R.</p></div>
+          <div class="rule-card"><h4>4. Abbreviations at the end of a sentence</h4><p>No additional full stop: „Er kaufte Äpfel, Birnen usw.“ (not: „usw..“)</p></div>
+          <div class="rule-card"><h4>5. Initialisms and acronyms without full stops</h4><p>GmbH, AG, NATO, ISBN – abbreviations that are spoken as letters or as a word of their own are written without full stops.</p></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="js/sidebar.js?v=20261107g"></script>
+  <script>renderSidebar('rechtschreibung');</script>
+</body>
+</html>

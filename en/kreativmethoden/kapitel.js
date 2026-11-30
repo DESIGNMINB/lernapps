@@ -31,7 +31,7 @@ export const chapters = [
           ['Justify', 'Make the decision comprehensible to the team, clients or teachers', 'Criteria from the briefing, design critique', '04, 09']
         ] } },
       { h: 'Methods in the design process', p: [
-        'The other basic modules provide the <b>means</b> of design: <a href="../../typografie/" hreflang="de">Typography</a> (in German), <a href="../layout-raster/">Layout and Grid</a>, <a href="../farbgestaltung/">Colour Design</a> and <a href="../logogestaltung/">Logo Design</a>. This module describes the <b>path</b> there: from the briefing via many ideas and sketches to a design you can justify.',
+        'The other basic modules provide the <b>means</b> of design: <a href="../typografie/">Typography</a>, <a href="../layout-raster/">Layout and Grid</a>, <a href="../farbgestaltung/">Colour Design</a> and <a href="../logogestaltung/">Logo Design</a>. This module describes the <b>path</b> there: from the briefing via many ideas and sketches to a design you can justify.',
         'Chapters 02 and 03 clarify how creative processes work. Chapters 04 to 08 present methods for understanding, generating ideas and designing. Chapters 09 and 10 show how to select, work in a team and sensibly include AI.'
       ] }
     ],

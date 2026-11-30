@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="../../theme.js?v=42"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+  <title>Padding and Margin – TypoLab</title>
+  <link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/typografie/exercise-04.html">
+  <link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/typografie/exercise-04.html">
+  <link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+  <link rel="stylesheet" href="../../typografie/css/style.css?v=20261107f">
+  <style>
+    .grundlagen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+    .grundlagen-card { border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; }
+    .grundlagen-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .grundlagen-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; }
+    .example-row { display: flex; gap: 24px; margin-top: 12px; }
+    .example-box { flex: 1; }
+    .example-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .demo-container { border: 2px dashed var(--border-color); border-radius: 8px; padding: 12px; min-height: 60px; display: flex; align-items: center; justify-content: center; background: var(--bg-subtle); }
+    .demo-btn { background: var(--purple); color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: default; }
+    .demo-card-item { background: var(--bg-muted); border-radius: 6px; padding: 12px; font-size: 12px; color: var(--text-secondary); width: 100%; text-align: center; }
+    .demo-cards-wrapper { display: flex; flex-direction: column; width: 100%; }
+
+    .section-heading { font-size: 22px; font-weight: 700; color: var(--text-primary); margin-top: 40px; margin-bottom: 8px; }
+    .section-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px; }
+
+    .exercise-block { border: 1px solid var(--border-color); border-radius: 16px; padding: 28px; margin-top: 24px; }
+    .exercise-block h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .exercise-block > p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px; }
+
+    .exercise-preview { border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; background: var(--bg-subtle); min-height: 100px; margin-bottom: 16px; }
+
+    .event-cards-container { display: flex; gap: 16px; }
+    .event-card { background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 10px; flex: 1; }
+    .event-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .event-card .event-meta { font-size: 12px; color: var(--text-muted); }
+    .event-card .event-date { color: var(--purple-ink); font-weight: 600; }
+
+    .slider-row { display: flex; align-items: center; gap: 16px; margin: 12px 0; }
+    .slider-row label { font-size: 13px; font-weight: 600; min-width: 80px; }
+    .slider-row input[type="range"] { flex: 1; }
+    .slider-row .slider-value { min-width: 56px; text-align: center; }
+
+    .btn-row { display: flex; gap: 8px; margin-top: 16px; }
+
+    .image-text-container { display: flex; gap: 24px; align-items: flex-start; }
+    .image-placeholder { width: 220px; min-height: 160px; background: linear-gradient(135deg, var(--purple), var(--purple-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: 600; text-align: center; padding: 16px; flex-shrink: 0; }
+    .text-beside { flex: 1; font-size: 14px; line-height: 1.7; color: var(--text-secondary); }
+
+    .paragraphs-container p { font-size: 14px; line-height: 1.7; color: var(--text-secondary); }
+
+    @media (max-width: 768px) {
+      .grundlagen-grid { grid-template-columns: 1fr; }
+      .event-cards-container { flex-direction: column; }
+      .image-text-container { flex-direction: column; }
+      .image-placeholder { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="sidebar" class="sidebar"></nav>
+  <main class="main"><div class="content-card">
+    <div class="lektion-badge"><span class="lektion-number">4</span><span class="lektion-label">Lesson</span></div>
+    <h1 class="page-title">Padding and Margin</h1>
+    <p class="page-intro">Correctly set spacing is crucial for legibility and visual hierarchy. This lesson shows the difference between padding (inner spacing) and margin (outer spacing).</p>
+
+    <!-- Fundamentals -->
+    <h2 class="section-heading">Fundamentals</h2>
+    <div class="grundlagen-grid">
+      <div class="grundlagen-card">
+        <h3>Padding (inner spacing)</h3>
+        <p>Padding is the space between the content of an element and its border. It ensures that content does not stick to the edge and is easier to read.</p>
+        <div class="example-row">
+          <div class="example-box">
+            <div class="example-label">0px padding</div>
+            <div class="demo-container">
+              <span class="demo-btn" style="padding: 0px;">Save</span>
+            </div>
+          </div>
+          <div class="example-box">
+            <div class="example-label">16px padding</div>
+            <div class="demo-container">
+              <span class="demo-btn" style="padding: 16px;">Save</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grundlagen-card">
+        <h3>Margin (outer spacing)</h3>
+        <p>Margin is the space between elements. It controls how much air there is between neighbouring components and creates visual grouping.</p>
+        <div class="example-row">
+          <div class="example-box">
+            <div class="example-label">0px margin</div>
+            <div class="demo-container">
+              <div class="demo-cards-wrapper" style="gap: 0px;">
+                <div class="demo-card-item">Card A</div>
+                <div class="demo-card-item">Card B</div>
+              </div>
+            </div>
+          </div>
+          <div class="example-box">
+            <div class="example-label">16px margin</div>
+            <div class="demo-container">
+              <div class="demo-cards-wrapper" style="gap: 16px;">
+                <div class="demo-card-item">Card A</div>
+                <div class="demo-card-item">Card B</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Best practices -->
+    <h2 class="section-heading">Best practices</h2>
+    <p class="section-desc">Proven methods for consistent and harmonious spacing in your layouts.</p>
+    <div class="card-grid">
+      <div class="info-card">
+        <div class="meta">Basic principle</div>
+        <h4>8px-System</h4>
+        <p>Use multiples of 8px (8, 16, 24, 32, 40, 48 …) for all spacing. This creates a consistent, harmonious layout.</p>
+      </div>
+      <div class="info-card">
+        <div class="meta">Text design</div>
+        <h4>Vertical rhythm</h4>
+        <p>Paragraph spacing should be 1–1.5× the line height. This creates an even vertical structure in the text flow.</p>
+      </div>
+      <div class="info-card">
+        <div class="meta">Containers</div>
+        <h4>Elements that breathe</h4>
+        <p>Give containers at least 16–24px padding. Content needs air towards the edge to look professional and legible.</p>
+      </div>
+      <div class="info-card">
+        <div class="meta">Layout</div>
+        <h4>Visual grouping</h4>
+        <p>Use smaller spacing within groups and larger spacing between groups. The law of proximity controls perception.</p>
+      </div>
+    </div>
+
+    <!-- Interactive exercises -->
+    <h2 class="section-heading">Interactive exercises</h2>
+
+    <!-- Übung 1 -->
+    <div class="exercise-block">
+      <h3><span style="color: var(--purple-ink);">01</span> Card layout</h3>
+      <p>Set padding and margin for the event cards to achieve a balanced layout.</p>
+
+      <div class="exercise-preview" id="ex1-preview">
+        <div class="event-cards-container" id="ex1-cards">
+          <div class="event-card" style="padding: 16px;">
+            <h4>Typography workshop</h4>
+            <div class="event-meta"><span class="event-date">15 March 2026</span></div>
+            <div class="event-meta">Room A-201</div>
+          </div>
+          <div class="event-card" style="padding: 16px;">
+            <h4>Talk: grid systems</h4>
+            <div class="event-meta"><span class="event-date">22 March 2026</span></div>
+            <div class="event-meta">Main hall</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <label for="ex1-padding">Padding</label>
+        <input type="range" id="ex1-padding" min="8" max="48" value="16" step="1">
+        <span class="slider-value" id="ex1-padding-val">16px</span>
+      </div>
+      <div class="slider-row">
+        <label for="ex1-margin">Margin</label>
+        <input type="range" id="ex1-margin" min="8" max="48" value="16" step="1">
+        <span class="slider-value" id="ex1-margin-val">16px</span>
+      </div>
+
+      <div id="ex1-feedback" class="feedback-box info" style="margin-top: 12px;">
+        <span>Adjust padding and margin to create a harmonious card layout.</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-sm" onclick="resetEx1()">Reset</button>
+        <button class="btn btn-sm" onclick="hintEx1()">Show hint</button>
+      </div>
+    </div>
+
+    <!-- Übung 2 -->
+    <div class="exercise-block">
+      <h3><span style="color: var(--purple-ink);">02</span> Text next to image</h3>
+      <p>Determine the optimal spacing between image and text. Too little spacing makes the elements collide, too much tears the connection apart.</p>
+
+      <div class="exercise-preview" id="ex2-preview">
+        <div class="image-text-container" id="ex2-container">
+          <div class="image-placeholder">Swiss typography</div>
+          <div class="text-beside">
+            Swiss typography, also known as the International Typographic Style, emerged in the 1950s. It is characterised by clear grids, asymmetric layouts and sans serif typefaces. The aim was objective, functional design – free of personal expression. To this day, this approach shapes modern graphic design and web design.
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <label for="ex2-margin">Margin</label>
+        <input type="range" id="ex2-margin" min="0" max="64" value="24" step="1">
+        <span class="slider-value" id="ex2-margin-val">24px</span>
+      </div>
+
+      <div id="ex2-feedback" class="feedback-box info" style="margin-top: 12px;">
+        <span>Find the optimal spacing between image and text.</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-sm" onclick="resetEx2()">Reset</button>
+        <button class="btn btn-sm" onclick="hintEx2()">Show hint</button>
+      </div>
+    </div>
+
+    <!-- Übung 3 -->
+    <div class="exercise-block">
+      <h3><span style="color: var(--purple-ink);">03</span> Paragraph spacing</h3>
+      <p>Adjust the spacing between the paragraphs. The right paragraph spacing improves legibility and creates a clear text structure.</p>
+
+      <div class="exercise-preview" id="ex3-preview">
+        <div class="paragraphs-container" id="ex3-paragraphs">
+          <p>Typography is the art and technique of arranging type so that written language is readable, legible and appealing. Designing with type includes choosing typefaces, line spacing, line lengths and letter spacing.</p>
+          <p>Good typography always pays attention to the interplay between form and content. The type must support the content, not distract from it. Legibility comes first, followed by aesthetic quality.</p>
+          <p>Modern typography on the web brings new challenges: variable screen sizes, different rendering engines and the need for accessible design require flexible, systematic approaches.</p>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <label for="ex3-margin">Margin</label>
+        <input type="range" id="ex3-margin" min="0" max="48" value="16" step="1">
+        <span class="slider-value" id="ex3-margin-val">16px</span>
+      </div>
+
+      <div id="ex3-feedback" class="feedback-box info" style="margin-top: 12px;">
+        <span>Set the paragraph spacing that produces the best legibility.</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-sm" onclick="resetEx3()">Reset</button>
+        <button class="btn btn-sm" onclick="hintEx3()">Show hint</button>
+      </div>
+    </div>
+
+  </div></main>
+  <script src="js/sidebar.js?v=20261107g"></script>
+  <script>renderSidebar('ex4');</script>
+  <script>
+    // === Exercise 1: Card layout ===
+    const ex1Padding = document.getElementById('ex1-padding');
+    const ex1Margin = document.getElementById('ex1-margin');
+    const ex1PaddingVal = document.getElementById('ex1-padding-val');
+    const ex1MarginVal = document.getElementById('ex1-margin-val');
+    const ex1Cards = document.getElementById('ex1-cards');
+    const ex1Feedback = document.getElementById('ex1-feedback');
+
+    function updateEx1() {
+      const p = parseInt(ex1Padding.value);
+      const m = parseInt(ex1Margin.value);
+      ex1PaddingVal.textContent = p + 'px';
+      ex1MarginVal.textContent = m + 'px';
+      ex1Cards.style.gap = m + 'px';
+      const cards = ex1Cards.querySelectorAll('.event-card');
+      cards.forEach(c => c.style.padding = p + 'px');
+
+      const pGood = (p >= 16 && p <= 32);
+      const mGood = (m >= 16 && m <= 24);
+
+      if (pGood && mGood) {
+        ex1Feedback.className = 'feedback-box success';
+        ex1Feedback.innerHTML = '<span>Excellent! Padding and margin are balanced. The cards have enough inner space and stand at a harmonious distance from each other.</span>';
+      } else if (p < 12 || m < 12) {
+        ex1Feedback.className = 'feedback-box error';
+        ex1Feedback.innerHTML = '<span>The spacing is too tight. Content looks squeezed and the cards are hard to tell apart.</span>';
+      } else if (p > 36 || m > 36) {
+        ex1Feedback.className = 'feedback-box warning';
+        ex1Feedback.innerHTML = '<span>The spacing is rather generous. The layout looks airy but loses compactness and cohesion.</span>';
+      } else {
+        ex1Feedback.className = 'feedback-box info';
+        ex1Feedback.innerHTML = '<span>Keep adjusting padding and margin to find an optimal ratio.</span>';
+      }
+    }
+
+    ex1Padding.addEventListener('input', updateEx1);
+    ex1Margin.addEventListener('input', updateEx1);
+
+    function resetEx1() {
+      ex1Padding.value = 16;
+      ex1Margin.value = 16;
+      updateEx1();
+    }
+
+    function hintEx1() {
+      ex1Feedback.className = 'feedback-box info';
+      ex1Feedback.innerHTML = '<span><strong>Hint:</strong> Try padding between 20–28px and margin between 16–24px. The 8px system recommends values such as 16, 24 or 32.</span>';
+    }
+
+    // === Exercise 2: Text next to image ===
+    const ex2Margin = document.getElementById('ex2-margin');
+    const ex2MarginVal = document.getElementById('ex2-margin-val');
+    const ex2Containers = document.getElementById('ex2-container');
+    const ex2Feedback = document.getElementById('ex2-feedback');
+
+    function updateEx2() {
+      const m = parseInt(ex2Margin.value);
+      ex2MarginVal.textContent = m + 'px';
+      ex2Containers.style.gap = m + 'px';
+
+      if (m >= 20 && m <= 32) {
+        ex2Feedback.className = 'feedback-box success';
+        ex2Feedback.innerHTML = '<span>Perfect! The spacing between image and text is balanced – close enough to belong together, far enough for a clear separation.</span>';
+      } else if (m < 8) {
+        ex2Feedback.className = 'feedback-box error';
+        ex2Feedback.innerHTML = '<span>Too little spacing! Image and text collide visually. The elements need more air.</span>';
+      } else if (m > 48) {
+        ex2Feedback.className = 'feedback-box warning';
+        ex2Feedback.innerHTML = '<span>The spacing is very large. Image and text no longer seem to belong together.</span>';
+      } else {
+        ex2Feedback.className = 'feedback-box info';
+        ex2Feedback.innerHTML = '<span>Keep experimenting with the spacing between image and text.</span>';
+      }
+    }
+
+    ex2Margin.addEventListener('input', updateEx2);
+
+    function resetEx2() {
+      ex2Margin.value = 24;
+      updateEx2();
+    }
+
+    function hintEx2() {
+      ex2Feedback.className = 'feedback-box info';
+      ex2Feedback.innerHTML = '<span><strong>Hint:</strong> A spacing of 24–32px is ideal. This corresponds to the 8px grid and ensures a clear but not too strong separation.</span>';
+    }
+
+    // === Exercise 3: Paragraph spacing ===
+    const ex3Margin = document.getElementById('ex3-margin');
+    const ex3MarginVal = document.getElementById('ex3-margin-val');
+    const ex3Paragraphs = document.getElementById('ex3-paragraphs');
+    const ex3Feedback = document.getElementById('ex3-feedback');
+
+    function updateEx3() {
+      const m = parseInt(ex3Margin.value);
+      ex3MarginVal.textContent = m + 'px';
+      const paras = ex3Paragraphs.querySelectorAll('p');
+      paras.forEach((p, i) => {
+        p.style.marginBottom = (i < paras.length - 1) ? m + 'px' : '0';
+      });
+
+      if (m >= 16 && m <= 28) {
+        ex3Feedback.className = 'feedback-box success';
+        ex3Feedback.innerHTML = '<span>Very good! The paragraph spacing creates a clear vertical rhythm. The paragraphs are clearly separated without interrupting the reading flow.</span>';
+      } else if (m < 8) {
+        ex3Feedback.className = 'feedback-box error';
+        ex3Feedback.innerHTML = '<span>The paragraphs can hardly be told apart. More spacing clearly improves the structure.</span>';
+      } else if (m > 36) {
+        ex3Feedback.className = 'feedback-box warning';
+        ex3Feedback.innerHTML = '<span>The paragraphs are very far apart. The text looks fragmented instead of coherent.</span>';
+      } else {
+        ex3Feedback.className = 'feedback-box info';
+        ex3Feedback.innerHTML = '<span>Keep experimenting – the ideal paragraph spacing is 1–1.5× the line height.</span>';
+      }
+    }
+
+    ex3Margin.addEventListener('input', updateEx3);
+
+    function resetEx3() {
+      ex3Margin.value = 16;
+      updateEx3();
+    }
+
+    function hintEx3() {
+      ex3Feedback.className = 'feedback-box info';
+      ex3Feedback.innerHTML = '<span><strong>Hint:</strong> With a line height of ~22px (14px × 1.6), a paragraph spacing of 16–24px is ideal. That corresponds to about 1–1.1× the line height.</span>';
+    }
+
+    // Initialize
+    updateEx1();
+    updateEx2();
+    updateEx3();
+  </script>
+</body>
+</html>

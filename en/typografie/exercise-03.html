@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="../../theme.js?v=42"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+  <title>Tracking – TypoLab</title>
+  <link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/typografie/exercise-03.html">
+  <link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/typografie/exercise-03.html">
+  <link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+  <link rel="stylesheet" href="../../typografie/css/style.css?v=20261107f">
+  <style>
+    .tracking-preview {
+      text-align: center;
+      padding: 32px 16px;
+      margin-bottom: 20px;
+    }
+    .tracking-word {
+      font-size: 48px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 12px;
+      transition: letter-spacing 0.15s ease;
+    }
+    .tracking-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <nav id="sidebar" class="sidebar"></nav>
+  <main class="main">
+    <div class="content-card">
+      <div class="lektion-badge">
+        <span class="lektion-number">3</span>
+        <span class="lektion-label">Lesson</span>
+      </div>
+      <h1 class="page-title">Tracking</h1>
+      <p class="page-intro">Tracking is the even spacing between all letters of a word. Especially with capitals, slightly increased tracking is essential for legibility and aesthetics in user interfaces.</p>
+
+      <div class="two-col">
+        <!-- Left: Task Panel -->
+        <div class="task-panel">
+          <h3>Your task</h3>
+          <p>Find the optimal tracking for text set in capitals. Watch how the legibility of the word “GESTALTUNG” (German for design) changes.</p>
+
+          <div class="tracking-preview">
+            <span class="tracking-word" id="tracking-word">GESTALTUNG</span>
+            <span class="tracking-subtitle">Good typography guides the eye without drawing attention to itself.</span>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-labels">
+              <span class="red">Too tight (-2px)</span>
+              <span id="tracking-value-display" style="font-weight: 600; color: var(--text-primary);">0px</span>
+              <span class="red">Too wide (24px)</span>
+            </div>
+            <input type="range" id="tracking-slider" aria-label="Tracking (letter-spacing)" min="-2" max="24" step="0.5" value="0">
+          </div>
+
+          <div class="slider-value" id="current-tracking">letter-spacing: 0px</div>
+
+          <div class="feedback-box warning" id="tracking-feedback">
+            No tracking – fine for body text, too tight for capitals.
+          </div>
+        </div>
+
+        <!-- Right: Tip Box -->
+        <div>
+          <div class="tip-box" style="margin-top: 0;">
+            <span class="tip-label">Recommendation:</span>
+            <p style="margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--text-secondary);">
+              When setting the tracking, take your cue from the inner space of the letters. The spaces between the letters should visually match the counters of the characters. For capitals such as “H”, “N” or “U” the counters are relatively large – which is why capitals need more tracking than lowercase letters.
+            </p>
+            <p style="margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--text-secondary);">
+              A good guideline for capitals in UI elements (buttons, labels, navigation): <code style="background: var(--bg-muted); padding: 2px 6px; border-radius: 4px; font-size: 13px;">letter-spacing: 0.05em – 0.15em</code>, which at a 16px type size corresponds to about 0.8–2.4px.
+            </p>
+          </div>
+
+          <div class="card-grid" style="margin-top: 24px;">
+            <div class="info-card" style="border-top: 3px solid var(--error);">
+              <div class="meta">Negative</div>
+              <h4>Too tight</h4>
+              <p>Letters move together or overlap. Legibility drops drastically, especially at small type sizes.</p>
+            </div>
+            <div class="info-card" style="border-top: 3px solid var(--success);">
+              <div class="meta">0.05–0.15 em</div>
+              <h4>Optimal for capitals</h4>
+              <p>The letters breathe, the word remains recognisable as a unit. Ideal for headlines, buttons and labels.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="js/sidebar.js?v=20261107g"></script>
+  <script>renderSidebar('ex3');</script>
+  <script>
+    const trackingSlider = document.getElementById('tracking-slider');
+    const trackingWord = document.getElementById('tracking-word');
+    const trackingFeedback = document.getElementById('tracking-feedback');
+    const currentTracking = document.getElementById('current-tracking');
+    const trackingValueDisplay = document.getElementById('tracking-value-display');
+
+    function updateTracking() {
+      const val = parseFloat(trackingSlider.value);
+      trackingWord.style.letterSpacing = val + 'px';
+      currentTracking.textContent = 'letter-spacing: ' + val + 'px';
+      trackingValueDisplay.textContent = val + 'px';
+
+      if (val < 0) {
+        trackingFeedback.className = 'feedback-box error';
+        trackingFeedback.textContent = 'Too tight – letters overlap.';
+      } else if (val < 2) {
+        trackingFeedback.className = 'feedback-box warning';
+        trackingFeedback.textContent = 'No tracking – fine for body text, too tight for capitals.';
+      } else if (val <= 6) {
+        trackingFeedback.className = 'feedback-box success';
+        trackingFeedback.textContent = 'Good tracking for capitals!';
+      } else if (val <= 12) {
+        trackingFeedback.className = 'feedback-box warning';
+        trackingFeedback.textContent = 'A little wide, can work for very large headlines.';
+      } else {
+        trackingFeedback.className = 'feedback-box error';
+        trackingFeedback.textContent = 'Too wide – the word falls apart visually.';
+      }
+    }
+
+    trackingSlider.addEventListener('input', updateTracking);
+    updateTracking();
+  </script>
+</body>
+</html>

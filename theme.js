@@ -171,14 +171,17 @@
   }
   /* Sprachumschalter DE/EN neben jedem Dunkelmodus-Schalter. Englische Fassungen liegen unter en/
      mit gleichem Pfad und gleichen Kapitel-Ankern. Nur Seiten aus EN_PAGES bekommen den Schalter. */
-  var EN_PAGES = ['', 'kreativmethoden/', 'layout-raster/', 'farbgestaltung/', 'logogestaltung/', 'designgeschichte/', 'scrollytelling/', 'emotional-design/', 'futuring/', 'ux-evaluation/', 'ux-animation/', 'ux-ki/', 'kibildlab_exkurs/', 'storytelling/', 'designsysteme/'];
+  var EN_PAGES = ['', 'kreativmethoden/', 'layout-raster/', 'farbgestaltung/', 'logogestaltung/', 'designgeschichte/', 'scrollytelling/', 'emotional-design/', 'futuring/', 'ux-evaluation/', 'ux-animation/', 'ux-ki/', 'kibildlab_exkurs/', 'storytelling/', 'designsysteme/', 'typografie/'];
+  /* Module aus mehreren HTML-Seiten: alle Unterseiten haben eine englische Fassung gleichen Namens */
+  var EN_MULTI = ['typografie/'];
   function langTarget() {
     if (!BASE) return null;
     var here = location.href.split('#')[0].split('?')[0];
     if (here.indexOf(BASE) !== 0) return null;
     var rel = here.slice(BASE.length).replace(/index\.html$/, '');
     var en = rel.indexOf('en/') === 0, key = en ? rel.slice(3) : rel;
-    if (EN_PAGES.indexOf(key) < 0) return null;
+    var dir = key.replace(/[^\/]*$/, '');
+    if (EN_PAGES.indexOf(key) < 0 && EN_MULTI.indexOf(dir) < 0) return null;
     return { en: en, url: BASE + (en ? '' : 'en/') + key };
   }
   function langSwitch() {

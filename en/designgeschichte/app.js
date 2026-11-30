@@ -372,7 +372,7 @@ function wissenPage(p) {
   if (p.id === 'literatur') return head + section('Further reading', `<ul class="dg-lit">${literature.map(([a, t, v, y, n]) => `<li><b>${a}:</b> <cite>${t}</cite>. ${v}, ${y}. <span class="story-note">${n}</span></li>`).join('')}</ul>`, true)
     + section('Image credits', `<p>Images of works come from Wikimedia Commons. Only works in the public domain are shown, with photos under a free licence. The start image, the mood images for chapters 01, 13 and 15 and the tile image for exercise 6 are AI-generated (Magnific) and do not show real design objects.</p>
       <ul class="dg-lit">${Object.values(bilder).filter((b) => !b.ki).map((b) => `<li>${esc(b.caption)}: ${esc(b.artist)}, <a href="${b.page}">Wikimedia Commons</a>, ${b.licenseUrl ? `<a href="${b.licenseUrl}">${esc(b.license)}</a>` : esc(b.license)}</li>`).join('')}</ul>`)
-    + section('Further modules', '<p>You deepen grids and type areas in <a href="../layout-raster/">Layout and Grid</a>, type history and classification in <a href="../../typografie/" hreflang="de">Typography</a> (in German).</p>');
+    + section('Further modules', '<p>You deepen grids and type areas in <a href="../layout-raster/">Layout and Grid</a>, type history and classification in <a href="../typografie/">Typography</a>.</p>');
   return head;
 }
 function wireKoepfe() {

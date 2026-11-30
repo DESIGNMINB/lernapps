@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="../../theme.js?v=42"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+  <title>Line Length & Multi-Column Setting – TypoLab</title>
+  <link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/typografie/exercise-02.html">
+  <link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/typografie/exercise-02.html">
+  <link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+  <link rel="stylesheet" href="../../typografie/css/style.css?v=20261107f">
+  <style>
+    .controls-area {
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+      margin-top: 32px;
+      background: var(--bg-white);
+    }
+    .control-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .control-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      min-width: 100px;
+    }
+    .ch-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .ch-badge.green { background: #DCFCE7; color: #166534; }
+    .ch-badge.orange { background: #FEF3C7; color: #92400E; }
+    .ch-badge.red { background: #FEE2E2; color: #991B1B; }
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .scale-labels .optimal { color: var(--success-text); font-weight: 600; }
+    .column-toggle {
+      display: flex;
+      gap: 4px;
+    }
+    .col-btn {
+      padding: 6px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--bg-white);
+      color: var(--text-primary);
+      transition: all 0.15s;
+    }
+    .col-btn:hover:not(:disabled) { border-color: var(--purple); }
+    .col-note { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+    .col-btn.active { background: var(--cta); color: white; border-color: var(--cta); }
+    .col-btn:disabled { cursor: not-allowed; background: var(--bg-muted); color: var(--text-muted); border-style: dashed; } /* lesbar statt verblasst (≥ 4,5 : 1) */
+    .preview-area {
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 32px;
+      margin-top: 24px;
+      background: var(--bg-white);
+      position: relative;
+    }
+    .preview-area .ch-counter {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    #preview-columns {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      transition: max-width 0.3s ease;
+      column-gap: 32px;
+    }
+    .controls-area .unit-note { margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--purple-soft, #F1EEF4); font-size: 13px; line-height: 1.55; color: var(--text-secondary); max-width: none; }
+    .unit-note strong { color: var(--text-primary); }
+    .unit-note code { background: var(--bg-white); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    .preview-area .fit-note { margin: 12px 0 0; line-height: 1.5; font-size: 12px; color: var(--text-muted); }
+    #preview-columns p {
+      margin-bottom: 1em;
+    }
+    #ch-slider { flex: 1 1 160px; min-width: 160px; }
+    #preview-columns { column-gap: 2em; overflow-wrap: break-word; hyphens: auto; }
+    .preview-area { overflow: hidden; }
+    @media (max-width: 640px) {
+      .controls-area { padding: 20px; }
+      .control-row { gap: 10px 12px; }
+      .control-label { min-width: 0; flex-basis: 100%; }
+      #ch-slider { flex-basis: 100%; order: 1; margin: 6px 0; }
+      .slider-value { margin: 0; }
+      .scale-labels { flex-wrap: wrap; gap: 4px 12px; }
+      .scale-labels .optimal { order: 3; flex-basis: 100%; }
+      .column-toggle { flex-wrap: wrap; }
+      .preview-area { padding: 44px 16px 20px; }
+    }
+    .info-card.red-top { border-top: 3px solid var(--error); }
+    .info-card.green-top { border-top: 3px solid var(--success); }
+    .info-card.orange-top { border-top: 3px solid var(--warning); }
+  </style>
+</head>
+<body>
+  <nav id="sidebar" class="sidebar"></nav>
+  <main class="main">
+    <div class="content-card">
+      <div class="lektion-badge">
+        <span class="lektion-number">2</span>
+        <span class="lektion-label">Lesson</span>
+      </div>
+      <h1 class="page-title">Line Length & Multi-Column Setting</h1>
+      <p class="page-intro">The optimal line length is crucial for reading without fatigue. As a rule of thumb: 45–75 characters per line. If this range is exceeded, multi-column setting provides a remedy.</p>
+
+      <!-- Controls Area -->
+      <div class="controls-area">
+        <div class="control-row">
+          <label class="control-label" for="ch-slider">Line length</label>
+          <input type="range" id="ch-slider" min="20" max="120" step="1" value="80" style="flex: 1;">
+          <div class="slider-value" id="ch-value-display">80 ch</div>
+          <span class="ch-badge orange" id="ch-badge">Slightly too wide</span>
+        </div>
+        <div class="scale-labels">
+          <span>20 ch (too narrow)</span>
+          <span class="optimal">&#9650; 45–75 ch (optimal)</span>
+          <span>120 ch (too wide)</span>
+        </div>
+        <p class="unit-note"><strong>What does “ch” mean?</strong> The CSS unit <code>ch</code> (from <em>character</em>) corresponds to the width of the digit “0” in the typeface used. 65&nbsp;ch is therefore about 65 characters per line. Because the unit depends on the typeface, the number of characters stays roughly the same even with a different typeface or type size.</p>
+
+        <div class="control-row" style="margin-top: 20px;">
+          <span class="control-label" id="col-label">Columns</span>
+          <div class="column-toggle" role="group" aria-labelledby="col-label">
+            <button type="button" class="col-btn active" id="col-1" data-cols="1" aria-pressed="true">1 column</button>
+            <button type="button" class="col-btn" id="col-2" data-cols="2" aria-pressed="false" disabled>2 columns</button>
+            <button type="button" class="col-btn" id="col-3" data-cols="3" aria-pressed="false" disabled>3 columns</button>
+          </div>
+        </div>
+        <p class="col-note" id="col-note" aria-live="polite">Multi-column setting is unlocked for text widths above 80&nbsp;ch.</p>
+      </div>
+
+      <!-- Preview Area -->
+      <div class="preview-area">
+        <div class="ch-counter" id="ch-counter">80 ch</div>
+        <div id="preview-columns" style="max-width: 80ch;">
+          <p>Line length is one of the most important factors for comfortable reading on screen. If a line is too short, the flow of reading is interrupted by constant line breaks. The eye has to jump back to the start of the line too often, which is tiring and disrupts the reading flow.</p>
+          <p>If, on the other hand, the line is too long, the eye loses its orientation when jumping to the next line. Readers do not reliably find the start of the next line. This leads to lines being skipped or read twice – a classic usability problem in web design.</p>
+          <p>The golden rule says: 45 to 75 characters per line are ideal for body text. In practice this is easiest to control with the CSS unit “ch”, which corresponds to the width of the digit “0” in the current typeface. A max-width of 65ch results in a pleasant reading flow in most typefaces.</p>
+        </div>
+        <p class="fit-note" id="fit-note" hidden>On this narrow screen the type is reduced so that the set number of characters per line is preserved.</p>
+      </div>
+
+      <!-- Tip Box -->
+      <div class="tip-box">
+        <span class="tip-label">Recommendation:</span> In your CSS, use <code style="background: var(--bg-muted); padding: 2px 6px; border-radius: 4px; font-size: 13px;">max-width: 65ch</code> for text containers. The unit “ch” adapts automatically to the typeface used and thus ensures a consistent, optimal line length – regardless of the choice of typeface.
+      </div>
+
+      <!-- Info Cards -->
+      <div class="card-grid">
+        <div class="info-card red-top">
+          <div class="meta">&lt; 45 ch</div>
+          <h4>Too narrow</h4>
+          <p>Lines that are too short produce an excessive number of hyphenations and breaks. The reading flow is constantly interrupted, and the eye has to jump to the start of the line too often. Particularly problematic with the long compound words of German.</p>
+        </div>
+        <div class="info-card green-top">
+          <div class="meta">45–75 ch</div>
+          <h4>Optimal</h4>
+          <p>In this range the eye reliably finds the start of the next line. The reading flow is natural and free of fatigue. Most styleguides recommend 60–70 characters as the ideal value.</p>
+        </div>
+        <div class="info-card orange-top">
+          <div class="meta">&gt; 80 ch</div>
+          <h4>Too wide &rarr; columns</h4>
+          <p>For lines that are too long, multi-column setting helps: with CSS columns the text can be broken into two or three columns so that each column again reaches a comfortable line length.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="js/sidebar.js?v=20261107g"></script>
+  <script>renderSidebar('ex2');</script>
+  <script>
+    const chSlider = document.getElementById('ch-slider');
+    const chValueDisplay = document.getElementById('ch-value-display');
+    const chBadge = document.getElementById('ch-badge');
+    const chCounter = document.getElementById('ch-counter');
+    const previewColumns = document.getElementById('preview-columns');
+    const col1 = document.getElementById('col-1');
+    const col2 = document.getElementById('col-2');
+    const col3 = document.getElementById('col-3');
+
+    let currentCols = 1;
+
+    // Breite eines „ch“ und des Spaltenabstands in Pixeln messen
+    function measure() {
+      const probe = document.createElement('span');
+      probe.textContent = '0'.repeat(100);
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+      previewColumns.appendChild(probe);
+      const chPx = probe.getBoundingClientRect().width / 100;
+      probe.remove();
+      const gapPx = parseFloat(getComputedStyle(previewColumns).columnGap) || 0;
+      return { chPx, gapPx };
+    }
+
+    // Tatsächliche Line length: Bei mehreren Spalten teilt sich die Textbreite
+    // abzüglich der Spaltenabstände auf die Spalten auf.
+    function lineLength(total, cols) {
+      if (cols === 1) return total;
+      const { chPx, gapPx } = measure();
+      return Math.max(1, Math.round((total * chPx - (cols - 1) * gapPx) / cols / chPx));
+    }
+
+    function setBadge(len) {
+      if (len < 45) { chBadge.className = 'ch-badge red'; chBadge.textContent = 'Too narrow'; }
+      else if (len <= 75) { chBadge.className = 'ch-badge green'; chBadge.textContent = 'Optimal'; }
+      else if (len <= 80) { chBadge.className = 'ch-badge orange'; chBadge.textContent = 'Slightly too wide'; }
+      else { chBadge.className = 'ch-badge red'; chBadge.textContent = 'Too wide'; }
+    }
+
+    function updateChPreview() {
+      const val = parseInt(chSlider.value);
+      // Mehrspaltensatz nur bei breiten Textflächen sinnvoll
+      const multi = val > 80;
+      col2.disabled = col3.disabled = !multi;
+      if (!multi && currentCols > 1) applyColumns(1);
+
+      previewColumns.style.maxWidth = val + 'ch';
+      fitPreview(val);
+
+      const len = lineLength(val, currentCols);
+      chValueDisplay.textContent = val + ' ch';
+      setBadge(len);
+      const note = document.getElementById('col-note');
+      if (currentCols === 1) {
+        chCounter.textContent = val + ' ch';
+        note.textContent = multi
+          ? 'The line is too long. Split the text width into 2 or 3 columns.'
+          : 'Multi-column setting is unlocked for text widths above 80 ch.';
+      } else {
+        chCounter.textContent = `${len} ch per column`;
+        note.textContent = `Text width ${val} ch, split into ${currentCols} columns with gaps: each line has about ${len} characters. `
+          + (len < 45 ? 'That is too narrow – choose fewer columns or more text width.'
+            : len <= 75 ? 'That is within the optimal range.'
+            : 'That is still too long – choose more columns.');
+      }
+    }
+
+    // Auf schmalen Bildschirmen passt 120 ch nicht in die Breite: Schrift so weit
+    // verkleinern, dass die eingestellte Zeichenzahl pro Zeile erhalten bleibt.
+    function fitPreview(val) {
+      previewColumns.style.fontSize = '';
+      const avail = previewColumns.parentElement.clientWidth
+        - parseFloat(getComputedStyle(previewColumns.parentElement).paddingLeft)
+        - parseFloat(getComputedStyle(previewColumns.parentElement).paddingRight);
+      const { chPx } = measure();
+      const base = parseFloat(getComputedStyle(previewColumns).fontSize);
+      const shrink = matchMedia('(max-width: 640px)').matches && val * chPx > avail;
+      if (shrink) {
+        previewColumns.style.fontSize = Math.max(6, base * avail / (val * chPx)) + 'px';
+      }
+      document.getElementById('fit-note').hidden = !shrink;
+    }
+    window.addEventListener('resize', updateChPreview);
+
+    function applyColumns(n) {
+      currentCols = n;
+      previewColumns.style.columnCount = n;
+      [col1, col2, col3].forEach((btn, i) => {
+        btn.classList.toggle('active', i + 1 === n);
+        btn.setAttribute('aria-pressed', String(i + 1 === n));
+      });
+    }
+    function setColumns(n) { applyColumns(n); updateChPreview(); }
+
+    col1.addEventListener('click', () => setColumns(1));
+    col2.addEventListener('click', () => { if (!col2.disabled) setColumns(2); });
+    col3.addEventListener('click', () => { if (!col3.disabled) setColumns(3); });
+
+    chSlider.addEventListener('input', updateChPreview);
+    updateChPreview();
+  </script>
+</body>
+</html>

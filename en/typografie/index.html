@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="../../theme.js?v=42"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+  <title>Typography Learning App – TypoLab</title>
+  <link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/typografie/">
+  <link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/typografie/">
+  <link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+  <link rel="stylesheet" href="../../typografie/css/style.css?v=20261107f">
+  <style>
+    /* Startseite im Aufbau der Lernmodule Logogestaltung und Farbgestaltung */
+    .home { max-width: calc(1024px + 128px); margin: 0 auto; padding: 48px 64px 60px; }
+    .home-head { display: flex; justify-content: flex-end; }
+    .home-mod { text-align: right; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+    .home-mod .label { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--text-primary); }
+    .home-mod .topic { font-size: 21px; font-weight: 800; line-height: 1.2; text-transform: uppercase; color: var(--text-secondary); margin-top: 4px; }
+    .hero { margin: 48px 0 18px; }
+    .hero h1 {
+      font-size: clamp(44px, 10vw, 112px); font-weight: 900; line-height: .86; letter-spacing: -.03em;
+      text-transform: uppercase; color: var(--purple-ink); hyphens: manual;
+    }
+    .hero h1 span { display: block; }
+
+    /* ===== Startseite: Unterzeile „lernen“ als schwarze Outline (in allen Lern-Apps gleich) =====
+       Barrierefrei: echter Text bleibt erhalten; Kontur mind. 2 px in fast Schwarz (≈ 17 : 1 zum Hintergrund);
+       ohne Text-Stroke-Unterstützung, bei erhöhtem Kontrast oder erzwungenen Farben wird die Schrift voll gefüllt. */
+    .hero h1 span { color: var(--text-dark); }
+    @supports (-webkit-text-stroke: 1px black) {
+      .hero h1 span { color: transparent; -webkit-text-stroke: max(2px, .03em) var(--text-dark); }
+    }
+    @media (prefers-contrast: more), (forced-colors: active) {
+      .hero h1 span { color: var(--text-dark); -webkit-text-stroke: 0; }
+    }
+    @media (forced-colors: active) { .hero h1 span { color: CanvasText; } }
+    
+    .hero-sub { display: flex; gap: 28px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin-top: 28px; }
+    .hero-sub p { max-width: 46ch; color: var(--text-secondary); font-size: 17px; line-height: 1.6; }
+    .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+      border: 1px solid var(--border-color); background: var(--bg-white); color: var(--text-primary);
+      font-size: 14px; font-weight: 600; text-decoration: none; transition: background .15s, border-color .15s;
+    }
+    .btn:hover { border-color: var(--text-secondary); }
+    .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-primary { background: var(--cta); border-color: var(--cta); color: #fff; }
+    .btn-primary:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
+    /* Grüner Download-Button für die PDF-Zusammenfassung (weiß auf #15803D ≈ 5,0 : 1) */
+    .hero-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .btn-download { background: #15803D; border-color: #15803D; color: #fff; }
+    .btn-download:hover { background: var(--cta-hover); border-color: var(--cta-hover); color: #fff; }
+    .btn-download .dl-meta { font-weight: 400; }
+    @media (max-width: 760px) { .hero-actions { align-items: flex-start; } }
+
+    .progress-band { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; background: var(--bg-muted); border-radius: 12px; padding: 16px 20px; margin: 36px 0 48px; }
+    .progress-band .label { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-secondary); }
+    .progress-band .bar { height: 6px; background: var(--border-color); border-radius: 6px; overflow: hidden; }
+    .progress-band .bar span { display: block; height: 100%; width: 0; background: var(--purple-brand); transition: width .4s; }
+    .progress-band b { font: 700 14px/1 ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+    .home-section-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 56px 0 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+    .home-section-label h2 { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--text-primary); }
+    .home-section-label span { font-size: 14px; color: var(--text-secondary); }
+    .hero-media { position: relative; }
+    .ki-badge { position: absolute; z-index: 2; top: 10px; right: 10px; padding: 4px 9px; border-radius: 999px; background: rgba(17, 24, 39, .74); color: #fff; font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1.2; pointer-events: none; }
+    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; list-style: none; }
+    .tile { display: block; text-decoration: none; color: inherit; border-radius: 12px; }
+    .tile .art { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; transition: transform .25s ease, box-shadow .25s; }
+    .tile .art { background: #3B194D; isolation: isolate; }
+    .tile .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .35s ease; }
+    .tile .art::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(17,24,39,.7) 0%, rgba(17,24,39,.55) 45%, transparent 80%); }
+    /* Farbig im Ruhezustand, beim Überfahren Schwarz-Weiß (in allen Lern-Apps gleich) */
+    .tile:hover .art img, .tile:focus-visible .art img { filter: grayscale(1) contrast(1.1); }
+    .tile:hover .art, .tile:focus-visible .art { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 6px 20px rgba(17,24,39,.12); }
+    .tile .num {
+      position: absolute; left: 14px; bottom: 6px; z-index: 2; font-size: clamp(56px, 7vw, 84px); font-weight: 900; line-height: 1;
+      letter-spacing: -.03em; color: rgba(255,255,255,.92); font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0,0,0,.35);
+    }
+    .tile .tag-done { position: absolute; z-index: 2; top: 12px; left: 12px; background: #15803D; color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; }
+    .tile h3 { font-size: 19px; font-weight: 800; line-height: 1.15; text-transform: uppercase; margin: 16px 0 5px; color: var(--text-primary); }
+    .tile p { font-size: 11.5px; font-weight: 600; line-height: 1.45; letter-spacing: .14em; text-transform: uppercase; color: var(--text-secondary); }
+    .tile:focus-visible { outline: 3px solid var(--purple-light); outline-offset: 4px; }
+    .footer-note { margin-top: 72px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 18px; }
+    @media (max-width: 1100px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 768px) {
+      .home { padding: 24px 20px 48px; }
+      .home-mod .topic { font-size: 17px; }
+      .hero { margin-top: 32px; }
+      .tiles { grid-template-columns: minmax(0, 1fr); }
+      .progress-band { grid-template-columns: 1fr auto; }
+      .progress-band .bar { grid-column: 1 / -1; order: 3; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tile .art img, .tile .art, .progress-band .bar span { transition: none; } }
+
+    /* ===== Startseite im Stil der Portal-Startseite (Variante B) ===== */
+    .home { --mod: #64378C; }
+    .home-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center; background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 16px; padding: clamp(24px, 4vw, 48px); margin-bottom: 24px; }
+    .home-hero .mod-chip { width: 48px; height: 48px; border-radius: 12px; background: var(--mod); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 17px; }
+    .home-hero .hero-eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-top: 22px; }
+    .home-hero h1 { font-size: clamp(34px, 4.6vw, 48px); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; color: var(--purple-ink); margin: 10px 0 14px; hyphens: manual; }
+    .home-hero .hero-lead { color: var(--text-secondary); font-size: 16.5px; line-height: 1.6; max-width: 54ch; }
+    .home-hero .hero-actions { align-items: flex-start; margin-top: 24px; }
+    .home-hero .hero-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 20px; font-size: 13px; color: var(--text-muted); }
+    .home-hero .hero-meta b { color: var(--text-primary); font-weight: 600; }
+    .home-hero .hero-media { margin: 0; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--bg-muted); }
+    .home-hero .hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 1000px) { .home-hero { grid-template-columns: minmax(0, 1fr); } .home-hero .hero-media { order: -1; aspect-ratio: 16 / 9; } }
+    .home .progress-band { background: var(--bg-white); border: 1px solid var(--border-color); margin: 0 0 40px; }
+    .home .home-section-label { border-bottom: 0; padding-bottom: 0; margin: 40px 4px 14px; }
+    .home .home-section-label h2 { font-size: 11.5px; font-weight: 600; letter-spacing: .1em; color: var(--text-muted); }
+    .home .home-section-label span { font-size: 13px; color: var(--text-muted); }
+    .tiles:has(.ptile) { gap: 22px; }
+    .ptile { display: flex; flex-direction: column; height: 100%; background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s, transform .2s; }
+    .ptile:hover, .ptile:focus-visible { border-color: var(--mod); box-shadow: 0 8px 24px rgba(100, 55, 140, .12); transform: translateY(-2px); outline: none; }
+    .ptile:focus-visible { outline: 3px solid var(--purple-light); outline-offset: 3px; }
+    .ptile .art { position: relative; aspect-ratio: 16 / 10; background: var(--bg-muted); isolation: isolate; }
+    .ptile .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .3s ease; }
+    .ptile:hover .art img, .ptile:focus-visible .art img { filter: grayscale(1) contrast(1.1); }
+    .ptile .chip-num { position: absolute; z-index: 2; left: 16px; bottom: -20px; min-width: 42px; height: 42px; padding: 0 8px; border-radius: 10px; background: var(--mod); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 700; box-shadow: 0 0 0 3px var(--bg-white); font-variant-numeric: tabular-nums; }
+    .ptile .tag-done { position: absolute; z-index: 2; top: 12px; left: 12px; background: #15803D; color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; }
+    .ptile .tile-body { display: flex; flex-direction: column; flex: 1; padding: 32px 20px 20px; }
+    .ptile h3 { font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--text-primary); margin-bottom: 4px; }
+    .ptile p { font-size: 14px; line-height: 1.5; color: var(--text-secondary); flex: 1; }
+    .ptile .go { margin-top: 16px; align-self: flex-start; display: inline-flex; gap: 8px; padding: 8px 14px; border-radius: 8px; background: var(--purple-soft); color: var(--purple-ink); font-size: 13.5px; font-weight: 600; transition: background .2s, color .2s; }
+    .ptile .go::after { content: "→"; transition: transform .2s; }
+    .ptile:hover .go, .ptile:focus-visible .go { background: #64378C; color: #fff; }
+    .ptile:hover .go::after { transform: translateX(3px); }
+    @media (prefers-reduced-motion: reduce) { .ptile, .ptile .art img, .ptile .go, .ptile .go::after { transition: none; } .ptile:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <nav id="sidebar" class="sidebar"></nav>
+
+  <main class="main">
+    <div class="home">
+      <div class="home-hero">
+        <div>
+          <div class="mod-chip" aria-hidden="true">T</div>
+          <p class="hero-eyebrow">Learning module 02 · Type, typesetting &amp; legibility</p>
+          <h1>Typo&shy;graphy</h1>
+          <p class="hero-lead">Typography is the invisible backbone of every interface: it organises, guides and communicates. In eight lab exercises you try out line spacing, line length, tracking, spacing, hierarchy, type pairings, the effect of colour and accessibility. On top of that there are a glossary, DIN 16518 and a quiz.</p>
+          <div class="hero-actions">
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="exercise-01.html">Start module <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn" href="einfuehrung.html">Go to introduction</a>
+            </div>
+            <a class="btn btn-download" href="downloads/typografie-summary.pdf" download aria-label="Summary as PDF, 2 pages, 211 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Summary as PDF</a>
+          </div>
+          <p class="hero-meta"><span><b>8</b> lab exercises</span><span><b>4</b> references</span><span><b>15</b> quiz questions</span><span>approx. <b>3 hrs</b></span></p>
+        </div>
+        <figure class="hero-media"><span class="ki-badge" aria-hidden="true">AI-generated</span><img src="../../typografie/img/einleitung.webp" alt="" width="1600" height="893"></figure>
+      </div>
+      <div class="progress-band" aria-live="polite">
+        <span class="label">Your progress</span>
+        <div class="bar"><span id="home-bar"></span></div>
+        <b id="home-count">0 / 8 lessons</b>
+      </div>
+
+      <div class="home-section-label"><h2>Lab exercises</h2><span>Lessons 01–08</span></div>
+      <ul class="tiles" id="tiles-ex"></ul>
+      <div class="home-section-label"><h2>Reference</h2><span>Look up</span></div>
+      <ul class="tiles" id="tiles-ref"></ul>
+      <div class="home-section-label"><h2>Knowledge test</h2><span>Quiz</span></div>
+      <ul class="tiles" id="tiles-quiz"></ul>
+
+      <p class="footer-note">© 2026 TypoLab · Learning module 02 · Photos AI-generated · Prof. Dipl. Des. T. Hinz · Karlsruhe University of Applied Sciences, Faculty IWI</p>
+    </div>
+  </main>
+
+  <script src="js/sidebar.js?v=20261107g"></script>
+  <script>renderSidebar('intro');</script>
+  <script>
+    // Tile photos in purple duotone (Magnific), one motif per chapter
+    const TILES = {
+      ex: [
+        ['ex1', 'exercise-01.html', '01', 'Line Spacing', 'Leading & typographic colour'],
+        ['ex2', 'exercise-02.html', '02', 'Line Length', 'Characters per line & columns'],
+        ['ex3', 'exercise-03.html', '03', 'Tracking', 'Tracking & word shape'],
+        ['ex4', 'exercise-04.html', '04', 'Spacing', 'Padding & margin'],
+        ['ex6', 'exercise-06.html', '05', 'Visual Hierarchy', 'Weight, size, space'],
+        ['ex7', 'exercise-07.html', '06', 'Type Pairings', 'Contrast without conflict'],
+        ['ex8', 'exercise-08.html', '07', 'Effect of Colour', 'Colour & legibility'],
+        ['ex9', 'exercise-09.html', '08', 'Accessibility', 'WCAG, BFSG & alt texts'],
+      ],
+      ref: [
+        ['glossar', 'glossary.html', 'A–Z', 'Glossary', 'Technical terms from em to cap height'],
+        ['din', 'din16518.html', 'DIN', 'DIN 16518', 'Type classification'],
+        ['rechtschreibung', 'rechtschreibung.html', 'R', 'German Orthography', 'Rules & conventions'],
+        ['wiss', 'wissenschaftliches-schreiben.html', 'W', 'Academic Writing', 'Citing & sources'],
+      ],
+      quiz: [['quiz', 'quiz.html', '?', 'Typography Quiz', 'Check your knowledge']],
+    };
+    let visited = [];
+    try { visited = JSON.parse(localStorage.getItem('typolab-visited-en') || '[]'); } catch (e) {}
+    const tile = ([id, href, num, title, sub]) => {
+      const done = id.startsWith('ex') && visited.includes(id);
+      const go = id.startsWith('ex') ? 'Start exercise' : id === 'quiz' ? 'Start quiz' : 'Open';
+      return `<li><a class="ptile" href="${href}"><div class="art"><img class="bg" src="../../typografie/img/tile-${id}.jpg" alt="" loading="lazy" width="800" height="600">${done ? '<span class="tag-done">Visited</span>' : ''}<span class="chip-num" aria-hidden="true">${num}</span></div><div class="tile-body"><h3>${title}</h3><p>${sub}</p><span class="go">${go}</span></div></a></li>`;
+    };
+    for (const k of ['ex', 'ref', 'quiz']) document.getElementById('tiles-' + k).innerHTML = TILES[k].map(tile).join('');
+    const n = TILES.ex.filter((t) => visited.includes(t[0])).length;
+    document.getElementById('home-count').textContent = `${n} / ${TILES.ex.length} lessons`;
+    document.getElementById('home-bar').style.width = (n / TILES.ex.length * 100) + '%';
+  </script>
+</body>
+</html>

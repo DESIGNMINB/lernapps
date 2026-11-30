@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="../../theme.js?v=42"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+  <title>Type Pairing – TypoLab</title>
+  <link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/typografie/exercise-07.html">
+  <link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/typografie/exercise-07.html">
+  <link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
+  <link rel="stylesheet" href="../../fonts/inter.css">
+  <link rel="stylesheet" href="../../fonts/playfair-display.css">
+  <link rel="stylesheet" href="../../fonts/eb-garamond.css">
+  <link rel="stylesheet" href="../../fonts/montserrat.css">
+  <link rel="stylesheet" href="../../fonts/oswald.css">
+  <link rel="stylesheet" href="../../fonts/raleway.css">
+  <link rel="stylesheet" href="../../fonts/space-grotesk.css">
+  <link rel="stylesheet" href="../../fonts/source-sans-3.css">
+  <link rel="stylesheet" href="../../fonts/lora.css">
+  <link rel="stylesheet" href="../../fonts/merriweather.css">
+  <link rel="stylesheet" href="../../fonts/crimson-pro.css">
+  <link rel="stylesheet" href="../../fonts/space-mono.css">
+  <link rel="stylesheet" href="../../typografie/css/style.css?v=20261107f">
+  <style>
+    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .preset-btn {
+      padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;
+      cursor: pointer; border: 1px solid var(--border-color); background: var(--bg-white);
+      color: var(--text-secondary); transition: all 0.15s;
+    }
+    .preset-btn:hover { border-color: var(--purple); color: var(--purple-ink); }
+    .preset-btn.active { background: var(--cta); color: white; border-color: var(--cta); }
+
+    .pairing-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+    @media (max-width: 1024px) { .pairing-layout { grid-template-columns: 1fr; } }
+
+    .font-section { margin-bottom: 20px; }
+    .font-section-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+    }
+    .font-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .font-btn {
+      padding: 12px 14px; border: 1px solid var(--border-color); border-radius: 10px;
+      background: var(--bg-white); cursor: pointer; transition: all 0.15s; text-align: left;
+    }
+    .font-btn:hover { border-color: var(--purple-light); background: var(--bg-subtle); }
+    .font-btn.active { border-color: var(--purple); background: var(--purple-soft); box-shadow: 0 0 0 2px rgba(100,55,140,0.15); }
+    .font-btn-name { font-size: 14px; font-weight: 600; color: var(--text-primary); display: block; }
+    .font-btn-cat { font-size: 11px; color: var(--text-muted); }
+    .font-btn-desc { font-size: 11px; color: var(--text-secondary); margin-top: 2px; display: block; }
+
+    .preview-article { position: relative; }
+    .preview-category {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--purple-ink); margin-bottom: 12px;
+    }
+    .preview-headline { font-size: 28px; font-weight: 700; line-height: 1.2; margin-bottom: 12px; color: var(--text-primary); }
+    .preview-subtitle { font-size: 16px; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.4; }
+    .preview-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; }
+    .preview-body { font-size: 15px; line-height: 1.75; color: var(--text-secondary); margin-bottom: 16px; }
+    .preview-blockquote {
+      border-left: 3px solid var(--purple-light); padding: 12px 20px; margin: 16px 0;
+      font-style: italic; color: var(--text-secondary); font-size: 15px; line-height: 1.6;
+      background: var(--bg-subtle); border-radius: 0 8px 8px 0;
+    }
+
+    .feedback-badge {
+      position: absolute; top: 0; right: 0;
+      padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .feedback-badge.good { background: #DCFCE7; color: #166534; }
+    .feedback-badge.ok { background: #FEF3C7; color: #92400E; }
+    .feedback-badge.bad { background: #FEE2E2; color: #991B1B; }
+    .feedback-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .feedback-badge.good .feedback-dot { background: #22C55E; }
+    .feedback-badge.ok .feedback-dot { background: #F59E0B; }
+    .feedback-badge.bad .feedback-dot { background: #EF4444; }
+
+    .rules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+    @media (max-width: 1024px) { .rules-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav id="sidebar" class="sidebar"></nav>
+  <main class="main"><div class="content-card">
+    <div class="lektion-badge"><span class="lektion-number">6</span><span class="lektion-label">Lesson</span></div>
+    <h1 class="page-title">Type Pairing</h1>
+    <p class="page-intro">Typefaces rarely stand alone. Combining two typefaces harmoniously is one of the most demanding tasks in typography. The basic principle is: contrast without conflict.</p>
+
+    <!-- Presets -->
+    <div style="margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--text-primary);">Proven classics</div>
+    <div class="preset-row">
+      <button class="preset-btn active" data-preset="editorial">Editorial Classic</button>
+      <button class="preset-btn" data-preset="web">Web-Klassiker</button>
+      <button class="preset-btn" data-preset="akademisch">Academic Modern</button>
+      <button class="preset-btn" data-preset="news">News Bold</button>
+      <button class="preset-btn" data-preset="elegant">Elegant &amp; Solid</button>
+      <button class="preset-btn" data-preset="tech">Tech meets Classic</button>
+    </div>
+
+    <div class="pairing-layout">
+      <!-- Left: Font Selection -->
+      <div>
+        <div class="task-panel">
+          <div class="font-section">
+            <div class="font-section-label">Heading typeface</div>
+            <div class="font-grid">
+              <button class="font-btn active" data-role="heading" data-font="'Playfair Display', serif">
+                <span class="font-btn-name" style="font-family:'Playfair Display',serif;">Playfair Display</span>
+                <span class="font-btn-cat">Serif</span>
+                <span class="font-btn-desc">Elegant, high contrast</span>
+              </button>
+              <button class="font-btn" data-role="heading" data-font="'EB Garamond', serif">
+                <span class="font-btn-name" style="font-family:'EB Garamond',serif;">EB Garamond</span>
+                <span class="font-btn-cat">Serif</span>
+                <span class="font-btn-desc">Classical, literary</span>
+              </button>
+              <button class="font-btn" data-role="heading" data-font="'Montserrat', sans-serif">
+                <span class="font-btn-name" style="font-family:'Montserrat',sans-serif;">Montserrat</span>
+                <span class="font-btn-cat">Sans-Serif</span>
+                <span class="font-btn-desc">Geometric, modern</span>
+              </button>
+              <button class="font-btn" data-role="heading" data-font="'Oswald', sans-serif">
+                <span class="font-btn-name" style="font-family:'Oswald',sans-serif;">Oswald</span>
+                <span class="font-btn-cat">Sans-Serif</span>
+                <span class="font-btn-desc">Condensed, strong</span>
+              </button>
+              <button class="font-btn" data-role="heading" data-font="'Raleway', sans-serif">
+                <span class="font-btn-name" style="font-family:'Raleway',sans-serif;">Raleway</span>
+                <span class="font-btn-cat">Sans-Serif</span>
+                <span class="font-btn-desc">Thin, elegant</span>
+              </button>
+              <button class="font-btn" data-role="heading" data-font="'Space Grotesk', sans-serif">
+                <span class="font-btn-name" style="font-family:'Space Grotesk',sans-serif;">Space Grotesk</span>
+                <span class="font-btn-cat">Sans-Serif</span>
+                <span class="font-btn-desc">Technical, striking</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="font-section">
+            <div class="font-section-label">Body text typeface</div>
+            <div class="font-grid">
+              <button class="font-btn active" data-role="body" data-font="'Inter', sans-serif">
+                <span class="font-btn-name" style="font-family:'Inter',sans-serif;">Inter</span>
+                <span class="font-btn-cat">Sans-Serif</span>
+                <span class="font-btn-desc">Neutral, optimised for screens</span>
+              </button>
+              <button class="font-btn" data-role="body" data-font="'Source Sans 3', sans-serif">
+                <span class="font-btn-name" style="font-family:'Source Sans 3',sans-serif;">Source Sans 3</span>
+                <span class="font-btn-cat">Sans-Serif</span>
+                <span class="font-btn-desc">Adobe, versatile</span>
+              </button>
+              <button class="font-btn" data-role="body" data-font="'Lora', serif">
+                <span class="font-btn-name" style="font-family:'Lora',serif;">Lora</span>
+                <span class="font-btn-cat">Serif</span>
+                <span class="font-btn-desc">Warm, easy to read</span>
+              </button>
+              <button class="font-btn" data-role="body" data-font="'Merriweather', serif">
+                <span class="font-btn-name" style="font-family:'Merriweather',serif;">Merriweather</span>
+                <span class="font-btn-cat">Serif</span>
+                <span class="font-btn-desc">Strong, optimised for digital</span>
+              </button>
+              <button class="font-btn" data-role="body" data-font="'Crimson Pro', serif">
+                <span class="font-btn-name" style="font-family:'Crimson Pro',serif;">Crimson Pro</span>
+                <span class="font-btn-cat">Serif</span>
+                <span class="font-btn-desc">Book face, refined</span>
+              </button>
+              <button class="font-btn" data-role="body" data-font="'Space Mono', monospace">
+                <span class="font-btn-name" style="font-family:'Space Mono',monospace;">Space Mono</span>
+                <span class="font-btn-cat">Monospace</span>
+                <span class="font-btn-desc">Code style, technical</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Preview -->
+      <div>
+        <div class="preview-panel">
+          <div class="preview-article">
+            <div class="feedback-badge good" id="feedback-badge">
+              <span class="feedback-dot"></span>
+              <span id="feedback-text">Excellent</span>
+            </div>
+            <div class="preview-category">Typography &amp; Design</div>
+            <div class="preview-headline" id="preview-headline" style="font-family:'Playfair Display',serif;">The Art of Type Pairing: Harmony through Contrast</div>
+            <div class="preview-subtitle" id="preview-subtitle" style="font-family:'Playfair Display',serif;">Why good typography needs two voices that complement each other</div>
+            <div class="preview-meta">By Anna Typo &middot; 15 March 2026 &middot; 8 min read</div>
+            <div class="preview-body" id="preview-body" style="font-family:'Inter',sans-serif;">
+              Choosing the right type pairing is one of the subtlest decisions in the design process. A successful combination creates visual hierarchy and guides readers effortlessly through the text. Similarity creates monotony, too great a difference looks chaotic.
+            </div>
+            <div class="preview-blockquote" id="preview-blockquote" style="font-family:'Inter',sans-serif;">
+              “Typography is the voice of the written word. Pairing two typefaces means staging a dialogue.”
+            </div>
+            <div class="preview-body" id="preview-body2" style="font-family:'Inter',sans-serif;">
+              The key lies in controlled contrast: a serif typeface for headings combined with a sans serif for body text is a proven recipe. But exciting pairings can also be found within one category.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rules -->
+    <div class="rules-grid">
+      <div class="rule-card">
+        <h4>Rule 1: contrast through category</h4>
+        <p>Combine typefaces from different categories (e.g. serif + sans serif). The visible difference creates hierarchy and tension without clashing.</p>
+      </div>
+      <div class="rule-card">
+        <h4>Rule 2: harmony through tone</h4>
+        <p>Pay attention to similar proportions and x-height. Typefaces that strike the same “tone” – for example both humanist or both geometric – work together harmoniously.</p>
+      </div>
+      <div class="rule-card">
+        <h4>Rule 3: hierarchy through weight</h4>
+        <p>Use different weights to steer the reading direction. The heading may be loud; the body text stays restrained and easy to read.</p>
+      </div>
+    </div>
+
+  </div></main>
+  <script src="js/sidebar.js?v=20261107g"></script>
+  <script>renderSidebar('ex7');</script>
+  <script>
+    (function() {
+      const presets = {
+        editorial:  { heading: "'Playfair Display', serif", body: "'Inter', sans-serif" },
+        web:        { heading: "'Montserrat', sans-serif", body: "'Inter', sans-serif" },
+        akademisch: { heading: "'EB Garamond', serif", body: "'Source Sans 3', sans-serif" },
+        news:       { heading: "'Oswald', sans-serif", body: "'Merriweather', serif" },
+        elegant:    { heading: "'Raleway', sans-serif", body: "'Crimson Pro', serif" },
+        tech:       { heading: "'Space Grotesk', sans-serif", body: "'Space Mono', monospace" }
+      };
+
+      // Good pairings: serif+sans, sans+serif, grotesk+mono
+      const goodPairings = [
+        ["'Playfair Display', serif", "'Inter', sans-serif"],
+        ["'Playfair Display', serif", "'Source Sans 3', sans-serif"],
+        ["'EB Garamond', serif", "'Inter', sans-serif"],
+        ["'EB Garamond', serif", "'Source Sans 3', sans-serif"],
+        ["'Montserrat', sans-serif", "'Inter', sans-serif"],
+        ["'Montserrat', sans-serif", "'Lora', serif"],
+        ["'Montserrat', sans-serif", "'Merriweather', serif"],
+        ["'Montserrat', sans-serif", "'Crimson Pro', serif"],
+        ["'Oswald', sans-serif", "'Merriweather', serif"],
+        ["'Oswald', sans-serif", "'Lora', serif"],
+        ["'Oswald', sans-serif", "'Crimson Pro', serif"],
+        ["'Raleway', sans-serif", "'Crimson Pro', serif"],
+        ["'Raleway', sans-serif", "'Lora', serif"],
+        ["'Raleway', sans-serif", "'Merriweather', serif"],
+        ["'Space Grotesk', sans-serif", "'Space Mono', monospace"],
+        ["'Space Grotesk', sans-serif", "'Inter', sans-serif"],
+        ["'Space Grotesk', sans-serif", "'Source Sans 3', sans-serif"],
+        ["'Playfair Display', serif", "'Lora', serif"],
+        ["'Playfair Display', serif", "'Merriweather', serif"],
+        ["'EB Garamond', serif", "'Lora', serif"],
+      ];
+
+      const okPairings = [
+        ["'Montserrat', sans-serif", "'Source Sans 3', sans-serif"],
+        ["'Raleway', sans-serif", "'Inter', sans-serif"],
+        ["'Raleway', sans-serif", "'Source Sans 3', sans-serif"],
+        ["'EB Garamond', serif", "'Merriweather', serif"],
+        ["'EB Garamond', serif", "'Crimson Pro', serif"],
+        ["'Oswald', sans-serif", "'Inter', sans-serif"],
+        ["'Oswald', sans-serif", "'Source Sans 3', sans-serif"],
+      ];
+
+      let currentHeading = "'Playfair Display', serif";
+      let currentBody = "'Inter', sans-serif";
+
+      const headlineEl = document.getElementById('preview-headline');
+      const subtitleEl = document.getElementById('preview-subtitle');
+      const bodyEl = document.getElementById('preview-body');
+      const body2El = document.getElementById('preview-body2');
+      const blockquoteEl = document.getElementById('preview-blockquote');
+      const feedbackBadge = document.getElementById('feedback-badge');
+      const feedbackText = document.getElementById('feedback-text');
+
+      function updatePreview() {
+        headlineEl.style.fontFamily = currentHeading;
+        subtitleEl.style.fontFamily = currentHeading;
+        bodyEl.style.fontFamily = currentBody;
+        body2El.style.fontFamily = currentBody;
+        blockquoteEl.style.fontFamily = currentBody;
+
+        // Evaluate pairing
+        const isGood = goodPairings.some(p => p[0] === currentHeading && p[1] === currentBody);
+        const isOk = okPairings.some(p => p[0] === currentHeading && p[1] === currentBody);
+
+        feedbackBadge.className = 'feedback-badge';
+        if (isGood) {
+          feedbackBadge.classList.add('good');
+          feedbackText.textContent = 'Excellent';
+        } else if (isOk) {
+          feedbackBadge.classList.add('ok');
+          feedbackText.textContent = 'Acceptable';
+        } else {
+          feedbackBadge.classList.add('bad');
+          feedbackText.textContent = 'Unfavourable';
+        }
+
+        // Update active states on font buttons
+        document.querySelectorAll('.font-btn[data-role="heading"]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.font === currentHeading);
+        });
+        document.querySelectorAll('.font-btn[data-role="body"]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.font === currentBody);
+        });
+      }
+
+      // Font button clicks
+      document.querySelectorAll('.font-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const role = btn.dataset.role;
+          const font = btn.dataset.font;
+          if (role === 'heading') currentHeading = font;
+          else currentBody = font;
+          // Clear active preset
+          document.querySelectorAll('.preset-btn').forEach(p => p.classList.remove('active'));
+          // Check if matches a preset
+          Object.keys(presets).forEach(key => {
+            if (presets[key].heading === currentHeading && presets[key].body === currentBody) {
+              document.querySelector(`.preset-btn[data-preset="${key}"]`).classList.add('active');
+            }
+          });
+          updatePreview();
+        });
+      });
+
+      // Preset button clicks
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.preset;
+          const preset = presets[key];
+          currentHeading = preset.heading;
+          currentBody = preset.body;
+          document.querySelectorAll('.preset-btn').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          updatePreview();
+        });
+      });
+
+      updatePreview();
+    })();
+  </script>
+</body>
+</html>
