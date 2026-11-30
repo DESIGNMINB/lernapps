@@ -139,3 +139,7 @@ ol.steps { list-style: none; padding: 0; margin: 0 0 20px; }
 
 /* Sprungziele innerhalb eines Kapitels nicht unter der Kopfleiste verstecken */
 [id="peer-test"] { scroll-margin-top: 80px; }
+.ue-dz-phone { touch-action: none; user-select: none; }
+.ue-dz-drag { cursor: grab; }
+.ue-dz-drag:active { cursor: grabbing; }
+.ue-dz-el legend .small { font-weight: 500; }

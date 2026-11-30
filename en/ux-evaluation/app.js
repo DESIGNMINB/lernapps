@@ -219,68 +219,124 @@ const DZ_ELEMENTS = [
   { id: 'search', label: 'Search', short: 'Search', color: '#374151' },
   { id: 'delete', label: 'Delete account', short: 'Delete account', color: '#B91C1C', destructive: true }
 ];
-const DZ_POS = [
-  { id: 'top', label: 'top', y: 60 },
-  { id: 'mid', label: 'middle', y: 300 },
-  { id: 'bottom', label: 'bottom', y: 520 }
-];
-function dzZone(posId, side) {
-  // simplified thumb zones after Hoober (2013): bottom centre = easy, top opposite = hard
-  if (posId === 'bottom') return side === 'left' ? 'medium' : 'easy';
-  if (posId === 'mid') return 'medium';
-  return side === 'right' ? 'medium' : 'hard';
+const DZ_W = 300, DZ_H = 600, DZ_TOP = 30, DZ_BOTTOM = 14;
+const DZ_DEFAULT = { cta: { y: 0, side: 'left', size: 32 }, nav: { y: 8, side: 'left', size: 40 }, search: { y: 0, side: 'right', size: 44 }, delete: { y: 100, side: 'right', size: 44 } };
+// Zone areas as paths so that display and assessment match (simplified after Hoober 2013)
+const DZ_PATHS = {
+  easy: 'M300 600 L300 330 Q 150 300 40 600 Z',
+  hard: 'M0 0 H300 V120 Q 120 120 0 330 Z'
+};
+const DZ_ZONE = { easy: 'easy', mid: 'medium', hard: 'hard' };
+function dzBox(e, s) {
+  const w = e.id === 'nav' ? 268 : Math.max(s.size * 2.4, e.short.length * 6.4 + 20), h = s.size;
+  const x = e.id === 'nav' ? 16 : s.side === 'left' ? 16 : s.side === 'right' ? DZ_W - 16 - w : DZ_W / 2 - w / 2;
+  const y = DZ_TOP + (s.y / 100) * (DZ_H - DZ_BOTTOM - DZ_TOP - h);
+  return { x, y, w, h };
 }
+let dzProbe;
+function dzZoneAt(px, py) {
+  if (!dzProbe) {
+    dzProbe = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    dzProbe.setAttribute('width', '0'); dzProbe.setAttribute('height', '0'); dzProbe.style.position = 'absolute';
+    dzProbe.innerHTML = `<path data-z="easy" d="${DZ_PATHS.easy}"/><path data-z="hard" d="${DZ_PATHS.hard}"/>`;
+    document.body.appendChild(dzProbe);
+  }
+  const pt = dzProbe.createSVGPoint(); pt.x = px; pt.y = py;
+  for (const z of ['easy', 'hard']) if (dzProbe.querySelector(`[data-z="${z}"]`).isPointInFill(pt)) return DZ_ZONE[z];
+  return DZ_ZONE.mid;
+}
+function dzZoneOf(e, s) { const b = dzBox(e, s); return dzZoneAt(b.x + b.w / 2, b.y + b.h / 2); }
 function initDaumen() {
-  const state = store.get('dz', { cta: { pos: 'top', side: 'left', size: 32 }, nav: { pos: 'top', side: 'left', size: 40 }, search: { pos: 'top', side: 'right', size: 44 }, delete: { pos: 'bottom', side: 'right', size: 44 } });
+  const saved = store.get('dz', null);
+  // take over old saved states (top/middle/bottom)
+  const fromOld = (s) => ({ y: s.y != null ? s.y : s.pos === 'bottom' ? 100 : s.pos === 'mid' ? 50 : 0, side: s.side || 'left', size: s.size });
+  const state = saved && saved.cta ? Object.fromEntries(Object.entries(saved).map(([k, v]) => [k, fromOld(v)])) : structuredClone(DZ_DEFAULT);
   const ctl = $('#dz-controls');
-  ctl.innerHTML = DZ_ELEMENTS.map((e) => `
+  ctl.innerHTML = `<p class="small muted" style="margin:0 0 10px">Drag the elements directly on the smartphone or use the sliders.</p>` + DZ_ELEMENTS.map((e) => `
     <fieldset class="ue-dz-el">
-      <legend>${esc(e.label)}</legend>
-      <label>Position <select data-el="${e.id}" data-k="pos">${DZ_POS.map((p) => `<option value="${p.id}">${p.label}</option>`).join('')}</select></label>
+      <legend>${esc(e.label)} <span class="small muted" data-zone="${e.id}"></span></legend>
+      <label>Distance from top <input type="range" min="0" max="100" step="1" data-el="${e.id}" data-k="y" aria-valuetext=""><output data-yout="${e.id}"></output></label>
       ${e.id === 'nav' ? '<span class="small muted" style="align-self:end">full width</span>' : `<label>Side <select data-el="${e.id}" data-k="side"><option value="left">left</option><option value="center">centre</option><option value="right">right</option></select></label>`}
       <label>Height <input type="range" min="24" max="64" step="4" data-el="${e.id}" data-k="size"><output data-out="${e.id}"></output></label>
     </fieldset>`).join('');
-  for (const el of $$('[data-el]', ctl)) el.value = state[el.dataset.el][el.dataset.k];
+  const syncControls = () => { for (const el of $$('[data-el]', ctl)) el.value = state[el.dataset.el][el.dataset.k]; };
+  syncControls();
   const render = () => {
     store.set('dz', state);
-    const xOf = (side, w) => side === 'left' ? 16 : side === 'right' ? 300 - 16 - w : 150 - w / 2;
     let svg = `<rect x="0" y="0" width="300" height="600" rx="28" fill="#fff" stroke="#1F2937" stroke-width="3"/>
-      <path d="M300 600 L300 330 Q 150 300 40 600 Z" fill="#DCFCE7" opacity=".9"/>
+      <path d="${DZ_PATHS.easy}" fill="#DCFCE7" opacity=".9"/>
       <path d="M300 330 Q 150 300 40 600 L0 600 L0 330 Q 120 120 300 120 Z" fill="#FEF3C7" opacity=".85"/>
-      <path d="M0 0 H300 V120 Q 120 120 0 330 Z" fill="#FEE2E2" opacity=".85"/>
+      <path d="${DZ_PATHS.hard}" fill="#FEE2E2" opacity=".85"/>
       <text x="292" y="590" text-anchor="end" font-size="11" fill="#166534">easy</text><text x="10" y="320" font-size="11" fill="#92400E">medium</text><text x="10" y="20" font-size="11" fill="#991B1B">hard</text>`;
-    for (const e of DZ_ELEMENTS) {
-      const s = state[e.id], w = e.id === 'nav' ? 268 : Math.max(s.size * 2.4, e.short.length * 6.4 + 20), h = s.size, x = e.id === 'nav' ? 16 : xOf(s.side, w);
-      const y = Math.min(Math.max(DZ_POS.find((p) => p.id === s.pos).y - h / 2, 30), 600 - h - 20);
-      svg += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(h / 2, 12)}" fill="${e.color}" stroke="#fff" stroke-width="2"/><text x="${x + w / 2}" y="${y + h / 2 + 4}" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">${esc(e.short)}</text>`;
+    // draw the tab bar first so smaller elements stay visible
+    for (const e of [...DZ_ELEMENTS].sort((a, b) => (b.id === 'nav') - (a.id === 'nav'))) {
+      const { x, y, w, h } = dzBox(e, state[e.id]);
+      svg += `<g class="ue-dz-drag" data-drag="${e.id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(h / 2, 12)}" fill="${e.color}" stroke="#fff" stroke-width="2"/><text x="${x + w / 2}" y="${y + h / 2 + 4}" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" pointer-events="none">${esc(e.short)}</text></g>`;
     }
     $('#dz-phone').innerHTML = svg;
-    for (const e of DZ_ELEMENTS) $(`[data-out="${e.id}"]`).textContent = state[e.id].size + ' pt';
+    for (const e of DZ_ELEMENTS) {
+      const s = state[e.id], z = dzZoneOf(e, s);
+      $(`[data-out="${e.id}"]`).textContent = s.size + ' pt';
+      $(`[data-yout="${e.id}"]`).textContent = s.y + ' %';
+      $(`[data-el="${e.id}"][data-k="y"]`).setAttribute('aria-valuetext', `${s.y} %, Zone ${z}`);
+      $(`[data-zone="${e.id}"]`).textContent = `· Zone ${z}`;
+    }
   };
   ctl.addEventListener('input', (ev) => {
     const el = ev.target.closest('[data-el]'); if (!el) return;
-    state[el.dataset.el][el.dataset.k] = el.dataset.k === 'size' ? +el.value : el.value;
+    state[el.dataset.el][el.dataset.k] = el.dataset.k === 'side' ? el.value : +el.value;
+    $('#dz-fb').innerHTML = '';
     render();
   });
+  // move freely with mouse, pen or finger directly on the phone
+  const phone = $('#dz-phone');
+  let drag = null;
+  const toSvg = (ev) => { const r = phone.getBoundingClientRect(); return { x: (ev.clientX - r.left) * DZ_W / r.width, y: (ev.clientY - r.top) * DZ_H / r.height }; };
+  phone.addEventListener('pointerdown', (ev) => {
+    const g = ev.target.closest('[data-drag]'); if (!g) return;
+    const e = DZ_ELEMENTS.find((d) => d.id === g.dataset.drag), b = dzBox(e, state[e.id]), p = toSvg(ev);
+    drag = { e, dy: p.y - b.y };
+    phone.setPointerCapture(ev.pointerId); ev.preventDefault();
+  });
+  phone.addEventListener('pointermove', (ev) => {
+    if (!drag) return;
+    const p = toSvg(ev), s = state[drag.e.id], h = s.size;
+    const top = Math.min(Math.max(p.y - drag.dy, DZ_TOP), DZ_H - DZ_BOTTOM - h);
+    s.y = Math.round((top - DZ_TOP) / (DZ_H - DZ_BOTTOM - DZ_TOP - h) * 100);
+    if (drag.e.id !== 'nav') s.side = p.x < DZ_W / 3 ? 'left' : p.x > DZ_W * 2 / 3 ? 'right' : 'center';
+    syncControls(); $('#dz-fb').innerHTML = ''; render();
+  });
+  const end = () => { drag = null; };
+  phone.addEventListener('pointerup', end); phone.addEventListener('pointercancel', end);
   $('#dz-check').addEventListener('click', () => {
     const msgs = []; let ok = 0;
     const cta = state.cta, nav = state.nav, del = state.delete, srch = state.search;
-    const zone = (s) => dzZone(s.pos, s.side);
-    if (zone(cta) === 'easy' && cta.size >= 44) { ok++; msgs.push('✓ The main action is in the easy-to-reach zone and is big enough.'); }
+    const el = (id) => DZ_ELEMENTS.find((d) => d.id === id);
+    const zone = (s) => dzZoneOf(DZ_ELEMENTS.find((d) => state[d.id] === s), s);
+    if (zone(cta) === DZ_ZONE.easy && cta.size >= 44) { ok++; msgs.push('✓ The main action is in the easy-to-reach zone and is big enough.'); }
     else msgs.push(`✗ Main action: it is in the “${zone(cta)}” zone with ${cta.size} pt. Frequent actions belong at the bottom near the thumb and need at least 44 pt.`);
-    if (nav.pos === 'bottom' && nav.size >= 44) { ok++; msgs.push('✓ The tab bar sits at the bottom, as iOS and Android intend for the main navigation.'); }
-    else msgs.push('✗ Navigation: a tab bar for the main areas belongs at the bottom and needs a height of at least 44 pt.');
-    if (zone(del) !== 'easy') { ok++; msgs.push('✓ “Delete account” is outside the comfort zone. Destructive actions should not be triggered by accident.'); }
+    const navBox = dzBox(el('nav'), nav);
+    if (navBox.y + navBox.h >= DZ_H - DZ_BOTTOM - 40 && nav.size >= 44) { ok++; msgs.push('✓ The tab bar sits at the bottom, as iOS and Android intend for the main navigation.'); }
+    else msgs.push('✗ Navigation: a tab bar for the main areas belongs at the bottom edge and needs a height of at least 44 pt.');
+    if (zone(del) !== DZ_ZONE.easy) { ok++; msgs.push('✓ “Delete account” is outside the comfort zone. Destructive actions should not be triggered by accident.'); }
     else msgs.push('✗ “Delete account” is right under the thumb. Destructive actions belong outside the comfort zone and need a confirmation.');
     if (srch.size >= 44) { ok++; msgs.push('✓ The search is big enough, even though it sits at the top. The top is fine for less frequent actions.'); }
     else msgs.push(`✗ Search: ${srch.size} pt is too small. Apple recommends at least 44 × 44 pt, Google 48 × 48 dp.`);
-    const pass = ok === 4;
-    $('#dz-fb').innerHTML = `<div class="feedback ${pass ? 'ok' : 'bad'}" role="status"><p><strong>${ok} of 4 criteria met.</strong></p>${msgs.map((m) => `<p>${esc(m)}</p>`).join('')}${pass ? '<p>Passed. Mark the exercise as done below.</p>' : ''}</div>`;
+    // check overlaps
+    const boxes = DZ_ELEMENTS.map((e) => ({ e, b: dzBox(e, state[e.id]) }));
+    const pairs = [];
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i].b, b = boxes[j].b;
+      if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) pairs.push(`“${boxes[i].e.short}” and “${boxes[j].e.short}”`);
+    }
+    if (pairs.length) { const o = pairs.join(', '); msgs.push(`✗ Overlap: ${o} overlap. Elements must not cover each other, otherwise they cannot be operated.`); }
+    const pass = ok === 4 && !pairs.length;
+    $('#dz-fb').innerHTML = `<div class="feedback ${pass ? 'ok' : 'bad'}" role="status">${`<p><strong>${ok} of 4 criteria met.</strong></p>`}${msgs.map((m) => `<p>${esc(m)}</p>`).join('')}${pass ? '<p>Passed. Mark the exercise as done below.</p>' : ''}</div>`;
     if (pass) markDone('ue-daumen');
   });
   $('#dz-reset').addEventListener('click', () => {
-    Object.assign(state, { cta: { pos: 'top', side: 'left', size: 32 }, nav: { pos: 'top', side: 'left', size: 40 }, search: { pos: 'top', side: 'right', size: 44 }, delete: { pos: 'bottom', side: 'right', size: 44 } });
-    for (const el of $$('[data-el]', ctl)) el.value = state[el.dataset.el][el.dataset.k];
+    Object.assign(state, structuredClone(DZ_DEFAULT));
+    syncControls();
     $('#dz-fb').innerHTML = '';
     render();
   });
