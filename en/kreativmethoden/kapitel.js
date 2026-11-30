@@ -208,7 +208,7 @@ export const chapters = [
       ] },
       { h: 'Understanding people', p: [
         'Figures and briefings say little about how people actually think and act. Short conversations or observations on site help: how do students decide at the counter? How long do they look at the board? From such insights you can condense <b>personas</b>, fictional profiles of typical users that are nevertheless based on observations. Alan Cooper made them known in interaction design in 1999.',
-        'You deepen interviews, observation and personas in the modules <a href="../../ux-grundlagen/" hreflang="de">UX Basics</a> (in German) and <a href="../ux-evaluation/">UX &amp; Evaluation</a>. For this module the attitude is enough: first understand, then design.'
+        'You deepen interviews, observation and personas in the modules <a href="../ux-grundlagen/">UX Basics</a> and <a href="../ux-evaluation/">UX &amp; Evaluation</a>. For this module the attitude is enough: first understand, then design.'
       ] },
       { h: 'Formulating the task: “How might we …?”', p: [
         'At the end of the first diamond there is a clearly formulated task. The question form <b>“How might we …?”</b> has proven itself. It goes back to Min Basadur, who used it at Procter &amp; Gamble in the 1970s. It became known through IDEO and the Stanford d.school. Every word has a job: “How” assumes that there is a solution. “Might” allows for many and for some to fail. “We” makes it a shared task.',

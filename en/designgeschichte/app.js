@@ -232,7 +232,7 @@ function exercisePage(e, i) {
     <div class="story-fields"><label>App evaluated<input type="text" id="rams-app" placeholder="e.g. a public transport app"></label></div>
     <div class="dg-rams-wrap"><ol class="dg-rams">${thesen.map(([t, q], j) => ramsItem(j, t, q)).join('')}</ol>
     <h3>Addition: inclusion</h3>
-    <p>Rams’ principles say little about whether all people can use a product. So also check four basic criteria of accessibility. More on this in the <a href="../../ux-grundlagen/#accessibility" hreflang="de">Accessibility chapter of UX Basics</a> (in German).</p>
+    <p>Rams’ principles say little about whether all people can use a product. So also check four basic criteria of accessibility. More on this in the <a href="../ux-grundlagen/#accessibility">Accessibility chapter of UX Basics</a>.</p>
     <ol class="dg-rams dg-rams-inkl">${inklusion.map(([t, q], j) => ramsItem('i' + j, t, q)).join('')}</ol></div>
     <p class="story-result" id="rams-sum" role="status"></p>
     <div class="btn-group"><button type="button" class="btn btn-download" id="rams-docx" aria-label="Download evaluation as a Word document">Word document</button><button type="button" class="btn" id="rams-md" aria-label="Download evaluation as Markdown">Markdown</button></div>`, true);

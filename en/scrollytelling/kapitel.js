@@ -270,7 +270,7 @@ export const chapters = [
       'Respect “reduce motion”: evaluate prefers-reduced-motion or keep motion so small that it does not disturb.',
       'Content must be completely visible and understandable without effects.',
       'Running motion lasting more than five seconds needs a way to pause it.',
-      'Check reading order, keyboard, contrast and alternative texts. More on this in the <a href="../../ux-grundlagen/#accessibility" hreflang="de">UX Basics</a> module (in German).'
+      'Check reading order, keyboard, contrast and alternative texts. More on this in the <a href="../ux-grundlagen/#accessibility">UX Basics</a> module.'
     ]
   },
   {

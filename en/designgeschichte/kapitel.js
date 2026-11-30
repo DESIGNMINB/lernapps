@@ -180,7 +180,7 @@ export const chapters = [
     ],
     img: { 1: ['klint-faaborg'], 2: ['paimio'] },
     merke: ['“More Beautiful Everyday Goods” (Paulsson 1919) calls for good design for all.', 'Klint measures, the Aaltos design down to the furniture, Henningsen directs the light, Jacobsen designs a hotel as a whole.', 'Marimekko and IKEA make Scandinavian design popular; “Design in Scandinavia” (1954–1957) turns it into a brand.', 'Design for all and participatory design (UTOPIA 1981–1985) involve users, a root of today’s UX.'],
-    links: [['Artek, history', 'https://www.artek.fi/en/company'], ['Design in Scandinavia, exhibition 1954 (Brooklyn Museum)', 'https://www.brooklynmuseum.org/opencollection/exhibitions/1092/Design_in_Scandinavia'], ['Marimekko (company website)', 'https://www.marimekko.com/'], ['UX Basics module: design methods (in German)', '../../ux-grundlagen/#methods']]
+    links: [['Artek, history', 'https://www.artek.fi/en/company'], ['Design in Scandinavia, exhibition 1954 (Brooklyn Museum)', 'https://www.brooklynmuseum.org/opencollection/exhibitions/1092/Design_in_Scandinavia'], ['Marimekko (company website)', 'https://www.marimekko.com/'], ['UX Basics module: design methods', '../ux-grundlagen/#methods']]
   },
   {
     id: 'italien', period: '1945–1975', title: 'Bel Design: Italy as a Counter-current', subtitle: 'Milan, family businesses, technology and emotion',
@@ -208,7 +208,7 @@ export const chapters = [
     ],
     img: { 3: ['olympia'] },
     merke: ['Swiss Style combines grid, sans serif and objective photography.', 'In 1957 Helvetica (as Neue Haas Grotesk) and Univers appear.', 'Aicher’s Lufthansa corporate identity and the 1972 Olympics are milestones of corporate design.'],
-    links: [['Museum für Gestaltung Zürich (poster and graphics collection)', 'https://www.museum-gestaltung.ch/'], ['Pinakothek der Moderne, Munich (Die Neue Sammlung)', 'https://www.pinakothek-der-moderne.de/'], ['Layout and Grid module', '../layout-raster/'], ['Typography module (in German)', '../../typografie/']]
+    links: [['Museum für Gestaltung Zürich (poster and graphics collection)', 'https://www.museum-gestaltung.ch/'], ['Pinakothek der Moderne, Munich (Die Neue Sammlung)', 'https://www.pinakothek-der-moderne.de/'], ['Layout and Grid module', '../layout-raster/'], ['Typography module', '../typografie/']]
   },
   {
     id: 'pop', period: '1960–1990', title: 'Pop, Radical Design and Postmodernism', subtitle: 'Plastic, protest, Memphis and the Walkman',

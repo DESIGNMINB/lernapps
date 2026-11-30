@@ -171,7 +171,7 @@
   }
   /* Sprachumschalter DE/EN neben jedem Dunkelmodus-Schalter. Englische Fassungen liegen unter en/
      mit gleichem Pfad und gleichen Kapitel-Ankern. Nur Seiten aus EN_PAGES bekommen den Schalter. */
-  var EN_PAGES = ['', 'kreativmethoden/', 'layout-raster/', 'farbgestaltung/', 'logogestaltung/', 'designgeschichte/', 'scrollytelling/', 'emotional-design/', 'futuring/', 'ux-evaluation/', 'ux-animation/', 'ux-ki/', 'kibildlab_exkurs/', 'storytelling/', 'designsysteme/', 'typografie/'];
+  var EN_PAGES = ['', 'kreativmethoden/', 'layout-raster/', 'farbgestaltung/', 'logogestaltung/', 'designgeschichte/', 'scrollytelling/', 'emotional-design/', 'futuring/', 'ux-evaluation/', 'ux-animation/', 'ux-ki/', 'kibildlab_exkurs/', 'storytelling/', 'designsysteme/', 'typografie/', 'ux-grundlagen/'];
   /* Module aus mehreren HTML-Seiten: alle Unterseiten haben eine englische Fassung gleichen Namens */
   var EN_MULTI = ['typografie/'];
   function langTarget() {
