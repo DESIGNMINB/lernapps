@@ -334,7 +334,6 @@ const GL = [
   ['Priority+', 'Responsive', 'Responsive pattern: as many navigation items as fit stay visible, the rest moves under “More”.', 'responsive'],
   ['Tabs', 'Patterns', 'Switching between views of the same content (tabs, segmented control), not between areas.', 'muster'],
   ['Side menu', 'Patterns', 'Menu that slides in from the edge (navigation drawer), usually behind the menu icon. Suitable for many or rarely used areas.', 'muster'],
-  ['Skeleton', 'Screens', 'Placeholder in the shape of the content that appears during loading instead of an empty area.', 'screens'],
   ['Tab bar', 'Patterns', 'Bar at the bottom of an app with 3–5 equal main areas (iOS tab bar, Android navigation bar).', 'muster'],
   ['Tree testing', 'Structure', 'Test of the information architecture without visual design: users look for content in a bare tree structure.', 'struktur'],
   ['Utility navigation', 'Structure', 'Navigation to helper functions such as account, language or help, usually small at the edge.', 'struktur']

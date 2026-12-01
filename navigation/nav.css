@@ -36,3 +36,33 @@
 .ue-nm-fb { margin: 8px 0 0 !important; }
 .ue-nm-fb.ok { color: var(--ok); }
 .ue-nm-fb.bad { color: var(--bad); }
+
+/* Illustrationen (Modul 09): Farben über Variablen, damit der Dunkelmodus funktioniert */
+.nv-ill { --nv: #6B2D8A; --nv-soft: #EFE6F5; }
+[data-theme="dark"] .nv-ill { --nv: #C9A2E6; --nv-soft: #2C2236; }
+.nv-ill svg { display: block; width: 100%; height: auto; }
+.nv-ill .fr { fill: var(--paper); stroke: var(--muted); stroke-width: 1.6; }
+.nv-ill .st { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.nv-ill .dt { fill: var(--faint); }
+.nv-ill .ln { fill: var(--faint); }
+.nv-ill .mu { fill: var(--muted); }
+.nv-ill .ac { fill: var(--nv); }
+.nv-ill .acs { fill: none; stroke: var(--nv); stroke-width: 2.6; }
+.nv-ill .pn { fill: var(--nv-soft); }
+.nv-ill .bd { stroke: var(--nv); stroke-width: 1.2; }
+.nv-ill .bd2 { fill: var(--paper); stroke: var(--muted); stroke-width: 1.2; }
+.nv-ill .sh { fill: var(--ink); opacity: .18; }
+.nv-ill .cv, .nv-ill .cvs, .nv-ill .ar { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.nv-ill .ar { stroke: var(--nv); stroke-width: 2; }
+.nv-ill .nd { fill: var(--paper); stroke: var(--muted); stroke-width: 1.4; }
+.nv-ill .nd2 { fill: var(--nv-soft); stroke: var(--nv); stroke-width: 1.4; }
+.nv-ill text { font-family: var(--f-body); fill: var(--ink); }
+.nv-ill .tt { font-size: 16px; font-weight: 700; }
+.nv-ill .tl { font-size: 11px; font-weight: 600; }
+.nv-ill .ts { font-size: 13px; fill: var(--ink-2, var(--ink)); }
+.nv-pg { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 14px 0 22px; }
+.nv-pg-i { margin: 0; padding: 10px 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md, 10px); background: var(--surface); }
+.nv-pg-i svg { max-width: 150px; margin: 0 auto; }
+.nv-pg-i figcaption { margin-top: 6px; text-align: center; font-size: 13px; font-weight: 600; color: var(--ink); }
+.nv-tree { margin: 22px 0 8px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-md, 10px); background: var(--surface); }
+.nv-tree figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }

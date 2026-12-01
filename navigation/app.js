@@ -333,7 +333,6 @@ const GL = [
   ['Priority+', 'Responsive', 'Responsives Muster: So viele Navigationspunkte wie Platz haben bleiben sichtbar, der Rest wandert unter „Mehr“.', 'responsive'],
   ['Registerkarten', 'Muster', 'Wechseln zwischen Ansichten desselben Inhalts (Tabs, Segmented Control), nicht zwischen Bereichen.', 'muster'],
   ['Seitenmenü', 'Muster', 'Ausklappbares Menü am Rand (Navigation Drawer), meist hinter dem Menü-Symbol. Geeignet für viele oder selten genutzte Bereiche.', 'muster'],
-  ['Skeleton', 'Screens', 'Platzhalter in der Form des Inhalts, der beim Laden statt einer leeren Fläche erscheint.', 'screens'],
   ['Tab-Leiste', 'Muster', 'Leiste am unteren Rand einer App mit 3–5 gleichrangigen Hauptbereichen (iOS Tab Bar, Android Navigation Bar).', 'muster'],
   ['Tree Testing', 'Struktur', 'Test der Informationsarchitektur ohne Gestaltung: Nutzende suchen Inhalte in einer reinen Baumstruktur.', 'struktur'],
   ['Utility-Navigation', 'Struktur', 'Navigation zu Hilfsfunktionen wie Konto, Sprache oder Hilfe, meist klein am Rand.', 'struktur']
