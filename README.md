@@ -8,6 +8,7 @@ Startseite und Lern-Apps, veröffentlicht über GitHub Pages.
 | `ux-grundlagen/` | `_quellen/ux-grundlagen` in diesem Repo (Vite; der Ordner `~/Dev/Grundlagen UX Modern Design` ist veraltet) | in `_quellen/ux-grundlagen`: `npx vite build --base=./ --outDir ../../ux-grundlagen --emptyOutDir` |
 | `logogestaltung/` | `~/Dev/lernapps/Logogestaltung/logo-lernmodul` (statisch) | Ordner hierher kopieren |
 | `farbgestaltung/` | Wird **hier** gepflegt (statisch: `index.html`, `styles.css`, `app.js`, `media/`) | Direkt in diesem Ordner bearbeiten |
+| `navigation/` | Modul 09, wird **hier** gepflegt (statisch: `index.html`, `styles.css` wie UX & Evaluation, `nav.css`, `app.js`, `media/`); englisch in `en/navigation/` mit Verweis auf CSS und Medien im deutschen Ordner | Direkt in diesem Ordner bearbeiten |
 | `ux-evaluation/` | Wird **hier** gepflegt (statisch: `index.html`, `styles.css` aus der Farb-App, `ue.css`, `app.js`, `media/`) | Direkt in diesem Ordner bearbeiten |
 | `ux-animation/` | Wird **hier** gepflegt (statisch: `index.html`, `styles.css` aus der Evaluations-App, `an.css`, `app.js`, `media/`); PDF-Zusammenfassung mit `python3 ../summaries/build.py anim` | Direkt in diesem Ordner bearbeiten |
 | `ux-ki/` | Wird **hier** gepflegt (statisch: `index.html`, `styles.css` aus der Animations-App, `ki.css`, `app.js`, `media/` mit Prompt-Protokoll im Kapitel Literatur); PDF-Zusammenfassung mit `python3 ../summaries/build.py ki` | Direkt in diesem Ordner bearbeiten |
