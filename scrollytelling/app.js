@@ -1,4 +1,4 @@
-import { chapters } from './kapitel.js?v=5';
+import { chapters } from './kapitel.js?v=6';
 import { terms, quiz, plugins, pluginKategorien, quellen } from './wissen.js?v=2';
 import { musterOptionen, musterFaelle, storyboard, werkzeugOptionen, werkzeugFaelle, promptKriterien, promptBausteine, a11yFaelle, projektFelder, projektSchritte } from './uebungen.js?v=2';
 import { bilder } from './bilder.js?v=4';
@@ -158,38 +158,21 @@ function table(t) {
   return `<div class="sc-table-wrap" tabindex="0" role="region" aria-label="Tabelle"><table class="sc-table"><thead><tr>${t.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
     <tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${c}</th>` : `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
-const DEMO_STEPS = [
-  ['Regen', 'Über einer Wiese am Waldrand regnet es. Ein Teil des Wassers versickert im Boden. Das Foto bleibt stehen, während dieser Text an ihm vorbeizieht.'],
-  ['Quelle', 'Im Boden sammelt sich das Wasser als Grundwasser und tritt an Quellen wieder zutage. Rund 70 Prozent des Trinkwassers in Deutschland stammen aus Grund- und Quellwasser. Das Foto hat gewechselt, ausgelöst durch Ihre Scrollposition, nicht durch einen Klick.'],
-  ['Wasserhahn', 'Ein Wasserwerk fördert und reinigt das Wasser, dann fließt es aus dem Hahn: rund 122 Liter pro Person und Tag. Jeder Textschritt zeigt genau das Bild, um das es gerade geht.']
-];
-const DEMO_IMG = [
-  ['img/demo-regen.webp', 'Starker Regen über einer grünen Wiese am Waldrand'],
-  ['img/demo-quelle.webp', 'Klares Quellwasser fließt zwischen bemoosten Steinen im Wald in einen Bach'],
-  ['img/demo-hahn.webp', 'Trinkwasser fließt aus einem Küchenwasserhahn in ein Glas']
-];
-const DEMO_CAPS = ['', 'Schritt 1 von 3: Regen über einer Wiese', 'Schritt 2 von 3: Quelle im Wald', 'Schritt 3 von 3: Trinkwasser aus dem Hahn'];
 function demoSticky() {
-  return `<div class="sc-demo" data-step="1">
-    <div class="sc-demo-graphic"><p class="sc-demo-title">Der Weg des Wassers</p><div class="sc-demo-photo">
-      ${DEMO_IMG.map(([src, alt], i) => `<img class="p${i + 1}" src="${src}" alt="${esc(alt)}" width="1000" height="750" loading="lazy"${i ? ' aria-hidden="true"' : ''}>`).join('')}
-      <span class="ki-badge" aria-hidden="true">KI</span>
-    </div><p class="sc-demo-cap" id="sc-demo-cap" aria-live="polite">${DEMO_CAPS[1]}</p><p class="sc-demo-ki">Fotos KI-generiert mit Magnific</p></div>
-    <div class="sc-demo-steps">${DEMO_STEPS.map(([h, t], i) => `<div class="sc-step" data-i="${i + 1}"><b>${h}</b><p>${t}</p></div>`).join('')}</div>
+  return `<div class="sc-site">
+    <div class="sc-site-bar"><span class="sc-site-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sc-site-url">der-weg-des-wassers.beispiel</span>
+      <div class="sc-site-ctl" role="group" aria-label="Ansicht"><button type="button" class="sc-site-btn" data-w="full" aria-pressed="true">Desktop</button><button type="button" class="sc-site-btn" data-w="mobile" aria-pressed="false">Smartphone</button><a class="sc-site-btn" href="demo/wasser.html" target="_blank" rel="noopener">In neuem Fenster öffnen ↗</a></div></div>
+    <div class="sc-site-stage"><iframe src="demo/wasser.html" title="Beispiel-Scrollytelling-Seite: Der Weg des Wassers" loading="lazy"></iframe></div>
+    <p class="sc-site-hint">Scrollen Sie im Fenster. Die Seite ist eine eigenständige Website und lässt sich auch in einem neuen Tab öffnen.</p>
   </div>`;
 }
 function wireDemo() {
-  const demo = content.querySelector('.sc-demo');
-  if (!demo || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (!en.isIntersecting) return;
-    const i = en.target.dataset.i;
-    demo.dataset.step = i;
-    demo.querySelectorAll('.sc-step').forEach((s) => s.classList.toggle('is-active', s.dataset.i === i));
-    demo.querySelectorAll('.sc-demo-photo img').forEach((im, k) => { if (String(k + 1) === i) im.removeAttribute('aria-hidden'); else im.setAttribute('aria-hidden', 'true'); });
-    $('#sc-demo-cap').textContent = DEMO_CAPS[i];
-  }), { rootMargin: '-45% 0px -45% 0px' });
-  demo.querySelectorAll('.sc-step').forEach((s) => io.observe(s));
+  const site = content.querySelector('.sc-site');
+  if (!site) return;
+  site.querySelectorAll('[data-w]').forEach((b) => b.addEventListener('click', () => {
+    site.classList.toggle('is-mobile', b.dataset.w === 'mobile');
+    site.querySelectorAll('[data-w]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
 }
 function sectionHtml(s) {
   const imgs = (s.img || []).filter((k) => bilder[k]);

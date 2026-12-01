@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Journey of Water</title>
+<link rel="stylesheet" href="../../../fonts/ibm-plex-sans.css">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#13232b;background:#f4f7f6;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;border-radius:6px;z-index:50}.skip:focus{left:8px}
+.bar{position:fixed;inset:0 0 auto;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:20;color:#fff;transition:background .3s,color .3s}
+.bar.solid{background:rgba(244,247,246,.94);color:#13232b;box-shadow:0 1px 0 rgba(0,0,0,.08);backdrop-filter:blur(8px)}
+.bar b{font-size:15px;letter-spacing:.02em}.bar span{font-size:13px;opacity:.8}
+.progress{position:fixed;inset:0 0 auto;height:4px;z-index:21;background:transparent}.progress i{display:block;height:100%;width:0;background:#2b9fd1}
+/* Kopfbereich mit Parallax */
+.hero{position:relative;height:100vh;min-height:520px;overflow:hidden;background:#20303a;color:#fff}
+.layer{position:absolute;left:0;right:0;will-change:transform}
+.l-sky{inset:-10% 0 auto;height:120%}.l-sky img{width:100%;height:100%;object-fit:cover}
+.l-rain{inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 18px,rgba(255,255,255,.18) 18px 19px);background-size:240px 240px;animation:rain .6s linear infinite;opacity:.5;mix-blend-mode:screen}
+@keyframes rain{to{background-position:-40px 240px}}
+.l-text{inset:0;display:grid;place-content:center;text-align:center;padding:0 24px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.l-text p.k{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.l-text h1{margin:0;font-size:clamp(40px,8vw,88px);line-height:1.02;font-weight:700}
+.l-text p.s{margin:14px auto 0;max-width:32ch;font-size:clamp(17px,2.2vw,22px)}
+.l-grass{bottom:-4%;height:42%;pointer-events:none}.l-grass img{width:100%;height:100%;object-fit:cover;object-position:top}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hint::after{content:"";display:block;width:2px;height:28px;margin:8px auto 0;background:#fff;animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+/* Abschnitte */
+section{position:relative}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+.k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#1c7aa3}
+.intro{padding:120px 0 90px;background:#f4f7f6}
+.intro h2,.tips h2{margin:6px 0 16px;font-size:clamp(28px,4.5vw,44px);line-height:1.15}
+.intro p.lead{font-size:clamp(19px,2.4vw,24px);color:#33464f;margin:0}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease-out,transform .7s ease-out}.reveal.in{opacity:1;transform:none}
+/* Sticky-Kapitel */
+.story{display:grid;grid-template-columns:1.15fr 1fr;background:#0e1a20;color:#fff}
+.story .media{position:sticky;top:0;height:100vh;overflow:hidden}
+.story .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s ease-out,transform 6s ease-out}
+.story .media img.on{opacity:1;transform:scale(1)}
+.story .media .k{position:absolute;left:24px;top:68px;z-index:2;color:#bfe6f7;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.story .steps{padding:40vh 40px 60vh}
+.story .step{max-width:380px;margin:0 auto 70vh;padding:24px 26px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);opacity:.35;transition:opacity .4s}
+.story .step.on{opacity:1;background:rgba(255,255,255,.1)}
+.story .step:last-child{margin-bottom:0}
+.story .step b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#7fd0f0;margin-bottom:6px}
+.story .step h3{margin:0 0 8px;font-size:24px}.story .step p{margin:0;color:#dfe9ee}
+/* Zahl */
+.num{padding:120px 0;text-align:center;background:linear-gradient(180deg,#e7f3f8,#f4f7f6)}
+.num p{margin:0 auto;max-width:34ch;font-size:19px;color:#33464f}
+.num .big{margin:14px 0 4px;font-size:clamp(72px,16vw,150px);font-weight:700;line-height:1;color:#1c7aa3;font-variant-numeric:tabular-nums}
+.num .unit{display:block;font-size:22px;font-weight:600;color:#13232b;margin-bottom:14px}
+/* Parallax-Band */
+.band{height:80vh;min-height:420px;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center}
+.band .bg{position:absolute;inset:-25% 0;will-change:transform}.band .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.5)}
+.band .wrap{position:relative;z-index:1}
+.band h2{margin:8px 0 10px;font-size:clamp(28px,4.8vw,48px);line-height:1.15;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.band p{margin:0;font-size:19px;text-shadow:0 1px 10px rgba(0,0,0,.6)}.band .k{color:#bfe6f7}
+/* Tipps */
+.tips{padding:110px 0 120px;background:#f4f7f6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:980px;margin:28px auto 0;padding:0 24px}
+.card{padding:22px;border-radius:14px;background:#fff;box-shadow:0 6px 24px rgba(19,35,43,.08)}
+.card .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e1f1f8;color:#1c7aa3;font-weight:700;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:19px}.card p{margin:0;color:#4a5b63}
+.card:nth-child(2){transition-delay:.12s}.card:nth-child(3){transition-delay:.24s}
+footer{padding:36px 24px 48px;text-align:center;font-size:14px;color:#55666e;background:#e9efee}
+footer a{color:#1c7aa3;font-weight:600}
+/* Smartphone */
+@media (max-width:720px){
+ .story{grid-template-columns:1fr}
+ .story .media{height:100vh}
+ .story .steps{position:relative;z-index:2;margin-top:-100vh;padding:60vh 16px 40vh}
+ .story .step{background:rgba(14,26,32,.82);opacity:1;margin-bottom:80vh}
+ .cards{grid-template-columns:1fr}
+ .bar span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .l-rain,.hint::after{animation:none}
+ .reveal{opacity:1;transform:none;transition:none}
+ .story .media img{transition:none;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a>
+<div class="progress" role="progressbar" aria-label="Reading progress"><i></i></div>
+<header class="bar"><b>The Journey of Water</b><span>A story in five chapters</span></header>
+<main>
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="layer l-sky"><img src="../../../scrollytelling/img/demo-berge.webp" alt="Forested mountains under dark rain clouds, with veils of rain falling in the distance" width="1920" height="1085" fetchpriority="high"></div>
+    <div class="layer l-rain" aria-hidden="true"></div>
+    <div class="layer l-text"><p class="k">A story in five chapters</p><h1 id="h-hero">The Journey of Water</h1><p class="s">From rain to glass: scroll and follow a drop.</p></div>
+    <div class="layer l-grass" aria-hidden="true"><img src="../../../scrollytelling/img/demo-gras.webp" alt="" width="1400" height="700"></div>
+    <span class="hint" aria-hidden="true">Scroll</span>
+  </section>
+
+  <section class="intro" id="inhalt"><div class="wrap reveal"><span class="k">Chapter 1</span><h2>It all begins with a cloud</h2><p class="lead">Every litre of drinking water was once rain. Before it flows from the tap, it travels a long way: through meadows, soil and rock, often for years.</p></div></section>
+
+  <section class="story" aria-label="Chapter 2">
+    <div class="media"><span class="k">Chapter 2</span><img src="../../../scrollytelling/img/demo-regen.webp" alt="Heavy rain over a green meadow at the edge of a forest" width="1000" height="750" class="on" aria-hidden="false" loading="eager"><img src="../../../scrollytelling/img/demo-quelle.webp" alt="Clear spring water flowing between mossy stones in a forest into a stream" width="1000" height="750" aria-hidden="true" loading="lazy"><img src="../../../scrollytelling/img/demo-hahn.webp" alt="Drinking water flowing from a kitchen tap into a glass" width="1000" height="750" aria-hidden="true" loading="lazy"></div>
+    <div class="steps"><div class="step on" data-i="0"><b>1 / 3</b><h3>Rain</h3><p>It is raining over a meadow at the edge of a forest. Some of the water evaporates, some runs off, and some slowly seeps into the ground.</p></div><div class="step" data-i="1"><b>2 / 3</b><h3>Groundwater and spring</h3><p>In the ground the water seeps through soil, sand and gravel and is filtered on the way. It collects as groundwater and comes back to the surface at springs.</p></div><div class="step" data-i="2"><b>3 / 3</b><h3>Waterworks and tap</h3><p>A waterworks extracts the water, tests and treats it, and pipes it all the way into the kitchen.</p></div></div>
+  </section>
+
+  <section class="num"><div class="wrap reveal"><span class="k">Chapter 3</span><p>This is how much each person in Germany uses</p><div class="big" data-to="122" aria-hidden="true">0</div><span class="unit">litres</span><p><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">122 litres </span>of drinking water a day, most of it for showering, the toilet and laundry.</p></div></section>
+
+  <section class="band"><div class="bg" aria-hidden="true"><img src="../../../scrollytelling/img/demo-see.webp" alt="" width="1600" height="904" loading="lazy"></div>
+    <div class="wrap reveal"><span class="k">Chapter 4</span><h2>Around 70 percent of our drinking water comes from the ground.</h2><p>What we let seep into meadows and fields today, we drink years later.</p></div></section>
+
+  <section class="tips"><div class="wrap reveal"><span class="k">Chapter 5</span><h2>Three things everyone can do</h2></div><div class="cards"><article class="card reveal"><span class="n" aria-hidden="true">1</span><h3>Shorter showers</h3><p>One minute less saves around ten litres.</p></article><article class="card reveal"><span class="n" aria-hidden="true">2</span><h3>Turn off the tap while brushing</h3><p>Otherwise the water runs unused down the drain.</p></article><article class="card reveal"><span class="n" aria-hidden="true">3</span><h3>Only run full machines</h3><p>Half-full washing machines and dishwashers use almost as much water.</p></article></div></section>
+</main>
+<footer><p>Example page from the learning module “Scrollytelling with Figma”. Photos AI-generated with Magnific, figures rounded.</p><p><a href="#h-hero">Back to top ↑</a></p></footer>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const bar = $('.bar'), prog = $('.progress i'), hero = $('.hero');
+  const sky = $('.l-sky'), text = $('.l-text'), grass = $('.l-grass'), band = $('.band'), bandBg = $('.band .bg');
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const y = scrollY, h = innerHeight, max = document.documentElement.scrollHeight - h;
+    prog.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    bar.classList.toggle('solid', y > hero.offsetHeight - 60);
+    if (reduce) return;
+    if (y < hero.offsetHeight) {
+      sky.style.transform = `translateY(${y * 0.45}px)`;          // Hintergrund: langsam
+      text.style.transform = `translateY(${y * 0.25}px)`;         // Titel: mittel
+      text.style.opacity = String(Math.max(0, 1 - y / (h * 0.6)));
+      grass.style.transform = `translateY(${-y * 0.18}px)`;       // Vordergrund: schneller als die Seite
+    }
+    const r = band.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < h) bandBg.style.transform = `translateY(${(r.top - h / 2) * -0.25}px)`;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame);
+  frame();
+
+  // Einblenden beim Scrollen
+  const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: 0.2 });
+  $$('.reveal').forEach((el) => rv.observe(el));
+
+  // Sticky-Kapitel: Bild wechselt mit dem Textschritt
+  const imgs = $$('.story .media img'), steps = $$('.story .step');
+  const st = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const i = +e.target.dataset.i;
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    imgs.forEach((im, k) => { im.classList.toggle('on', k === i); im.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach((s) => st.observe(s));
+
+  // Zahl zählt einmal hoch
+  const big = $('.num .big'), target = +big.dataset.to;
+  const nu = new IntersectionObserver((es) => {
+    if (!es[0].isIntersecting) return;
+    nu.disconnect();
+    if (reduce) { big.textContent = target; return; }
+    const t0 = performance.now(), d = 1400;
+    const tick = (t) => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); big.textContent = Math.round(target * e); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }, { threshold: 0.6 });
+  nu.observe(big);
+})();
+</script>
+</body>
+</html>
