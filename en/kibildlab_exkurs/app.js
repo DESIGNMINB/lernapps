@@ -2,7 +2,7 @@ import { chapters, szene, verfahren, faelle } from './kapitel.js?v=20261126r';
 import { terms, quiz, literature } from './wissen.js?v=1';
 import { bilder, outpaint, motiv } from './bilder.js?v=5';
 
-/* Excursion to learning module 11 (UX & AI) */
+/* Excursion to learning module 12 (UX & AI) */
 const NAME = 'AI Image App';
 const UNTER = 'Controlling Image Composition with AI';
 const KURZ = 'KB';
@@ -87,7 +87,7 @@ function overview() {
     <section class="home-hero">
       <div>
         <div class="mod-chip" aria-hidden="true">${KURZ}</div>
-        <p class="hero-eyebrow">Excursion to learning module 11 · UX &amp; AI</p>
+        <p class="hero-eyebrow">Excursion to learning module 12 · UX &amp; AI</p>
         <h1>${NAME}: ${UNTER}</h1>
         <p class="hero-lead">A text prompt says what should be in the image, but hardly where. In four labs you learn to plan and check images for layouts: copy space in the grid, structure with ControlNet, depth maps for parallax and in- and outpainting for responsive formats.</p>
         <div class="hero-actions"><div class="hero-cta">
@@ -110,7 +110,7 @@ function overview() {
     <ul class="tiles">${labs.map((p) => tile(p, `0${p.nr}`, 'Open lab')).join('')}</ul>
     <div class="home-section-label"><h2>Knowledge</h2><span>Quiz and look up</span></div>
     <ul class="tiles">${pages.filter((p) => p.art === 'quiz' || p.art === 'wissen').map((p) => tile(p, p.chip, p.art === 'quiz' ? 'Start quiz' : 'Open')).join('')}</ul>
-    <p class="footer-note">Excursion to learning module 11 · Learning apps Design &amp; UX · Karlsruhe University of Applied Sciences, Faculty IWI · Example images, depth map and inpainting AI-generated (Magnific), diagrams own illustration · The ControlNet simulator does not generate AI images and sends no data</p>
+    <p class="footer-note">Excursion to learning module 12 · Learning apps Design &amp; UX · Karlsruhe University of Applied Sciences, Faculty IWI · Example images, depth map and inpainting AI-generated (Magnific), diagrams own illustration · The ControlNet simulator does not generate AI images and sends no data</p>
   </div>`;
 }
 
@@ -585,7 +585,7 @@ function wissenPage(p) {
   return head + section('Literature and sources', `<ul class="dg-lit">${literature.map(([a, t, v, y, n, u]) => `<li><b>${a}:</b> ${u ? `<a href="${u}"><cite>${t}</cite></a>` : `<cite>${t}</cite>`}. ${v}, ${y}. <span class="story-note">${n}</span></li>`).join('')}</ul>`, true)
     + section('Image credits', `<p>The example images were generated with Magnific and are labelled as AI-generated; they have no real original. The 9:16 version of the riverside promenade was extended from the landscape format with Magnific's expand tool. The test series in lab 2 was generated with Magnific from the “house and tree” template as an image reference; the levels are reproduced through the binding to the sketch in the prompt, not with ControlNet weights. Magnific (Depth Anything 3) estimated the depth map in lab 3 from the photo; for the app it is inverted so that near is light, and its tonal values are stretched. The inpainting example in lab 4 was generated with Magnific's retouching tool and a custom mask.</p>
       <ul class="dg-lit">${Object.values(bilder).map((b) => `<li>${esc(b.caption)}: ${b.ki === false ? 'own illustration' : 'AI-generated (Magnific)'}</li>`).join('')}</ul>`)
-    + section('Further in the system', '<p>This excursion belongs to <a href="../ux-ki/">learning module 11, UX &amp; AI</a>, especially the chapters <a href="../ux-ki/#bearbeitung">Generative image editing</a> and <a href="../ux-ki/#recht">Law, ethics, role</a>. You can explore grids further in <a href="../layout-raster/">Layout and Grid</a> and parallax in <a href="../scrollytelling/#parallax">Scrollytelling with Figma</a>.</p>');
+    + section('Further in the system', '<p>This excursion belongs to <a href="../ux-ki/">learning module 12, UX &amp; AI</a>, especially the chapters <a href="../ux-ki/#bearbeitung">Generative image editing</a> and <a href="../ux-ki/#recht">Law, ethics, role</a>. You can explore grids further in <a href="../layout-raster/">Layout and Grid</a> and parallax in <a href="../scrollytelling/#parallax">Scrollytelling with Figma</a>.</p>');
 }
 function quizPageHtml(p) {
   return `<h1 class="page-title purple">${p.title}</h1><p class="page-intro">Choose one answer per question. After the evaluation you will see an explanation for each question.</p>
@@ -630,7 +630,7 @@ function route(focus = false) {
   const body = page.art === 'kapitel' ? chapterPage(page) : page.art === 'quiz' ? quizPageHtml(page) : page.art === 'wissen' ? wissenPage(page) : '';
   content.innerHTML = page.id === 'home' ? overview() : `<article class="content-card">
     <div class="content-head"><a class="sidebar-header" href="#home"><span class="sidebar-logo">${KURZ}</span><span class="sidebar-brand">
-      <span class="sidebar-brand-name">${NAME}</span><span class="sidebar-brand-subtitle">Excursion · Learning module 11 · UX &amp; AI</span></span></a></div>
+      <span class="sidebar-brand-name">${NAME}</span><span class="sidebar-brand-subtitle">Excursion · Learning module 12 · UX &amp; AI</span></span></a></div>
     ${body}
     <nav class="pager" aria-label="Page navigation">${pager(prev, 'prev')}${pager(next, 'next')}</nav></article>`;
   markExternal(content);
@@ -640,7 +640,7 @@ function route(focus = false) {
     link.classList.toggle('story-done', Boolean(done[id]) && link.getAttribute('href').startsWith('#'));
     if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   });
-  document.title = page.id === 'home' ? `${NAME}: ${UNTER} · Excursion to learning module 11` : `${page.title} · ${NAME}`;
+  document.title = page.id === 'home' ? `${NAME}: ${UNTER} · Excursion to learning module 12` : `${page.title} · ${NAME}`;
   setMenu(false);
   if (page.art === 'kapitel') wireChapter(page);
   if (page.art === 'quiz') wireQuiz();

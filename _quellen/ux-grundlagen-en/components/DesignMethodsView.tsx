@@ -476,7 +476,7 @@ export const DesignMethodsView = () => {
           'A prototype simulates the interaction. It answers the question: “What does it feel like to use the product?”. Tools such as Figma or ProtoPie allow you to link screens, animate transitions and test micro-interactions.',
           'Prototypes are essential for usability tests because users can play through tasks realistically without a line of code being written.'
         ],
-        more: { label: 'Explore further · learning module 10', text: 'How to design transitions, timing, easing and micro-interactions deliberately and implement them accessibly is shown in the UX & Animation module.', href: '../ux-animation/' }
+        more: { label: 'Explore further · learning module 11', text: 'How to design transitions, timing, easing and micro-interactions deliberately and implement them accessibly is shown in the UX & Animation module.', href: '../ux-animation/' }
       },
       sections: [
         {
@@ -721,7 +721,7 @@ export const DesignMethodsView = () => {
                       <aside className="rounded-xl border border-orange-200 bg-orange-50 p-5">
                         <p className="text-xs font-bold uppercase tracking-widest text-orange-700">{method.basics.more.label}</p>
                         <p className="mt-2 text-stone-700 leading-relaxed">{method.basics.more.text}</p>
-                        <a href={method.basics.more.href} className="mt-4 inline-flex items-center gap-2 rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white hover:bg-cta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Go to learning module 10 →</a>
+                        <a href={method.basics.more.href} className="mt-4 inline-flex items-center gap-2 rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white hover:bg-cta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Go to learning module 11 →</a>
                       </aside>
                     )}
 

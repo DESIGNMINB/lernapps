@@ -176,9 +176,9 @@ export const AiUxView = () => {
 
       {/* Verweis auf das vertiefende Lernmodul */}
       <aside className="mt-10 rounded-xl border border-orange-200 bg-orange-50 p-6">
-        <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Explore further · learning module 11</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Explore further · learning module 12</p>
         <p className="mt-2 text-stone-700 leading-relaxed">How image models work, how to brief images using the MARE principle and terms from photography and film, how to check and edit AI images and what copyright and the AI Act require is shown in the UX &amp; AI module.</p>
-        <a href="../ux-ki/" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white hover:bg-cta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Go to learning module 11 →</a>
+        <a href="../ux-ki/" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white hover:bg-cta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Go to learning module 12 →</a>
       </aside>
     </div>
   );

@@ -1,5 +1,5 @@
 /* ================================================================
-   Lernmodul 09 · UX & Evaluation – Ergänzungen zu styles.css
+   Lernmodul 10 · UX & Evaluation – Ergänzungen zu styles.css
    ================================================================ */
 ol.steps { list-style: none; padding: 0; margin: 0 0 20px; }
 .step h3 { margin: 0 0 4px; }
@@ -143,41 +143,3 @@ ol.steps { list-style: none; padding: 0; margin: 0 0 20px; }
 .ue-dz-drag { cursor: grab; }
 .ue-dz-drag:active { cursor: grabbing; }
 .ue-dz-el legend .small { font-weight: 500; }
-
-/* Kapitel 06: Responsive Navigation (Demo) */
-.ue-nv-ctl { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: end; margin-bottom: 14px; }
-.ue-nv-ctl > label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); flex: 1 1 260px; }
-.ue-nv-ctl input[type="range"] { width: 100%; }
-.ue-nv-ctl output { font: 600 12px/1 var(--f-mono); color: var(--ink); }
-.ue-nv-seg { display: flex; gap: 6px; flex-wrap: wrap; }
-.ue-nv-seg label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--ink); cursor: pointer; }
-.ue-nv-seg label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
-.ue-nv-stage { position: relative; overflow: hidden; }
-.ue-nv-screen { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #fff; color: #1F2937; border: 2px solid #1F2937; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; font: 14px/1.3 var(--f-body); }
-.ue-nv-top { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-bottom: 1px solid #E5E7EB; white-space: nowrap; }
-.ue-nv-top b { font-weight: 700; color: #5A2576; }
-.ue-nv-top nav { display: flex; gap: 18px; margin-left: auto; }
-.ue-nv-top nav span { color: #374151; }
-.ue-nv-top nav span.on { color: #5A2576; font-weight: 700; box-shadow: inset 0 -2px 0 #5A2576; }
-.ue-nv-top nav span.more { color: #5A2576; font-weight: 600; }
-.ue-nv-top .burger { font-size: 20px; line-height: 1; }
-.ue-nv-content { flex: 1; padding: 18px; display: grid; gap: 10px; align-content: start; }
-.ue-nv-h { height: 22px; width: 55%; background: #D1D5DB; border-radius: 6px; }
-.ue-nv-l { height: 12px; background: #E5E7EB; border-radius: 6px; }
-.ue-nv-l.s { width: 70%; }
-.ue-nv-tabs { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid #E5E7EB; background: #FAFAFA; }
-.ue-nv-tabs span { display: grid; justify-items: center; gap: 4px; padding: 8px 2px 10px; font-size: 11px; color: #4B5563; }
-.ue-nv-tabs span i { width: 18px; height: 18px; border-radius: 5px; background: #9CA3AF; }
-.ue-nv-tabs span.on { color: #5A2576; font-weight: 700; }
-.ue-nv-tabs span.on i { background: #5A2576; }
-#nv-note { margin-top: 12px; }
-
-/* Übung 2: Navigationsmuster wählen */
-.ue-nm-case { border-top: 1px solid var(--line); padding: 16px 0; }
-.ue-nm-case:first-child { border-top: 0; padding-top: 0; }
-.ue-nm-case p { margin: 0 0 10px; }
-.ue-nm-n { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font: 700 13px/1 var(--f-body); }
-.ue-nm-case select { width: 100%; max-width: 360px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--control-border, #858C98); border-radius: 8px; font: 400 15px/1.4 var(--f-body); background: var(--paper); color: var(--ink); }
-.ue-nm-fb { margin: 8px 0 0 !important; }
-.ue-nm-fb.ok { color: var(--ok); }
-.ue-nm-fb.bad { color: var(--bad); }

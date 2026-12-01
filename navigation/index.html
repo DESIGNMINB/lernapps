@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script src="../theme.js?v=45"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<title>Navigation & Interface-Patterns Lernmodul</title>
+<meta name="description" content="Interaktives Lernmodul Navigation und Interface-Patterns für Apps und Websites – Prof. Dipl. Des. T. Hinz">
+<link rel="alternate" hreflang="de" href="https://designminb.github.io/lernapps/navigation/">
+<link rel="alternate" hreflang="en" href="https://designminb.github.io/lernapps/en/navigation/">
+<link rel="stylesheet" href="../fonts/ibm-plex-sans.css">
+<link rel="stylesheet" href="../fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="styles.css?v=20261201b">
+<link rel="stylesheet" href="nav.css?v=20261201b">
+</head>
+<body>
+<a class="skip" href="#main">Zum Hauptinhalt</a>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Kapitelnavigation">
+    <a class="home-back" href="../" aria-label="Zurück zur Übersicht aller Lern-Apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="home-back-logo">L</span><span class="home-back-text">Lern-Apps<small>Alle Module</small></span></a>
+    <a class="brand" href="#home">
+      <span class="brand-mark">NV</span>
+      <span class="brand-name">Lernmodul<small>09 · Navigation &amp; Patterns</small></span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <button type="button" class="dark-toggle" data-theme-toggle aria-pressed="false">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span class="dark-toggle-label">Dunkelmodus</span>
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <a class="feedback-link" href="#" data-feedback><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Feedback senden<small>Fehler oder Verbesserungsvorschläge</small></span></a>
+      <div style="display:flex;justify-content:space-between"><span>Übungen erledigt</span><span id="side-count" class="mono">0/1</span></div>
+      <div class="side-progress"><span id="side-bar"></span></div>
+      <span>Navigation v1.0</span>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topbar">
+      <button type="button" id="menu-btn" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <span class="brand-mark" style="width:28px;height:28px;font-size:10px" aria-hidden="true">NV</span>
+      <span class="t">Navigation &amp; Patterns</span>
+    </div>
+    <div class="content-head">
+      <a class="brand" href="#home">
+        <span class="brand-mark">NV</span>
+        <span class="brand-name">Lernmodul<small>09 · Navigation &amp; Patterns</small></span>
+      </a>
+    </div>
+
+
+    <!-- ================= HOME ================= -->
+    <section class="page" id="p-home" data-page="home" style="--mod:#6B2D8A">
+      <div class="wrap-wide">
+        <div class="home-hero" style="--mod:#6B2D8A">
+          <div>
+            <div class="mod-chip" aria-hidden="true">NV</div>
+            <p class="hero-eyebrow">Lernmodul 09 · Usability (UX) und Interaction Design (IxD)</p>
+            <h1>Navigation &amp; Interface-Patterns</h1>
+            <p class="hero-lead">Wo bin ich, was gibt es hier und wie komme ich dorthin? Dieses Modul zeigt, wie Sie die Inhalte einer App oder Website ordnen und mit bewährten Mustern zugänglich machen: Informationsarchitektur, neun Navigationsmuster, responsive Navigation, wiederkehrende Screen-Patterns und die Unterschiede zwischen Web und App. Mit einer interaktiven Demo und einer Übung zu acht Situationen.</p>
+            <div class="hero-actions">
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#struktur">Modul starten <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn" href="#ue-muster">Zur Übung</a>
+              </div>
+              <a class="btn btn-download" href="downloads/navigation-zusammenfassung.pdf" download aria-label="Zusammenfassung als PDF, 2 Seiten, 188 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Zusammenfassung als PDF</a>
+            </div>
+            <p class="hero-meta"><span><b>5</b> Kapitel</span><span><b>1</b> Übung</span><span><b>20</b> Fachbegriffe</span></p>
+          </div>
+          <figure class="hero-media"><span class="ki-badge" aria-hidden="true">KI-generiert</span><img src="media/muster.webp" alt="" width="1600" height="900"></figure>
+        </div>
+        <div class="progress-band" aria-live="polite">
+          <span class="label">Ihr Fortschritt</span>
+          <div class="bar"><span id="home-bar"></span></div>
+          <b id="home-count">0 / 1 Übung</b>
+        </div>
+        <div class="home-section-label"><h2>Strukturieren &amp; Gestalten</h2><span class="small muted">Kapitel 01–05</span></div>
+        <div class="tiles" id="tiles-theory"></div>
+        <div class="home-section-label"><h2>Übung</h2><span class="small muted">Entscheiden und begründen</span></div>
+        <div class="tiles" id="tiles-ex"></div>
+        <div class="home-section-label"><h2>Wissen</h2><span class="small muted">Literatur · Register</span></div>
+        <div class="tiles" id="tiles-know"></div>
+        <p class="footer-note">© 2026 Lernmodul 09 · Navigation &amp; Interface-Patterns · Fotos KI-generiert mit Magnific, alle Beispiel-Apps und Personen sind fiktiv. Prof. Dipl. Des. T. Hinz · Hochschule Karlsruhe, Fakultät IWI</p>
+      </div>
+    </section>
+
+    <!-- ================= 01 STRUKTUR ================= -->
+    <section class="page" id="p-struktur" data-page="struktur">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 01</span>
+        <h1>Struktur zuerst</h1>
+        <p class="lead">Menschen kommen in eine App oder auf eine Website, um etwas zu erledigen. Die Navigation zeigt ihnen, wo sie sind, was es gibt und wie sie dorthin kommen. Bewährte Muster sparen dabei Lernaufwand, denn Nutzende kennen sie aus anderen Produkten.</p>
+        <hr class="rule">
+        <figure class="media"><img src="media/struktur.webp" alt="Hände ordnen farbige Haftnotizen in Spalten unter handgezeichneten Menüpunkten an einer Glaswand" loading="lazy" width="1600" height="900"><figcaption>Card Sorting: Inhalte in der Sprache der Nutzenden ordnen. KI-generiert mit Magnific.</figcaption></figure>
+
+        <p>Ein Navigationsmuster kann nur zeigen, was die <strong>Informationsarchitektur</strong> vorgibt: welche Bereiche es gibt, wie sie heißen und wie sie zusammenhängen. Diese Struktur entsteht aus der Forschung mit Nutzenden, nicht aus dem Organigramm des Auftraggebers.</p>
+        <div class="grid g3">
+          <div class="card"><h3>Card Sorting</h3><p class="small muted">Nutzende sortieren Inhalte in Gruppen und benennen sie. So entstehen Kategorien in ihrer Sprache. Offen: Gruppen frei bilden. Geschlossen: in vorgegebene Gruppen sortieren.</p></div>
+          <div class="card"><h3>Tree Testing</h3><p class="small muted">Die Struktur wird ohne Gestaltung geprüft: „Wo finden Sie die Prüfungsanmeldung?“ Zeigt, ob Begriffe und Hierarchie tragen, bevor das Layout steht.</p></div>
+          <div class="card"><h3>Flach statt tief</h3><p class="small muted">Wenige Ebenen mit klaren Begriffen sind meist leichter als viele Ebenen mit wenigen Punkten. Jede zusätzliche Ebene ist ein weiterer Klick und eine weitere Chance, falsch abzubiegen.</p></div>
+        </div>
+        <p style="margin-top:14px">Man unterscheidet <strong>globale</strong> Navigation (die Hauptbereiche, überall gleich), <strong>lokale</strong> Navigation (innerhalb eines Bereichs), <strong>kontextuelle</strong> Navigation (Links im Inhalt, „Ähnliche Rezepte“) und <strong>Utility-Navigation</strong> (Konto, Sprache, Hilfe).</p>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 02 MUSTER ================= -->
+    <section class="page" id="p-muster" data-page="muster">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 02</span>
+        <h1>Navigationsmuster im Überblick</h1>
+        <p class="lead">Neun Muster decken die meisten Apps und Websites ab. Jedes passt zu bestimmten Situationen und hat typische Fallen. Wer sie kennt, muss die Navigation nicht neu erfinden und Nutzende müssen sie nicht neu lernen.</p>
+        <hr class="rule">
+        <figure class="media"><img src="media/muster.webp" alt="Drei ausgedruckte Karten mit Smartphone-Entwürfen für Tab-Leiste, Seitenmenü sowie Breadcrumbs und Registerkarten auf einem Schreibtisch" loading="lazy" width="1600" height="900"><figcaption>Muster vergleichen, bevor man sich entscheidet. KI-generiert mit Magnific.</figcaption></figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Muster</th><th>Geeignet für</th><th>Vorsicht</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Tab-Leiste</strong> (iOS Tab Bar, Android Navigation Bar)</td><td>3–5 gleichrangige Hauptbereiche einer App, zwischen denen oft gewechselt wird</td><td>Mehr als fünf Einträge werden zu klein. Keine Aktionen hineinlegen, nur Bereiche.</td></tr>
+              <tr><td><strong>Seitenmenü</strong> (Navigation Drawer, „Hamburger“)</td><td>Viele oder selten genutzte Bereiche, sekundäre Ziele wie Einstellungen oder Hilfe</td><td>Was versteckt ist, wird seltener genutzt. Hauptbereiche gehören nicht allein hinter das Menü-Symbol.</td></tr>
+              <tr><td><strong>Top-Navigation</strong> (Kopfzeile)</td><td>Websites auf großen Bildschirmen, etwa 5–7 Hauptbereiche</td><td>Bricht auf schmalen Bildschirmen um. Braucht eine mobile Alternative.</td></tr>
+              <tr><td><strong>Mega-Menü</strong></td><td>Große Websites mit vielen Unterbereichen (Hochschule, Shop)</td><td>Klar gruppieren, per Klick statt nur per Hover öffnen, per Tastatur bedienbar machen.</td></tr>
+              <tr><td><strong>Breadcrumbs</strong> (Brotkrumen)</td><td>Tiefe Hierarchien im Web, zeigen den Weg: Start › Studium › Prüfungen</td><td>Ergänzen die Hauptnavigation, ersetzen sie nie. In Apps unüblich.</td></tr>
+              <tr><td><strong>Registerkarten</strong> (Tabs, Segmented Control)</td><td>Verschiedene Ansichten desselben Inhalts: Zutaten, Zubereitung, Bewertungen</td><td>Nicht mit der Tab-Leiste verwechseln: Registerkarten wechseln Ansichten, nicht Bereiche.</td></tr>
+              <tr><td><strong>Hierarchische Navigation</strong> (Stack, Push)</td><td>Von der Übersicht ins Detail: Ordner › Liste › Nachricht</td><td>Der Zurück-Weg muss immer sichtbar sein, nicht nur als Geste.</td></tr>
+              <tr><td><strong>Suche</strong></td><td>Große Bestände, bei denen Nutzende wissen, was sie wollen</td><td>Ersetzt keine Struktur. Tippfehler verzeihen, Vorschläge zeigen, Leerergebnis erklären.</td></tr>
+              <tr><td><strong>Seitenzahlen</strong>, <strong>„Mehr laden“</strong>, <strong>Endlos-Scrollen</strong></td><td>Lange Listen: Seitenzahlen zum Vergleichen und Wiederfinden, Endlos-Scrollen für Feeds zum Stöbern</td><td>Endlos-Scrollen macht den Footer unerreichbar und die Position schwer wiederzufinden.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Faustregel:</strong> Was die meisten Nutzenden oft brauchen, bleibt sichtbar (Tab-Leiste, Top-Navigation). Was selten gebraucht wird, darf in ein Menü. Muster lassen sich kombinieren: eine Tab-Leiste für die Hauptbereiche, hierarchische Navigation innerhalb eines Bereichs, ein Menü für Einstellungen und Hilfe.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 03 RESPONSIVE ================= -->
+    <section class="page" id="p-responsive" data-page="responsive">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 03</span>
+        <h1>Responsive Navigation</h1>
+        <p class="lead">Auf einer Website muss dieselbe Navigation vom Smartphone bis zum großen Monitor funktionieren. Dabei ändert sich nicht nur das Layout, sondern oft auch das Muster.</p>
+        <hr class="rule">
+        <figure class="media"><img src="media/responsive.webp" alt="Monitor, Tablet und Smartphone nebeneinander mit derselben Hochschul-Website: oben eine Top-Navigation, auf dem Tablet ein Menü-Symbol, auf dem Smartphone eine Tab-Leiste" loading="lazy" width="1600" height="900"><figcaption>Eine Website, drei Bildschirme, drei Navigationsmuster. KI-generiert mit Magnific.</figcaption></figure>
+
+        <p>Auf einer Website muss dieselbe Navigation vom Smartphone bis zum großen Monitor funktionieren. Bewährt ist <strong>„Priority+“</strong>: Es werden so viele Punkte gezeigt, wie Platz haben, der Rest landet unter „Mehr“. Auf dem Smartphone wandern die wichtigsten Bereiche in eine Leiste unten oder in ein Menü. Probieren Sie es aus:</p>
+        <div class="demo">
+          <div class="ue-nv" id="nv-demo">
+            <div class="ue-nv-ctl">
+              <label>Bildschirmbreite <input type="range" id="nv-w" min="320" max="1200" step="10" value="1200"><output id="nv-w-out">1200 px</output></label>
+              <div class="ue-nv-seg" role="radiogroup" aria-labelledby="nv-mob-l"><span class="small muted" id="nv-mob-l" style="align-self:center">Smartphone (unter 600 px):</span>
+                <label><input type="radio" name="nv-mob" value="tabs" checked> Tab-Leiste</label>
+                <label><input type="radio" name="nv-mob" value="drawer"> Seitenmenü</label>
+              </div>
+            </div>
+            <div class="ue-nv-stage"><div class="ue-nv-screen" id="nv-screen" aria-hidden="true"></div></div>
+            <p class="small" id="nv-note" role="status"></p>
+          </div>
+        </div>
+
+        <h2>Worauf es ankommt</h2>
+        <div class="grid g2">
+          <div class="card"><h3>Reihenfolge nach Nutzung</h3><p class="small muted">Wenn Punkte unter „Mehr“ wandern, verschwinden die zuletzt genannten. Darum gehören die häufigsten Ziele nach vorn, nicht die Wünsche des Organigramms.</p></div>
+          <div class="card"><h3>„Mehr“ klar beschriften</h3><p class="small muted">Ein Wort wie „Mehr“ mit Pfeil ist verständlicher als drei Punkte. Das geöffnete Menü zeigt die übrigen Bereiche vollständig.</p></div>
+          <div class="card"><h3>Umbruchpunkte vom Inhalt her</h3><p class="small muted">Die Navigation wechselt dort, wo die Begriffe nicht mehr passen, nicht bei festen Gerätegrößen. Lange Begriffe brauchen früher eine Lösung.</p></div>
+          <div class="card"><h3>Bedienbar für alle</h3><p class="small muted">Menü-Schaltflächen haben einen Namen für Screenreader, sind per Tastatur erreichbar und melden, ob sie offen sind (aria-expanded). Die Reihenfolge bleibt auf allen Breiten gleich.</p></div>
+        </div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 04 SCREENS ================= -->
+    <section class="page" id="p-screens" data-page="screens">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 04</span>
+        <h1>Wiederkehrende Screen-Patterns</h1>
+        <p class="lead">Nicht nur die Navigation, auch viele Screens folgen bekannten Mustern. Wer sie verwendet, muss sie nicht erklären.</p>
+        <hr class="rule">
+        <figure class="media"><img src="media/screens.webp" alt="Eine Studentin zeigt an einem Whiteboard auf handgezeichnete App-Wireframes: Liste, Detail, Formular, Leerzustand und Ladezustand, verbunden mit Pfeilen" loading="lazy" width="1600" height="900"><figcaption>Vom Listen-Screen bis zum Leerzustand. KI-generiert mit Magnific.</figcaption></figure>
+
+        <div class="grid g3">
+          <div class="card"><h3>Liste und Detail</h3><p class="small muted">Übersicht mit kurzen Einträgen, Tippen öffnet das Detail. Auf großen Bildschirmen nebeneinander (Master-Detail).</p></div>
+          <div class="card"><h3>Formular</h3><p class="small muted">Beschriftung über dem Feld, Fehler am Feld und in Worten, nur fragen, was nötig ist. Lange Formulare in Schritte mit Fortschritt teilen.</p></div>
+          <div class="card"><h3>Onboarding</h3><p class="small muted">Kurz und überspringbar. Besser Hinweise im Kontext, wenn eine Funktion zum ersten Mal gebraucht wird, als fünf Folien am Anfang.</p></div>
+          <div class="card"><h3>Leerzustand</h3><p class="small muted">Eine leere Liste erklärt, warum sie leer ist, und bietet den nächsten Schritt an: „Noch keine Buchungen. Raum suchen“.</p></div>
+          <div class="card"><h3>Laden und Fehler</h3><p class="small muted">Platzhalter in der Form des Inhalts (Skeleton) statt leerer Fläche. Fehler nennen die Ursache und einen Ausweg.</p></div>
+          <div class="card"><h3>Suchen und Filtern</h3><p class="small muted">Gesetzte Filter sichtbar und einzeln entfernbar. Die Zahl der Treffer zeigt, ob ein Filter zu eng ist.</p></div>
+        </div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 05 WEB UND APP ================= -->
+    <section class="page" id="p-plattformen" data-page="plattformen">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 05</span>
+        <h1>Web und App: was sich unterscheidet</h1>
+        <p class="lead">Websites und Apps folgen unterschiedlichen Konventionen. Wer eine App wie eine Website baut oder umgekehrt, bricht Erwartungen, die Nutzende aus vielen anderen Produkten mitbringen.</p>
+        <hr class="rule">
+        <figure class="media"><img src="media/plattformen.webp" alt="Laptop mit einer Website und Zurück-Schaltfläche im Browser neben einem Smartphone mit derselben Anwendung als App mit Zurück-Pfeil und Tab-Leiste" loading="lazy" width="1600" height="900"><figcaption>Dieselbe Anwendung im Browser und als App. KI-generiert mit Magnific.</figcaption></figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>Website</th><th>App</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Zurück</strong></td><td>Browser-Zurück muss funktionieren, auch in Ansichten, die per JavaScript wechseln.</td><td>Zurück-Pfeil oben links (iOS), System-Zurück (Android).</td></tr>
+              <tr><td><strong>Adressen</strong></td><td>Jede wichtige Ansicht hat eine eigene URL: teilbar, als Lesezeichen speicherbar.</td><td>Deep Links öffnen eine bestimmte Ansicht aus einer Mitteilung oder Mail.</td></tr>
+              <tr><td><strong>Eingabe</strong></td><td>Maus mit Hover, Tastatur, Touch. Nichts darf nur per Hover erreichbar sein.</td><td>Touch und Gesten. Jede Geste braucht einen sichtbaren Weg als Alternative.</td></tr>
+              <tr><td><strong>Konventionen</strong></td><td>Logo oben links führt zur Startseite, Suche oben, Konto oben rechts.</td><td>Plattformregeln von Apple und Google (siehe <a href="../ux-evaluation/#mobile">UX &amp; Evaluation, Kapitel 04</a>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Prüfen im Test:</strong> Ob eine Navigation trägt, zeigen Aufgaben wie „Melden Sie sich für die Prüfung an“. Beobachten Sie, wo Menschen zuerst tippen. Der erste Klick sagt viel über die Struktur. Wie Sie solche Tests planen und auswerten, zeigt das <a href="../ux-evaluation/#testen">Lernmodul 10 · UX &amp; Evaluation</a>. In der Übung wählen Sie für acht Situationen das passende Muster.</p></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü1 MUSTER ================= -->
+    <section class="page" id="p-ue-muster" data-page="ue-muster">
+      <div class="wrap">
+        <span class="eyebrow">Übung 1 · Entscheiden</span>
+        <h1>Navigationsmuster wählen</h1>
+        <p class="lead">Acht Situationen aus Apps und Websites. Wählen Sie für jede das Navigationsmuster, das am besten passt, und begründen Sie Ihre Wahl für sich.</p>
+        <div class="ex-meta"><span><i></i>ca. 10 Minuten</span><span><i></i>Apps und Websites</span><span><i></i>Kapitel 02</span></div>
+        <figure class="media media-ex"><img src="media/ue-muster.webp" alt="Hände skizzieren Navigations-Wireframes mit Tab-Leiste und Menü auf Papier, daneben Smartphone und Laptop mit einer Website-Navigation" loading="lazy" width="1600" height="900"><figcaption>Navigation entsteht auf Papier, bevor sie in Pixeln entsteht. KI-generiert mit Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Aufgabe</span><p>Wählen Sie für jede Situation ein Muster und prüfen Sie dann Ihre Auswahl. Bestanden ist die Übung bei mindestens sechs passenden Antworten.</p></div>
+        <div class="demo">
+          <div class="ue-nm" id="nm-list"></div>
+          <div class="row-btns" style="margin-top:14px"><button class="btn btn-primary" type="button" id="nm-check">Auswahl prüfen</button><button class="btn" type="button" id="nm-reset">Zurücksetzen</button></div>
+          <div id="nm-fb"></div>
+        </div>
+        <div class="task"><span class="label">Reflexion</span><p>Welche Navigation hat Ihr eigenes Projekt? Wie viele Hauptbereiche gibt es, und würden Nutzende sie ohne Erklärung finden?</p></div>
+        <div class="ex-done" data-ex="ue-muster"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= LITERATUR ================= -->
+    <section class="page" id="p-literatur" data-page="literatur">
+      <div class="wrap">
+        <span class="eyebrow">Bibliothek</span>
+        <h1>Literatur und Quellen</h1>
+        <p class="lead">Grundlagenwerke, Studien und Richtlinien zu Informationsarchitektur, Navigation und Interface-Patterns. Zur Vertiefung und für Ihren Projektbericht.</p>
+        <figure class="media media-ex"><img src="media/literatur.jpg" alt="Stapel Fachbücher zu Usability und Interaktionsdesign auf einem Bibliothekstisch neben einem Tablet" loading="lazy" width="1600" height="900"><figcaption>Zum Weiterlesen. KI-generiert mit Magnific.</figcaption></figure>
+        <div class="lit" id="lit" style="margin-top:36px"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= GLOSSAR ================= -->
+    <section class="page" id="p-glossar" data-page="glossar">
+      <div class="wrap">
+        <span class="eyebrow">Wissen von A–Z</span>
+        <h1>Stichwortverzeichnis</h1>
+        <p class="lead">Alle Fachbegriffe des Moduls, kurz erklärt und mit Verweis auf das passende Kapitel.</p>
+        <figure class="media media-ex"><img src="media/glossar.jpg" alt="Aufgeschlagenes Notizbuch mit alphabetischem Register und handschriftlichen Begriffen neben einem Smartphone" loading="lazy" width="1600" height="900"><figcaption>Fachbegriffe von A bis Z. KI-generiert mit Magnific.</figcaption></figure>
+        <div class="gl-tools">
+          <input type="search" id="gl-search" placeholder="Begriff suchen, z. B. Tab-Leiste" aria-label="Begriff suchen">
+          <div class="chips" id="gl-cats" role="group" aria-label="Kategorie filtern"></div>
+          <nav class="az" id="gl-az" aria-label="Alphabet"></nav>
+        </div>
+        <p class="small muted" id="gl-count" role="status"></p>
+        <div id="gl-list"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js?v=20261201b"></script>
+</body>
+</html>

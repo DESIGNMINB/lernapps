@@ -1455,7 +1455,7 @@ function initSpec() {
       ...st.a.flatMap((a, i) => [sec(`Animation ${i + 1}: ${s(a.el) || '…'}`), row('Zweck', a.zw), row('Verlauf', a.mv), row('Dauer', a.du ? `${a.du} (${tok(a.du)} ms)` : ''), row('Easing', a.ea), row('Reduzierte Bewegung', a.rm)]),
       { text: 'Bei eingeschalteter Systemeinstellung „Bewegung reduzieren“ (prefers-reduced-motion) gilt jeweils die Angabe „Reduzierte Bewegung“.', size: 9, rgb: '0.36 0.38 0.44', space: 14 }
     ];
-    const blob = makePdf(blocks, `Erstellt am ${new Date().toLocaleDateString('de-DE')} · Lernmodul 10 UX & Animation · designminb.github.io/lernapps`);
+    const blob = makePdf(blocks, `Erstellt am ${new Date().toLocaleDateString('de-DE')} · Lernmodul 11 UX & Animation · designminb.github.io/lernapps`);
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'motion-spezifikation.pdf'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast('Als motion-spezifikation.pdf gespeichert');
   });

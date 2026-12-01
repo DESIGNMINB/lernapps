@@ -1,4 +1,4 @@
-/* AI image app, excursion to learning module 11 (UX & AI).
+/* AI image app, excursion to learning module 12 (UX & AI).
    Sections: { h, p: [paragraphs], list, img: [image keys], fig: diagram key, demo, table } */
 export const chapters = [
   {
