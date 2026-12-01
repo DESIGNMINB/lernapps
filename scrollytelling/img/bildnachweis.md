@@ -79,3 +79,7 @@ Authentic photograph of a student researching web design documentation on a larg
 ## `demo-regen.webp`, `demo-quelle.webp`, `demo-hahn.webp`, `demo-berge.webp`, `demo-gras.webp`, `demo-see.webp`
 
 Fotos für die Beispielseite „Der Weg des Wassers“ (demo/wasser.html) in Kapitel 1, KI-generiert mit Magnific (Dezember 2026): starker Regen über einer Wiese am Waldrand; klares Quellwasser zwischen bemoosten Steinen; Trinkwasser fließt aus einem Küchenwasserhahn in ein Glas; bewaldete Berge unter Regenwolken (Parallax-Hintergrund); Wiesengras, freigestellt (Parallax-Vordergrund); klarer Waldsee (Parallax-Band).
+
+## `dio-himmel.webp`, `dio-sonne.webp`, `dio-berge.webp`, `dio-baeume.webp`, `dio-gras.webp`
+
+Fünf getrennte Ebenen für das interaktive Papier-Diorama in Kapitel 2 (Bilder in Ebenen denken), KI-generiert mit Magnific im Stil von Papierschnitt (Dezember 2026), Hintergrund jeweils mit Magnific entfernt und auf den Inhalt zugeschnitten: Papierhintergrund, Sonne mit Wolken, Bergkette, Baumreihe, Gras und Farn.

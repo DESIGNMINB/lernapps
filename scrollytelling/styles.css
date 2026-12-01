@@ -358,3 +358,28 @@
 .sc-site.is-mobile iframe { width: 390px; max-width: 100%; height: min(720px, 80vh); border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); }
 .sc-site-hint { margin: 0 !important; padding: 10px 14px; font-size: 13px; color: var(--text-secondary); border-top: 1px solid var(--border-color); }
 @media (prefers-reduced-motion: reduce) { .sc-site iframe { transition: none; } }
+
+/* Kapitel 2: interaktives Papier-Diorama (Klassen d-…, weil l-… schon die Parallax-Übung nutzt) */
+.sc-dio { margin: 18px 0; border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; background: var(--bg-white); }
+.sc-dio-stage { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: #EFE7DA; }
+.sc-dio-l { position: absolute; left: -12%; right: -12%; will-change: transform; background-repeat: repeat-x; background-size: auto 100%; background-position: center bottom; }
+.sc-dio.no-overhang .sc-dio-l { left: 0; right: 0; }
+.sc-dio-l.d-himmel { inset: 0 -12%; background-size: cover; background-repeat: no-repeat; background-position: center; }
+.sc-dio.no-overhang .sc-dio-l.d-himmel { inset: 0; }
+.sc-dio-l.d-sonne { top: 3%; height: 50%; background-repeat: no-repeat; background-size: auto 100%; background-position: 38% top; }
+.sc-dio-l.d-berge { bottom: 16%; height: 50%; }
+.sc-dio-l.d-baeume { bottom: 9%; height: 48%; }
+.sc-dio-l.d-gras { bottom: -3%; height: 34%; }
+.sc-dio-name { position: absolute; left: 16%; display: none; padding: 3px 9px; border-radius: 999px; background: rgba(17, 24, 39, .78); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.sc-dio.show-names .sc-dio-name { display: inline-block; }
+.d-himmel .sc-dio-name { top: 6%; left: 74%; } .d-sonne .sc-dio-name { top: 38%; left: 44%; } .d-berge .sc-dio-name { top: 8%; left: 62%; } .d-baeume .sc-dio-name { top: 22%; left: 24%; } .d-gras .sc-dio-name { top: 52%; left: 54%; }
+.sc-dio-stage .ki-badge { position: absolute; top: 10px; right: 10px; z-index: 6; padding: 3px 10px; border-radius: 999px; background: rgba(17, 24, 39, .72); color: #fff; font-size: 12px; font-weight: 600; }
+.sc-dio-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 14px 16px 6px; }
+.sc-dio-range { display: grid; gap: 4px; flex: 1 1 260px; font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.sc-dio-range input { width: 100%; accent-color: var(--purple-brand); }
+.sc-dio-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: var(--text-primary); cursor: pointer; }
+.sc-dio-check input { width: 18px; height: 18px; accent-color: var(--purple-brand); }
+.sc-dio-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0 16px 8px; list-style: none; font-size: 13px; color: var(--text-secondary); }
+.sc-dio-legend b { color: var(--text-primary); font-family: var(--font-mono, ui-monospace, monospace); font-weight: 600; }
+.sc-dio figcaption { padding: 6px 16px 14px; font-size: 14px; color: var(--text-secondary); }
+.sc-dio figcaption small { display: block; margin-top: 4px; font-size: 12px; }

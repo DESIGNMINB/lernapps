@@ -175,8 +175,33 @@ function wireDemo() {
     site.querySelectorAll('[data-w]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   }));
 }
+function diorama() {
+  return `<figure class="sc-dio">
+    <div class="sc-dio-stage" role="img" aria-label="Paper diorama made of five layers: sky, sun with clouds, mountains, trees and grass in the foreground"><div class="sc-dio-l d-himmel" data-f="0.04" style="background-image:url('../../scrollytelling/img/dio-himmel.webp')"><span class="sc-dio-name">bg-sky</span></div><div class="sc-dio-l d-sonne" data-f="0.15" style="background-image:url('../../scrollytelling/img/dio-sonne.webp')"><span class="sc-dio-name">bg-sun</span></div><div class="sc-dio-l d-berge" data-f="0.32" style="background-image:url('../../scrollytelling/img/dio-berge.webp')"><span class="sc-dio-name">mg-mountains</span></div><div class="sc-dio-l d-baeume" data-f="0.62" style="background-image:url('../../scrollytelling/img/dio-baeume.webp')"><span class="sc-dio-name">mg-trees</span></div><div class="sc-dio-l d-gras" data-f="1.0" style="background-image:url('../../scrollytelling/img/dio-gras.webp')"><span class="sc-dio-name">fg-grass</span></div><span class="ki-badge" aria-hidden="true">AI-generated</span></div>
+    <div class="sc-dio-ctl"><label class="sc-dio-range">Move the camera sideways <input type="range" min="-100" max="100" step="1" value="0" data-dio-x></label>
+      <label class="sc-dio-check"><input type="checkbox" data-dio-names> Show layer names</label>
+      <label class="sc-dio-check"><input type="checkbox" data-dio-over> Without overhang</label></div>
+    <ul class="sc-dio-legend"><li><b>bg-sky</b> Speed 4 %</li><li><b>bg-sun</b> Speed 15 %</li><li><b>mg-mountains</b> Speed 32 %</li><li><b>mg-trees</b> Speed 62 %</li><li><b>fg-grass</b> Speed 100 %</li></ul>
+    <figcaption>Drag the slider: the further forward a layer is, the faster it moves. This creates depth. With “Without overhang” you can see why each layer must be wider than the visible section. <small>Layers AI-generated with Magnific</small></figcaption>
+  </figure>`;
+}
+function wireDiorama() {
+  for (const fig of content.querySelectorAll('.sc-dio')) {
+    const stage = fig.querySelector('.sc-dio-stage'), x = fig.querySelector('[data-dio-x]');
+    const move = () => {
+      const w = stage.clientWidth, v = +x.value / 100;
+      fig.querySelectorAll('.sc-dio-l').forEach((l) => { l.style.transform = `translateX(${-v * w * 0.11 * +l.dataset.f}px)`; });
+    };
+    x.addEventListener('input', move);
+    addEventListener('resize', move);
+    fig.querySelector('[data-dio-names]').addEventListener('change', (e) => fig.classList.toggle('show-names', e.target.checked));
+    fig.querySelector('[data-dio-over]').addEventListener('change', (e) => { fig.classList.toggle('no-overhang', e.target.checked); move(); });
+    move();
+  }
+}
 function sectionHtml(s) {
-  const imgs = (s.img || []).filter((k) => bilder[k]);
+  const dio = (s.img || []).includes('ebenen-diorama');
+  const imgs = (s.img || []).filter((k) => bilder[k] && k !== 'ebenen-diorama');
   return `<section class="story-section"><h2>${s.h}</h2>
     ${(s.p || []).map((t) => `<p>${t}</p>`).join('')}
     ${s.list ? `<ul>${s.list.map((l) => `<li>${l}</li>`).join('')}</ul>` : ''}
@@ -184,6 +209,7 @@ function sectionHtml(s) {
     ${s.code ? `<div class="sc-code"><div class="sc-code-head"><span>Example prompt</span><button type="button" class="btn" data-copy>Copy</button></div><pre tabindex="0"><code>${esc(s.code)}</code></pre></div>${s.note ? `<p class="story-note dg-note">${s.note}</p>` : ''}` : ''}
     ${s.demo === 'sticky' ? demoSticky() : ''}
     ${s.fig ? `<div class="dg-figs">${diagram(s.fig)}</div>` : ''}
+    ${dio ? diorama() : ''}
     ${imgs.length ? `<div class="dg-figs${imgs.length > 1 ? ' two' : ''}">${imgs.map((k) => figure(k)).join('')}</div>` : ''}
   </section>`;
 }
@@ -198,6 +224,7 @@ function chapterPage(c, i) {
 function wireChapter(c) {
   wireDrafts();
   wireDemo();
+  wireDiorama();
   const box = $('#chapter-done');
   box.checked = Boolean(done[c.id]);
   box.onchange = () => { done[c.id] = box.checked; save(); sidebar.querySelector(`[href="#${c.id}"]`)?.classList.toggle('story-done', box.checked); };
