@@ -66,3 +66,22 @@
 .nv-pg-i figcaption { margin-top: 6px; text-align: center; font-size: 13px; font-weight: 600; color: var(--ink); }
 .nv-tree { margin: 22px 0 8px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-md, 10px); background: var(--surface); }
 .nv-tree figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* Kapitel 02: Musterauswahl */
+.nv-pt { container-type: inline-size; }
+.nv-pt .nv-pg { margin-bottom: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@container (min-width: 860px) { .nv-pt .nv-pg { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; } .nv-pt button.nv-pg-i { padding: 8px 4px 10px; } .nv-pt button.nv-pg-i[aria-selected="true"] { padding: 7px 3px 9px; } .nv-pt button.nv-pg-i span { font-size: 12px; } }
+.nv-pt .nv-pg-i svg { max-width: 104px; }
+.nv-pt button.nv-pg-i { display: grid; gap: 6px; justify-items: center; width: 100%; font: inherit; color: var(--ink); cursor: pointer; text-align: center; }
+.nv-pt button.nv-pg-i span { font-size: 13px; font-weight: 600; line-height: 1.25; }
+.nv-pt button.nv-pg-i:hover { border-color: var(--muted); }
+.nv-pt button.nv-pg-i[aria-selected="true"] { border: 2px solid var(--nv); background: var(--nv-soft); padding: 9px 9px 11px; }
+.nv-pt button.nv-pg-i:focus-visible { outline: 3px solid var(--nv); outline-offset: 2px; }
+.nv-pp { margin-top: 14px; padding: 20px 22px; border: 2px solid var(--nv); border-radius: var(--r-md, 10px); background: var(--paper); }
+.nv-pp:focus-visible { outline: 3px solid var(--nv); outline-offset: 2px; }
+.nv-pp h3 { margin: 0 0 12px; font-size: 19px; font-weight: 400; color: var(--ink); }
+.nv-pp h3 strong { font-weight: 700; }
+.nv-pp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.nv-pp-cols p { margin: 0; color: var(--ink); }
+.nv-pp-cols .nv-pp-l { margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 640px) { .nv-pp-cols { grid-template-columns: 1fr; } }

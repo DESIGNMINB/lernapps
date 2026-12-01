@@ -251,6 +251,32 @@ function initNavMuster() {
   });
 }
 
+
+/* ================================================================
+   Kapitel 02: Musterauswahl (Registerkarten mit Erklärtext)
+   ================================================================ */
+function initPatternTabs() {
+  for (const list of $$('.nv-pt [role="tablist"]')) {
+    const tabs = $$('[role="tab"]', list);
+    const select = (t, focus) => {
+      for (const x of tabs) {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        $('#' + x.getAttribute('aria-controls')).hidden = !on;
+      }
+      if (focus) t.focus();
+    };
+    list.addEventListener('click', (e) => { const t = e.target.closest('[role="tab"]'); if (t) select(t); });
+    list.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+      const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault();
+      select(tabs[(n + tabs.length) % tabs.length], true);
+    });
+  }
+}
 /* ================================================================
    Wissenstest
    ================================================================ */
@@ -378,6 +404,7 @@ function boot() {
   renderTiles();
   renderPagers();
   initNavDemo();
+  initPatternTabs();
   initNavMuster();
   initQuiz();
   initLit();
