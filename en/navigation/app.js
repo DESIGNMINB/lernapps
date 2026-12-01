@@ -52,7 +52,7 @@ const PAGES = [
   { id: 'screens', t: 'Screen Patterns', sub: 'List, form, empty state' },
   { id: 'plattformen', t: 'Web and App', sub: 'What differs' },
   { id: 'ue-muster', t: 'Choosing Navigation Patterns', sub: 'The right pattern for each situation', group: 'Exercise', ex: 1 },
-  { id: 'quiz', t: 'Quiz', sub: '12 questions', group: 'Knowledge' },
+  { id: 'quiz', t: 'Quiz', sub: '13 questions', group: 'Knowledge' },
   { id: 'literatur', t: 'Literature', sub: 'Further sources' },
   { id: 'glossar', t: 'Index of Terms', sub: 'Terms from A–Z' }
 ];
@@ -181,8 +181,8 @@ function initNavDemo() {
     const content = '<div class="ue-nv-content"><div class="ue-nv-h"></div><div class="ue-nv-l"></div><div class="ue-nv-l"></div><div class="ue-nv-l s"></div></div>';
     const items = (arr) => arr.map((t, i) => `<span${i === 0 ? ' class="on"' : ''}>${esc(t)}</span>`).join('');
     let html, txt;
-    if (width >= 960) { html = `<div class="ue-nv-top"><b>Campus</b><nav>${items(NV_ITEMS)}</nav></div>${content}`; txt = NV_TXT.wide; }
-    else if (width >= 600) { const n = width >= 780 ? 5 : 3; html = `<div class="ue-nv-top"><b>Campus</b><nav>${items(NV_ITEMS.slice(0, n))}<span class="more">${NV_TXT.more}</span></nav></div>${content}`; txt = NV_TXT.mid(n); }
+    if (width >= 840) { html = `<div class="ue-nv-top"><b>Campus</b><nav>${items(NV_ITEMS)}</nav></div>${content}`; txt = NV_TXT.wide; }
+    else if (width >= 600) { const n = width >= 720 ? 5 : 3; html = `<div class="ue-nv-top"><b>Campus</b><nav>${items(NV_ITEMS.slice(0, n))}<span class="more">${NV_TXT.more}</span></nav></div>${content}`; txt = NV_TXT.mid(n); }
     else if (mob === 'tabs') { html = `<div class="ue-nv-top"><b>Campus</b></div>${content}<div class="ue-nv-tabs">${NV_MOB.map((t, i) => `<span${i === 0 ? ' class="on"' : ''}><i></i>${esc(t)}</span>`).join('')}</div>`; txt = NV_TXT.tabs; }
     else { html = `<div class="ue-nv-top"><span class="burger">☰</span><b>Campus</b></div>${content}`; txt = NV_TXT.drawer; }
     screen.innerHTML = html;
@@ -207,7 +207,7 @@ const NM_CASES = [
   ['A fitness app has four main areas: workout, plans, progress and profile. Users switch between them often during a workout.', ['tabbar'], 'A few equal areas with frequent switching: the tab bar keeps them visible and within thumb reach.'],
   ['A university website has nine faculties, each with many degree programmes and facilities. It is mainly used on desktop.', ['mega'], 'Many sub-areas can be shown grouped at a glance in a mega menu. A simple top navigation would be too flat.'],
   ['In an online shop a sneaker sits four levels deep: Women › Shoes › Sneakers › Model. Many people arrive on the product page directly from a search engine.', ['breadcrumb'], 'Breadcrumbs show where you are and lead one level up, even if you landed directly on the page.'],
-  ['A banking app needs access to legal notice, privacy, help, language and sign-out. These items are rarely used.', ['drawer'], 'Rarely used, secondary destinations may sit behind a menu. The main areas stay in the tab bar.'],
+  ['A sports club’s website has twelve areas, from the teams through fixtures to the club rules. It is mostly visited in a smartphone browser.', ['drawer'], 'On mobile websites the menu icon is common when many areas do not fit into a bar. The most important thing, such as the next match, still belongs visibly on the home page. In an app, Apple and Google would instead recommend a tab bar with a “More” area.'],
   ['The detail page of a recipe shows ingredients, method and reviews. They are views of the same recipe.', ['tabs'], 'Tabs switch between views of the same content without leaving the area.'],
   ['An email app leads from the folders to the list of messages and from there to a single message.', ['stack'], 'From overview to detail and back again: that is hierarchical navigation with a visible way back.'],
   ['A notes app contains hundreds of entries. Users usually know exactly which note they are looking for.', ['search'], 'With large collections and a clear goal, search is the fastest way. Folders alone would lead to long browsing.'],
@@ -293,7 +293,8 @@ const QUIZ = [
   ['Where should a responsive navigation switch its pattern?', ['At fixed device sizes such as 768 and 1024 px', 'Where the labels no longer fit side by side', 'Never, it should always look the same', 'Always at exactly 600 px'], 1, 'Breakpoints follow from the content. Long labels need a solution earlier than short ones.'],
   ['What makes a good empty state, for example an empty list of bookings?', ['Just the message “No data”', 'An explanation of why the list is empty and the next step', 'A technical error code', 'An empty area'], 1, 'For example: “No bookings yet. Find a room”. This turns a dead end into a starting point.'],
   ['When is infinite scroll a poor choice?', ['For a feed meant for browsing', 'When users compare products and want to return to the same position', 'For an image gallery meant for browsing', 'Infinite scroll is never a poor choice'], 1, 'Page numbers or “Load more” make the position easy to find again, and the footer stays reachable.'],
-  ['What must work on a website even in views that change via JavaScript?', ['Hover effects on all elements', 'The browser’s back button and a URL of its own for important views', 'An animation on every change', 'A side menu'], 1, 'Users expect the browser back button to work and to be able to share or bookmark a view.']
+  ['What must work on a website even in views that change via JavaScript?', ['Hover effects on all elements', 'The browser’s back button and a URL of its own for important views', 'An animation on every change', 'A side menu'], 1, 'Users expect the browser back button to work and to be able to share or bookmark a view.'],
+  ['What has Google recommended instead of the navigation drawer since Material 3 Expressive (2025)?', ['A hamburger menu at the top right', 'The expanded navigation rail', 'More than five items in the navigation bar', 'Search only'], 1, 'The expanded navigation rail has largely the same functions as the drawer and adapts better to different screen sizes.']
 ];
 
 function initQuiz() {
@@ -336,8 +337,8 @@ const LIT = [
   ['2016', 'Hamburger Menus and Hidden Navigation Hurt UX Metrics', 'Kara Pernice, Raluca Budiu', 'Nielsen Norman Group, nngroup.com', 'Study showing that hidden navigation is used less than visible navigation.'],
   ['2020', 'Designing Interfaces', 'Jenifer Tidwell, Charles Brewer, Aynne Valencia', '3rd ed., Sebastopol: O’Reilly', 'Collection of proven interface patterns for navigation, lists, forms and mobile interfaces.'],
   ['Standard', 'Web Content Accessibility Guidelines (WCAG) 2.2', 'W3C', 'w3.org/TR/WCAG22 · 2023', 'Among others 2.4.5 Multiple Ways, 3.2.3 Consistent Navigation and 2.4.8 Location.'],
-  ['Online', 'Human Interface Guidelines: Tab bars, Sidebars', 'Apple', 'developer.apple.com/design', 'When to use a tab bar, when a sidebar, and how many items.'],
-  ['Online', 'Material Design 3: Navigation bar, Navigation drawer', 'Google', 'm3.material.io', 'Navigation components for Android and the web, with recommendations for different screen sizes.']
+  ['Online', 'Human Interface Guidelines: Tab bars, Sidebars', 'Apple', 'developer.apple.com/design · as of iOS 26', 'When to use a tab bar, when a sidebar, and how many items; since iOS 26 with Liquid Glass and a sidebar that can be switched on iPad.'],
+  ['Online', 'Material Design 3: Navigation bar, Navigation rail, Breakpoints', 'Google', 'm3.material.io · Material 3 Expressive, 2025', 'Navigation components by screen size; the expanded navigation rail replaces the navigation drawer.']
 ];
 
 /* ================================================================
@@ -359,10 +360,11 @@ const GL = [
   ['Onboarding', 'Screens', 'Introduction for new users. Short, skippable and preferably in context rather than as a series of slides.', 'screens'],
   ['Priority+', 'Responsive', 'Responsive pattern: as many navigation items as fit stay visible, the rest moves under “More”.', 'responsive'],
   ['Tabs', 'Patterns', 'Switching between views of the same content (tabs, segmented control), not between areas.', 'muster'],
-  ['Side menu', 'Patterns', 'Menu that slides in from the edge (navigation drawer), usually behind the menu icon. Suitable for many or rarely used areas.', 'muster'],
+  ['Side menu', 'Patterns', 'Menu that slides in from the edge (navigation drawer), usually behind the menu icon. Common on mobile websites, replaced by the navigation rail in Android apps since 2025.', 'muster'],
   ['Tab bar', 'Patterns', 'Bar at the bottom of an app with 3–5 equal main areas (iOS tab bar, Android navigation bar).', 'muster'],
   ['Tree testing', 'Structure', 'Test of the information architecture without visual design: users look for content in a bare tree structure.', 'struktur'],
-  ['Utility navigation', 'Structure', 'Navigation to helper functions such as account, language or help, usually small at the edge.', 'struktur']
+  ['Utility navigation', 'Structure', 'Navigation to helper functions such as account, language or help, usually small at the edge.', 'struktur'],
+  ['Navigation rail', 'Patterns', 'Vertical navigation bar at the left edge for medium and large screens in Material Design. In its expanded form it has replaced the navigation drawer since 2025.', 'muster']
 ];
 
 function initLit() {

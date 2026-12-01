@@ -51,7 +51,7 @@ const PAGES = [
   { id: 'screens', t: 'Screen-Patterns', sub: 'Liste, Formular, Leerzustand' },
   { id: 'plattformen', t: 'Web und App', sub: 'Was sich unterscheidet' },
   { id: 'ue-muster', t: 'Navigationsmuster wählen', sub: 'Das passende Muster je Situation', group: 'Übung', ex: 1 },
-  { id: 'quiz', t: 'Wissenstest', sub: '12 Fragen', group: 'Wissen' },
+  { id: 'quiz', t: 'Wissenstest', sub: '13 Fragen', group: 'Wissen' },
   { id: 'literatur', t: 'Literatur', sub: 'Weiterführende Quellen' },
   { id: 'glossar', t: 'Stichwortverzeichnis', sub: 'Begriffe von A–Z' }
 ];
@@ -180,8 +180,8 @@ function initNavDemo() {
     const content = '<div class="ue-nv-content"><div class="ue-nv-h"></div><div class="ue-nv-l"></div><div class="ue-nv-l"></div><div class="ue-nv-l s"></div></div>';
     const items = (arr) => arr.map((t, i) => `<span${i === 0 ? ' class="on"' : ''}>${esc(t)}</span>`).join('');
     let html, txt;
-    if (width >= 960) { html = `<div class="ue-nv-top"><b>Campus</b><nav>${items(NV_ITEMS)}</nav></div>${content}`; txt = NV_TXT.wide; }
-    else if (width >= 600) { const n = width >= 780 ? 5 : 3; html = `<div class="ue-nv-top"><b>Campus</b><nav>${items(NV_ITEMS.slice(0, n))}<span class="more">${NV_TXT.more}</span></nav></div>${content}`; txt = NV_TXT.mid(n); }
+    if (width >= 840) { html = `<div class="ue-nv-top"><b>Campus</b><nav>${items(NV_ITEMS)}</nav></div>${content}`; txt = NV_TXT.wide; }
+    else if (width >= 600) { const n = width >= 720 ? 5 : 3; html = `<div class="ue-nv-top"><b>Campus</b><nav>${items(NV_ITEMS.slice(0, n))}<span class="more">${NV_TXT.more}</span></nav></div>${content}`; txt = NV_TXT.mid(n); }
     else if (mob === 'tabs') { html = `<div class="ue-nv-top"><b>Campus</b></div>${content}<div class="ue-nv-tabs">${NV_MOB.map((t, i) => `<span${i === 0 ? ' class="on"' : ''}><i></i>${esc(t)}</span>`).join('')}</div>`; txt = NV_TXT.tabs; }
     else { html = `<div class="ue-nv-top"><span class="burger">☰</span><b>Campus</b></div>${content}`; txt = NV_TXT.drawer; }
     screen.innerHTML = html;
@@ -206,7 +206,7 @@ const NM_CASES = [
   ['Eine Fitness-App hat vier Hauptbereiche: Training, Pläne, Fortschritt und Profil. Nutzende wechseln während des Trainings oft zwischen ihnen.', ['tabbar'], 'Wenige, gleichrangige Bereiche mit häufigem Wechsel: Die Tab-Leiste hält sie sichtbar und im Daumenbereich.'],
   ['Die Website einer Hochschule hat neun Fakultäten mit jeweils vielen Studiengängen und Einrichtungen. Sie wird vor allem am Desktop genutzt.', ['mega'], 'Viele Unterbereiche lassen sich im Mega-Menü gruppiert auf einen Blick zeigen. Eine einfache Top-Navigation wäre zu flach.'],
   ['In einem Online-Shop liegt ein Sneaker vier Ebenen tief: Damen › Schuhe › Sneaker › Modell. Viele kommen direkt über eine Suchmaschine auf die Produktseite.', ['breadcrumb'], 'Breadcrumbs zeigen, wo man ist, und führen eine Ebene zurück, auch wenn man direkt auf der Seite gelandet ist.'],
-  ['Eine Banking-App braucht Zugang zu Impressum, Datenschutz, Hilfe, Sprache und Abmelden. Diese Punkte werden selten genutzt.', ['drawer'], 'Selten genutzte, sekundäre Ziele dürfen hinter einem Menü liegen. Die Hauptbereiche bleiben in der Tab-Leiste.'],
+  ['Die Website eines Sportvereins hat zwölf Bereiche, von den Mannschaften über Termine bis zur Satzung. Sie wird vor allem auf dem Smartphone im Browser aufgerufen.', ['drawer'], 'Auf mobilen Websites ist das Menü-Symbol üblich, wenn viele Bereiche nicht in eine Leiste passen. Das Wichtigste, etwa der nächste Spieltermin, gehört trotzdem sichtbar auf die Startseite. In einer App würden Apple und Google stattdessen eine Tab-Leiste mit einem Bereich „Mehr“ empfehlen.'],
   ['Die Detailseite eines Rezepts zeigt Zutaten, Zubereitung und Bewertungen. Es sind Ansichten desselben Rezepts.', ['tabs'], 'Registerkarten wechseln zwischen Ansichten desselben Inhalts, ohne den Bereich zu verlassen.'],
   ['Eine E-Mail-App führt von den Ordnern zur Liste der Nachrichten und von dort zur einzelnen Nachricht.', ['stack'], 'Von der Übersicht ins Detail und wieder zurück: Das ist hierarchische Navigation mit sichtbarem Zurück-Weg.'],
   ['Eine Notiz-App enthält Hunderte Einträge. Meist wissen die Nutzenden genau, welche Notiz sie suchen.', ['search'], 'Bei großen Beständen und klarem Ziel ist die Suche der schnellste Weg. Ordner allein würden zu langem Blättern führen.'],
@@ -292,7 +292,8 @@ const QUIZ = [
   ['Wo sollte eine responsive Navigation ihr Muster wechseln?', ['Bei festen Gerätegrößen wie 768 und 1024 px', 'Dort, wo die Begriffe nicht mehr nebeneinander passen', 'Nie, sie sollte immer gleich aussehen', 'Immer genau bei 600 px'], 1, 'Umbruchpunkte ergeben sich aus dem Inhalt. Lange Begriffe brauchen früher eine Lösung als kurze.'],
   ['Was gehört zu einem guten Leerzustand, etwa einer leeren Buchungsliste?', ['Nur der Hinweis „Keine Daten“', 'Eine Erklärung, warum die Liste leer ist, und der nächste Schritt', 'Ein technischer Fehlercode', 'Eine leere Fläche'], 1, 'Zum Beispiel: „Noch keine Buchungen. Raum suchen“. So wird aus einer Sackgasse ein Einstieg.'],
   ['Wann ist Endlos-Scrollen ungünstig?', ['Bei einem Feed zum Stöbern', 'Wenn Nutzende Produkte vergleichen und an dieselbe Stelle zurückkehren wollen', 'Bei einer Bildergalerie zum Stöbern', 'Endlos-Scrollen ist nie ungünstig'], 1, 'Seitenzahlen oder „Mehr laden“ machen die Position wiederauffindbar, und der Footer bleibt erreichbar.'],
-  ['Was muss auf einer Website auch in Ansichten funktionieren, die per JavaScript wechseln?', ['Hover-Effekte auf allen Elementen', 'Der Zurück-Button des Browsers und eine eigene URL für wichtige Ansichten', 'Eine Animation bei jedem Wechsel', 'Ein Seitenmenü'], 1, 'Nutzende erwarten, dass Browser-Zurück funktioniert und dass sie eine Ansicht teilen oder als Lesezeichen speichern können.']
+  ['Was muss auf einer Website auch in Ansichten funktionieren, die per JavaScript wechseln?', ['Hover-Effekte auf allen Elementen', 'Der Zurück-Button des Browsers und eine eigene URL für wichtige Ansichten', 'Eine Animation bei jedem Wechsel', 'Ein Seitenmenü'], 1, 'Nutzende erwarten, dass Browser-Zurück funktioniert und dass sie eine Ansicht teilen oder als Lesezeichen speichern können.'],
+  ['Was empfiehlt Google seit Material 3 Expressive (2025) anstelle des Navigation Drawers?', ['Ein Hamburger-Menü oben rechts', 'Die ausgeklappte Navigation Rail', 'Mehr als fünf Einträge in der Navigation Bar', 'Ausschließlich die Suche'], 1, 'Die ausgeklappte Navigation Rail hat weitgehend dieselben Funktionen wie der Drawer und passt sich besser an verschiedene Bildschirmgrößen an.']
 ];
 
 function initQuiz() {
@@ -335,8 +336,8 @@ const LIT = [
   ['2016', 'Hamburger Menus and Hidden Navigation Hurt UX Metrics', 'Kara Pernice, Raluca Budiu', 'Nielsen Norman Group, nngroup.com', 'Studie, nach der versteckte Navigation seltener genutzt wird als sichtbare.'],
   ['2020', 'Designing Interfaces', 'Jenifer Tidwell, Charles Brewer, Aynne Valencia', '3. Aufl., Sebastopol: O’Reilly', 'Sammlung bewährter Interface-Patterns für Navigation, Listen, Formulare und mobile Oberflächen.'],
   ['Norm', 'Web Content Accessibility Guidelines (WCAG) 2.2', 'W3C', 'w3.org/TR/WCAG22 · 2023', 'Unter anderem 2.4.5 Mehrere Wege, 3.2.3 Konsistente Navigation und 2.4.8 Position.'],
-  ['Online', 'Human Interface Guidelines: Tab bars, Sidebars', 'Apple', 'developer.apple.com/design', 'Wann Tab-Leiste, wann Seitenleiste, wie viele Einträge.'],
-  ['Online', 'Material Design 3: Navigation bar, Navigation drawer', 'Google', 'm3.material.io', 'Navigationskomponenten für Android und das Web, mit Empfehlungen für verschiedene Bildschirmgrößen.']
+  ['Online', 'Human Interface Guidelines: Tab bars, Sidebars', 'Apple', 'developer.apple.com/design · Stand iOS 26', 'Wann Tab-Leiste, wann Seitenleiste, wie viele Einträge; seit iOS 26 mit Liquid Glass und umschaltbarer Seitenleiste auf dem iPad.'],
+  ['Online', 'Material Design 3: Navigation bar, Navigation rail, Breakpoints', 'Google', 'm3.material.io · Material 3 Expressive, 2025', 'Navigationskomponenten je Bildschirmgröße; die ausgeklappte Navigation Rail ersetzt den Navigation Drawer.']
 ];
 
 /* ================================================================
@@ -358,10 +359,11 @@ const GL = [
   ['Onboarding', 'Screens', 'Einführung für neue Nutzende. Kurz, überspringbar und am besten im Kontext statt als Folienstrecke.', 'screens'],
   ['Priority+', 'Responsive', 'Responsives Muster: So viele Navigationspunkte wie Platz haben bleiben sichtbar, der Rest wandert unter „Mehr“.', 'responsive'],
   ['Registerkarten', 'Muster', 'Wechseln zwischen Ansichten desselben Inhalts (Tabs, Segmented Control), nicht zwischen Bereichen.', 'muster'],
-  ['Seitenmenü', 'Muster', 'Ausklappbares Menü am Rand (Navigation Drawer), meist hinter dem Menü-Symbol. Geeignet für viele oder selten genutzte Bereiche.', 'muster'],
+  ['Seitenmenü', 'Muster', 'Ausklappbares Menü am Rand (Navigation Drawer), meist hinter dem Menü-Symbol. Auf mobilen Websites verbreitet, in Android-Apps seit 2025 durch die Navigation Rail ersetzt.', 'muster'],
   ['Tab-Leiste', 'Muster', 'Leiste am unteren Rand einer App mit 3–5 gleichrangigen Hauptbereichen (iOS Tab Bar, Android Navigation Bar).', 'muster'],
   ['Tree Testing', 'Struktur', 'Test der Informationsarchitektur ohne Gestaltung: Nutzende suchen Inhalte in einer reinen Baumstruktur.', 'struktur'],
-  ['Utility-Navigation', 'Struktur', 'Navigation zu Hilfsfunktionen wie Konto, Sprache oder Hilfe, meist klein am Rand.', 'struktur']
+  ['Utility-Navigation', 'Struktur', 'Navigation zu Hilfsfunktionen wie Konto, Sprache oder Hilfe, meist klein am Rand.', 'struktur'],
+  ['Navigation Rail', 'Muster', 'Senkrechte Navigationsleiste am linken Rand für mittlere und große Bildschirme in Material Design. Ausgeklappt ersetzt sie seit 2025 den Navigation Drawer.', 'muster']
 ];
 
 function initLit() {
