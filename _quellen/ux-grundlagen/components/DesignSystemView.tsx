@@ -134,7 +134,7 @@ export const DesignSystemView: React.FC = () => {
         <p className="text-stone-600 max-w-3xl mb-8">Im Alltag werden die Begriffe oft vermischt. Sinnvoll ist diese Abgrenzung: Jede Stufe enthält die vorherige und geht darüber hinaus.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[
-            ['Styleguide', 'Regeln für das Erscheinungsbild: Farben, Schriften, Logo, Bildsprache, Tonalität. Oft ein PDF oder eine Webseite, ohne Code.'],
+            ['Styleguide', 'Regeln für die Anwendung des Erscheinungsbilds: wie Farben, Schriften, Logo, Bildsprache und Tonalität eingesetzt werden. Oft ein PDF oder eine Webseite, ohne Code. Das Erscheinungsbild selbst legt das Corporate-Design-Manual fest.'],
             ['UI-Kit', 'Fertige Bausteine in einem Design-Werkzeug, etwa eine Figma-Bibliothek mit Buttons, Formularfeldern und Karten. Schnell im Entwurf, aber ohne Verbindung zum Produktcode.'],
             ['Pattern Library', 'Dokumentierte Muster und Komponenten mit Code-Beispielen, etwa „Formular mit Fehlermeldung“. Zeigt, wie etwas gebaut wird.'],
             ['Design System', 'Alles zusammen plus Prinzipien, Design Tokens, Barrierefreiheit, Versionierung und Governance: wer entscheidet, wer beiträgt, wie Änderungen ausgeliefert werden.'],
@@ -454,6 +454,13 @@ export const DesignSystemView: React.FC = () => {
           {SOURCES.map(([t, u]) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" className="text-stone-700 underline underline-offset-2 hover:text-orange-600">{t}</a></li>)}
         </ul>
       </section>
+
+      {/* Verweis auf das vertiefende Lernmodul */}
+      <aside className="rounded-xl border border-orange-200 bg-orange-50 p-6">
+        <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Weiter vertiefen · Lernmodul 14</p>
+        <p className="mt-2 text-stone-700 leading-relaxed">Wie Sie ein eigenes Designsystem aufbauen, von Foundations und Tokens für Light und Dark über Komponenten und Patterns bis zur Umsetzung in Figma und Code, zeigt das Modul Designsysteme &amp; Styleguides mit sechs Übungen.</p>
+        <div className="mt-4 flex flex-wrap gap-3"><a href="../designsysteme/" className="inline-flex items-center gap-2 rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white hover:bg-cta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Zum Lernmodul 14 →</a></div>
+      </aside>
     </div>
   );
 };

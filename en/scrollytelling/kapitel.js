@@ -52,7 +52,7 @@ export const chapters = [
           ['5', 'What you can do.', 'Three tips as cards', 'No motion', 'Resting point']
         ] }, fig: 'storyboard' },
       { h: 'Thinking of images in layers', p: [
-        'For parallax you need motifs that are broken down into layers: foreground, middle ground, background. Plan this when drawing or selecting images. Save cut-out layers as PNG with transparency or as SVG.',
+        'For parallax you need motifs that are broken down into layers: foreground, middle ground, background. Plan this when drawing or selecting images. Save cut-out layers as PNG with transparency or as SVG. How to obtain layers from a depth map with AI is shown in the <a href="../kibildlab_exkurs/#tiefe">AI Image App, Depth Maps for Parallax</a>.',
         'Give each layer some overhang. Because the layers shift against each other, they must be larger than the visible section, otherwise gaps appear at the edges.',
         'Give the layers meaningful names in Figma, such as “bg-sky”, “mg-mountains”, “fg-grass”. This helps when setting up the effects and when handing over to others.'
       ], img: ['ebenen-diorama'] }
@@ -244,7 +244,7 @@ export const chapters = [
     sections: [
       { h: 'Motion can make people ill', p: [
         'People with disorders of the sense of balance react to large-scale motion, parallax and zoom with dizziness, nausea or headaches. That is why operating systems offer the “reduce motion” setting. Web pages can read it via the CSS query <code>prefers-reduced-motion</code> and switch effects off or tone them down.',
-        'The Web Content Accessibility Guidelines (WCAG) require that motion triggered by interaction can be switched off (success criterion 2.3.3, level AAA), and that automatically running motion lasting longer than five seconds can be stopped (2.2.2, level A). An endless ticker therefore needs a pause button.'
+        'The Web Content Accessibility Guidelines (WCAG) require that motion triggered by interaction can be switched off (success criterion 2.3.3, level AAA), and that automatically running motion lasting longer than five seconds can be stopped (2.2.2, level A). An endless ticker therefore needs a pause button. How to reduce motion without losing feedback is shown in <a href="../ux-animation/#zugang">UX &amp; Animation, Accessible Motion</a>.'
       ] },
       { h: 'Content must not depend on effects', list: [
         'Every text and every graphic must also be visible and understandable without animation.',

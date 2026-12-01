@@ -134,7 +134,7 @@ export const DesignSystemView: React.FC = () => {
         <p className="text-stone-600 max-w-3xl mb-8">In everyday use the terms are often mixed up. This distinction makes sense: each level contains the previous one and goes beyond it.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[
-            ['Styleguide', 'Rules for appearance: colours, typefaces, logo, imagery, tone. Often a PDF or a web page, without code.'],
+            ['Styleguide', 'Rules for applying the visual identity: how colours, typefaces, logo, imagery and tone are used. Often a PDF or a web page, without code. The visual identity itself is defined in the corporate design manual.'],
             ['UI-Kit', 'Ready-made building blocks in a design tool, such as a Figma library with buttons, form fields and cards. Quick for designing but without a connection to the product code.'],
             ['Pattern Library', 'Documented patterns and components with code examples, such as “form with error message”. Shows how something is built.'],
             ['Design System', 'Everything together plus principles, design tokens, accessibility, versioning and governance: who decides, who contributes, how changes are delivered.'],
@@ -454,6 +454,13 @@ export const DesignSystemView: React.FC = () => {
           {SOURCES.map(([t, u]) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" className="text-stone-700 underline underline-offset-2 hover:text-orange-600">{t}</a></li>)}
         </ul>
       </section>
+
+      {/* Verweis auf das vertiefende Lernmodul */}
+      <aside className="rounded-xl border border-orange-200 bg-orange-50 p-6">
+        <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Explore further · learning module 14</p>
+        <p className="mt-2 text-stone-700 leading-relaxed">How to build your own design system, from foundations and tokens for light and dark through components and patterns to implementation in Figma and code, is shown in the Design Systems &amp; Styleguides module with six exercises.</p>
+        <div className="mt-4 flex flex-wrap gap-3"><a href="../designsysteme/" className="inline-flex items-center gap-2 rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white hover:bg-cta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Go to learning module 14 →</a></div>
+      </aside>
     </div>
   );
 };

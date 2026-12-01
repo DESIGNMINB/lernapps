@@ -116,7 +116,8 @@ export const chapters = [
     lead: 'Dark Patterns sind Gestaltungstricks, die Menschen zu Entscheidungen drängen, die sie so nicht treffen wollten. In künftigen Interfaces mit KI, Sensoren und Emotionserkennung können sie subtiler und wirksamer werden. Spekulatives Design hilft, sie früh zu erkennen.',
     sections: [
       { h: 'Was Dark Patterns sind', p: [
-        'Den Begriff prägte Harry Brignull 2010. Heute spricht er von <b>Deceptive Patterns</b> und sammelt Beispiele auf deceptive.design. Typische Muster sind vorausgewählte Kästchen, versteckte Kosten, schwer auffindbare Kündigungen, beschämende Ablehnungstexte („Nein, ich will nicht sparen“) und ständiges Nachfragen.'
+        'Den Begriff prägte Harry Brignull 2010. Heute spricht er von <b>Deceptive Patterns</b> und sammelt Beispiele auf deceptive.design. Typische Muster sind vorausgewählte Kästchen, versteckte Kosten, schwer auffindbare Kündigungen, beschämende Ablehnungstexte („Nein, ich will nicht sparen“) und ständiges Nachfragen.',
+        'Wie solche Muster mit Gefühlen arbeiten und was der Digital Services Act und die KI-Verordnung heute konkret verbieten, zeigt die Fallgalerie in <a href="../emotional-design/#ethik">Emotional Design &amp; Affective Computing, Die dunkle Seite</a>. Dieses Kapitel blickt nach vorn: Wie könnten Dark Patterns in künftigen Interfaces aussehen?'
       ], img: ['benachrichtigungen'] },
       { h: 'Typische Muster', table: {
         head: ['Muster', 'Beispiel heute', 'Mögliche Zukunft'],

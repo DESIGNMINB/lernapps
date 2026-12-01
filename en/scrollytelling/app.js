@@ -1,4 +1,4 @@
-import { chapters } from './kapitel.js?v=3';
+import { chapters } from './kapitel.js?v=4';
 import { terms, quiz, plugins, pluginKategorien, quellen } from './wissen.js?v=2';
 import { musterOptionen, musterFaelle, storyboard, werkzeugOptionen, werkzeugFaelle, promptKriterien, promptBausteine, a11yFaelle, projektFelder, projektSchritte } from './uebungen.js?v=2';
 import { bilder } from './bilder.js?v=4';

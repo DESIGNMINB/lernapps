@@ -338,7 +338,7 @@ export const AccessibilityView: React.FC = () => {
           <div className="p-8 grid md:grid-cols-2 gap-8 items-center">
             <div className="space-y-4">
               <p className="text-sm text-stone-500">
-                Small buttons frustrate users on mobile devices (“fat finger problem”). Apple and Google recommend a minimum size of 44x44px and 48x48px respectively.
+                Small buttons frustrate users on mobile devices (“fat finger problem”). Apple recommends at least 44 × 44 pt, Google 48 × 48 dp. WCAG 2.2 requires at least 24 × 24 CSS pixels at level AA.
               </p>
               <div>
                 <label htmlFor="a11y-button-size" className="text-xs font-bold uppercase tracking-widest text-stone-500 block mb-2">Scale button size</label>
@@ -490,6 +490,13 @@ export const AccessibilityView: React.FC = () => {
             </a>
         </div>
       </section>
+
+      {/* Verweis auf das vertiefende Lernmodul */}
+      <aside className="rounded-xl border border-orange-200 bg-orange-50 p-6">
+        <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Explore further</p>
+        <p className="mt-2 text-stone-700 leading-relaxed">Accessibility for individual design areas: legibility and type in Typography, contrast and colour vision deficiency in Colour Design, screen readers, target sizes and accessibility law for apps in UX &amp; Evaluation.</p>
+        <div className="mt-4 flex flex-wrap gap-3"><a href="../typografie/exercise-09.html" className="inline-flex items-center gap-2 rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white hover:bg-cta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Typography →</a><a href="../farbgestaltung/#barrierefreiheit" className="inline-flex items-center gap-2 rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white hover:bg-cta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Colour Design →</a><a href="../ux-evaluation/#zugang" className="inline-flex items-center gap-2 rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white hover:bg-cta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">UX &amp; Evaluation →</a></div>
+      </aside>
 
     </div>
   );

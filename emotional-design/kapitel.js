@@ -154,7 +154,7 @@ export const chapters = [
     sections: [
       { h: 'Emotionale Manipulation', p: [
         'Harry Brignull führte 2010 den Begriff <b>Dark Patterns</b> ein, heute spricht er von <b>Deceptive Patterns</b>. Viele dieser Muster arbeiten mit Gefühlen: mit Scham beim Ablehnen (<b>Confirmshaming</b>), mit Angst, etwas zu verpassen (künstliche Knappheit und Dringlichkeit), mit Schuldgefühlen beim Kündigen.',
-        'Der Unterschied zwischen Emotional Design und Manipulation liegt nicht in der Technik, sondern im Zweck: Hilft die emotionale Gestaltung den Menschen, ihre eigenen Ziele zu erreichen, oder bringt sie sie dazu, gegen ihre Absicht zu handeln?'
+        'Der Unterschied zwischen Emotional Design und Manipulation liegt nicht in der Technik, sondern im Zweck: Hilft die emotionale Gestaltung den Menschen, ihre eigenen Ziele zu erreichen, oder bringt sie sie dazu, gegen ihre Absicht zu handeln? Wie Dark Patterns in künftigen Interfaces mit KI und Sensoren aussehen könnten, erkunden Sie in <a href="../futuring/#ethik">Futuring &amp; Critical Design</a>.'
       ] },
       { h: 'Bias in der Gesichtsanalyse', p: [
         'Joy Buolamwini und Timnit Gebru untersuchten 2018 in der Studie „Gender Shades“ drei kommerzielle Systeme, die aus Gesichtsfotos das Geschlecht bestimmen. Bei Männern mit heller Haut lag die Fehlerquote höchstens bei 0,8 Prozent, bei Frauen mit dunkler Haut bei bis zu 34,7 Prozent. Als wahrscheinliche Ursache nennen die Autorinnen unausgewogene Datensätze: Gängige Benchmarks zeigten überwiegend Gesichter mit heller Haut.',

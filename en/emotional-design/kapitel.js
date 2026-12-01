@@ -154,7 +154,7 @@ export const chapters = [
     sections: [
       { h: 'Emotional manipulation', p: [
         'In 2010 Harry Brignull introduced the term <b>dark patterns</b>; today he speaks of <b>deceptive patterns</b>. Many of these patterns work with feelings: with shame when declining (<b>confirmshaming</b>), with the fear of missing out (artificial scarcity and urgency), with guilt when cancelling.',
-        'The difference between emotional design and manipulation lies not in the technique but in the purpose: does the emotional design help people achieve their own goals, or does it make them act against their intention?'
+        'The difference between emotional design and manipulation lies not in the technique but in the purpose: does the emotional design help people achieve their own goals, or does it make them act against their intention? What dark patterns might look like in future interfaces with AI and sensors is explored in <a href="../futuring/#ethik">Futuring &amp; Critical Design</a>.'
       ] },
       { h: 'Bias in facial analysis', p: [
         'In the 2018 study “Gender Shades”, Joy Buolamwini and Timnit Gebru examined three commercial systems that determine gender from facial photos. For men with light skin the error rate was at most 0.8 per cent, for women with dark skin up to 34.7 per cent. The authors name unbalanced datasets as the likely cause: common benchmarks predominantly showed faces with light skin.',

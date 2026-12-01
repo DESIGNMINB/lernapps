@@ -1,4 +1,4 @@
-import { chapters, ebenen, mikro, meldungen, sensoren, chat, galerie } from './kapitel.js?v=2';
+import { chapters, ebenen, mikro, meldungen, sensoren, chat, galerie } from './kapitel.js?v=3';
 import { terms, quiz, literature } from './wissen.js?v=2';
 import { momente, checkliste } from './uebungen.js?v=1';
 import { zustaende, toene, texte, band, regeln } from './labor.js?v=1';

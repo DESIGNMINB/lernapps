@@ -24,7 +24,7 @@ const EVALUATION_METHODS: EvaluationMethod[] = [
     pros: [
       'Cheap and easy to carry out',
       'Provides insights into cognitive processes and emotional states',
-      'A few participants are often enough (5–8) to find 80% of the problems'
+      'A few participants are enough: according to Nielsen and Landauer, about five find roughly 85% of the problems'
     ],
     cons: [
       'The situation is artificial (you rarely talk to the computer on your own)',

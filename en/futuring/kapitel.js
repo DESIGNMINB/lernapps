@@ -116,7 +116,8 @@ export const chapters = [
     lead: 'Dark patterns are design tricks that push people into decisions they did not want to make. In future interfaces with AI, sensors and emotion recognition they can become subtler and more effective. Speculative design helps to recognise them early.',
     sections: [
       { h: 'What dark patterns are', p: [
-        'Harry Brignull coined the term in 2010. Today he speaks of <b>deceptive patterns</b> and collects examples at deceptive.design. Typical patterns are pre-ticked boxes, hidden costs, cancellations that are hard to find, shaming decline texts (“No, I don’t want to save”) and constant nagging.'
+        'Harry Brignull coined the term in 2010. Today he speaks of <b>deceptive patterns</b> and collects examples at deceptive.design. Typical patterns are pre-ticked boxes, hidden costs, cancellations that are hard to find, shaming decline texts (“No, I don’t want to save”) and constant nagging.',
+        'How such patterns work with feelings and what the Digital Services Act and the AI Act prohibit today is shown in the case gallery in <a href="../emotional-design/#ethik">Emotional Design &amp; Affective Computing, The Dark Side</a>. This chapter looks ahead: what might dark patterns look like in future interfaces?'
       ], img: ['benachrichtigungen'] },
       { h: 'Typical patterns', table: {
         head: ['Pattern', 'Example today', 'Possible future'],
