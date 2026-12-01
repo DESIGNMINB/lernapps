@@ -39,6 +39,7 @@ const ICONS = {
   screens: 'M4 3h7v18H4zM14 3h6v8h-6zM14 14h6v7h-6zM6 7h3M6 10h3',
   plattformen: 'M3 5h12v9H3zM1 17h16M18 7h4v12h-4zM20 16h0',
   'ue-muster': 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17h6M17 14v6',
+  quiz: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6',
   literatur: 'M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15.5-3.5 1z',
   glossar: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6M9 11h4'
 };
@@ -51,7 +52,8 @@ const PAGES = [
   { id: 'screens', t: 'Screen Patterns', sub: 'List, form, empty state' },
   { id: 'plattformen', t: 'Web and App', sub: 'What differs' },
   { id: 'ue-muster', t: 'Choosing Navigation Patterns', sub: 'The right pattern for each situation', group: 'Exercise', ex: 1 },
-  { id: 'literatur', t: 'Literature', sub: 'Further sources', group: 'Knowledge' },
+  { id: 'quiz', t: 'Quiz', sub: '12 questions', group: 'Knowledge' },
+  { id: 'literatur', t: 'Literature', sub: 'Further sources' },
   { id: 'glossar', t: 'Index of Terms', sub: 'Terms from A–Z' }
 ];
 const EX_IDS = PAGES.filter((p) => p.ex).map((p) => p.id);
@@ -72,7 +74,7 @@ function renderTiles() {
   const mk = (p, num) => `<a class="ptile" href="#${p.id}" data-tile="${p.id}"><div class="art"><img class="bg" src="${MEDIA}tile-${p.id}.jpg" alt="" loading="lazy">${p.ex ? '<span class="tag-ex">Exercise</span><span class="tag-done" hidden>Done</span>' : ''}<span class="chip-num" aria-hidden="true">${num}</span></div><div class="tile-body"><h3>${esc(p.t)}</h3><p>${esc(p.sub)}</p><span class="go">${p.ex ? 'Start exercise' : 'Open chapter'}</span></div></a>`;
   $('#tiles-theory').innerHTML = PAGES.slice(1, 6).map((p, i) => mk(p, String(i + 1).padStart(2, '0'))).join('');
   $('#tiles-ex').innerHTML = PAGES.filter((p) => p.ex).map((p) => mk(p, 'E' + p.ex)).join('');
-  $('#tiles-know').innerHTML = [['literatur', 'Lit'], ['glossar', 'A–Z']].map(([id, n]) => mk(pageById(id), n)).join('');
+  $('#tiles-know').innerHTML = [['quiz', '?'], ['literatur', 'Lit'], ['glossar', 'A–Z']].map(([id, n]) => mk(pageById(id), n)).join('');
 }
 
 function renderPagers() {
@@ -251,6 +253,54 @@ function initNavMuster() {
 }
 
 /* ================================================================
+   Quiz
+   ================================================================ */
+const QUIZ = [
+  ['What should be settled before you choose a navigation pattern?', ['The colour palette of the app', 'The information architecture: which areas exist, what they are called and how they relate', 'The transition animations', 'The logo'], 1, 'A navigation pattern only makes visible what the information architecture defines. Without a structure there is nothing meaningful to arrange.'],
+  ['What does an open card sort deliver?', ['The loading time of every page', 'Groups and labels that users form themselves', 'A rating of the layout', 'The right font size'], 1, 'Users sort content freely into groups and name them. This produces categories in their language.'],
+  ['How does tree testing differ from card sorting?', ['It checks an existing structure without visual design instead of letting users form groups', 'It requires a finished layout', 'It only measures click times on the home page', 'There is no difference'], 0, 'In tree testing users look for content in a bare tree structure. This shows whether labels and hierarchy work before the layout exists.'],
+  ['How many items fit well into an app’s tab bar?', ['1–2', '3–5', '6–8', 'As many as needed'], 1, 'Three to five equal main areas. With more items the targets become too small and the labels unreadable.'],
+  ['Which drawback of a side menu behind the menu icon has been shown by studies?', ['It is technically hard to build', 'Hidden navigation is used less than visible navigation', 'It does not work on Android', 'It can never be made accessible'], 1, 'Studies by the Nielsen Norman Group show that hidden navigation is used less. Main areas therefore should not sit behind the menu icon alone.'],
+  ['What are tabs (segmented controls) meant for?', ['Switching between the main areas of an app', 'Switching between views of the same content', 'Settings only', 'Replacing search'], 1, 'Tabs switch, for example, between the ingredients, method and reviews of a recipe. The tab bar is there for main areas.'],
+  ['When are breadcrumbs useful?', ['In deep hierarchies on websites, to show the path', 'As the only navigation of an app', 'In multi-step forms', 'In a feed for browsing'], 0, 'Breadcrumbs show where you are, even after arriving from a search engine. They supplement the main navigation and never replace it.'],
+  ['What does the Priority+ pattern describe?', ['Important navigation items are shown larger', 'As many items as fit stay visible, the rest goes under “More”', 'The navigation only appears on large screens', 'Items are sorted alphabetically'], 1, 'That is why the most frequent destinations belong at the front: whatever is at the end disappears under “More” first.'],
+  ['Where should a responsive navigation switch its pattern?', ['At fixed device sizes such as 768 and 1024 px', 'Where the labels no longer fit side by side', 'Never, it should always look the same', 'Always at exactly 600 px'], 1, 'Breakpoints follow from the content. Long labels need a solution earlier than short ones.'],
+  ['What makes a good empty state, for example an empty list of bookings?', ['Just the message “No data”', 'An explanation of why the list is empty and the next step', 'A technical error code', 'An empty area'], 1, 'For example: “No bookings yet. Find a room”. This turns a dead end into a starting point.'],
+  ['When is infinite scroll a poor choice?', ['For a feed meant for browsing', 'When users compare products and want to return to the same position', 'For an image gallery meant for browsing', 'Infinite scroll is never a poor choice'], 1, 'Page numbers or “Load more” make the position easy to find again, and the footer stays reachable.'],
+  ['What must work on a website even in views that change via JavaScript?', ['Hover effects on all elements', 'The browser’s back button and a URL of its own for important views', 'An animation on every change', 'A side menu'], 1, 'Users expect the browser back button to work and to be able to share or bookmark a view.']
+];
+
+function initQuiz() {
+  const root = $('#quiz');
+  let i = 0, score = 0, answers = [];
+  const render = (focus) => {
+    if (i >= QUIZ.length) {
+      const pct = Math.round((score / QUIZ.length) * 100), best = store.get('quiz-best', 0);
+      if (score > best) store.set('quiz-best', score);
+      root.innerHTML = `<div class="quiz-result"><div class="label">Your result</div><div class="big" tabindex="-1" id="quiz-res">${score}<small> / ${QUIZ.length}</small></div><p style="margin:12px auto;max-width:46ch">${pct >= 80 ? 'Very good. You know how to organise content and choose the right navigation pattern.' : pct >= 50 ? 'A solid basis. Take another look at the explanations for the wrong answers.' : 'Read chapters 01 to 05 again and then try once more.'}</p><div class="dots" style="justify-content:center" aria-hidden="true">${answers.map((r) => `<span class="${r ? 'ok' : 'bad'}"></span>`).join('')}</div><p class="small muted">Best result so far: ${Math.max(best, score)} / ${QUIZ.length}</p><button class="btn btn-dark" type="button" id="quiz-restart">Repeat quiz</button></div>`;
+      $('#quiz-res').focus();
+      $('#quiz-restart').addEventListener('click', () => { i = 0; score = 0; answers = []; render(true); });
+      return;
+    }
+    const [q, opts, a, ex] = QUIZ[i];
+    root.innerHTML = `<div class="pq-count">Question ${i + 1} of ${QUIZ.length}</div><h2 class="quiz-q" tabindex="-1" id="quiz-q">${esc(q)}</h2><div class="options">${shuffle(opts.map((_, k) => k)).map((k, n) => `<button type="button" class="opt" data-k="${k}"><span class="k">${'ABCD'[n]}</span>${esc(opts[k])}</button>`).join('')}</div><div id="quiz-fb"></div><div class="dots" aria-hidden="true">${QUIZ.map((_, k) => `<span class="${k < answers.length ? (answers[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''}"></span>`).join('')}</div>`;
+    if (focus) $('#quiz-q').focus();
+    for (const b of $$('.opt', root)) b.addEventListener('click', () => {
+      const k = +b.dataset.k, right = k === a;
+      if (right) score++;
+      answers.push(right);
+      for (const x of $$('.opt', root)) { x.disabled = true; if (+x.dataset.k === a) x.classList.add('right'); }
+      if (!right) b.classList.add('wrong');
+      $('#quiz-fb').innerHTML = `<div class="feedback ${right ? 'ok' : 'bad'}" role="status"><p><strong>${right ? 'Correct.' : 'Unfortunately wrong.'}</strong></p><p>${esc(ex)}</p></div><button class="btn btn-dark" type="button" id="quiz-next" style="margin-top:14px">${i + 1 < QUIZ.length ? 'Next question' : 'Show result'}</button>`;
+      $('#quiz-next').addEventListener('click', () => { i++; render(true); });
+      $('#quiz-next').focus();
+    });
+  };
+  render();
+}
+
+
+/* ================================================================
    Literature
    ================================================================ */
 const LIT = [
@@ -331,6 +381,7 @@ function boot() {
   renderPagers();
   initNavDemo();
   initNavMuster();
+  initQuiz();
   initLit();
   initGlossar();
   updateProgress();

@@ -38,6 +38,7 @@ const ICONS = {
   screens: 'M4 3h7v18H4zM14 3h6v8h-6zM14 14h6v7h-6zM6 7h3M6 10h3',
   plattformen: 'M3 5h12v9H3zM1 17h16M18 7h4v12h-4zM20 16h0',
   'ue-muster': 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17h6M17 14v6',
+  quiz: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6',
   literatur: 'M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15.5-3.5 1z',
   glossar: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6M9 11h4'
 };
@@ -50,7 +51,8 @@ const PAGES = [
   { id: 'screens', t: 'Screen-Patterns', sub: 'Liste, Formular, Leerzustand' },
   { id: 'plattformen', t: 'Web und App', sub: 'Was sich unterscheidet' },
   { id: 'ue-muster', t: 'Navigationsmuster wählen', sub: 'Das passende Muster je Situation', group: 'Übung', ex: 1 },
-  { id: 'literatur', t: 'Literatur', sub: 'Weiterführende Quellen', group: 'Wissen' },
+  { id: 'quiz', t: 'Wissenstest', sub: '12 Fragen', group: 'Wissen' },
+  { id: 'literatur', t: 'Literatur', sub: 'Weiterführende Quellen' },
   { id: 'glossar', t: 'Stichwortverzeichnis', sub: 'Begriffe von A–Z' }
 ];
 const EX_IDS = PAGES.filter((p) => p.ex).map((p) => p.id);
@@ -71,7 +73,7 @@ function renderTiles() {
   const mk = (p, num) => `<a class="ptile" href="#${p.id}" data-tile="${p.id}"><div class="art"><img class="bg" src="media/tile-${p.id}.jpg" alt="" loading="lazy">${p.ex ? '<span class="tag-ex">Übung</span><span class="tag-done" hidden>Erledigt</span>' : ''}<span class="chip-num" aria-hidden="true">${num}</span></div><div class="tile-body"><h3>${esc(p.t)}</h3><p>${esc(p.sub)}</p><span class="go">${p.ex ? 'Übung starten' : 'Kapitel öffnen'}</span></div></a>`;
   $('#tiles-theory').innerHTML = PAGES.slice(1, 6).map((p, i) => mk(p, String(i + 1).padStart(2, '0'))).join('');
   $('#tiles-ex').innerHTML = PAGES.filter((p) => p.ex).map((p) => mk(p, 'Ü' + p.ex)).join('');
-  $('#tiles-know').innerHTML = [['literatur', 'Lit'], ['glossar', 'A–Z']].map(([id, n]) => mk(pageById(id), n)).join('');
+  $('#tiles-know').innerHTML = [['quiz', '?'], ['literatur', 'Lit'], ['glossar', 'A–Z']].map(([id, n]) => mk(pageById(id), n)).join('');
 }
 
 function renderPagers() {
@@ -250,6 +252,54 @@ function initNavMuster() {
 }
 
 /* ================================================================
+   Wissenstest
+   ================================================================ */
+const QUIZ = [
+  ['Was sollte feststehen, bevor Sie ein Navigationsmuster wählen?', ['Die Farbpalette der App', 'Die Informationsarchitektur: welche Bereiche es gibt, wie sie heißen und wie sie zusammenhängen', 'Die Animationen der Übergänge', 'Das Logo'], 1, 'Ein Navigationsmuster macht nur sichtbar, was die Informationsarchitektur vorgibt. Ohne Struktur gibt es nichts sinnvoll anzuordnen.'],
+  ['Was liefert ein offenes Card Sorting?', ['Die Ladezeit jeder Seite', 'Gruppen und Begriffe, die Nutzende selbst bilden', 'Eine Bewertung des Layouts', 'Die passende Schriftgröße'], 1, 'Nutzende sortieren Inhalte frei in Gruppen und benennen sie. So entstehen Kategorien in ihrer Sprache.'],
+  ['Wodurch unterscheidet sich Tree Testing vom Card Sorting?', ['Es prüft eine vorhandene Struktur ohne Gestaltung, statt Gruppen bilden zu lassen', 'Es braucht ein fertig gestaltetes Layout', 'Es misst nur Klickzeiten auf der Startseite', 'Es gibt keinen Unterschied'], 0, 'Beim Tree Testing suchen Nutzende Inhalte in einer reinen Baumstruktur. Das zeigt, ob Begriffe und Hierarchie tragen, bevor das Layout steht.'],
+  ['Wie viele Einträge passen gut in eine Tab-Leiste einer App?', ['1–2', '3–5', '6–8', 'So viele wie nötig'], 1, 'Drei bis fünf gleichrangige Hauptbereiche. Bei mehr Einträgen werden die Ziele zu klein und die Beschriftungen unlesbar.'],
+  ['Welcher Nachteil eines Seitenmenüs hinter dem Menü-Symbol ist durch Studien belegt?', ['Es lässt sich technisch nur schwer umsetzen', 'Versteckte Navigation wird seltener genutzt als sichtbare', 'Es funktioniert nicht unter Android', 'Es ist grundsätzlich nicht barrierefrei'], 1, 'Untersuchungen der Nielsen Norman Group zeigen, dass verborgene Navigation seltener genutzt wird. Hauptbereiche gehören darum nicht allein hinter das Menü-Symbol.'],
+  ['Wofür sind Registerkarten (Tabs, Segmented Control) gedacht?', ['Für den Wechsel zwischen den Hauptbereichen einer App', 'Für den Wechsel zwischen Ansichten desselben Inhalts', 'Nur für Einstellungen', 'Als Ersatz für die Suche'], 1, 'Registerkarten wechseln etwa zwischen Zutaten, Zubereitung und Bewertungen eines Rezepts. Für Hauptbereiche ist die Tab-Leiste da.'],
+  ['Wann sind Breadcrumbs sinnvoll?', ['In tiefen Hierarchien auf Websites, um den Weg zu zeigen', 'Als einzige Navigation einer App', 'In Formularen mit mehreren Schritten', 'In einem Feed zum Stöbern'], 0, 'Breadcrumbs zeigen, wo man ist, auch nach einem Einstieg über eine Suchmaschine. Sie ergänzen die Hauptnavigation und ersetzen sie nie.'],
+  ['Was beschreibt das Muster Priority+?', ['Wichtige Navigationspunkte werden größer dargestellt', 'So viele Punkte wie Platz haben bleiben sichtbar, der Rest landet unter „Mehr“', 'Die Navigation erscheint nur auf großen Bildschirmen', 'Die Punkte werden alphabetisch sortiert'], 1, 'Darum gehören die häufigsten Ziele nach vorn: Was hinten steht, verschwindet zuerst unter „Mehr“.'],
+  ['Wo sollte eine responsive Navigation ihr Muster wechseln?', ['Bei festen Gerätegrößen wie 768 und 1024 px', 'Dort, wo die Begriffe nicht mehr nebeneinander passen', 'Nie, sie sollte immer gleich aussehen', 'Immer genau bei 600 px'], 1, 'Umbruchpunkte ergeben sich aus dem Inhalt. Lange Begriffe brauchen früher eine Lösung als kurze.'],
+  ['Was gehört zu einem guten Leerzustand, etwa einer leeren Buchungsliste?', ['Nur der Hinweis „Keine Daten“', 'Eine Erklärung, warum die Liste leer ist, und der nächste Schritt', 'Ein technischer Fehlercode', 'Eine leere Fläche'], 1, 'Zum Beispiel: „Noch keine Buchungen. Raum suchen“. So wird aus einer Sackgasse ein Einstieg.'],
+  ['Wann ist Endlos-Scrollen ungünstig?', ['Bei einem Feed zum Stöbern', 'Wenn Nutzende Produkte vergleichen und an dieselbe Stelle zurückkehren wollen', 'Bei einer Bildergalerie zum Stöbern', 'Endlos-Scrollen ist nie ungünstig'], 1, 'Seitenzahlen oder „Mehr laden“ machen die Position wiederauffindbar, und der Footer bleibt erreichbar.'],
+  ['Was muss auf einer Website auch in Ansichten funktionieren, die per JavaScript wechseln?', ['Hover-Effekte auf allen Elementen', 'Der Zurück-Button des Browsers und eine eigene URL für wichtige Ansichten', 'Eine Animation bei jedem Wechsel', 'Ein Seitenmenü'], 1, 'Nutzende erwarten, dass Browser-Zurück funktioniert und dass sie eine Ansicht teilen oder als Lesezeichen speichern können.']
+];
+
+function initQuiz() {
+  const root = $('#quiz');
+  let i = 0, score = 0, answers = [];
+  const render = (focus) => {
+    if (i >= QUIZ.length) {
+      const pct = Math.round((score / QUIZ.length) * 100), best = store.get('quiz-best', 0);
+      if (score > best) store.set('quiz-best', score);
+      root.innerHTML = `<div class="quiz-result"><div class="label">Ihr Ergebnis</div><div class="big" tabindex="-1" id="quiz-res">${score}<small> / ${QUIZ.length}</small></div><p style="margin:12px auto;max-width:46ch">${pct >= 80 ? 'Sehr gut. Sie wissen, wie Sie Inhalte ordnen und das passende Navigationsmuster wählen.' : pct >= 50 ? 'Solide Basis. Sehen Sie sich die Erklärungen zu den falschen Antworten noch einmal an.' : 'Lesen Sie die Kapitel 01 bis 05 noch einmal und versuchen Sie es dann erneut.'}</p><div class="dots" style="justify-content:center" aria-hidden="true">${answers.map((r) => `<span class="${r ? 'ok' : 'bad'}"></span>`).join('')}</div><p class="small muted">Bestes Ergebnis bisher: ${Math.max(best, score)} / ${QUIZ.length}</p><button class="btn btn-dark" type="button" id="quiz-restart">Test wiederholen</button></div>`;
+      $('#quiz-res').focus();
+      $('#quiz-restart').addEventListener('click', () => { i = 0; score = 0; answers = []; render(true); });
+      return;
+    }
+    const [q, opts, a, ex] = QUIZ[i];
+    root.innerHTML = `<div class="pq-count">Frage ${i + 1} von ${QUIZ.length}</div><h2 class="quiz-q" tabindex="-1" id="quiz-q">${esc(q)}</h2><div class="options">${shuffle(opts.map((_, k) => k)).map((k, n) => `<button type="button" class="opt" data-k="${k}"><span class="k">${'ABCD'[n]}</span>${esc(opts[k])}</button>`).join('')}</div><div id="quiz-fb"></div><div class="dots" aria-hidden="true">${QUIZ.map((_, k) => `<span class="${k < answers.length ? (answers[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''}"></span>`).join('')}</div>`;
+    if (focus) $('#quiz-q').focus();
+    for (const b of $$('.opt', root)) b.addEventListener('click', () => {
+      const k = +b.dataset.k, right = k === a;
+      if (right) score++;
+      answers.push(right);
+      for (const x of $$('.opt', root)) { x.disabled = true; if (+x.dataset.k === a) x.classList.add('right'); }
+      if (!right) b.classList.add('wrong');
+      $('#quiz-fb').innerHTML = `<div class="feedback ${right ? 'ok' : 'bad'}" role="status"><p><strong>${right ? 'Richtig.' : 'Leider falsch.'}</strong></p><p>${esc(ex)}</p></div><button class="btn btn-dark" type="button" id="quiz-next" style="margin-top:14px">${i + 1 < QUIZ.length ? 'Nächste Frage' : 'Ergebnis anzeigen'}</button>`;
+      $('#quiz-next').addEventListener('click', () => { i++; render(true); });
+      $('#quiz-next').focus();
+    });
+  };
+  render();
+}
+
+
+/* ================================================================
    Literatur
    ================================================================ */
 const LIT = [
@@ -330,6 +380,7 @@ function boot() {
   renderPagers();
   initNavDemo();
   initNavMuster();
+  initQuiz();
   initLit();
   initGlossar();
   updateProgress();
