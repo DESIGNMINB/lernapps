@@ -75,3 +75,7 @@ Close editorial photograph of an open printed specialist design reference book o
 ## `quellen-recherche.webp`
 
 Authentic photograph of a student researching web design documentation on a large monitor in a university library. Two browser windows: a clean official-style help article with sidebar navigation, and a web accessibility reference article with headings and short code sample. A notebook beside keyboard contains a short bibliography with URLs. Over-shoulder composition focused on source comparison, no generated page editor, no AI chat.
+
+## `demo-regen.webp`, `demo-quelle.webp`, `demo-hahn.webp`
+
+Drei Fotos für die Sticky-Demo „Der Weg des Wassers“ in Kapitel 1, KI-generiert mit Magnific (Dezember 2026): starker Regen über einer Wiese am Waldrand; klares Quellwasser zwischen bemoosten Steinen; Trinkwasser fließt aus einem Küchenwasserhahn in ein Glas.

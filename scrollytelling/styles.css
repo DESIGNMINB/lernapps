@@ -300,11 +300,13 @@
 /* Live-Beispiel Sticky-Grafik */
 .sc-demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin: 18px 0; }
 .sc-demo-graphic { position: sticky; top: 24px; align-self: start; padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-white); }
-.sc-demo-graphic svg { display: block; width: 100%; height: auto; }
+.sc-demo-title { margin: 0 0 8px !important; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); }
+.sc-demo-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--border-color); }
+.sc-demo-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease-out; }
+.sc-demo[data-step="1"] .p1, .sc-demo[data-step="2"] .p2, .sc-demo[data-step="3"] .p3 { opacity: 1; }
+.sc-demo-photo .ki-badge { position: absolute; top: 8px; right: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(17, 24, 39, .72); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+.sc-demo-ki { margin: 2px 0 0 !important; font-size: 12px; color: var(--text-secondary); }
 .sc-demo-cap { margin: 8px 0 0 !important; font-size: 14px; color: var(--text-secondary); }
-.sc-demo-bar { fill: var(--purple-soft); stroke: var(--border-color); opacity: 0; transform-box: fill-box; transform-origin: bottom; transform: scaleY(.2); transition: opacity .4s ease-out, transform .4s ease-out, fill .3s; }
-.sc-demo[data-step="1"] .b1, .sc-demo[data-step="2"] .sc-demo-bar, .sc-demo[data-step="3"] .sc-demo-bar { opacity: 1; transform: none; }
-.sc-demo[data-step="3"] .b2 { fill: var(--purple-brand); }
 .sc-demo-steps { display: flex; flex-direction: column; gap: 45vh; padding: 10vh 0 30vh; }
 .sc-step { padding: 14px 16px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-white); opacity: .55; transition: opacity .3s; }
 .sc-step.is-active { opacity: 1; border-color: var(--purple-brand); box-shadow: 0 4px 14px rgba(100, 55, 140, .12); }
@@ -312,7 +314,7 @@
 @media (max-width: 768px) {
   .sc-demo { grid-template-columns: 1fr; }
   .sc-demo-graphic { top: 64px; z-index: 1; padding: 10px; }
-  .sc-demo-graphic svg { max-height: 26vh; }
+  .sc-demo-photo { width: min(100%, calc(30vh * 4 / 3)); margin: 0 auto; }
   .sc-demo-steps { position: relative; z-index: 2; gap: 50vh; padding-top: 20vh; }
 }
 
@@ -347,7 +349,7 @@
 .sc-step-field { border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 14px; margin: 0 0 12px; min-width: 0; }
 .sc-step-field legend { font-weight: 700; padding: 0 4px; }
 .sc-step-field select { width: 100%; padding: 9px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-white); color: var(--text-primary); font: inherit; }
-@media (prefers-reduced-motion: reduce) { .sc-demo-bar, .sc-step { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sc-demo-photo img, .sc-step { transition: none; } }
 /* overflow: hidden würde position: sticky im Live-Beispiel verhindern; clip schneidet gleich ab, ohne Scroll-Container */
 .content-card { overflow: clip; }
 /* Auf schmalen Bildschirmen Schemazeichnungen nicht unter Lesegröße verkleinern, sondern seitlich scrollbar machen */

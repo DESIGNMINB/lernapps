@@ -10,7 +10,7 @@ export const chapters = [
         'Anders als bei einem Video bestimmt nicht die Gestaltung das Tempo, sondern das Publikum. Wer schneller lesen will, scrollt schneller. Wer etwas genauer ansehen möchte, bleibt stehen oder scrollt zurück.',
         'Bekannt wurde die Form im Online-Journalismus. Als Meilenstein gilt die Reportage „Snow Fall“ der New York Times von 2012, die Text, Video, Karten und Animation zu einer einzigen langen Seite verband. Heute nutzen Redaktionen, Museen, Hochschulen und Marken Scrollytelling für Reportagen, Datengeschichten, Produktseiten und Jahresberichte.'
       ], img: ['handy-scroll'] },
-      { h: 'Probieren Sie es aus', p: ['Scrollen Sie langsam durch die drei Schritte. Die Grafik links bleibt stehen („sticky“), während der Text an ihr vorbeizieht. Mit jedem Schritt ändert sich die Grafik. Das ist das häufigste Muster des Scrollytellings.'], demo: 'sticky' },
+      { h: 'Probieren Sie es aus', p: ['Scrollen Sie langsam durch die drei Schritte. Das Bild links bleibt stehen („sticky“), während der Text an ihm vorbeizieht. Mit jedem Schritt wechselt das Foto. Das ist das häufigste Muster des Scrollytellings. Das Beispiel erzählt in Kurzform den Weg des Wassers, dieselbe Geschichte wie im Prompt für Figma Make.'], demo: 'sticky' },
       { h: 'Fünf Grundmuster', p: ['Fast alle Scrollytelling-Seiten kombinieren eine Handvoll wiederkehrender Muster:'], list: [
         '<b>Sticky-Grafik mit Textschritten:</b> Eine Grafik bleibt im Bild stehen, Textabschnitte scrollen darüber oder daneben vorbei. Jeder Schritt verändert die Grafik.',
         '<b>Einblenden (Reveal):</b> Elemente erscheinen, sobald sie in den sichtbaren Bereich kommen, etwa durch Ein- und Hochblenden.',

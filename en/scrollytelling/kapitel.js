@@ -10,7 +10,7 @@ export const chapters = [
         'Unlike a video, it is not the design that determines the pace, but the audience. Anyone who wants to read faster scrolls faster. Anyone who wants to look at something more closely stops or scrolls back.',
         'The form became known in online journalism. The New York Times feature “Snow Fall” from 2012, which combined text, video, maps and animation on a single long page, is regarded as a milestone. Today newsrooms, museums, universities and brands use scrollytelling for features, data stories, product pages and annual reports.'
       ], img: ['handy-scroll'] },
-      { h: 'Try it out', p: ['Scroll slowly through the three steps. The graphic on the left stays in place (“sticky”) while the text moves past it. The graphic changes with each step. This is the most common pattern of scrollytelling.'], demo: 'sticky' },
+      { h: 'Try it out', p: ['Scroll slowly through the three steps. The image on the left stays in place (“sticky”) while the text moves past it. The photo changes with each step. This is the most common pattern of scrollytelling. The example tells a short version of the journey of water, the same story as in the prompt for Figma Make.'], demo: 'sticky' },
       { h: 'Five basic patterns', p: ['Almost all scrollytelling pages combine a handful of recurring patterns:'], list: [
         '<b>Sticky graphic with text steps:</b> a graphic stays in view, text sections scroll over it or past it. Each step changes the graphic.',
         '<b>Fade in (reveal):</b> elements appear as soon as they enter the visible area, for example by fading in and sliding up.',

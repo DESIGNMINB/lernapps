@@ -1,4 +1,4 @@
-import { chapters } from './kapitel.js?v=4';
+import { chapters } from './kapitel.js?v=5';
 import { terms, quiz, plugins, pluginKategorien, quellen } from './wissen.js?v=2';
 import { musterOptionen, musterFaelle, storyboard, werkzeugOptionen, werkzeugFaelle, promptKriterien, promptBausteine, a11yFaelle, projektFelder, projektSchritte } from './uebungen.js?v=2';
 import { bilder } from './bilder.js?v=4';
@@ -159,30 +159,35 @@ function table(t) {
     <tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${c}</th>` : `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 const DEMO_STEPS = [
-  ['Schritt 1', 'Diese Grafik bleibt stehen, während der Text an ihr vorbeizieht. Noch zeigt sie nur einen Balken.'],
-  ['Schritt 2', 'Mit dem zweiten Schritt kommen zwei Balken dazu. Die Grafik reagiert auf Ihre Scrollposition, nicht auf einen Klick.'],
-  ['Schritt 3', 'Der dritte Schritt hebt einen Balken farbig hervor. So lenkt Scrollytelling den Blick auf das, worum es gerade geht.']
+  ['Regen', 'Über einer Wiese am Waldrand regnet es. Ein Teil des Wassers versickert im Boden. Das Foto bleibt stehen, während dieser Text an ihm vorbeizieht.'],
+  ['Quelle', 'Im Boden sammelt sich das Wasser als Grundwasser und tritt an Quellen wieder zutage. Rund 70 Prozent des Trinkwassers in Deutschland stammen aus Grund- und Quellwasser. Das Foto hat gewechselt, ausgelöst durch Ihre Scrollposition, nicht durch einen Klick.'],
+  ['Wasserhahn', 'Ein Wasserwerk fördert und reinigt das Wasser, dann fließt es aus dem Hahn: rund 122 Liter pro Person und Tag. Jeder Textschritt zeigt genau das Bild, um das es gerade geht.']
 ];
+const DEMO_IMG = [
+  ['img/demo-regen.webp', 'Starker Regen über einer grünen Wiese am Waldrand'],
+  ['img/demo-quelle.webp', 'Klares Quellwasser fließt zwischen bemoosten Steinen im Wald in einen Bach'],
+  ['img/demo-hahn.webp', 'Trinkwasser fließt aus einem Küchenwasserhahn in ein Glas']
+];
+const DEMO_CAPS = ['', 'Schritt 1 von 3: Regen über einer Wiese', 'Schritt 2 von 3: Quelle im Wald', 'Schritt 3 von 3: Trinkwasser aus dem Hahn'];
 function demoSticky() {
-  const bars = [[40, 70], [100, 120], [160, 95]];
   return `<div class="sc-demo" data-step="1">
-    <div class="sc-demo-graphic"><svg viewBox="0 0 220 170" role="img" aria-labelledby="sc-demo-cap">
-      <line class="sc-d-line" x1="20" y1="150" x2="210" y2="150"/>
-      ${bars.map(([x, h], i) => `<rect class="sc-demo-bar b${i + 1}" x="${x}" y="${150 - h}" width="40" height="${h}" rx="4"/>`).join('')}
-    </svg><p class="sc-demo-cap" id="sc-demo-cap" aria-live="polite">Schritt 1 von 3: ein Balken</p></div>
+    <div class="sc-demo-graphic"><p class="sc-demo-title">Der Weg des Wassers</p><div class="sc-demo-photo">
+      ${DEMO_IMG.map(([src, alt], i) => `<img class="p${i + 1}" src="${src}" alt="${esc(alt)}" width="1000" height="750" loading="lazy"${i ? ' aria-hidden="true"' : ''}>`).join('')}
+      <span class="ki-badge" aria-hidden="true">KI</span>
+    </div><p class="sc-demo-cap" id="sc-demo-cap" aria-live="polite">${DEMO_CAPS[1]}</p><p class="sc-demo-ki">Fotos KI-generiert mit Magnific</p></div>
     <div class="sc-demo-steps">${DEMO_STEPS.map(([h, t], i) => `<div class="sc-step" data-i="${i + 1}"><b>${h}</b><p>${t}</p></div>`).join('')}</div>
   </div>`;
 }
 function wireDemo() {
   const demo = content.querySelector('.sc-demo');
   if (!demo || !('IntersectionObserver' in window)) return;
-  const caps = ['', 'Schritt 1 von 3: ein Balken', 'Schritt 2 von 3: drei Balken', 'Schritt 3 von 3: mittlerer Balken hervorgehoben'];
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (!en.isIntersecting) return;
     const i = en.target.dataset.i;
     demo.dataset.step = i;
     demo.querySelectorAll('.sc-step').forEach((s) => s.classList.toggle('is-active', s.dataset.i === i));
-    $('#sc-demo-cap').textContent = caps[i];
+    demo.querySelectorAll('.sc-demo-photo img').forEach((im, k) => { if (String(k + 1) === i) im.removeAttribute('aria-hidden'); else im.setAttribute('aria-hidden', 'true'); });
+    $('#sc-demo-cap').textContent = DEMO_CAPS[i];
   }), { rootMargin: '-45% 0px -45% 0px' });
   demo.querySelectorAll('.sc-step').forEach((s) => io.observe(s));
 }
