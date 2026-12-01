@@ -85,3 +85,16 @@
 .nv-pp-cols p { margin: 0; color: var(--ink); }
 .nv-pp-cols .nv-pp-l { margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 @media (max-width: 640px) { .nv-pp-cols { grid-template-columns: 1fr; } }
+
+/* Kapitel 05: Website und App im Vergleich */
+.nv-ill .ink { fill: var(--ink); }
+.nv-ill .wx { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
+[data-theme="dark"] .nv-ill .wx { stroke: #1b1320; }
+.nv-cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 26px; }
+.nv-cmp-c { padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: var(--r-md, 10px); background: var(--surface); }
+.nv-cmp-c h3 { margin: 0 0 10px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.nv-cmp-p { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nv-cmp-p figure { margin: 0; }
+.nv-cmp-p svg { max-width: 150px; margin: 0 auto; }
+.nv-cmp-p figcaption { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--ink-2, var(--ink)); }
+@media (max-width: 760px) { .nv-cmp { grid-template-columns: 1fr; } }
