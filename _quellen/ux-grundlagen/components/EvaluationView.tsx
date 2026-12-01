@@ -703,7 +703,7 @@ export const EvaluationView: React.FC = () => {
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Nächster Schritt</p>
           <p className="mt-1 text-lg font-bold text-stone-900">Ihre eigene App evaluieren: Lernmodul 09 · UX &amp; Evaluation</p>
-          <p className="mt-1 text-stone-600">Sechs Übungen vom Daumenzonen-Check bis zum fertigen Testplan.</p>
+          <p className="mt-1 text-stone-600">Sieben Übungen vom Daumenzonen-Check bis zum fertigen Testplan, darunter Navigationsmuster für Apps und Websites.</p>
         </div>
         <a href="../ux-evaluation/" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-cta px-5 py-2.5 text-sm font-bold text-white hover:bg-cta-hover transition-colors">
           Modul öffnen <span aria-hidden="true">→</span>

@@ -35,6 +35,8 @@ const ICONS = {
   einleitung: 'M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z',
   prozess: 'M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4',
   nutzende: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a7 7 0 0 1 14 0v1M17 11a3 3 0 1 0 0-6M22 21v-1a5 5 0 0 0-4-4.9',
+  navigation: 'M3 5h18M3 12h18M3 19h18M7 5v0',
+  'ue-navigation': 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17h6M17 14v6',
   mobile: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2',
   zugang: 'M12 4.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM5 9.5l7 1.5 7-1.5M12 11v4M12 15l-3 5M12 15l3 5',
   methoden: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -60,17 +62,19 @@ const PAGES = [
   { id: 'nutzende', t: 'Nutzende verstehen', sub: 'Interviews, Personas, Kontext' },
   { id: 'mobile', t: 'Mobile UX', sub: 'Daumen, Gesten, Plattformen' },
   { id: 'zugang', t: 'Barrierefreie Apps', sub: 'WCAG, Screenreader, BFSG' },
+  { id: 'navigation', t: 'Navigation und Patterns', sub: 'Muster für Apps und Websites' },
   { id: 'methoden', t: 'Evaluationsmethoden', sub: 'Welche Methode wann?', group: 'Evaluieren' },
   { id: 'experten', t: 'Heuristische Evaluation', sub: 'Expertinnen prüfen die App' },
   { id: 'testen', t: 'Usability-Tests', sub: 'Mit echten Nutzenden testen' },
   { id: 'messen', t: 'Messen und Fragebögen', sub: 'SUS, UEQ, Kennzahlen' },
   { id: 'auswerten', t: 'Auswerten und Berichten', sub: 'Befunde, Schweregrade, Bericht' },
   { id: 'ue-daumen', t: 'Daumenzonen-Check', sub: 'Bedienelemente richtig platzieren', group: 'Übungen', ex: 1 },
-  { id: 'ue-heuristik', t: 'Heuristik-Detektiv', sub: 'Probleme in einem App-Screen finden', ex: 2 },
-  { id: 'ue-aufgaben', t: 'Testaufgaben formulieren', sub: 'Neutral statt suggestiv', ex: 3 },
-  { id: 'ue-sus', t: 'SUS auswerten', sub: 'Score berechnen und deuten', ex: 4 },
-  { id: 'ue-schwere', t: 'Befunde priorisieren', sub: 'Schweregrade nach Nielsen', ex: 5 },
-  { id: 'ue-testplan', t: 'Testplan erstellen', sub: 'Für Ihr eigenes Projekt', ex: 6 },
+  { id: 'ue-navigation', t: 'Navigationsmuster wählen', sub: 'Das passende Muster je Situation', ex: 2 },
+  { id: 'ue-heuristik', t: 'Heuristik-Detektiv', sub: 'Probleme in einem App-Screen finden', ex: 3 },
+  { id: 'ue-aufgaben', t: 'Testaufgaben formulieren', sub: 'Neutral statt suggestiv', ex: 4 },
+  { id: 'ue-sus', t: 'SUS auswerten', sub: 'Score berechnen und deuten', ex: 5 },
+  { id: 'ue-schwere', t: 'Befunde priorisieren', sub: 'Schweregrade nach Nielsen', ex: 6 },
+  { id: 'ue-testplan', t: 'Testplan erstellen', sub: 'Für Ihr eigenes Projekt', ex: 7 },
   { id: 'quiz', t: 'Wissenstest', sub: '15 Fragen', group: 'Wissen' },
   { id: 'literatur', t: 'Literatur', sub: 'Weiterführende Quellen' },
   { id: 'glossar', t: 'Stichwortverzeichnis', sub: 'Begriffe von A–Z' }
@@ -91,7 +95,7 @@ function renderNav() {
 
 function renderTiles() {
   const mk = (p, num) => `<a class="ptile" href="#${p.id}" data-tile="${p.id}"><div class="art"><img class="bg" src="media/tile-${p.id}.jpg" alt="" loading="lazy">${p.ex ? '<span class="tag-ex">Übung</span><span class="tag-done" hidden>Erledigt</span>' : ''}<span class="chip-num" aria-hidden="true">${num}</span></div><div class="tile-body"><h3>${esc(p.t)}</h3><p>${esc(p.sub)}</p><span class="go">${p.ex ? 'Übung starten' : 'Kapitel öffnen'}</span></div></a>`;
-  $('#tiles-theory').innerHTML = PAGES.slice(1, 11).map((p, i) => mk(p, String(i + 1).padStart(2, '0'))).join('');
+  $('#tiles-theory').innerHTML = PAGES.slice(1, 12).map((p, i) => mk(p, String(i + 1).padStart(2, '0'))).join('');
   $('#tiles-ex').innerHTML = PAGES.filter((p) => p.ex).map((p) => mk(p, 'Ü' + p.ex)).join('');
   $('#tiles-know').innerHTML = [['quiz', '?'], ['literatur', 'Lit'], ['glossar', 'A–Z']].map(([id, n]) => mk(pageById(id), n)).join('');
 }
@@ -179,7 +183,7 @@ function pressGroup(root, btn) {
 /* ================================================================
    Kapitel-Demos
    ================================================================ */
-/* Kapitel 09: SUS-Rechner als kleine Demo (dieselbe Formel wie in Übung 4) */
+/* Kapitel 10: SUS-Rechner als kleine Demo (dieselbe Formel wie in Übung 5) */
 function susScore(a) {
   // a: 10 Antworten von 1 (stimme gar nicht zu) bis 5 (stimme voll zu)
   let s = 0;
@@ -342,7 +346,102 @@ function initDaumen() {
 }
 
 /* ================================================================
-   Übung 2: Heuristik-Detektiv
+   Kapitel 06: Responsive Navigation (Demo)
+   ================================================================ */
+const NV_ITEMS = ['Start', 'Stundenplan', 'Mensa', 'Bibliothek', 'Räume', 'Termine', 'Profil'];
+const NV_MOB = ['Start', 'Stundenplan', 'Mensa', 'Räume', 'Mehr'];
+const NV_TXT = {
+  wide: 'Breiter Bildschirm: Alle sieben Bereiche passen in die Top-Navigation.',
+  mid: (n) => `Priority+: ${n} Bereiche bleiben sichtbar, ${7 - n} wandern unter „Mehr“. Die Reihenfolge folgt der Nutzungshäufigkeit.`,
+  tabs: 'Smartphone mit Tab-Leiste: Die vier wichtigsten Bereiche sind immer sichtbar und im Daumenbereich, der Rest liegt unter „Mehr“.',
+  drawer: 'Smartphone mit Seitenmenü: aufgeräumt, aber kein Bereich ist sichtbar. Untersuchungen der Nielsen Norman Group zeigen, dass versteckte Navigation seltener genutzt wird. Für Hauptbereiche ist die Tab-Leiste meist besser.',
+  more: 'Mehr ▾'
+};
+function initNavDemo() {
+  const w = $('#nv-w'); if (!w) return;
+  const out = $('#nv-w-out'), screen = $('#nv-screen'), note = $('#nv-note');
+  const render = () => {
+    const width = +w.value, mob = $('[name="nv-mob"]:checked').value, h = width < 600 ? 420 : 280;
+    out.textContent = width + ' px';
+    const stage = screen.parentElement, scale = Math.min(1, (stage.clientWidth || width) / width);
+    Object.assign(screen.style, { width: width + 'px', height: h + 'px', transform: `scale(${scale})` });
+    stage.style.height = Math.round(h * scale) + 'px';
+    const content = '<div class="ue-nv-content"><div class="ue-nv-h"></div><div class="ue-nv-l"></div><div class="ue-nv-l"></div><div class="ue-nv-l s"></div></div>';
+    const items = (arr) => arr.map((t, i) => `<span${i === 0 ? ' class="on"' : ''}>${esc(t)}</span>`).join('');
+    let html, txt;
+    if (width >= 960) { html = `<div class="ue-nv-top"><b>Campus</b><nav>${items(NV_ITEMS)}</nav></div>${content}`; txt = NV_TXT.wide; }
+    else if (width >= 600) { const n = width >= 780 ? 5 : 3; html = `<div class="ue-nv-top"><b>Campus</b><nav>${items(NV_ITEMS.slice(0, n))}<span class="more">${NV_TXT.more}</span></nav></div>${content}`; txt = NV_TXT.mid(n); }
+    else if (mob === 'tabs') { html = `<div class="ue-nv-top"><b>Campus</b></div>${content}<div class="ue-nv-tabs">${NV_MOB.map((t, i) => `<span${i === 0 ? ' class="on"' : ''}><i></i>${esc(t)}</span>`).join('')}</div>`; txt = NV_TXT.tabs; }
+    else { html = `<div class="ue-nv-top"><span class="burger">☰</span><b>Campus</b></div>${content}`; txt = NV_TXT.drawer; }
+    screen.innerHTML = html;
+    note.textContent = txt;
+  };
+  w.addEventListener('input', render);
+  for (const r of $$('[name="nv-mob"]')) r.addEventListener('change', render);
+  window.addEventListener('resize', render);
+  pageHooks.navigation = render;
+  render();
+}
+
+/* ================================================================
+   Übung 2: Navigationsmuster wählen
+   ================================================================ */
+const NM_PATTERNS = [
+  ['tabbar', 'Tab-Leiste'], ['drawer', 'Seitenmenü'], ['topnav', 'Top-Navigation'], ['mega', 'Mega-Menü'],
+  ['breadcrumb', 'Breadcrumbs'], ['tabs', 'Registerkarten'], ['stack', 'Hierarchische Navigation'], ['search', 'Suche'],
+  ['pages', 'Seitenzahlen'], ['infinite', 'Endlos-Scrollen']
+];
+const NM_CASES = [
+  ['Eine Fitness-App hat vier Hauptbereiche: Training, Pläne, Fortschritt und Profil. Nutzende wechseln während des Trainings oft zwischen ihnen.', ['tabbar'], 'Wenige, gleichrangige Bereiche mit häufigem Wechsel: Die Tab-Leiste hält sie sichtbar und im Daumenbereich.'],
+  ['Die Website einer Hochschule hat neun Fakultäten mit jeweils vielen Studiengängen und Einrichtungen. Sie wird vor allem am Desktop genutzt.', ['mega'], 'Viele Unterbereiche lassen sich im Mega-Menü gruppiert auf einen Blick zeigen. Eine einfache Top-Navigation wäre zu flach.'],
+  ['In einem Online-Shop liegt ein Sneaker vier Ebenen tief: Damen › Schuhe › Sneaker › Modell. Viele kommen direkt über eine Suchmaschine auf die Produktseite.', ['breadcrumb'], 'Breadcrumbs zeigen, wo man ist, und führen eine Ebene zurück, auch wenn man direkt auf der Seite gelandet ist.'],
+  ['Eine Banking-App braucht Zugang zu Impressum, Datenschutz, Hilfe, Sprache und Abmelden. Diese Punkte werden selten genutzt.', ['drawer'], 'Selten genutzte, sekundäre Ziele dürfen hinter einem Menü liegen. Die Hauptbereiche bleiben in der Tab-Leiste.'],
+  ['Die Detailseite eines Rezepts zeigt Zutaten, Zubereitung und Bewertungen. Es sind Ansichten desselben Rezepts.', ['tabs'], 'Registerkarten wechseln zwischen Ansichten desselben Inhalts, ohne den Bereich zu verlassen.'],
+  ['Eine E-Mail-App führt von den Ordnern zur Liste der Nachrichten und von dort zur einzelnen Nachricht.', ['stack'], 'Von der Übersicht ins Detail und wieder zurück: Das ist hierarchische Navigation mit sichtbarem Zurück-Weg.'],
+  ['Eine Notiz-App enthält Hunderte Einträge. Meist wissen die Nutzenden genau, welche Notiz sie suchen.', ['search'], 'Bei großen Beständen und klarem Ziel ist die Suche der schnellste Weg. Ordner allein würden zu langem Blättern führen.'],
+  ['Die Trefferliste eines Shops: Nutzende vergleichen Produkte, öffnen einzelne und wollen danach an dieselbe Stelle zurück.', ['pages'], 'Seitenzahlen (oder „Mehr laden“) machen die Position wiederauffindbar. Endlos-Scrollen eignet sich eher für Feeds zum Stöbern.']
+];
+const NM_TXT = {
+  choose: 'Muster wählen …', label: (i) => `Muster für Situation ${i}`, none: 'Noch kein Muster gewählt.', better: (p) => `✗ Besser: ${p}. `,
+  sum: (ok, n) => `${ok} von ${n} passend gewählt.`, pass: 'Bestanden. Markieren Sie die Übung unten als erledigt.',
+  fail: 'Lesen Sie die Begründungen und passen Sie Ihre Auswahl an. Die Tabelle in Kapitel 06 hilft.'
+};
+function initNavMuster() {
+  const list = $('#nm-list'); if (!list) return;
+  const state = store.get('nm', {});
+  list.innerHTML = NM_CASES.map(([t], i) => `<div class="ue-nm-case"><p><span class="ue-nm-n" aria-hidden="true">${i + 1}</span>${esc(t)}</p><label class="sr-only" for="nm-${i}">${NM_TXT.label(i + 1)}</label><select id="nm-${i}" data-nm="${i}"><option value="">${NM_TXT.choose}</option>${NM_PATTERNS.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select><p class="small ue-nm-fb" id="nm-fb-${i}"></p></div>`).join('');
+  const sync = () => { for (const s of $$('[data-nm]', list)) s.value = state[s.dataset.nm] || ''; };
+  sync();
+  list.addEventListener('change', (ev) => {
+    const s = ev.target.closest('[data-nm]'); if (!s) return;
+    state[s.dataset.nm] = s.value; store.set('nm', state);
+    const fb = $(`#nm-fb-${s.dataset.nm}`); fb.textContent = ''; fb.className = 'small ue-nm-fb';
+    $('#nm-fb').innerHTML = '';
+  });
+  $('#nm-check').addEventListener('click', () => {
+    let ok = 0;
+    NM_CASES.forEach(([, right, why], i) => {
+      const v = state[i] || '', good = right.includes(v);
+      if (good) ok++;
+      const fb = $(`#nm-fb-${i}`);
+      fb.className = 'small ue-nm-fb ' + (good ? 'ok' : 'bad');
+      fb.textContent = !v ? NM_TXT.none : (good ? '✓ ' : NM_TXT.better(NM_PATTERNS.find((p) => p[0] === right[0])[1])) + why;
+    });
+    const pass = ok >= 6;
+    $('#nm-fb').innerHTML = `<div class="feedback ${pass ? 'ok' : 'bad'}" role="status"><p><strong>${NM_TXT.sum(ok, NM_CASES.length)}</strong></p><p>${pass ? NM_TXT.pass : NM_TXT.fail}</p></div>`;
+    if (pass) markDone('ue-navigation');
+  });
+  $('#nm-reset').addEventListener('click', () => {
+    for (const k of Object.keys(state)) state[k] = '';
+    store.set('nm', state);
+    sync();
+    for (const f of $$('.ue-nm-fb', list)) { f.textContent = ''; f.className = 'small ue-nm-fb'; }
+    $('#nm-fb').innerHTML = '';
+  });
+}
+
+/* ================================================================
+   Übung 3: Heuristik-Detektiv
    ================================================================ */
 const HEURISTICS = [
   'Sichtbarkeit des Systemstatus',
@@ -407,7 +506,7 @@ function initHeuristik() {
 }
 
 /* ================================================================
-   Übung 3: Testaufgaben formulieren
+   Übung 4: Testaufgaben formulieren
    ================================================================ */
 const TASKS = [
   ['Klicken Sie unten auf das Herz-Symbol, um das Rezept zu speichern.', false, 'Verrät den Lösungsweg und das Symbol. Besser: „Sie möchten das Rezept später wiederfinden. Was tun Sie?“'],
@@ -453,7 +552,7 @@ function initAufgaben() {
 }
 
 /* ================================================================
-   Übung 4: SUS auswerten
+   Übung 5: SUS auswerten
    ================================================================ */
 // Fünf fiktive Testpersonen einer Fahrrad-Sharing-App
 const SUS_DATA = [
@@ -496,7 +595,7 @@ function initSus() {
 }
 
 /* ================================================================
-   Übung 5: Befunde priorisieren
+   Übung 6: Befunde priorisieren
    ================================================================ */
 const SEV_LABELS = ['0 · kein Problem', '1 · kosmetisch', '2 · gering', '3 · schwerwiegend', '4 · katastrophal'];
 const FINDINGS = [
@@ -534,7 +633,7 @@ function initSchwere() {
 }
 
 /* ================================================================
-   Übung 6: Testplan erstellen
+   Übung 7: Testplan erstellen
    ================================================================ */
 const TP_FIELDS = [
   ['app', 'Name und Zweck Ihrer App', 'z. B. „CampusMensa: zeigt das Tagesangebot und ermöglicht Vorbestellung“'],
@@ -764,7 +863,7 @@ function initTestplan() {
   });
 }
 
-/* Kapitel 09: Beispiel zum Ausfüllen + kleiner SUS-Rechner */
+/* Kapitel 10: Beispiel zum Ausfüllen + kleiner SUS-Rechner */
 const SX_ANSWERS = [4, 2, 5, 1, 4, 2, 4, 1, 4, 3]; // Summe 32, SUS 80
 const LIKERT = ['', 'stimme gar nicht zu', 'stimme eher nicht zu', 'teils, teils', 'stimme eher zu', 'stimme voll zu'];
 function initMessen() {
@@ -795,7 +894,7 @@ function initMessen() {
   });
 }
 
-/* Kapitel 09: UEQ-S – Beispiel zum Ausfüllen + Rechner */
+/* Kapitel 10: UEQ-S – Beispiel zum Ausfüllen + Rechner */
 const UEQS = [['behindernd', 'unterstützend'], ['kompliziert', 'einfach'], ['ineffizient', 'effizient'], ['verwirrend', 'übersichtlich'],
   ['langweilig', 'spannend'], ['uninteressant', 'interessant'], ['konventionell', 'originell'], ['herkömmlich', 'neuartig']];
 const UQ_ANSWERS = [6, 5, 6, 7, 4, 5, 3, 4]; // PQ 2,0 · HQ 0,0 · Gesamt 1,0
@@ -821,7 +920,7 @@ function initUeq() {
   $('#uq-take').addEventListener('click', () => { AT.ueq.addExample(); });
 }
 
-/* Kapitel 09: Auswertungswerkzeug für eigene Testdaten (mehrere Personen, zwei Runden, CSV) */
+/* Kapitel 10: Auswertungswerkzeug für eigene Testdaten (mehrere Personen, zwei Runden, CSV) */
 const median = (a) => { const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
 const AT = {};
 function evalTool(root, cfg) {
@@ -957,7 +1056,7 @@ function initAuswertung() {
   });
 }
 
-/* Kapitel 06: Methodenfinder */
+/* Kapitel 07: Methodenfinder */
 const MF = [
   { q: 'Gibt es schon etwas zum Ausprobieren?', a: [['Nein, nur eine Idee', 'idee'], ['Skizzen oder Wireframes', 'lowfi'], ['Klickbarer Prototyp', 'proto'], ['Fertige App', 'app']] }
 ];
@@ -1026,6 +1125,15 @@ const GL = [
   ['Barrierefreiheitsstärkungsgesetz (BFSG)', 'Barrierefreiheit', 'Deutsches Gesetz zur Umsetzung des European Accessibility Act, gilt seit 28. Juni 2025.', 'zugang'],
   ['Cognitive Walkthrough', 'Methoden', 'Fachleute gehen eine Aufgabe Schritt für Schritt aus Sicht einer neuen Person durch und prüfen, ob jeder Schritt verständlich ist.', 'experten'],
   ['Daumenzone', 'Mobile', 'Bereich des Bildschirms, den der Daumen bei einhändiger Bedienung bequem erreicht.', 'mobile'],
+  ['Breadcrumbs', 'Navigation', 'Pfadanzeige auf Websites (Start › Studium › Prüfungen), die zeigt, wo man sich in einer tiefen Hierarchie befindet.', 'navigation'],
+  ['Card Sorting', 'Navigation', 'Methode, bei der Nutzende Inhalte in Gruppen sortieren und benennen. Grundlage für eine Informationsarchitektur in ihrer Sprache.', 'navigation'],
+  ['Informationsarchitektur', 'Navigation', 'Struktur, Benennung und Zusammenhang der Inhalte eines Produkts. Die Navigation macht sie sichtbar.', 'navigation'],
+  ['Leerzustand', 'Navigation', 'Ansicht ohne Inhalte, etwa eine leere Liste. Sie erklärt den Grund und bietet den nächsten Schritt an.', 'navigation'],
+  ['Mega-Menü', 'Navigation', 'Großes, gruppiertes Aufklappmenü für Websites mit vielen Unterbereichen.', 'navigation'],
+  ['Priority+', 'Navigation', 'Responsives Muster: So viele Navigationspunkte wie Platz haben bleiben sichtbar, der Rest wandert unter „Mehr“.', 'navigation'],
+  ['Seitenmenü', 'Navigation', 'Ausklappbares Menü am Rand (Navigation Drawer), meist hinter dem Menü-Symbol. Geeignet für viele oder selten genutzte Bereiche.', 'navigation'],
+  ['Tab-Leiste', 'Navigation', 'Leiste am unteren Rand einer App mit 3–5 gleichrangigen Hauptbereichen (iOS Tab Bar, Android Navigation Bar).', 'navigation'],
+  ['Tree Testing', 'Navigation', 'Test der Informationsarchitektur ohne Gestaltung: Nutzende suchen Inhalte in einer reinen Baumstruktur.', 'navigation'],
   ['Effektivität', 'Grundlagen', 'Genauigkeit und Vollständigkeit, mit der Nutzende ein Ziel erreichen.', 'messen'],
   ['Effizienz', 'Grundlagen', 'Aufwand im Verhältnis zum Ergebnis, z. B. Zeit oder Anzahl der Schritte.', 'messen'],
   ['Einwilligung', 'Testen', 'Freiwillige, informierte Zustimmung zur Teilnahme und Aufzeichnung, Voraussetzung nach DSGVO.', 'testen'],
@@ -1061,7 +1169,7 @@ function initQuiz() {
     if (i >= QUIZ.length) {
       const pct = Math.round((score / QUIZ.length) * 100), best = store.get('quiz-best', 0);
       if (score > best) store.set('quiz-best', score);
-      root.innerHTML = `<div class="quiz-result"><div class="label">Ihr Ergebnis</div><div class="big" tabindex="-1" id="quiz-res">${score}<small> / ${QUIZ.length}</small></div><p style="margin:12px auto;max-width:46ch">${pct >= 80 ? 'Sehr gut. Sie wissen, wie Sie Apps nutzerzentriert gestalten und evaluieren.' : pct >= 50 ? 'Solide Basis. Sehen Sie sich die Erklärungen zu den falschen Antworten noch einmal an.' : 'Lesen Sie die Kapitel 02 bis 10 noch einmal und versuchen Sie es dann erneut.'}</p><div class="dots" style="justify-content:center" aria-hidden="true">${answers.map((r) => `<span class="${r ? 'ok' : 'bad'}"></span>`).join('')}</div><p class="small muted">Bestes Ergebnis bisher: ${Math.max(best, score)} / ${QUIZ.length}</p><button class="btn btn-dark" type="button" id="quiz-restart">Test wiederholen</button></div>`;
+      root.innerHTML = `<div class="quiz-result"><div class="label">Ihr Ergebnis</div><div class="big" tabindex="-1" id="quiz-res">${score}<small> / ${QUIZ.length}</small></div><p style="margin:12px auto;max-width:46ch">${pct >= 80 ? 'Sehr gut. Sie wissen, wie Sie Apps nutzerzentriert gestalten und evaluieren.' : pct >= 50 ? 'Solide Basis. Sehen Sie sich die Erklärungen zu den falschen Antworten noch einmal an.' : 'Lesen Sie die Kapitel 02 bis 11 noch einmal und versuchen Sie es dann erneut.'}</p><div class="dots" style="justify-content:center" aria-hidden="true">${answers.map((r) => `<span class="${r ? 'ok' : 'bad'}"></span>`).join('')}</div><p class="small muted">Bestes Ergebnis bisher: ${Math.max(best, score)} / ${QUIZ.length}</p><button class="btn btn-dark" type="button" id="quiz-restart">Test wiederholen</button></div>`;
       $('#quiz-res').focus();
       $('#quiz-restart').addEventListener('click', () => { i = 0; score = 0; answers = []; render(true); });
       return;
@@ -1126,6 +1234,8 @@ function boot() {
   initMethoden();
   initMessen(); initUeq(); initAuswertung();
   initDaumen();
+  initNavDemo();
+  initNavMuster();
   initHeuristik();
   initAufgaben();
   initSus();
