@@ -206,7 +206,7 @@ function route() {
     if (lead) {
       const { goal, sections, check, sources = [] } = depth[id];
       const base = { kreativitaet: ['../kreativmethoden/#kreativitaet', 'Understanding creativity'], denken: ['../kreativmethoden/#prozess', 'Process models'] }[id];
-      body = `<p>${lead}</p>${base ? `<p class="kk-note">The fundamentals are covered in <a href="${base[0]}">Module 01 · ${base[1]}</a>. This chapter only summarises them briefly and focuses on the role of AI.</p>` : ''}<p><strong>Learning objective</strong> · ${goal}</p>
+      body = `<p class="page-intro">${lead}</p>${base ? `<p class="kk-note">The fundamentals are covered in <a href="${base[0]}">Module 01 · ${base[1]}</a>. This chapter only summarises them briefly and focuses on the role of AI.</p>` : ''}<p><strong>Learning objective</strong> · ${goal}</p>
         ${sections.map(([heading, ...paragraphs]) => `<section><h2>${heading}</h2>${paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}</section>`).join('')}
         ${chatExample(id) || graphic(id)}${id === 'forschung' ? '<p><a href="#studien">Compare findings in the Research Dashboard</a></p>' : ''}
         ${id === 'transfer' ? '<p><a href="#zukunft">Open the Future Designer Canvas</a></p><p>The final experiment applies this approach to focused learning.</p>' : ''}<h2>Apply it in practice</h2><p>${task}</p>
@@ -222,7 +222,11 @@ function route() {
     const prev = pos > 0 ? entries[pos - 1] : ['home', 'Overview'];
     const after = entries[pos + 1];
     const pagerLink = (item, dir) => item ? `<a class="pager-${dir}" href="#${item[0]}"><small>${dir === 'prev' ? '← Back' : 'Next →'}</small><b>${item[1]}</b></a>` : '<span></span>';
-    main.innerHTML = `<article class="content-card"><h1>${title}</h1>${body}${relatedModules(id)}<nav class="pager" aria-label="Browse pages">${pagerLink(prev, 'prev')}${pagerLink(after, 'next')}</nav></article>`;
+    const ci = chapters.indexOf(entry), li = labs.indexOf(entry);
+    const badge = ci >= 0 ? `<div class="lektion-badge"><span class="lektion-number">${String(ci + 1).padStart(2, '0')}</span><span class="lektion-label">Chapter</span></div>`
+      : li >= 0 ? `<div class="lektion-badge"><span class="lektion-number">L${li + 1}</span><span class="lektion-label">Lab</span></div>` : '';
+    const head = `<div class="content-head"><a class="sidebar-header" href="#home"><span class="sidebar-logo">KK</span><span class="sidebar-brand"><span class="sidebar-brand-name">Creativity &amp; AI</span><span class="sidebar-brand-subtitle">02 · Learning module · Fundamentals</span></span></a></div>`;
+    main.innerHTML = `<article class="content-card">${head}${badge}<h1 class="page-title purple">${title}</h1>${body}${relatedModules(id)}<nav class="pager" aria-label="Browse pages">${pagerLink(prev, 'prev')}${pagerLink(after, 'next')}</nav></article>`;
     wire(id);
     wireGraphic(main);
     wireChatExample(main, state, save);
