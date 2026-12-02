@@ -1,4 +1,4 @@
-import { pdfLink, heroActions, heroCounts, overviewPanels, relatedModules, labProgress } from '../../kreativitaet-ki/ueberblick.js';
+import { pdfLink, heroActions, heroCounts, overviewPanels, relatedModules, labProgress } from '../../kreativitaet-ki/ueberblick.js?v=2';
 import { chatExample, wireChatExample } from './chat-beispiele.js?v=2';
 import { builder, journal, wireReflection } from './reflexion.js';
 import { assessment, wireAssessment } from './auswertung.js?v=2';
@@ -204,7 +204,6 @@ function route() {
     const bodies = { studien: research, quiz: quizBody, druck: summary, methoden: () => methods, glossar: glossary };
     let body = bodies[id]?.() || labBody[id] || '';
     if (lead) {
-      const next = chapters[chapters.indexOf(entry) + 1];
       const { goal, sections, check, sources = [] } = depth[id];
       const base = { kreativitaet: ['../kreativmethoden/#kreativitaet', 'Understanding creativity'], denken: ['../kreativmethoden/#prozess', 'Process models'] }[id];
       body = `<p>${lead}</p>${base ? `<p class="kk-note">The fundamentals are covered in <a href="${base[0]}">Module 01 · ${base[1]}</a>. This chapter only summarises them briefly and focuses on the role of AI.</p>` : ''}<p><strong>Learning objective</strong> · ${goal}</p>
@@ -213,12 +212,17 @@ function route() {
         ${id === 'transfer' ? '<p><a href="#zukunft">Open the Future Designer Canvas</a></p><p>The final experiment applies this approach to focused learning.</p>' : ''}<h2>Apply it in practice</h2><p>${task}</p>
         <h2>Self-check</h2><details><summary>${check[0]}</summary><p>${check[1]}</p></details>
         ${sources.length ? `<h2>Sources</h2><ul>${sources.map(([label, url]) => `<li><a href="${url}">${label}</a></li>`).join('')}</ul>` : ''}
-        <p>${link(entries.find(([slug]) => slug === lab))}</p>
-        <p><label><input type="checkbox" id="done" ${state[`done-${id}`] ? 'checked' : ''}> Chapter read</label></p>
-        ${next ? `<p>Next chapter · ${link(next)}</p>` : ''}`;
+        ${(() => { const L = entries.find(([slug]) => slug === lab); return L ? `<p class="kk-lablink"><a class="btn btn-primary" href="#${L[0]}">Go to the lab: ${L[1]} <span aria-hidden="true">→</span></a></p>` : ''; })()}
+        <p class="kk-done"><label><input type="checkbox" id="done" ${state[`done-${id}`] ? 'checked' : ''}> Chapter read</label></p>
+`;
     }
     if (labs.some(([slug]) => slug === id)) body += labProgress(state[`done-${id}`]);
-    main.innerHTML = `<article class="content-card"><h1>${title}</h1>${body}${relatedModules(id)}</article>`;
+    // Blättern wie in den anderen Lern-Apps: Reihenfolge der Seitennavigation (Kapitel, Labore, Werkzeuge)
+    const pos = entries.indexOf(entry);
+    const prev = pos > 0 ? entries[pos - 1] : ['home', 'Overview'];
+    const after = entries[pos + 1];
+    const pagerLink = (item, dir) => item ? `<a class="pager-${dir}" href="#${item[0]}"><small>${dir === 'prev' ? '← Back' : 'Next →'}</small><b>${item[1]}</b></a>` : '<span></span>';
+    main.innerHTML = `<article class="content-card"><h1>${title}</h1>${body}${relatedModules(id)}<nav class="pager" aria-label="Browse pages">${pagerLink(prev, 'prev')}${pagerLink(after, 'next')}</nav></article>`;
     wire(id);
     wireGraphic(main);
     wireChatExample(main, state, save);

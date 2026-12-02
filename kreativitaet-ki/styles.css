@@ -348,3 +348,10 @@
 [data-theme="dark"] .kk-fnewspace rect { fill: #12302c; } [data-theme="dark"] .kk-fnewspace text { fill: #99f6e4; }
 @media (prefers-reduced-motion: reduce) { .kk-cell { transition: none; } }
 .kk-note ul { padding-left: 1.25rem; margin: .4rem 0 0; }
+
+/* Kapitelende: Labor-Link, Erledigt-Zeile, Listen im Fließtext */
+.content-card > ul, .content-card section ul, .content-card > ol { padding-left: 1.4rem; }
+.kk-lablink { margin: 1.75rem 0 .75rem; }
+.kk-done { display: flex; align-items: center; gap: .5rem; margin: 1rem 0 0; padding: .9rem 1rem; border: 1px solid var(--border-color); border-radius: .75rem; background: var(--bg-white); font-weight: 600; }
+.kk-done label { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; min-height: 2.25rem; }
+.content-card .pager { margin-top: 2.5rem; }

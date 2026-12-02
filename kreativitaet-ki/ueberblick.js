@@ -71,4 +71,4 @@ export function overviewPanels(chapters, labs, chapterDone, labDone, objectives)
 }
 export const relatedModules = (id) => copy.cross[id]
   ? `<aside class="story-section story-panel kk-overview-panel"><h2>${copy.more}</h2><ul>${copy.cross[id].map(item => `<li>${link(item)}</li>`).join('')}</ul></aside>` : '';
-export const labProgress = (done) => `<p><label><input id="done" type="checkbox" ${done ? 'checked' : ''}> ${copy.complete}</label></p>`;
+export const labProgress = (done) => `<p class="kk-done"><label><input id="done" type="checkbox" ${done ? 'checked' : ''}> ${copy.complete}</label></p>`;
