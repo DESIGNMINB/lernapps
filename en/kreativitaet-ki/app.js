@@ -2,7 +2,7 @@ import { pdfLink, heroActions, heroCounts, overviewPanels, relatedModules, labPr
 import { chatExample, wireChatExample } from './chat-beispiele.js?v=2';
 import { builder, journal, wireReflection } from './reflexion.js';
 import { assessment, wireAssessment } from './auswertung.js?v=2';
-import { graphic, wireGraphic } from './grafiken.js?v=3';
+import { graphic, wireGraphic } from './grafiken.js?v=8';
 import { depth } from './vertiefung.js?v=4';
 import { terms } from './glossar.js?v=2';
 import { chapters } from './kapitel.js?v=3';

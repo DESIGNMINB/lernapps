@@ -1,4 +1,5 @@
 import { thinkingGraphic, wireThinkingGraphic } from './denkprozess.js';
+import { solutionSpace, wireSolutionSpace } from './loesungsraum.js?v=5';
 
 const types = [
   ['Kombinieren', 'Kalender und Wegführung verbinden. Die beiden Funktionen behalten ihre Regeln.', [[22, 38], [22, 72], [70, 55]], 'M22 38 70 55 22 72'],
@@ -31,6 +32,7 @@ const points = (list) => list.map(([x, y]) => point(x, y)).join('');
 
 export function graphic(id) {
   if (id === 'denken') return thinkingGraphic();
+  if (id === 'potenzial') return solutionSpace();
   const activity = activities[id];
   if (!activity) return '';
   const [title, intro, options] = activity;
@@ -58,6 +60,7 @@ const diagrams = {
 
 export function wireGraphic(container) {
   wireThinkingGraphic(container);
+  wireSolutionSpace(container);
   const figure = container.querySelector('[data-graphic]');
   if (!figure) return;
   const id = figure.dataset.graphic;
