@@ -758,7 +758,7 @@ function initTestplan() {
       ...TP_CHECK.map((c, i) => ({ text: c, box: true, checked: !!(st.c || [])[i], after: 3 }))
     ];
     const d = new Date().toLocaleDateString('en-GB');
-    const blob = makePdf(blocks, `Created on ${d} · Learning module 10 UX & Evaluation · designminb.github.io/lernapps`);
+    const blob = makePdf(blocks, `Created on ${d} · Learning module 11 UX & Evaluation · designminb.github.io/lernapps`);
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'test-plan.pdf'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast('Test plan saved as test-plan.pdf');
   });

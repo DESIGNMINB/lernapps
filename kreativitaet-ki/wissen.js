@@ -1,0 +1,70 @@
+export const studies = [
+  { title: 'Generative AI enhances individual creativity but reduces the collective diversity of novel content', authors: 'Anil R. Doshi und Oliver P. Hauser', year: 2024, venue: 'Science Advances', method: 'Kontrolliertes Experiment', discipline: 'Schreiben', experience: 'Unterschiedliche Ausgangswerte', dimension: 'Originalität und Vielfalt', effect: 'Gemischt', relevance: 'Indirekt', question: 'Wie verändern KI-Ideen die Bewertung einzelner Geschichten und ihre Ähnlichkeit?', background: 'Individuelle Kreativität und kollektive Vielfalt', sample: '293 Personen verfassten Geschichten.', tool: 'GPT-4', task: 'Kurze fiktionale Geschichten mit null, einer oder bis zu fünf KI-Ideen schreiben.', result: 'KI-Zugang konnte die Bewertungen verbessern. Die Geschichten ähnelten einander stärker.', limit: 'Kurze Texte, einmalige Aufgabe und Ausgangswert aus einem separaten Test.', transfer: 'Bei Ideation sowohl Einzelergebnisse als auch die Vielfalt des gesamten Portfolios bewerten.', url: 'https://doi.org/10.1126/sciadv.adn5290' },
+  { title: 'The Effects of Generative AI on Design Fixation and Divergent Thinking', authors: 'Samangi Wadinambiarachchi, Ryan M. Kelly, Saumya Pareek, Qiushi Zhou und Eduardo Velloso', year: 2024, venue: 'CHI', method: 'Kontrolliertes Experiment', discipline: 'Visuelle Gestaltung', experience: 'Experimentelle Stichprobe', dimension: 'Fixierung und divergentes Denken', effect: 'Negativ', relevance: 'Direkt', question: 'Wie beeinflussen generierte Bilder die Ideenentwicklung?', background: 'Design Fixation und divergentes Denken', sample: '60 Teilnehmende', tool: 'Text-zu-Bild-Generator', task: 'Visuelle Entwurfsideen mit KI, Bildsuche oder ohne diese Hilfen entwickeln.', result: 'In der KI-Bedingung zeigten sich stärkere Fixierung sowie weniger, weniger unterschiedliche und weniger originelle Ideen.', limit: 'Ein konkretes Setting und eine begrenzte Beobachtungsdauer.', transfer: 'Den Zeitpunkt visueller Vorschläge bei frühen Entwurfsaufgaben bewusst variieren.', url: 'https://doi.org/10.1145/3613904.3642919' },
+  {
+    title: 'Homogenization Effects of Large Language Models on Human Creative Ideation',
+    authors: 'Barrett R. Anderson, Jash Hemant Shah und Max Kreminski', year: 2024, venue: 'Creativity & Cognition',
+    method: 'Experiment mit Messwiederholung', discipline: 'Ideenentwicklung', experience: 'Gemischte Berufserfahrung',
+    dimension: 'Ideenflüssigkeit und Vielfalt', effect: 'Gemischt', relevance: 'Direkt',
+    question: 'Wie verändert ChatGPT die Vielfalt individueller und kollektiver Ideen gegenüber einem analogen Impulsverfahren?',
+    background: 'Kreativitätsunterstützung und Homogenisierung',
+    sample: '33 Personen in der Analyse. Darunter waren Studierende und Personen aus kreativen und anderen Berufen.',
+    tool: 'ChatGPT 3.5', task: 'Produktverbesserungen und Folgen unwahrscheinlicher Szenarien entwerfen, mit ChatGPT oder den Oblique Strategies.',
+    result: 'Mit ChatGPT entstanden pro Person mehr Ideen und Kategorien. Zugleich ähnelten sich die Ideen verschiedener Personen stärker.',
+    limit: 'Kleine Stichprobe, kurze Aufgaben und Vergleich mit einem bestimmten Kreativitätswerkzeug.',
+    transfer: 'Bei gemeinsamen Workshops zusätzlich zur individuellen Ideenmenge die Vielfalt aller Entwürfe prüfen.',
+    url: 'https://doi.org/10.1145/3635636.3656204'
+  },
+  {
+    title: 'Experimental evidence on the productivity effects of generative artificial intelligence',
+    authors: 'Shakked Noy und Whitney Zhang', year: 2023, venue: 'Science',
+    method: 'Kontrolliertes Experiment', discipline: 'Professionelles Schreiben', experience: 'Akademisch ausgebildete Berufstätige',
+    dimension: 'Bearbeitungszeit und Ergebnisqualität', effect: 'Positiv', relevance: 'Indirekt',
+    question: 'Wie verändert der Zugang zu ChatGPT die Produktivität bei professionellen Schreibaufgaben?',
+    background: 'Produktivität in wissensintensiver Arbeit',
+    sample: '453 Personen mit Hochschulbildung', tool: 'ChatGPT',
+    task: 'Kurze, berufsspezifische Schreibaufgaben in einem vorregistrierten Online-Experiment bearbeiten.',
+    result: 'Mit ChatGPT sank die durchschnittliche Bearbeitungszeit um 40 Prozent und die bewertete Textqualität stieg um 18 Prozent.',
+    limit: 'Die Studie untersuchte ausgewählte Schreibaufgaben. Designinnovation und langfristige Kreativkompetenz waren keine Zielgrößen.',
+    transfer: 'Zeitgewinn bei der Ausarbeitung eines Prototyps getrennt von beobachteter Nutzungsqualität bewerten.',
+    url: 'https://doi.org/10.1126/science.adh2586'
+  },
+  {
+    title: 'Human Creativity in the Age of LLMs: Randomized Experiments on Divergent and Convergent Thinking',
+    authors: 'Harsh Kumar, Jonathan Vincentius, Ewan Jordan und Ashton Anderson', year: 2025, venue: 'CHI',
+    method: 'Kontrolliertes Experiment', discipline: 'Kognitive Aufgaben', experience: 'Online-Stichproben',
+    dimension: 'Divergentes und konvergentes Denken', effect: 'Gemischt', relevance: 'Indirekt',
+    question: 'Wie beeinflussen direkte Antworten und Hinweise eines LLM die spätere Bearbeitung ohne Hilfe?',
+    background: 'Kreative Leistung mit und unmittelbar nach Unterstützung',
+    sample: '1.100 Personen über zwei vorregistrierte Experimente',
+    tool: 'Vorgegebene LLM-Antworten oder strategische Hinweise',
+    task: 'Alternative Verwendungen für Alltagsgegenstände oder verbindende Begriffe finden, anschließend ohne Hilfe weiterarbeiten.',
+    result: 'Vorteile während der Unterstützung führten nicht zu einer besseren Leistung im unmittelbar folgenden Test ohne Hilfe. Je nach Hilfeform und Aufgabe gab es Nachteile.',
+    limit: 'Kurze Online-Aufgaben und kurze Nachbeobachtung. Die Ergebnisse erlauben keine Aussage über Monate oder professionelle Entwurfsprojekte.',
+    transfer: 'Im Training Aufgaben mit und ohne Hilfe getrennt bewerten.',
+    url: 'https://doi.org/10.1145/3706598.3714198'
+  }
+];
+
+export const quiz = [
+  ['Welche zwei Kriterien gehören zur Bewertung einer kreativen Idee?', 'Originalität und Angemessenheit', 'Geschwindigkeit und Menge'],
+  ['Welches der vier P bezeichnet das Umfeld?', 'Press', 'Product'],
+  ['Welcher Schritt ist divergent?', 'Unterschiedliche Lösungsprinzipien skizzieren', 'Eine Lösung nach festen Kriterien auswählen'],
+  ['Was beschreibt konvergentes Denken?', 'Ideen anhand von Kriterien verdichten', 'Möglichst viele neue Kategorien öffnen'],
+  ['Was ist kombinatorische Kreativität?', 'Bekannte Elemente neu verknüpfen', 'Ein Regelsystem grundsätzlich verändern'],
+  ['Was ist transformationale Kreativität?', 'Regeln des Lösungsraums verändern', 'Varianten innerhalb desselben Rasters zeichnen'],
+  ['Was lässt sich aus einem originellen KI-Ergebnis ableiten?', 'Das Ergebnis kann als originell bewertet werden', 'Das System erlebt den Prozess subjektiv'],
+  ['Was erweitert einen Lösungsraum am ehesten?', 'Eine alternative Problemdefinition entwickeln', 'Eine weitere Farbe für denselben Entwurf wählen'],
+  ['Was ist ein Anzeichen für Design Fixation?', 'Mehrere Entwürfe übernehmen unverändert das gezeigte Grundprinzip', 'Mehrere Entwürfe bearbeiten dieselbe Aufgabe mit verschiedenen Prinzipien'],
+  ['Was beschreibt Automation Bias?', 'Einer automatischen Empfehlung zu viel Gewicht geben', 'Eine Empfehlung mit Beobachtungen überprüfen'],
+  ['Wie vergleichen Sie kollektive Vielfalt?', 'Lösungsprinzipien über mehrere Ergebnisse hinweg vergleichen', 'Nur den am besten bewerteten Entwurf betrachten'],
+  ['Welche Aussage stützt eine Messung der Bearbeitungszeit?', 'Wie lange die gemessene Aufgabe dauerte', 'Wie stark die kreative Kompetenz langfristig zunahm'],
+  ['Wofür ist eine Kontrollgruppe nützlich?', 'Sie bietet eine Vergleichsbedingung für die untersuchte Intervention', 'Sie macht den Befund automatisch auf jede Disziplin übertragbar'],
+  ['Was misst eine Befragung zur Zufriedenheit?', 'Die berichtete Zufriedenheit', 'Die Gebrauchstauglichkeit als beobachtetes Verhalten'],
+  ['Wie lässt sich langfristige Kompetenzentwicklung untersuchen?', 'Mit wiederholten Aufgaben über mehrere Zeitpunkte', 'Mit einer einzigen Bewertung eines fertigen Entwurfs'],
+  ['Woran erkennen Sie ein gutes Kriterium für einen Orientierungstest?', 'Es ist in der Aufgabe beobachtbar', 'Es nennt nur die gewünschte Stimmung'],
+  ['Welche Rolle kann KI in einer Kritikphase übernehmen?', 'Gegenannahmen für eine eigene Prüfung vorschlagen', 'Die Beobachtung in Nutzungstests ersetzen'],
+  ['Was unterscheidet einen Prototyp von einer Innovation?', 'Innovation setzt praktische Umsetzung und Wirkung voraus', 'Jeder schnell fertiggestellte Prototyp ist eine Innovation'],
+  ['Welche Notiz macht menschliche Entscheidungen nachvollziehbar?', 'Warum ein Vorschlag anhand eines Kriteriums verworfen wurde', 'Wie viele Vorschläge das System ausgegeben hat'],
+  ['Warum sollten zwei Versuchsbedingungen gleich lange dauern?', 'Zeit ist eine mögliche alternative Erklärung für Unterschiede', 'Damit beide Bedingungen dieselben Ergebnisse liefern']
+];

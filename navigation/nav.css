@@ -1,4 +1,4 @@
-/* Lernmodul 09 · Navigation & Interface-Patterns: Demo und Übung */
+/* Lernmodul 10 · Navigation & Interface-Patterns: Demo und Übung */
 /* Kapitel 03: Responsive Navigation (Demo) */
 .ue-nv-ctl { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: end; margin-bottom: 14px; }
 .ue-nv-ctl > label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); flex: 1 1 260px; }
@@ -37,7 +37,7 @@
 .ue-nm-fb.ok { color: var(--ok); }
 .ue-nm-fb.bad { color: var(--bad); }
 
-/* Illustrationen (Modul 09): Farben über Variablen, damit der Dunkelmodus funktioniert */
+/* Illustrationen (Modul 10): Farben über Variablen, damit der Dunkelmodus funktioniert */
 .nv-ill { --nv: #6B2D8A; --nv-soft: #EFE6F5; }
 [data-theme="dark"] .nv-ill { --nv: #C9A2E6; --nv-soft: #2C2236; }
 .nv-ill svg { display: block; width: 100%; height: auto; }

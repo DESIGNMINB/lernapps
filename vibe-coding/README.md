@@ -1,4 +1,4 @@
-# Lernmodul 13 · UX & Vibe Coding
+# Lernmodul 14 · UX & Vibe Coding
 
 Technische Dokumentation der Lern-App „UX & Vibe Coding – Von der Designidee zur funktionsfähigen Anwendung“. Stand 12/2026.
 

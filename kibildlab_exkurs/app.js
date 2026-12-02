@@ -2,7 +2,7 @@ import { chapters, szene, verfahren, faelle } from './kapitel.js?v=20261126r';
 import { terms, quiz, literature } from './wissen.js?v=1';
 import { bilder, outpaint, motiv } from './bilder.js?v=5';
 
-/* Exkurs zu Lernmodul 12 (UX & KI) */
+/* Exkurs zu Lernmodul 13 (UX & KI) */
 const NAME = 'KI-Bild-App';
 const UNTER = 'Bildkomposition mit KI steuern';
 const KURZ = 'KB';
@@ -86,7 +86,7 @@ function overview() {
     <section class="home-hero">
       <div>
         <div class="mod-chip" aria-hidden="true">${KURZ}</div>
-        <p class="hero-eyebrow">Exkurs zu Lernmodul 12 · UX &amp; KI</p>
+        <p class="hero-eyebrow">Exkurs zu Lernmodul 13 · UX &amp; KI</p>
         <h1>${NAME}: ${UNTER}</h1>
         <p class="hero-lead">Ein Text-Prompt sagt, was im Bild sein soll, aber kaum, wo. In vier Laboren lernen Sie, Bilder für Layouts zu planen und zu prüfen: Copy Space im Raster, Struktur mit ControlNet, Tiefenkarten für Parallax und In- und Outpainting für responsive Formate.</p>
         <div class="hero-actions"><div class="hero-cta">
@@ -109,7 +109,7 @@ function overview() {
     <ul class="tiles">${labs.map((p) => tile(p, `0${p.nr}`, 'Labor öffnen')).join('')}</ul>
     <div class="home-section-label"><h2>Wissen</h2><span>Quiz und Nachschlagen</span></div>
     <ul class="tiles">${pages.filter((p) => p.art === 'quiz' || p.art === 'wissen').map((p) => tile(p, p.chip, p.art === 'quiz' ? 'Quiz starten' : 'Öffnen')).join('')}</ul>
-    <p class="footer-note">Exkurs zu Lernmodul 12 · Lern-Apps Gestaltung &amp; UX · Hochschule Karlsruhe, Fakultät IWI · Beispielbilder, Tiefenkarte und Inpainting KI-generiert (Magnific), Schemata eigene Darstellung · Der ControlNet-Simulator erzeugt keine KI-Bilder und sendet keine Daten</p>
+    <p class="footer-note">Exkurs zu Lernmodul 13 · Lern-Apps Gestaltung &amp; UX · Hochschule Karlsruhe, Fakultät IWI · Beispielbilder, Tiefenkarte und Inpainting KI-generiert (Magnific), Schemata eigene Darstellung · Der ControlNet-Simulator erzeugt keine KI-Bilder und sendet keine Daten</p>
   </div>`;
 }
 
@@ -584,7 +584,7 @@ function wissenPage(p) {
   return head + section('Literatur und Quellen', `<ul class="dg-lit">${literature.map(([a, t, v, y, n, u]) => `<li><b>${a}:</b> ${u ? `<a href="${u}"><cite>${t}</cite></a>` : `<cite>${t}</cite>`}. ${v}, ${y}. <span class="story-note">${n}</span></li>`).join('')}</ul>`, true)
     + section('Bildnachweis', `<p>Die Beispielbilder sind mit Magnific erzeugt und als KI-generiert gekennzeichnet; sie haben keine reale Vorlage. Die 9:16-Fassung der Flusspromenade ist mit dem Expand-Werkzeug von Magnific aus dem Querformat erweitert. Die Testreihe in Labor 2 ist mit Magnific aus der Vorlage „Haus und Baum“ als Bildreferenz erzeugt; die Stufen sind über die Bindung an die Skizze im Prompt nachgestellt, nicht mit ControlNet-Gewichten. Die Tiefenkarte in Labor 3 hat Magnific (Depth Anything 3) aus dem Foto geschätzt; für die App ist sie so umgekehrt, dass Nahes hell ist, und ihre Tonwerte sind gespreizt. Das Inpainting-Beispiel in Labor 4 ist mit dem Retusche-Werkzeug von Magnific und einer eigenen Maske erzeugt.</p>
       <ul class="dg-lit">${Object.values(bilder).map((b) => `<li>${esc(b.caption)}: ${b.ki === false ? 'eigene Darstellung' : 'KI-generiert (Magnific)'}</li>`).join('')}</ul>`)
-    + section('Weiter im System', '<p>Dieser Exkurs gehört zu <a href="../ux-ki/">Lernmodul 12, UX &amp; KI</a>, besonders zu den Kapiteln <a href="../ux-ki/#bearbeitung">Generative Bildbearbeitung</a> und <a href="../ux-ki/#recht">Recht, Ethik, Rolle</a>. Raster vertiefen Sie in <a href="../layout-raster/">Layout und Raster</a>, Parallax in <a href="../scrollytelling/#parallax">Scrollytelling mit Figma</a>.</p>');
+    + section('Weiter im System', '<p>Dieser Exkurs gehört zu <a href="../ux-ki/">Lernmodul 13, UX &amp; KI</a>, besonders zu den Kapiteln <a href="../ux-ki/#bearbeitung">Generative Bildbearbeitung</a> und <a href="../ux-ki/#recht">Recht, Ethik, Rolle</a>. Raster vertiefen Sie in <a href="../layout-raster/">Layout und Raster</a>, Parallax in <a href="../scrollytelling/#parallax">Scrollytelling mit Figma</a>.</p>');
 }
 function quizPageHtml(p) {
   return `<h1 class="page-title purple">${p.title}</h1><p class="page-intro">Wählen Sie je Frage eine Antwort. Nach dem Auswerten sehen Sie zu jeder Frage eine Erklärung.</p>
@@ -629,7 +629,7 @@ function route(focus = false) {
   const body = page.art === 'kapitel' ? chapterPage(page) : page.art === 'quiz' ? quizPageHtml(page) : page.art === 'wissen' ? wissenPage(page) : '';
   content.innerHTML = page.id === 'home' ? overview() : `<article class="content-card">
     <div class="content-head"><a class="sidebar-header" href="#home"><span class="sidebar-logo">${KURZ}</span><span class="sidebar-brand">
-      <span class="sidebar-brand-name">${NAME}</span><span class="sidebar-brand-subtitle">Exkurs · Lernmodul 12 · UX &amp; KI</span></span></a></div>
+      <span class="sidebar-brand-name">${NAME}</span><span class="sidebar-brand-subtitle">Exkurs · Lernmodul 13 · UX &amp; KI</span></span></a></div>
     ${body}
     <nav class="pager" aria-label="Seiten blättern">${pager(prev, 'prev')}${pager(next, 'next')}</nav></article>`;
   markExternal(content);
@@ -639,7 +639,7 @@ function route(focus = false) {
     link.classList.toggle('story-done', Boolean(done[id]) && link.getAttribute('href').startsWith('#'));
     if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   });
-  document.title = page.id === 'home' ? `${NAME}: ${UNTER} · Exkurs zu Lernmodul 12` : `${page.title} · ${NAME}`;
+  document.title = page.id === 'home' ? `${NAME}: ${UNTER} · Exkurs zu Lernmodul 13` : `${page.title} · ${NAME}`;
   setMenu(false);
   if (page.art === 'kapitel') wireChapter(page);
   if (page.art === 'quiz') wireQuiz();

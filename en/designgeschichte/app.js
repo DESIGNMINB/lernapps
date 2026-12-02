@@ -5,7 +5,7 @@ import { bilder } from './bilder.js?v=9';
 import { makeDocx } from './docx.js?v=1';
 
 /* Module number in one place (overview, hero, title, exports) */
-const MODUL = '06';
+const MODUL = '07';
 
 const $ = (s) => document.querySelector(s);
 const content = $('#dg-content');

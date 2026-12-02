@@ -1,4 +1,4 @@
-import { chapters, ideenReihe, stufen, denkGruppen, denkIdeen, denkKriterien, denkAuswahl, ddPhasen, ddModelle, briefingText, briefingUrteile, briefingCheck, weiteStufen, reizwoerter, kopfstand, disneyRollen, huete, kastenParameter, scamper, entwurfsStufen, matrixIdeen, matrixFelder, nwKriterien, nwIdeen, workshopAblauf, kiPhasen } from './kapitel.js?v=10';
+import { chapters, ideenReihe, stufen, denkGruppen, denkIdeen, denkKriterien, denkAuswahl, ddPhasen, ddModelle, briefingText, briefingUrteile, briefingCheck, weiteStufen, reizwoerter, kopfstand, disneyRollen, huete, kastenParameter, scamper, entwurfsStufen, matrixIdeen, matrixFelder, nwKriterien, nwIdeen, workshopAblauf, kiPhasen } from './kapitel.js?v=11';
 import { terms, quiz, QUIZ_GEPLANT, literature } from './wissen.js?v=11';
 import { methoden, phasenNamen, aufgabenNamen } from './methoden.js?v=2';
 import { diagramme } from './diagramme.js?v=1';

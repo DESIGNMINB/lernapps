@@ -1,4 +1,4 @@
-/* KI-Bild-App, Exkurs zu Lernmodul 12 (UX & KI).
+/* KI-Bild-App, Exkurs zu Lernmodul 13 (UX & KI).
    Abschnitte: { h, p: [Absätze], list, img: [Bildschlüssel], fig: Diagrammschlüssel, demo, table } */
 export const chapters = [
   {

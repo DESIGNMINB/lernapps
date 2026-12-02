@@ -1,4 +1,4 @@
-/* Lernmodul 13 · Werkzeuge: Briefing Builder, Spec-Builder kompakt, Vorlagenbibliothek, Checklisten,
+/* Lernmodul 14 · Werkzeuge: Briefing Builder, Spec-Builder kompakt, Vorlagenbibliothek, Checklisten,
    Project Lab (UX Implementation Package) mit Markdown- und ZIP-Export */
 (() => {
 'use strict';
@@ -12,7 +12,7 @@ const VAGUE = ['schnell', 'einfach', 'intuitiv', 'schön', 'modern', 'benutzerfr
 const ALL_FIELDS = D.BUILDER.steps.flatMap((s) => s.f);
 function toMarkdown(v, fields, opts = {}) {
   const title = (v.title || '').trim() || 'Unbenanntes Projekt';
-  let md = `# Projektspezifikation: ${title}\n\n> Erstellt mit dem UX Coding Briefing Builder (Lernmodul 13 · UX & Vibe Coding). Stand: ${new Date().toLocaleDateString('de-DE')}\n\n`;
+  let md = `# Projektspezifikation: ${title}\n\n> Erstellt mit dem UX Coding Briefing Builder (Lernmodul 14 · UX & Vibe Coding). Stand: ${new Date().toLocaleDateString('de-DE')}\n\n`;
   md += D.BUILDER.preamble + '\n\n';
   for (const [k, l] of fields) {
     if (k === 'title') continue;
@@ -118,7 +118,7 @@ function initTemplates() {
     if (c) copy(t(c.dataset.copy).body);
     if (d) download(`vorlage-${d.dataset.dl}.md`, full(t(d.dataset.dl)));
     if (x) download(`vorlage-${x.dataset.txt}.txt`, t(x.dataset.txt).body, 'text/plain');
-    if (e.target.closest('[data-all]')) download('ux-vibe-coding-vorlagen.md', `# Vorlagenbibliothek · Lernmodul 13 UX & Vibe Coding\n\n` + D.TEMPLATES.map(full).join('\n---\n\n'));
+    if (e.target.closest('[data-all]')) download('ux-vibe-coding-vorlagen.md', `# Vorlagenbibliothek · Lernmodul 14 UX & Vibe Coding\n\n` + D.TEMPLATES.map(full).join('\n---\n\n'));
   });
   render();
 }
@@ -150,7 +150,7 @@ function initChecklists() {
     if (m) download(`checkliste-${String(+m.dataset.md + 1).padStart(2, '0')}.md`, md(+m.dataset.md));
     if (c) copy(md(+c.dataset.cp));
     if (r) { st[+r.dataset.rs] = []; store.set('checklists', st); const open = +r.dataset.rs; render(); root.querySelector(`.vc-cl[data-i="${open}"]`).open = true; toast('Liste zurückgesetzt'); }
-    if (e.target.closest('[data-allmd]')) download('ux-vibe-coding-checklisten.md', '# Checklisten · Lernmodul 13 UX & Vibe Coding\n\n' + D.CHECKLISTS.map((_, i) => md(i)).join('\n'));
+    if (e.target.closest('[data-allmd]')) download('ux-vibe-coding-checklisten.md', '# Checklisten · Lernmodul 14 UX & Vibe Coding\n\n' + D.CHECKLISTS.map((_, i) => md(i)).join('\n'));
     if (e.target.closest('[data-allreset]')) { if (!confirm('Alle Häkchen in allen Checklisten entfernen?')) return; st = {}; store.set('checklists', st); render(); toast('Alle Checklisten zurückgesetzt'); }
   });
   render();
@@ -205,7 +205,7 @@ function labProjekt() {
   let v = store.get('package', {});
   const exported = () => store.get('package-exported', false);
   const agents = () => `# AGENTS.md – ${v.title || 'Projekt'}\n\nDieses Projekt wird KI-gestützt umgesetzt. Lies vor jeder Aufgabe die Dateien in diesem Paket.\n\n## Dateien\n- 01-konzept.md bis 10-ki-dokumentation.md: Kontext und Anforderungen\n- tokens.json, tokens.css: verbindliches Designsystem (falls vorhanden)\n\n## Arbeitsweise\n1. Erstelle zuerst einen Plan nach 08-implementierungsplan.md und warte auf Freigabe.\n2. Setze jeweils einen Schritt um und nenne Testschritte aus 09-testplan.md.\n3. Stelle Rückfragen zu offenen Punkten, statt Annahmen zu treffen.\n4. Verwende ausschließlich die Tokens und Komponenten aus 06-designsystem.md.\n5. Ändere nur, was der aktuelle Schritt erfordert.\n6. Keine Geheimnisse, keine echten Personendaten, keine ungefragten Abhängigkeiten.\n`;
-  const md = () => `# UX Implementation Package: ${v.title || 'Projekt'}\n\n> Erstellt im Project Lab, Lernmodul 13 · UX & Vibe Coding. Stand: ${new Date().toLocaleDateString('de-DE')}\n\n` + D.PACKAGE.map(([k, t, s], i) => `## ${i + 1}. ${t}\n_${s}_\n\n${(v[k] || '').trim() || '_Offen_'}\n`).join('\n') + '\n---\n\n' + agents();
+  const md = () => `# UX Implementation Package: ${v.title || 'Projekt'}\n\n> Erstellt im Project Lab, Lernmodul 14 · UX & Vibe Coding. Stand: ${new Date().toLocaleDateString('de-DE')}\n\n` + D.PACKAGE.map(([k, t, s], i) => `## ${i + 1}. ${t}\n_${s}_\n\n${(v[k] || '').trim() || '_Offen_'}\n`).join('\n') + '\n---\n\n' + agents();
   const filled = () => D.PACKAGE.filter(([k]) => (v[k] || '').trim().length >= 80).length;
   const render = () => {
     root.innerHTML = `<div class="vc-fld" style="margin-bottom:14px"><label for="pkg-title">Projekttitel</label><input type="text" id="pkg-title" data-k="title" value="${esc(v.title || '')}" placeholder="z. B. Campus Bike"></div>
@@ -249,7 +249,7 @@ function labProjekt() {
     if (a.dataset.a === 'copy') copy(md());
     if (a.dataset.a === 'zip') {
       const dir = slug(v.title || 'projekt') + '-implementation-package/';
-      const files = [[dir + 'README.md', `# ${v.title || 'Projekt'} · UX Implementation Package\n\nKontextpaket für einen Coding Agent, erstellt im Lernmodul 13 · UX & Vibe Coding.\n\n## Inhalt\n\n${D.PACKAGE.map(([, t, s], i) => `- ${String(i + 1).padStart(2, '0')}-${slug(t)}.md: ${s}`).join('\n')}\n- AGENTS.md: Arbeitsanweisungen für den Coding Agent\n\n## Verwendung\n\n1. Ordner in ein neues Projektverzeichnis kopieren.\n2. Coding Agent im Verzeichnis starten und auf AGENTS.md verweisen.\n3. Zuerst den Plan erstellen lassen und freigeben.\n`], [dir + 'AGENTS.md', agents()]];
+      const files = [[dir + 'README.md', `# ${v.title || 'Projekt'} · UX Implementation Package\n\nKontextpaket für einen Coding Agent, erstellt im Lernmodul 14 · UX & Vibe Coding.\n\n## Inhalt\n\n${D.PACKAGE.map(([, t, s], i) => `- ${String(i + 1).padStart(2, '0')}-${slug(t)}.md: ${s}`).join('\n')}\n- AGENTS.md: Arbeitsanweisungen für den Coding Agent\n\n## Verwendung\n\n1. Ordner in ein neues Projektverzeichnis kopieren.\n2. Coding Agent im Verzeichnis starten und auf AGENTS.md verweisen.\n3. Zuerst den Plan erstellen lassen und freigeben.\n`], [dir + 'AGENTS.md', agents()]];
       D.PACKAGE.forEach(([k, t, s], i) => files.push([`${dir}${String(i + 1).padStart(2, '0')}-${slug(t)}.md`, `# ${t}\n\n_${s}_\n\n${(v[k] || '').trim() || '_Offen_'}\n`]));
       const tk = store.get('tokens-lab', null) || store.get('tokens', null);
       if (tk && VC.tokenExport) { const ex = VC.tokenExport(tk); files.push([dir + 'tokens.json', ex.json], [dir + 'tokens.css', ex.css]); }

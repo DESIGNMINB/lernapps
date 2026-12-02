@@ -7,7 +7,7 @@ import { diagramme } from './diagramme.js?v=2';
 import { makeDocx } from './docx.js?v=1';
 
 /* Module number in one place (overview, title, exports) */
-const MODUL = '15';
+const MODUL = '17';
 const NAME = 'Emotional Design & Affective Computing';
 const KURZ = 'ED';
 

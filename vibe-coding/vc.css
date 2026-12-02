@@ -1,4 +1,4 @@
-/* Lernmodul 13 · UX & Vibe Coding – modulspezifische Komponenten
+/* Lernmodul 14 · UX & Vibe Coding – modulspezifische Komponenten
    Baut auf styles.css (gemeinsames Stylesheet der Lern-Apps) auf. Farben über die Plattform-Variablen,
    damit Hell- und Dunkelmodus funktionieren. Kontraste nach WCAG 2.2 AA. */
 :root { --mod: #5B2E90; --vc-ok: #15803D; --vc-warn: #B45309; --vc-bad: #B91C1C; }

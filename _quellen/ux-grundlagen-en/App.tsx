@@ -96,7 +96,7 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-center gap-6 lg:gap-12 rounded-2xl border border-stone-200 bg-white p-6 md:p-10 lg:p-12 mb-6">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-[#7440A2] text-white grid place-items-center text-[17px] font-bold" aria-hidden="true">UX</div>
-                <p className="mt-[22px] text-[11.5px] font-semibold uppercase tracking-[0.1em] text-stone-500">Learning module 08 · User experience &amp; interface</p>
+                <p className="mt-[22px] text-[11.5px] font-semibold uppercase tracking-[0.1em] text-stone-500">Learning module 09 · User experience &amp; interface</p>
                 <h1 className="mt-2.5 mb-3.5 text-[clamp(34px,4.6vw,48px)] leading-[1.12] font-bold tracking-[-0.02em] text-orange-600">UX Basics</h1>
                 <p className="max-w-[54ch] text-[16.5px] leading-relaxed text-stone-600">
                   How are interfaces created that people understand and like to use? From heuristics, Gestalt laws and ISO 9241 through perception and accessibility to evaluation, design methods and AI. With a bad UI lab, quiz and glossary.
@@ -158,7 +158,7 @@ export default function App() {
             ))}
 
             <footer className="mt-[72px] border-t border-stone-200 pt-[18px] text-[13px] text-stone-500">
-              <p>© 2026 UX learning platform · Learning module 08 · Prof. Dipl. Des. T. Hinz · Karlsruhe University of Applied Sciences, Faculty IWI</p>
+              <p>© 2026 UX learning platform · Learning module 09 · Prof. Dipl. Des. T. Hinz · Karlsruhe University of Applied Sciences, Faculty IWI</p>
             </footer>
           </div>
         );
@@ -186,7 +186,7 @@ export default function App() {
         {currentView !== ViewState.HOME && (
           <button type="button" onClick={() => setView(ViewState.HOME)} className="ux-content-head">
             <span className="mark" aria-hidden="true">UX</span>
-            <span className="name">UX learning module<small>08 · UX Basics</small></span>
+            <span className="name">UX learning module<small>09 · UX Basics</small></span>
           </button>
         )}
         {renderContent()}

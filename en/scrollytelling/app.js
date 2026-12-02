@@ -6,7 +6,7 @@ import { diagramme } from './diagramme.js?v=1';
 import { makeDocx } from './docx.js?v=1';
 
 /* Module number in one place (overview, title, exports) */
-const MODUL = '07';
+const MODUL = '08';
 const NAME = 'Scrollytelling with Figma';
 
 const $ = (s) => document.querySelector(s);

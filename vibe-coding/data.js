@@ -1,4 +1,4 @@
-/* Lernmodul 13 · UX & Vibe Coding – Inhaltsdaten
+/* Lernmodul 14 · UX & Vibe Coding – Inhaltsdaten
    QUIZ, GL (Glossar), LIT (Quellen), TEMPLATES (Vorlagen), CHECKLISTS, BUILDER (Briefing Builder), PACKAGE (Project Lab) */
 window.VC_DATA = (() => {
 'use strict';

@@ -457,9 +457,9 @@ export const DesignSystemView: React.FC = () => {
 
       {/* Verweis auf das vertiefende Lernmodul */}
       <aside className="rounded-xl border border-orange-200 bg-orange-50 p-6">
-        <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Weiter vertiefen · Lernmodul 15</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Weiter vertiefen · Lernmodul 16</p>
         <p className="mt-2 text-stone-700 leading-relaxed">Wie Sie ein eigenes Designsystem aufbauen, von Foundations und Tokens für Light und Dark über Komponenten und Patterns bis zur Umsetzung in Figma und Code, zeigt das Modul Designsysteme &amp; Styleguides mit sechs Übungen.</p>
-        <div className="mt-4 flex flex-wrap gap-3"><a href="../designsysteme/" className="inline-flex items-center gap-2 rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white hover:bg-cta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Zum Lernmodul 15 →</a></div>
+        <div className="mt-4 flex flex-wrap gap-3"><a href="../designsysteme/" className="inline-flex items-center gap-2 rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white hover:bg-cta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Zum Lernmodul 16 →</a></div>
       </aside>
     </div>
   );

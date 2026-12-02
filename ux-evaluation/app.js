@@ -755,7 +755,7 @@ function initTestplan() {
       ...['Einwilligungserklärung vorbereitet (Aufzeichnung, Datenschutz)', 'Pilottest mit einer Person aus dem Team', 'Prototyp auf dem Testgerät geprüft', 'Protokollvorlage für die Beobachtung'].map((c, i) => ({ text: c, box: true, checked: !!(st.c || [])[i], after: 3 }))
     ];
     const d = new Date().toLocaleDateString('de-DE');
-    const blob = makePdf(blocks, `Erstellt am ${d} · Lernmodul 10 UX & Evaluation · designminb.github.io/lernapps`);
+    const blob = makePdf(blocks, `Erstellt am ${d} · Lernmodul 11 UX & Evaluation · designminb.github.io/lernapps`);
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'testplan.pdf'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast('Testplan als testplan.pdf gespeichert');
   });

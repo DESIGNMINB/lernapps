@@ -1,4 +1,4 @@
-/* Lernmodul 13 · Laborübungen 1–7 sowie Debugging- und Audit-Komponente (auch in Kapitel 10 und 11)
+/* Lernmodul 14 · Laborübungen 1–7 sowie Debugging- und Audit-Komponente (auch in Kapitel 10 und 11)
    Labor 8 (Project Lab) steht in tools.js. Jeder Laborstand liegt unter vc1:labs. */
 (() => {
 'use strict';

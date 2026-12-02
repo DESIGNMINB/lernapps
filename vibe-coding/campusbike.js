@@ -1,4 +1,4 @@
-/* Lernmodul 13 · Campus Bike – durchgängiges, fiktives Praxisbeispiel
+/* Lernmodul 14 · Campus Bike – durchgängiges, fiktives Praxisbeispiel
    Eine kleine, tatsächlich funktionierende Web-App im Smartphone-Rahmen.
    CB.mount(root, opts) → Controller
    opts.mode: 'static' (Entwurf ohne Interaktion) | 'clickable' (Klickprototyp, keine Logik) | 'app' (funktionsfähig)

@@ -46,7 +46,7 @@ export const ContentDownload: React.FC = () => {
     text += "PAGE: HOME\n";
     text += "-----------\n";
     text += "Headline: Learning UX design - accessibility & UX\n";
-    text += "Subtext: Learning module 08\n\n";
+    text += "Subtext: Learning module 09\n\n";
 
     // --- GRUNDLAGEN ---
     text += "PAGE: FUNDAMENTALS\n";

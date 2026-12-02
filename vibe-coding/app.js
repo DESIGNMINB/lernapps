@@ -1,4 +1,4 @@
-/* Lernmodul 13 · UX & Vibe Coding – Shell: Navigation, Fortschritt, Speicherung, Glossar, Quiz, Quellen, Export
+/* Lernmodul 14 · UX & Vibe Coding – Shell: Navigation, Fortschritt, Speicherung, Glossar, Quiz, Quellen, Export
    Klassisches Skript (kein ES-Modul), damit die App auch per Doppelklick auf index.html (file://) läuft.
    Weitere Dateien: data.js (Inhalte), campusbike.js (Beispiel-App), demos.js (Kapitel), labs.js (Labore), tools.js (Werkzeuge). */
 (() => {

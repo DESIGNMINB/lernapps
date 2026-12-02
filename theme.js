@@ -171,7 +171,7 @@
   }
   /* Sprachumschalter DE/EN neben jedem Dunkelmodus-Schalter. Englische Fassungen liegen unter en/
      mit gleichem Pfad und gleichen Kapitel-Ankern. Nur Seiten aus EN_PAGES bekommen den Schalter. */
-  var EN_PAGES = ['', 'kreativmethoden/', 'layout-raster/', 'farbgestaltung/', 'logogestaltung/', 'designgeschichte/', 'scrollytelling/', 'emotional-design/', 'futuring/', 'navigation/', 'ux-evaluation/', 'ux-animation/', 'ux-ki/', 'kibildlab_exkurs/', 'storytelling/', 'designsysteme/', 'typografie/', 'ux-grundlagen/'];
+  var EN_PAGES = ['', 'kreativmethoden/', 'layout-raster/', 'farbgestaltung/', 'logogestaltung/', 'designgeschichte/', 'scrollytelling/', 'emotional-design/', 'futuring/', 'navigation/', 'ux-evaluation/', 'ux-animation/', 'ux-ki/', 'kibildlab_exkurs/', 'storytelling/', 'designsysteme/', 'typografie/', 'ux-grundlagen/', 'kreativitaet-ki/'];
   /* Module aus mehreren HTML-Seiten: alle Unterseiten haben eine englische Fassung gleichen Namens */
   var EN_MULTI = ['typografie/'];
   function langTarget() {
@@ -227,7 +227,7 @@
   /* Suche über alle Lern-Apps: search.js liegt neben theme.js und wird nachgeladen */
   var me = document.currentScript;
   if (me && me.src && !window.LernSearch) {
-    window.LernSearchVersion = '20261202a';
+    window.LernSearchVersion = '20261202m';
     var ss = document.createElement('script');
     ss.src = me.src.replace(/theme\.js.*$/, 'search.js?v=' + window.LernSearchVersion);
     ss.async = true;
