@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script src="../theme.js?v=54"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<title>UX & Vibe Coding Lernmodul</title>
+<meta name="description" content="Interaktives Lernmodul UX und Vibe Coding: von der Designidee zur funktionsfähigen Anwendung mit KI – Spezifikation, Context Engineering, Designsysteme, Zustände, Debugging, Evaluation und Verantwortung. Prof. Dipl. Des. T. Hinz">
+<link rel="stylesheet" href="../fonts/ibm-plex-sans.css">
+<link rel="stylesheet" href="../fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="styles.css?v=20261202a">
+<link rel="stylesheet" href="vc.css?v=20261202a">
+</head>
+<body>
+<a class="skip" href="#main">Zum Hauptinhalt</a>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Kapitelnavigation">
+    <a class="home-back" href="../" aria-label="Zurück zur Übersicht aller Lern-Apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="home-back-logo">L</span><span class="home-back-text">Lern-Apps<small>Alle Module</small></span></a>
+    <a class="brand" href="#home">
+      <span class="brand-mark">VC</span>
+      <span class="brand-name">Lernmodul<small>13 · UX &amp; Vibe Coding</small></span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <button type="button" class="dark-toggle" data-theme-toggle aria-pressed="false">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span class="dark-toggle-label">Dunkelmodus</span>
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <a class="feedback-link" href="#" data-feedback><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Feedback senden<small>Fehler oder Verbesserungsvorschläge</small></span></a>
+      <div style="display:flex;justify-content:space-between"><span>Kapitel und Labore</span><span id="side-count" class="mono">0/20</span></div>
+      <div class="side-progress"><span id="side-bar"></span></div>
+      <span>Vibe Coding v1.0 · Stand 12/2026</span>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topbar">
+      <button type="button" id="menu-btn" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <span class="brand-mark" style="width:28px;height:28px;font-size:10px" aria-hidden="true">VC</span>
+      <span class="t">UX &amp; Vibe Coding</span>
+    </div>
+    <div class="content-head">
+      <a class="brand" href="#home">
+        <span class="brand-mark">VC</span>
+        <span class="brand-name">Lernmodul<small>13 · UX &amp; Vibe Coding</small></span>
+      </a>
+    </div>
+
+
+    <!-- ================= HOME ================= -->
+    <section class="page" id="p-home" data-page="home" style="--mod:#5B2E90">
+      <div class="wrap-wide">
+        <div class="home-hero" style="--mod:#5B2E90">
+          <div>
+            <div class="mod-chip" aria-hidden="true">VC</div>
+            <p class="hero-eyebrow">Lernmodul 13 · Usability (UX) und Interaction Design (IxD)</p>
+            <h1>UX &amp; Vibe Coding</h1>
+            <p class="hero-lead">Von der Designidee zur funktionsfähigen Anwendung. KI übernimmt zunehmend die Implementierung, die Verantwortung für Konzept, Gestaltung, Funktion und Qualität bleibt bei Ihnen. Dieses Modul zeigt, wie Sie UX-Konzepte in präzise Spezifikationen, Designsysteme und Zustandsmodelle übersetzen, KI-Werkzeuge gezielt steuern und das Ergebnis prüfen. Ein durchgängiges Beispiel begleitet Sie: die fiktive App „Campus Bike“.</p>
+            <div class="hero-actions">
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#begriff">Modul starten <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn" href="#builder">Zum Briefing Builder</a>
+              </div>
+              <a class="btn btn-download" href="#daten">Zusammenfassung drucken</a>
+            </div>
+            <p class="hero-meta"><span><b>12</b> Kapitel</span><span><b>8</b> Labore</span><span><b>20</b> Testfragen</span><span><b>42</b> Fachbegriffe</span><span><b>17</b> Vorlagen</span></p>
+          </div>
+          <figure class="hero-media"><span class="ki-badge" aria-hidden="true">KI-generiert</span><img src="media/hero.webp" alt="" width="1600" height="904"></figure>
+        </div>
+        <div class="progress-band" aria-live="polite">
+          <span class="label">Ihr Fortschritt</span>
+          <div class="bar"><span id="home-bar"></span></div>
+          <b id="home-count">0 / 12 Kapitel · 0 / 8 Labore</b>
+        </div>
+        <p class="small muted vc-home-meta"><span id="home-quiz">Wissenstest: noch nicht bearbeitet</span> · Bearbeitungszeit der Kerninhalte ca. 120–180 Minuten, dazu Ihr eigenes Praxisprojekt. <a id="vc-resume" href="#home" hidden>Weiter bei: <b></b></a></p>
+
+        <div class="vc-leit">
+          <h2>Leitgedanke</h2>
+          <p>KI schreibt den Code. Sie entscheiden, <em>was</em> entsteht, <em>wie</em> es sich anfühlt und <em>ob</em> es gut genug ist. Dieses Modul ist kein Programmierkurs und keine Anleitung für ein einzelnes Werkzeug. Es trainiert, was bleibt, wenn sich Werkzeuge ändern: Probleme klar fassen, Anforderungen präzise formulieren, Gestaltung als System übergeben und Ergebnisse kritisch prüfen.</p>
+          <p class="small muted">Das Modul verbindet Wissen aus anderen Lern-Apps: <a href="../ux-grundlagen/">UX Grundlagen</a>, <a href="../navigation/">Navigation &amp; Interface-Patterns</a>, <a href="../ux-evaluation/">UX &amp; Evaluation</a>, <a href="../ux-animation/">UX &amp; Animation</a>, <a href="../ux-ki/">UX &amp; KI</a>, <a href="../designsysteme/">Designsysteme</a>, <a href="../typografie/">Typografie</a>, <a href="../layout-raster/">Layout und Raster</a> und <a href="../farbgestaltung/">Farbgestaltung</a>. Wo dort Grundlagen stehen, verweist dieses Modul darauf, statt sie zu wiederholen.</p>
+        </div>
+
+        <div class="home-section-label"><h2>A · Grundlagen und Paradigmenwechsel</h2><span class="small muted">Kapitel 01–03</span></div>
+        <div class="tiles" id="tiles-A"></div>
+        <div class="home-section-label"><h2>B · Methodik und Werkzeuge</h2><span class="small muted">Kapitel 04–06</span></div>
+        <div class="tiles" id="tiles-B"></div>
+        <div class="home-section-label"><h2>C · Gestaltung und Implementierung</h2><span class="small muted">Kapitel 07–10</span></div>
+        <div class="tiles" id="tiles-C"></div>
+        <div class="home-section-label"><h2>D · Qualität und Verantwortung</h2><span class="small muted">Kapitel 11–12</span></div>
+        <div class="tiles" id="tiles-D"></div>
+        <div class="home-section-label"><h2>Laborübungen</h2><span class="small muted">Workflow · Technik · Spezifikation · Prompt · Tokens · Zustände · Audit · Projekt</span></div>
+        <div class="tiles" id="tiles-ex"></div>
+        <div class="home-section-label"><h2>Wissen &amp; Werkzeuge</h2><span class="small muted">Builder · Vorlagen · Checklisten · Test · Glossar · Quellen · Export</span></div>
+        <div class="tiles" id="tiles-tools"></div>
+        <p class="footer-note">© 2026 Lernmodul 13 · UX &amp; Vibe Coding · Titelfoto KI-generiert mit Magnific. Alle Beispiele zu „Campus Bike“ sind fiktiv, alle als „Simulation“ gekennzeichneten KI-Ergebnisse sind didaktisch konstruiert: Die App sendet keine Anfragen an Sprachmodelle. Stand 12/2026. Prof. Dipl. Des. T. Hinz · Hochschule Karlsruhe, Fakultät IWI</p>
+      </div>
+    </section>
+
+    <!-- ================= 01 BEGRIFF ================= -->
+    <section class="page" id="p-begriff" data-page="begriff">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 01 · Grundlagen und Paradigmenwechsel</span>
+        <h1>Was ist Vibe Coding?</h1>
+        <p class="lead">Seit 2025 lassen sich lauffähige Anwendungen in natürlicher Sprache beschreiben und von KI erzeugen. Der Begriff „Vibe Coding“ steht dafür, wird aber oft zu weit verwendet. Dieses Kapitel ordnet ihn ein und zeigt, wann exploratives Ausprobieren genügt und wann kontrollierte Entwicklung nötig ist.</p>
+        <div class="ex-meta"><span><i></i>ca. 15 Minuten</span><span><i></i>Vergleichsmatrix</span><span><i></i>Drei Prototyping-Stufen zum Ausprobieren</span></div>
+        <hr class="rule">
+
+        <h2>Ein Begriff aus einem Tweet</h2>
+        <p>Am 2. Februar 2025 beschrieb der KI-Forscher Andrej Karpathy auf X eine neue Art zu programmieren, die er <a class="gl" href="#glossar">Vibe Coding</a> nannte: Man beschreibt, was man will, nimmt die Vorschläge der KI an, ohne den Code zu lesen, und steuert nur über das, was man sieht. Funktioniert etwas nicht, gibt man die Fehlermeldung zurück oder bittet um eine Änderung, bis es passt. Karpathy beschrieb das ausdrücklich für Wegwerfprojekte am Wochenende (<a href="#q-karpathy">Karpathy 2025</a>).</p>
+        <p>Innerhalb weniger Monate wurde daraus ein Sammelbegriff für fast alles, was mit KI und Code zu tun hat. Der Entwickler Simon Willison widersprach früh: Wer jede Zeile KI-Code prüft, versteht und verantwortet, betreibt kein Vibe Coding, sondern Softwareentwicklung mit KI-Unterstützung (<a href="#q-willison">Willison 2025</a>).</p>
+        <div class="vc-merke"><span class="label">Merksatz</span><p>Nicht jede KI-gestützte Programmierung ist Vibe Coding. Entscheidend ist, ob ein Mensch den Code versteht und verantwortet oder nur das sichtbare Ergebnis beurteilt.</p></div>
+
+        <h2>Sieben Ansätze im Überblick</h2>
+        <p>Zwischen klassischem Programmieren und reinem Vibe Coding liegt ein Spektrum. Die Ansätze unterscheiden sich darin, wie viel technisches Wissen sie voraussetzen und wie viel Kontrolle sie erlauben.</p>
+        <dl class="vc-deflist">
+          <dt>Klassische Softwareentwicklung</dt><dd>Menschen schreiben, prüfen und testen den Code selbst. Höchste Kontrolle, höchster Aufwand.</dd>
+          <dt><a class="gl" href="#glossar">No-Code</a> und <a class="gl" href="#glossar">Low-Code</a></dt><dd>Anwendungen entstehen aus visuellen Bausteinen einer Plattform. Schnell, aber an deren Grenzen gebunden.</dd>
+          <dt><a class="gl" href="#glossar">AI-assisted Coding</a></dt><dd>KI vervollständigt und erklärt Code oder schlägt Änderungen vor. Der Mensch liest und entscheidet.</dd>
+          <dt>Vibe Coding</dt><dd>Steuerung über natürliche Sprache und das sichtbare Ergebnis, ohne den Code zu prüfen.</dd>
+          <dt><a class="gl" href="#glossar">Agentic Coding</a></dt><dd>Ein <a class="gl" href="#glossar">Coding Agent</a> plant mehrere Schritte, ändert Dateien, führt Befehle und Tests aus. Der Mensch gibt Ziele vor und prüft die Ergebnisse.</dd>
+          <dt><a class="gl" href="#glossar">Conversational Prototyping</a></dt><dd>Prototypen im Dialog entwickeln: beschreiben, ansehen, nachsteuern. Ein Arbeitsmodus, der in mehreren Ansätzen vorkommt.</dd>
+        </dl>
+        <p>Die Nielsen Norman Group grenzt zusätzlich <em>Generative UI</em> ab: Dort entscheidet das System selbst, ein Interface zu erzeugen, etwa eine Tabelle in einer Chatantwort. Beim Vibe Coding beauftragt dagegen ein Mensch das Interface und trägt damit die Gestaltungsverantwortung (<a href="#q-nng">Moran 2026</a>).</p>
+
+        <div class="demo" id="vc-matrix">
+          <div class="demo-head"><h3 style="margin:0">Vergleichsmatrix der Entwicklungsansätze</h3><span class="small muted">Wählen Sie ein Kriterium, um die stärksten Ansätze hervorzuheben.</span></div>
+          <div class="vc-seg" role="group" aria-label="Kriterium hervorheben" id="vc-matrix-crit"></div>
+          <div class="table-wrap" style="margin-top:14px"><table class="vc-matrix" id="vc-matrix-table"></table></div>
+          <p class="small muted" id="vc-matrix-note" role="status"></p>
+          <p class="small muted">Didaktisch vereinfachte Einschätzung auf einer Skala von 1 bis 5. „Vorwissen“ bedeutet: wie wenig technisches Vorwissen nötig ist (5 = kaum). Die Werte hängen stark von Werkzeug und Projekt ab.</p>
+        </div>
+
+        <h2>Explorativ oder kontrolliert?</h2>
+        <p>Für UX-Gestaltung ist die wichtigste Unterscheidung nicht das Werkzeug, sondern der Zweck. Microsoft Design beschreibt, wie Prototypen im Browser den Blick vom Aussehen auf das Verhalten lenken und Randfälle früher sichtbar machen (<a href="#q-msd">Microsoft Design 2025</a>). Kobiella, Breidenstein und Schmidt zeigen, dass generative KI das Prototyping über unterschiedliche technische Vorkenntnisse hinweg beschleunigt (<a href="#q-kobiella">Kobiella et al. 2026</a>). Die Frage ist also: Was soll mit dem Ergebnis passieren?</p>
+        <div class="vc-vs">
+          <div class="good"><span class="k">Exploratives Vibe Coding</span><p>Ideen schnell greifbar machen, Varianten vergleichen, Verhalten erleben, mit Nutzenden über etwas Echtes sprechen. Der Code ist Mittel zum Erkenntnisgewinn und darf weggeworfen werden.</p></div>
+          <div class="good"><span class="k">Kontrollierte KI-gestützte Entwicklung</span><p>Spezifikation, Designsystem, Plan, schrittweise Umsetzung, Tests, Versionierung und Prüfung. Das Ergebnis soll weiterentwickelt, übergeben oder betrieben werden.</p></div>
+        </div>
+        <p>Problematisch wird es, wenn ein explorativer Prototyp ohne diese Schritte zur Grundlage eines Produkts wird. Kapitel 12 zeigt, woran man den Unterschied erkennt.</p>
+
+        <h2>Möglichkeiten und Grenzen</h2>
+        <div class="vc-cols">
+          <div class="card"><h3 style="margin-top:0">Möglichkeiten</h3><ul><li>Funktionale Prototypen in Stunden statt Wochen</li><li>Verhalten, Übergänge und Zustände früh testen</li><li>Gestaltende können Ideen selbst umsetzen und prüfen</li><li>Mehr Varianten, schnellere Lernschleifen</li></ul></div>
+          <div class="card"><h3 style="margin-top:0">Grenzen</h3><ul><li>Generische Gestaltung ohne präzisen Kontext</li><li>Fehler und Sicherheitslücken, die man ohne Prüfung übersieht</li><li>Schwer wartbarer Code bei unkontrolliertem Generieren</li><li>Ein funktionierender Prototyp ist kein Produkt</li></ul></div>
+        </div>
+
+        <h2>Dieselbe App in drei Stufen</h2>
+        <p>Das durchgängige Beispiel dieses Moduls ist <span class="vc-cb">Campus Bike</span>, eine fiktive App, mit der Studierende auf dem Campus freie Fahrräder finden und reservieren. Probieren Sie dieselbe Startansicht in drei Prototyping-Stufen aus und achten Sie darauf, welche Fragen Sie mit welcher Stufe beantworten können.</p>
+        <div class="demo">
+          <div class="vc-seg" role="group" aria-label="Prototyping-Stufe wählen" id="vc-fid-seg">
+            <button type="button" aria-pressed="true" data-fid="static">1 · Statischer Entwurf</button>
+            <button type="button" aria-pressed="false" data-fid="clickable">2 · Klickprototyp</button>
+            <button type="button" aria-pressed="false" data-fid="app">3 · Funktionsfähige Web-App</button>
+          </div>
+          <div class="vc-fid" style="margin-top:16px">
+            <div id="vc-fid-app"></div>
+            <div class="vc-fid-text" id="vc-fid-text" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="vc-cbbox"><span class="vc-cb">Campus Bike · Stufe 1</span><h3>App-Idee und Problemdefinition</h3><p>Beobachtung: Studierende laufen zu Fahrradstationen und finden dort kein freies Rad. Problem in einem Satz: <em>Studierende wissen erst vor Ort, ob ein Rad frei ist, und verlieren dadurch Zeit zwischen zwei Veranstaltungen.</em> Noch keine Lösung, noch kein Werkzeug. Die nächsten Kapitel entwickeln daraus Schritt für Schritt eine funktionierende App.</p></div>
+
+        <div class="vc-reflect"><span class="label">Reflexion</span><ul><li>Haben Sie schon mit KI programmiert? War es Vibe Coding oder haben Sie den Code geprüft?</li><li>Für welche Ihrer Projektfragen reicht ein statischer Entwurf, wofür brauchen Sie echtes Verhalten?</li></ul></div>
+        <div class="vc-summary"><h2>Zusammenfassung</h2><ul>
+          <li>Vibe Coding (Karpathy, 2025) heißt: in Sprache beschreiben, Code nicht lesen, über das Ergebnis steuern.</li>
+          <li>Nicht jede KI-gestützte Programmierung ist Vibe Coding. Agentic Coding und AI-assisted Coding setzen menschliche Prüfung voraus.</li>
+          <li>Exploratives Vibe Coding dient dem Erkenntnisgewinn, kontrollierte Entwicklung dem weiterverwendbaren Ergebnis.</li>
+          <li>Statischer Entwurf, Klickprototyp und funktionsfähige App beantworten unterschiedliche Fragen.</li></ul></div>
+        <div class="ex-done" data-ex="begriff"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 02 ROLLE ================= -->
+    <section class="page" id="p-rolle" data-page="rolle">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 02 · Grundlagen und Paradigmenwechsel</span>
+        <h1>Die neue Rolle im Design</h1>
+        <p class="lead">Wenn KI die Implementierung beschleunigt, verschiebt sich die Arbeit von UX-Gestaltenden: weg vom Zeichnen einzelner Screens, hin zum Gestalten funktionierender Erfahrungen. Manche Aufgaben werden schneller, andere wichtiger. Die Verantwortung für Qualität bleibt beim Menschen.</p>
+        <div class="ex-meta"><span><i></i>ca. 12 Minuten</span><span><i></i>Zuordnungsübung Mensch, KI oder beides</span></div>
+        <hr class="rule">
+
+        <h2>Vom Screen zur Erfahrung</h2>
+        <p>Ein Figma-Entwurf zeigt, wie ein Zustand aussieht. Eine laufende Anwendung zeigt, wie sie sich verhält: was beim Tippen passiert, wie lange etwas dauert, was bei einem Fehler geschieht. Wer funktionale Prototypen selbst erzeugen kann, gestaltet diese Verhaltensebene direkt mit, statt sie in der Übergabe zu beschreiben und zu hoffen, dass sie richtig verstanden wird.</p>
+        <p>Damit verändert sich auch die Zusammenarbeit. Statt eines einmaligen Handoffs entsteht ein früherer und häufigerer Austausch: Gestaltende zeigen funktionierende Prototypen, Entwicklerinnen und Entwickler prüfen Architektur, Sicherheit und Wartbarkeit. In der Studie von Li et al. berichten Produktteams genau davon, aber auch von neuen Fragen: Wem gehört ein KI-generierter Entwurf? Wie legt man den KI-Einsatz offen? Und verlernen Teams Fähigkeiten, die sie nicht mehr üben (<a href="#q-li">Li et al. 2026</a>)?</p>
+
+        <h2>Design Intent als Maßstab</h2>
+        <p>Der <a class="gl" href="#glossar">Design Intent</a> ist die gestalterische Absicht: was eine Lösung bewirken soll und warum. Er ist der Maßstab, an dem jedes KI-Ergebnis gemessen wird. Eine KI kann viele plausible Lösungen erzeugen, aber nicht wissen, welche Ihre ist. Wer den Design Intent nicht formulieren kann, kann ein Ergebnis auch nicht beurteilen.</p>
+        <div class="vc-vs">
+          <div class="bad"><span class="k">Ohne Design Intent</span><p>„Mach eine schöne Fahrrad-App.“</p></div>
+          <div class="good"><span class="k">Mit Design Intent</span><p>„Studierende sollen im Gehen mit einer Hand in unter einer Minute erkennen, wo ein Rad frei ist. Verfügbarkeit ist das Wichtigste auf dem Screen, alles andere tritt zurück.“</p></div>
+        </div>
+
+        <h2>Rollen im Wandel</h2>
+        <div class="vc-cols3">
+          <div class="card"><h3 style="margin-top:0">UX Designer</h3><p>Versteht Menschen und Kontexte, definiert Probleme, gestaltet Abläufe und Interfaces, prüft Ergebnisse. Mit KI zunehmend auch funktionale Prototypen.</p></div>
+          <div class="card"><h3 style="margin-top:0"><a class="gl" href="#glossar">UX Engineer</a></h3><p>Übersetzt UX-Konzepte in technische Prototypen und baut Brücken zur Entwicklung, etwa durch Komponenten im Code.</p></div>
+          <div class="card"><h3 style="margin-top:0"><a class="gl" href="#glossar">Design Engineer</a></h3><p>Gestaltet direkt im Code, verantwortet Feinheiten von Interaktion, Bewegung und Komponenten bis in die Umsetzung.</p></div>
+        </div>
+        <p>Die Grenzen werden durchlässiger, aber sie verschwinden nicht. Für UX-Gestaltende gilt: Sie müssen nicht programmieren können, um mit KI Anwendungen zu entwickeln. Sie brauchen aber genug technisches Orientierungswissen, um Anforderungen präzise zu formulieren, Fehler zu beschreiben und Grenzen zu erkennen (<a href="#technik">Kapitel 05</a>).</p>
+
+        <h2>Was schneller wird und was wichtiger wird</h2>
+        <div class="vc-cols">
+          <div class="card soft"><h3 style="margin-top:0">KI beschleunigt</h3><ul><li>Grundgerüst und wiederkehrenden Code</li><li>Varianten eines Layouts</li><li>Umsetzung bekannter Muster</li><li>Erste Fassungen von Texten, Daten, Tests</li><li>Erklärungen zu Fehlermeldungen</li></ul></div>
+          <div class="card soft"><h3 style="margin-top:0">Wichtiger werden</h3><ul><li>Problemdefinition und Zielgruppenverständnis</li><li>Präzise Anforderungen und Akzeptanzkriterien</li><li>Gestaltung als System (Designsystem, Tokens)</li><li>Urteilskraft: Was ist gut genug, was nicht?</li><li>Verantwortung für Barrierefreiheit, Datenschutz, Qualität</li></ul></div>
+        </div>
+        <div class="vc-merke"><span class="label">Merksatz</span><p>KI verschiebt den Engpass von der Umsetzung zur Entscheidung. Wer gut entscheidet und präzise beschreibt, profitiert am meisten.</p></div>
+
+        <div class="demo" id="vc-roles">
+          <div class="demo-head"><h3 style="margin:0">Mensch, KI oder Mensch und KI?</h3><span class="small muted">Ordnen Sie zwölf Aufgaben aus dem Campus-Bike-Projekt zu.</span></div>
+          <div class="vc-items" id="vc-roles-list"></div>
+          <div class="row-btns" style="margin-top:14px"><button class="btn btn-primary" type="button" id="vc-roles-check">Zuordnung prüfen</button><button class="btn" type="button" id="vc-roles-reset">Zurücksetzen</button></div>
+          <div id="vc-roles-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="vc-cbbox"><span class="vc-cb">Campus Bike · Stufe 2</span><h3>Nutzungsszenario</h3><p>Lea studiert Medieninformatik. Um 9:55 Uhr endet ihre Vorlesung in Gebäude E, um 10:15 Uhr beginnt das Seminar am Sportzentrum, 1,2 km entfernt. Auf dem Weg zur Tür öffnet sie Campus Bike, sieht, dass an der Station vor Gebäude E noch ein Stadtrad frei ist, und reserviert es mit einem Tipp. Zwei Minuten später steht sie am Rad. Das Szenario macht Kontext greifbar: wenig Zeit, eine Hand, Bewegung. Daraus folgen Anforderungen wie große Zielflächen und Verfügbarkeit auf den ersten Blick.</p></div>
+
+        <div class="vc-reflect"><span class="label">Reflexion</span><ul><li>Welche Ihrer Fähigkeiten werden durch KI-Werkzeuge wertvoller, welche weniger?</li><li>Wie würden Sie den Design Intent Ihres aktuellen Projekts in zwei Sätzen formulieren?</li></ul></div>
+        <div class="vc-summary"><h2>Zusammenfassung</h2><ul>
+          <li>UX-Gestaltung umfasst zunehmend das Verhalten funktionierender Anwendungen, nicht nur Screens.</li>
+          <li>Der Design Intent ist der Maßstab für jedes KI-Ergebnis.</li>
+          <li>KI beschleunigt Umsetzung. Problemdefinition, Spezifikation, Urteil und Verantwortung werden wichtiger.</li>
+          <li>Technisches Orientierungswissen reicht, ein Programmierstudium ist nicht nötig.</li></ul></div>
+        <div class="ex-done" data-ex="rolle"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 03 PROZESS ================= -->
+    <section class="page" id="p-prozess" data-page="prozess">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 03 · Grundlagen und Paradigmenwechsel</span>
+        <h1>Vibe Coding im UX-Prozess</h1>
+        <p class="lead">Vibe Coding ersetzt den menschzentrierten Gestaltungsprozess nicht, es ergänzt ihn. In jeder Phase gibt es sinnvolle und weniger sinnvolle Einsatzmöglichkeiten. Entscheidend ist, welche Frage ein Prototyp beantworten soll und welche Fidelity dafür nötig ist.</p>
+        <div class="ex-meta"><span><i></i>ca. 15 Minuten</span><span><i></i>Interaktiver Double Diamond</span><span><i></i>Methoden wählen</span></div>
+        <hr class="rule">
+
+        <h2>Menschzentriert bleibt menschzentriert</h2>
+        <p>Die Norm ISO 9241-210 beschreibt den menschzentrierten Gestaltungsprozess in vier Aktivitäten: Nutzungskontext verstehen, Anforderungen festlegen, Lösungen gestalten und Lösungen evaluieren (<a href="#q-iso">ISO 9241-210</a>). Der Double Diamond des Design Council ordnet ähnliche Schritte in vier Phasen, die abwechselnd öffnen und fokussieren (<a href="#q-dc">Design Council 2019</a>). Die Grundlagen dazu finden Sie in der Lern-App <a href="../ux-grundlagen/">UX Grundlagen</a> und in <a href="../kreativmethoden/">Kreativitäts- und Designmethoden</a>.</p>
+        <p>KI-gestützte Implementierung verändert vor allem den zweiten Diamanten, den <em>Lösungsraum</em>: Develop und Deliver werden schneller. Der erste Diamant, der <em>Problemraum</em>, bleibt Arbeit mit Menschen. Wer ihn überspringt, baut schneller das Falsche.</p>
+
+        <div class="demo">
+          <div class="demo-head"><h3 style="margin:0">Interaktiver Double Diamond</h3><span class="small muted">Wählen Sie eine Phase.</span></div>
+          <div class="vc-dd">
+            <figure class="vc-figure" style="margin:0"><svg viewBox="0 0 640 260" id="vc-dd-svg" role="group" aria-label="Double Diamond mit vier auswählbaren Phasen">
+              <text x="160" y="22" text-anchor="middle" class="vc-svg-s">Problemraum</text><text x="480" y="22" text-anchor="middle" class="vc-svg-s">Lösungsraum</text>
+              <g class="ph" data-ph="0" tabindex="0" role="button" aria-label="Discover: Entdecken"><path d="M10 140 L160 40 L160 240 Z"/><text x="110" y="145" text-anchor="middle" class="vc-svg-t">Discover</text></g>
+              <g class="ph" data-ph="1" tabindex="0" role="button" aria-label="Define: Definieren"><path d="M160 40 L310 140 L160 240 Z"/><text x="215" y="145" text-anchor="middle" class="vc-svg-t">Define</text></g>
+              <g class="ph" data-ph="2" tabindex="0" role="button" aria-label="Develop: Entwickeln"><path d="M330 140 L480 40 L480 240 Z"/><text x="430" y="145" text-anchor="middle" class="vc-svg-t">Develop</text></g>
+              <g class="ph" data-ph="3" tabindex="0" role="button" aria-label="Deliver: Liefern"><path d="M480 40 L630 140 L480 240 Z"/><text x="535" y="145" text-anchor="middle" class="vc-svg-t">Deliver</text></g>
+              <text x="320" y="146" text-anchor="middle" class="vc-svg-s">●</text>
+            </svg><figcaption>Nach dem Double Diamond des Design Council. Die Phasen sind als Schaltflächen bedienbar, auch per Tastatur.</figcaption></figure>
+            <div class="vc-dd-panel" id="vc-dd-panel" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <h2>Hypothesen statt Gewissheiten</h2>
+        <p>Jeder Prototyp prüft eine Annahme. Formulieren Sie sie vorher als Hypothese, sonst wissen Sie nach dem Test nicht, was Sie gelernt haben: <em>„Wir glauben, dass Studierende die Verfügbarkeit als Zahl schneller erfassen als über Farbpunkte. Wir prüfen das, indem fünf Testpersonen die nächste Station mit E-Bike nennen.“</em> Eine Designentscheidung wird so überprüfbar.</p>
+
+        <h2>Fidelity: So genau wie nötig</h2>
+        <p>Houde und Hill unterscheiden drei Dinge, die ein Prototyp prüfen kann: seine <em>Rolle</em> im Leben der Nutzenden, sein <em>Look and Feel</em> und seine <em>Implementierung</em> (<a href="#q-houde">Houde &amp; Hill 1997</a>). Vibe Coding macht es billig, alle drei gleichzeitig hoch aufzulösen. Das ist nicht immer gut: Ein perfekt wirkender Prototyp lädt zu Kommentaren über Farben ein, wenn eigentlich die Struktur geprüft werden soll.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Stufe</th><th>Gut für</th><th>Weniger gut für</th></tr></thead>
+          <tbody>
+            <tr><td>Skizze, Papier-Wireframe</td><td>Struktur, Abläufe, viele Varianten in Minuten</td><td>Verhalten, Timing, Datenabhängigkeit</td></tr>
+            <tr><td>Figma-Entwurf und Klickprototyp</td><td>Visuelle Gestaltung, Hierarchie, Navigation zwischen Screens</td><td>Echte Daten, Eingaben, Zustände, Randfälle</td></tr>
+            <tr><td>Funktionaler Prototyp (Code)</td><td>Verhalten, Zustände, Formulare, Persistenz, Responsive, Barrierefreiheit im echten Browser</td><td>Frühe Exploration, wenn die Idee noch unklar ist</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>Wann Figma, wann direkt Code?</h2>
+        <div class="vc-cols">
+          <div class="card"><h3 style="margin-top:0">Figma ist sinnvoll, wenn …</h3><ul><li>visuelle Varianten verglichen werden sollen</li><li>ein Designsystem entsteht oder gepflegt wird</li><li>viele Menschen kommentieren und mitgestalten</li><li>es um Layout und Hierarchie geht</li></ul></div>
+          <div class="card"><h3 style="margin-top:0">Direkt Code ist sinnvoll, wenn …</h3><ul><li>Verhalten und Zustände die eigentliche Frage sind</li><li>echte oder realistische Daten nötig sind</li><li>Barrierefreiheit im Browser geprüft werden soll</li><li>der Prototyp auf echten Geräten getestet wird</li></ul></div>
+        </div>
+        <p>In der Praxis wechseln Teams zwischen beiden: Struktur und Gestaltung in Figma, Verhalten im Code, Erkenntnisse zurück ins Designsystem. Werkzeuge wie Figma Make verbinden beide Welten (<a href="#werkzeuge">Kapitel 04</a>).</p>
+        <div class="vc-merke"><span class="label">Merksatz</span><p>Wählen Sie die Fidelity nach der Frage, nicht nach dem Werkzeug. Ein schneller Code-Prototyp zur falschen Frage ist langsamer als eine Skizze zur richtigen.</p></div>
+
+        <div class="demo" id="vc-method">
+          <div class="demo-head"><h3 style="margin:0">Welche Prototyping-Methode passt?</h3><span class="small muted">Vier Projektsituationen</span></div>
+          <div class="vc-items" id="vc-method-list"></div>
+        </div>
+
+        <div class="vc-cbbox"><span class="vc-cb">Campus Bike · Stufe 3</span><h3>User Flow</h3><p>Hauptablauf: App öffnen → Stationen nach Entfernung → Station wählen → Rad wählen → Reservieren → Bestätigung mit Countdown. Alternativen: Filter nach Radtyp, Station ohne Räder (Hinweis auf nächste Station), Stornieren. Der Flow ist bewusst klein: ein MVP, das den Kernnutzen prüft.</p></div>
+
+        <div class="vc-reflect"><span class="label">Reflexion</span><ul><li>Welche Hypothese prüft Ihr nächster Prototyp?</li><li>Haben Sie schon einmal zu früh zu genau gestaltet? Was hätten Sie mit einer Skizze schneller gelernt?</li></ul></div>
+        <div class="vc-summary"><h2>Zusammenfassung</h2><ul>
+          <li>Vibe Coding ergänzt den menschzentrierten Prozess, vor allem im Lösungsraum.</li>
+          <li>Der Problemraum bleibt Arbeit mit Menschen, KI hilft höchstens beim Auswerten.</li>
+          <li>Jeder Prototyp prüft eine Hypothese. Fidelity richtet sich nach der Frage.</li>
+          <li>Figma eignet sich für Gestaltung und Struktur, Code für Verhalten, Zustände und echte Geräte.</li></ul></div>
+        <div class="ex-done" data-ex="prozess"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 04 WERKZEUGE ================= -->
+    <section class="page" id="p-werkzeuge" data-page="werkzeuge">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 04 · Methodik und Werkzeuge</span>
+        <h1>Die Werkzeuglandschaft</h1>
+        <p class="lead">Werkzeuge für KI-gestützte Entwicklung ändern sich im Monatsrhythmus. Ihre methodische Funktion ändert sich langsamer. Dieses Kapitel ordnet aktuelle Werkzeuge in fünf Kategorien und zeigt, nach welchen Kriterien Sie für ein Projekt auswählen.</p>
+        <div class="ex-meta"><span><i></i>ca. 12 Minuten</span><span><i></i>Tool-Finder</span><span><i></i>Stand 12/2026</span></div>
+        <hr class="rule">
+        <div class="note"><span class="badge-i">i</span><p>Funktionen, Preise und Tarife ändern sich laufend. Dieses Kapitel nennt deshalb keine Preise und beschreibt Werkzeuge nur auf der Ebene, die zum Stand 12/2026 auf den Seiten der Anbieter dokumentiert ist. Prüfen Sie vor einem Projekt die aktuelle Dokumentation.</p></div>
+
+        <h2>Fünf Kategorien nach methodischer Funktion</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Kategorie</th><th>Beispiele</th><th>Was sie methodisch leisten</th></tr></thead>
+          <tbody>
+            <tr><td><a class="gl" href="#glossar">Design-to-Code</a></td><td>Figma Make</td><td>Aus Entwürfen oder Prompts entstehen interaktive Prototypen und Web-Apps, nah am vorhandenen Design. Figma Make bietet unter anderem einen Planmodus, Bearbeitung im Code, Veröffentlichen und je nach Tarif Codeexport (<a href="#q-figmamake">Figma 2026</a>).</td></tr>
+            <tr><td>Browserbasierte App-Builder</td><td>Lovable, Bolt, v0</td><td>Vollständige Web-Apps aus Beschreibungen, mit Vorschau im Browser, oft mit Anbindung an Datenbanken, Hosting und GitHub. Schneller Einstieg, aber an die Plattform gebunden.</td></tr>
+            <tr><td><a class="gl" href="#glossar">Coding Agent</a>s</td><td>Claude Code, Codex</td><td>Agenten arbeiten in einem echten Projektordner: lesen Dateien, planen, ändern, führen Befehle und Tests aus. Hohe technische Kontrolle, lokale Ausführung möglich, Einstiegshürde höher.</td></tr>
+            <tr><td>KI-gestützte Entwicklungsumgebungen</td><td>Cursor, VS Code mit GitHub Copilot</td><td>Code-Editor mit integrierter KI: Vervollständigung, Chat und Agentenmodus direkt am Code. Gut, wenn man Änderungen im Kontext sehen und annehmen will.</td></tr>
+            <tr><td>Chatbasierte Codegenerierung</td><td>ChatGPT, Claude</td><td>Code und Erklärungen im Chat, teils mit Vorschau. Niedrige Hürde, gut für kleine Einzelstücke und zum Lernen. Für größere Projekte fehlt der Projektkontext.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Die Kategorien nähern sich an: Coding Agents bekommen grafische Oberflächen, Entwicklungsumgebungen Agentenmodi, App-Builder Codeexport. Für die Auswahl hilft deshalb weniger der Produktname als die Frage, wie viel Kontrolle, Weiterentwicklung und Unabhängigkeit ein Projekt braucht.</p>
+
+        <h2>Vergleichskriterien</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Kriterium</th><th>Design-to-Code</th><th>App-Builder</th><th>Coding Agent</th><th>KI-IDE</th><th>Chat</th></tr></thead>
+          <tbody>
+            <tr><td>Einstiegshürde</td><td>niedrig</td><td>niedrig</td><td>mittel bis hoch</td><td>mittel</td><td>sehr niedrig</td></tr>
+            <tr><td>Visuelle Kontrolle</td><td>hoch</td><td>mittel</td><td>über Vorschau im Browser</td><td>über Vorschau im Browser</td><td>gering</td></tr>
+            <tr><td>Funktionale Komplexität</td><td>niedrig bis mittel</td><td>mittel</td><td>hoch</td><td>hoch</td><td>niedrig</td></tr>
+            <tr><td>Technische Kontrolle</td><td>gering bis mittel</td><td>mittel</td><td>hoch</td><td>hoch</td><td>gering</td></tr>
+            <tr><td>Export, Weiterentwicklung</td><td>je nach Tarif</td><td>meist über GitHub</td><td>volle Projektdateien</td><td>volle Projektdateien</td><td>manuell kopieren</td></tr>
+            <tr><td>Lokale Ausführung</td><td>nein</td><td>nein, nach Export ja</td><td>ja</td><td>ja</td><td>nach Kopieren ja</td></tr>
+            <tr><td>Datenschutz</td><td>Cloud des Anbieters</td><td>Cloud des Anbieters</td><td>Code lokal, Anfragen an Modellanbieter</td><td>Code lokal, Anfragen an Modellanbieter</td><td>Cloud des Anbieters</td></tr>
+            <tr><td><a class="gl" href="#glossar">Plattformabhängigkeit</a></td><td>hoch</td><td>hoch</td><td>gering</td><td>gering</td><td>gering</td></tr>
+            <tr><td>Typische Aufgabe</td><td>Entwurf erlebbar machen</td><td>MVP mit Daten testen</td><td>Prototyp weiterentwickeln</td><td>gezielt am Code arbeiten</td><td>Einzelfrage, Lernen</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small muted">Qualitative Einordnung nach Kategorie, Stand 12/2026. Einzelne Werkzeuge können abweichen. Kosten hängen von Tarif und Nutzungsmenge ab und werden hier bewusst nicht genannt.</p>
+        <div class="vc-merke"><span class="label">Merksatz</span><p>Wählen Sie die Werkzeugkategorie nach Zweck, Kontrolle und Weiterverwendung. Ein Werkzeug, das Sie nicht verlassen können, entscheidet später über Ihr Projekt mit.</p></div>
+
+        <h2>Datenschutz im Studium</h2>
+        <p>Was Sie in ein KI-Werkzeug eingeben, verlässt in der Regel Ihren Rechner. Verwenden Sie in Prototypen nur fiktive Daten, nie echte Namen, Interviewaufnahmen mit Personenbezug, Passwörter oder API-Schlüssel. Klären Sie, welche Werkzeuge Ihre Hochschule freigegeben hat, und lesen Sie, ob Eingaben zum Training verwendet werden.</p>
+
+        <div class="demo" id="vc-finder">
+          <div class="demo-head"><h3 style="margin:0">Tool-Finder</h3><span class="small muted">Wählen Sie Anforderungen und Rahmenbedingungen.</span></div>
+          <div class="vc-finder"><form id="vc-finder-form" onsubmit="return false"></form><div><h4 style="margin:0 0 10px">Empfehlung</h4><ol class="vc-rank" id="vc-finder-out" aria-live="polite"></ol></div></div>
+          <p class="small muted">Regelbasierte Empfehlung für eine Werkzeugkategorie, keine Produktwerbung. Die Gewichtung ist im Quelltext von demos.js nachvollziehbar.</p>
+        </div>
+
+        <div class="vc-cbbox"><span class="vc-cb">Campus Bike</span><h3>Werkzeugwahl</h3><p>Für erste Varianten des Onboardings nutzt das Team Figma Make, weil die Entwürfe ohnehin in Figma liegen. Der funktionale Prototyp mit Reservierung, Countdown und gespeicherten Daten entsteht mit einem Coding Agent in einem lokalen Projektordner: Das Team möchte den Code behalten, versionieren und auf GitHub Pages veröffentlichen.</p></div>
+
+        <div class="vc-reflect"><span class="label">Reflexion</span><ul><li>Mit welchem Werkzeug arbeiten Sie gerade? In welche Kategorie fällt es, und passt es zu Ihrer Aufgabe?</li><li>Könnten Sie Ihr Projekt morgen mit einem anderen Werkzeug weiterführen?</li></ul></div>
+        <div class="vc-summary"><h2>Zusammenfassung</h2><ul>
+          <li>Fünf Kategorien: Design-to-Code, App-Builder, Coding Agents, KI-Entwicklungsumgebungen, Chat.</li>
+          <li>Kriterien: Einstieg, visuelle und technische Kontrolle, Komplexität, Export, lokale Ausführung, Datenschutz, Abhängigkeit.</li>
+          <li>Werkzeugfunktionen veralten schnell, methodische Kriterien nicht.</li>
+          <li>Nur fiktive Daten und keine Geheimnisse in KI-Werkzeuge eingeben.</li></ul></div>
+        <div class="ex-done" data-ex="werkzeuge"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 05 TECHNIK ================= -->
+    <section class="page" id="p-technik" data-page="technik">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 05 · Methodik und Werkzeuge</span>
+        <h1>Technisches Grundwissen für UX-Gestaltende</h1>
+        <p class="lead">Sie müssen nicht programmieren können, um mit KI Anwendungen zu entwickeln. Sie müssen aber verstehen, woraus eine Web-App besteht, damit Sie präzise Anforderungen stellen, Fehler beschreiben und Grenzen erkennen. Dieses Kapitel ist Orientierungswissen, kein Programmierkurs.</p>
+        <div class="ex-meta"><span><i></i>ca. 20 Minuten</span><span><i></i>Schichten-Inspektor</span><span><i></i>Architekturdiagramm</span></div>
+        <hr class="rule">
+
+        <h2>Drei Schichten im Browser</h2>
+        <div class="vc-cols3">
+          <div class="card"><h3 style="margin-top:0">HTML: Struktur</h3><p>Was ist auf der Seite und was bedeutet es? Überschrift, Liste, Schaltfläche, Formularfeld. <a class="gl" href="#glossar">Semantisches HTML</a> macht Bedeutung für Browser, Suchmaschinen und Screenreader lesbar.</p><p class="small muted">Gestaltungsbezug: Informationsarchitektur, Hierarchie, Barrierefreiheit.</p></div>
+          <div class="card"><h3 style="margin-top:0">CSS: Gestaltung</h3><p>Wie sieht es aus und wie verhält sich das Layout? Farben, Schriften, Abstände, Raster, Zustände wie Hover und Fokus, Anpassung an Bildschirmbreiten.</p><p class="small muted">Gestaltungsbezug: Designsystem, Tokens, responsive Raster.</p></div>
+          <div class="card"><h3 style="margin-top:0">JavaScript: Verhalten</h3><p>Was passiert, wenn etwas passiert? Reagiert auf Ereignisse, verändert Inhalte, speichert Daten, fragt Server an.</p><p class="small muted">Gestaltungsbezug: Interaktion, Zustände, Feedback, Fehler.</p></div>
+        </div>
+        <p>Der Browser liest das HTML und baut daraus das <strong>DOM</strong>, ein Baum aller Elemente. CSS gestaltet diesen Baum, JavaScript verändert ihn. Wenn die KI „das DOM aktualisiert“, ändert sie also, was gerade auf dem Bildschirm steht.</p>
+
+        <div class="demo" id="vc-insp">
+          <div class="demo-head"><h3 style="margin:0">Schichten-Inspektor: eine Stationskarte</h3><span class="small muted">Schalten Sie die Schichten ab und beobachten Sie, was fehlt.</span></div>
+          <div id="vc-insp-root"></div>
+        </div>
+
+        <h2>Frontend, Backend und was dazwischen liegt</h2>
+        <p>Das <a class="gl" href="#glossar">Frontend</a> läuft auf dem Gerät der Nutzenden. Das <a class="gl" href="#glossar">Backend</a> läuft auf einem Server und kümmert sich um geteilte Daten, Logik und Zugriffsrechte. Beide sprechen über eine <a class="gl" href="#glossar">API</a> miteinander, eine vereinbarte Schnittstelle. Eine <strong>Datenbank</strong> speichert Daten dauerhaft und für viele Menschen gleichzeitig.</p>
+
+        <div class="demo" id="vc-arch">
+          <div class="demo-head"><h3 style="margin:0">Architektur einer Web-App</h3><span class="small muted">Wählen Sie einen Baustein oder schalten Sie auf „Prototyp ohne Backend“.</span></div>
+          <div class="vc-seg" role="group" aria-label="Architekturvariante" id="vc-arch-mode"><button type="button" aria-pressed="true" data-arch="full">Produkt mit Backend</button><button type="button" aria-pressed="false" data-arch="proto">Prototyp ohne Backend</button></div>
+          <div class="vc-arch" style="margin-top:14px">
+            <figure class="vc-figure" style="margin:0"><svg viewBox="0 0 560 300" id="vc-arch-svg" role="group" aria-label="Architekturdiagramm mit auswählbaren Bausteinen">
+              <defs><marker id="vc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" style="fill:var(--accent)"/></marker></defs>
+              <path class="flow" data-f="api" d="M175 90 H265"/><path class="flow" data-f="api" d="M265 110 H175"/>
+              <path class="flow" data-f="db" d="M400 100 H455"/>
+              <path class="flow" data-f="ls" d="M100 140 V205"/>
+              <g class="node" data-n="fe" tabindex="0" role="button" aria-label="Frontend"><rect x="20" y="60" width="155" height="80" rx="12"/><text x="97" y="95" text-anchor="middle" class="vc-svg-t">Frontend</text><text x="97" y="115" text-anchor="middle" class="vc-svg-s">HTML · CSS · JS</text></g>
+              <g class="node" data-n="api" tabindex="0" role="button" aria-label="API"><rect x="265" y="60" width="135" height="80" rx="12"/><text x="332" y="95" text-anchor="middle" class="vc-svg-t">API und Backend</text><text x="332" y="115" text-anchor="middle" class="vc-svg-s">Logik · Rechte</text></g>
+              <g class="node" data-n="db" tabindex="0" role="button" aria-label="Datenbank"><rect x="455" y="60" width="90" height="80" rx="12"/><text x="500" y="95" text-anchor="middle" class="vc-svg-t">Datenbank</text><text x="500" y="115" text-anchor="middle" class="vc-svg-s">geteilt</text></g>
+              <g class="node" data-n="ls" tabindex="0" role="button" aria-label="Local Storage"><rect x="20" y="205" width="155" height="70" rx="12"/><text x="97" y="236" text-anchor="middle" class="vc-svg-t">Local Storage</text><text x="97" y="256" text-anchor="middle" class="vc-svg-s">nur dieses Gerät</text></g>
+              <g class="node" data-n="host" tabindex="0" role="button" aria-label="Hosting"><rect x="265" y="205" width="135" height="70" rx="12"/><text x="332" y="236" text-anchor="middle" class="vc-svg-t">Hosting</text><text x="332" y="256" text-anchor="middle" class="vc-svg-s">liefert Dateien aus</text></g>
+              <text x="220" y="80" text-anchor="middle" class="vc-svg-s">Anfrage</text><text x="220" y="128" text-anchor="middle" class="vc-svg-s">Antwort</text>
+            </svg><figcaption>Schematische Architektur. Die Bausteine sind als Schaltflächen bedienbar.</figcaption></figure>
+            <div class="vc-dd-panel" id="vc-arch-panel" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="vc-merke"><span class="label">Merksatz</span><p>Ein Prototyp braucht nicht zwingend ein Backend. Solange eine Person allein testet und fiktive Daten genügen, reichen das Frontend und <a class="gl" href="#glossar">Local Storage</a>. Ein Backend wird nötig, sobald mehrere Menschen dieselben Daten sehen oder ändern.</p></div>
+
+        <h2>Begriffe, die in KI-Antworten ständig vorkommen</h2>
+        <dl class="vc-deflist">
+          <dt><a class="gl" href="#glossar">Komponente</a></dt><dd>Wiederverwendbarer Baustein mit eigenem Aufbau und Verhalten. Entspricht der Komponente in Figma, nur im Code.</dd>
+          <dt><a class="gl" href="#glossar">Framework</a></dt><dd>Vorgefertigte Struktur wie React oder Vue. Viele KI-Werkzeuge wählen eines automatisch. Für einfache Prototypen reicht oft reines HTML, CSS und JavaScript, das ist leichter zu verstehen und zu hosten.</dd>
+          <dt>Anwendungszustand</dt><dd>Alle Daten, die gerade gelten: welcher Filter aktiv ist, ob eine Reservierung läuft. Mehr dazu in <a href="#interaktion">Kapitel 09</a>.</dd>
+          <dt>Datenhaltung</dt><dd>Wo Daten liegen: im Speicher (weg nach Neuladen), im Local Storage (bleibt auf diesem Gerät), in einer Datenbank (für alle).</dd>
+          <dt>Dateistruktur</dt><dd>Wie ein Projekt geordnet ist, etwa <code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, <code>data.js</code>. Eine klare Struktur hilft Ihnen und der KI, Änderungen gezielt zu machen.</dd>
+          <dt>Abhängigkeiten</dt><dd>Fremde Pakete, die ein Projekt nutzt. Jede Abhängigkeit kann veralten, Lücken haben oder, bei KI-Halluzinationen, gar nicht existieren.</dd>
+          <dt>Lokaler Webserver</dt><dd>Ein kleines Programm, das Ihr Projekt unter <code>http://localhost</code> ausliefert, z. B. <code>python3 -m http.server</code>. Manche Funktionen laufen nur so, nicht per Doppelklick auf die Datei.</dd>
+          <dt>Hosting und <a class="gl" href="#glossar">Deployment</a></dt><dd>Das Projekt öffentlich bereitstellen, etwa auf GitHub Pages. Statische Seiten wie diese Lern-App brauchen kein Backend.</dd>
+          <dt>Browser-Entwicklerwerkzeuge</dt><dd>Mit Rechtsklick und „Untersuchen“ sehen Sie das DOM, die angewendeten CSS-Regeln, Fehlermeldungen in der Konsole und den Local Storage. Das wichtigste Werkzeug, um Fehler für die KI zu beschreiben (<a href="#iteration">Kapitel 10</a>).</dd>
+        </dl>
+
+        <div class="vc-cbbox"><span class="vc-cb">Campus Bike</span><h3>Architekturentscheidung</h3><p>Der Prototyp besteht aus vier Dateien: <code>index.html</code>, <code>styles.css</code> mit den Tokens, <code>data.js</code> mit sechs fiktiven Stationen und <code>app.js</code> mit der Logik. Die Reservierung liegt im Local Storage. Kein Backend, keine Karten-API, kein Framework. So kann jede Person im Team den Code lesen und das Projekt per GitHub Pages teilen.</p></div>
+
+        <div class="vc-reflect"><span class="label">Reflexion</span><ul><li>Öffnen Sie die Entwicklerwerkzeuge Ihres Browsers auf dieser Seite. Finden Sie im Tab „Application“ bzw. „Speicher“ die Einträge mit dem Präfix <code>vc1:</code>?</li><li>Braucht Ihr Projekt ein Backend, oder reicht ein Prototyp mit Local Storage für Ihre Testfrage?</li></ul></div>
+        <div class="vc-summary"><h2>Zusammenfassung</h2><ul>
+          <li>HTML strukturiert, CSS gestaltet, JavaScript reagiert. Jede Schicht hat einen Gestaltungsbezug.</li>
+          <li>Frontend, Backend, API und Datenbank: ein Backend braucht es erst für geteilte Daten.</li>
+          <li>Prototypen kommen oft mit Frontend und Local Storage aus.</li>
+          <li>Entwicklerwerkzeuge des Browsers sind das wichtigste Hilfsmittel, um Fehler zu beschreiben.</li></ul></div>
+        <div class="ex-done" data-ex="technik"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 06 SPEZIFIKATION ================= -->
+    <section class="page" id="p-spezifikation" data-page="spezifikation">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 06 · Methodik und Werkzeuge</span>
+        <h1>Vom UX-Konzept zur Spezifikation</h1>
+        <p class="lead">Die Qualität KI-generierter Anwendungen hängt stärker von der Vorarbeit ab als vom Werkzeug. Eine KI füllt jede Lücke in der Beschreibung mit einer plausiblen Annahme. Je präziser Konzept, Ablauf und Anforderungen sind, desto weniger muss sie raten. Dieses Kapitel ist das Herzstück des Moduls.</p>
+        <div class="ex-meta"><span><i></i>ca. 30 Minuten</span><span><i></i>Erweiterter KFW-Workflow</span><span><i></i>Spec-Builder mit Markdown-Export</span></div>
+        <hr class="rule">
+
+        <h2>Der KFW-Workflow, erweitert</h2>
+        <p>Im Studiengang arbeiten Sie nach dem KFW-Workflow: <strong>K</strong>onzept, <strong>F</strong>lussdiagramm, <strong>W</strong>ireframes. Für die KI-gestützte Implementierung wird er um sechs Schritte erweitert. Die ersten drei bleiben unverändert wichtig, sie sind die Grundlage für alles Weitere.</p>
+        <ol class="vc-flow9" aria-label="Erweiterter KFW-Workflow in neun Schritten">
+          <li class="kfw"><b>1 · Konzept</b><span>Problem, Zielgruppe, Kontext, Ziel</span></li>
+          <li class="kfw"><b>2 · Flussdiagramm</b><span>Abläufe, Entscheidungen, Fehlerwege</span></li>
+          <li class="kfw"><b>3 · Wireframes</b><span>Struktur der Kernscreens</span></li>
+          <li><b>4 · Gestaltung und Designsystem</b><span>Tokens, Komponenten, Regeln</span></li>
+          <li><b>5 · Projektspezifikation</b><span>Stories, Anforderungen, Kriterien</span></li>
+          <li><b>6 · Implementierungsplan</b><span>Prüfbare Teilschritte</span></li>
+          <li><b>7 · KI-gestützte Implementierung</b><span>Schritt für Schritt</span></li>
+          <li><b>8 · Testing und Evaluation</b><span>Funktion, Usability, Accessibility</span></li>
+          <li><b>9 · Dokumentation</b><span>Entscheidungen, Prompts, Grenzen</span></li>
+        </ol>
+        <p class="small muted">Schritte 1–3: KFW-Workflow des Studiengangs. Schritte 4–9: Erweiterung für die KI-gestützte Implementierung. Die Schritte überlappen und wiederholen sich in Iterationen.</p>
+
+        <h2>Problem, Zielgruppe, Kontext</h2>
+        <p>Die <strong>Problemdefinition</strong> beschreibt ein beobachtetes Problem, keine Lösung. „Wir brauchen eine App“ ist keine Problemdefinition. Die <strong>Zielgruppe</strong> nennt Merkmale, die für die Gestaltung relevant sind, etwa Erfahrung, Einschränkungen, Ziele. Der <strong>Nutzungskontext</strong> beschreibt, wo, wann und unter welchen Bedingungen genutzt wird. Ein <strong>Nutzungsszenario</strong> verbindet alles zu einer kurzen Geschichte (siehe Lea in <a href="#rolle">Kapitel 02</a>). Methoden dazu finden Sie in <a href="../ux-evaluation/">UX &amp; Evaluation</a>.</p>
+
+        <h2>User Stories und Informationsarchitektur</h2>
+        <p>Eine <a class="gl" href="#glossar">User Story</a> beschreibt eine Anforderung aus Sicht der Nutzenden: <em>„Als Studentin möchte ich sehen, welche Station in meiner Nähe freie E-Bikes hat, damit ich nicht umsonst hinlaufe.“</em> Rolle, Ziel und Nutzen machen klar, wofür etwas gebaut wird, und helfen der KI, sinnvoll zu priorisieren.</p>
+        <p>Die <strong>Informationsarchitektur</strong> legt fest, welche Bereiche es gibt, wie sie heißen und wie sie zusammenhängen. Ein <strong>User Flow</strong> beschreibt den Weg durch diese Struktur für eine Aufgabe. Grundlagen dazu: <a href="../navigation/">Navigation &amp; Interface-Patterns</a>.</p>
+
+        <figure class="vc-figure">
+          <svg viewBox="0 0 720 330" role="img" aria-labelledby="vc-flow-t vc-flow-d"><title id="vc-flow-t">Flussdiagramm Reservierung Campus Bike</title><desc id="vc-flow-d">Start, Stationsliste, Station wählen. Entscheidung: Räder frei? Nein führt zum Hinweis auf die nächste Station und zurück zur Liste. Ja: Rad wählen, Reservieren. Entscheidung: Online und Rad noch frei? Nein: Fehlermeldung und zurück zur Radwahl. Ja: Bestätigung mit Countdown. Danach optional Stornieren mit Rückfrage.</desc>
+            <defs><marker id="vc-fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--control-border)"/></marker></defs>
+            <g class="vc-svg-line" style="marker-end:url(#vc-fa)"><path d="M90 55 V80"/><path d="M90 125 V150"/><path d="M90 195 V215"/><path d="M150 245 H210"/><path d="M300 245 H350"/><path d="M440 245 H480"/><path d="M590 245 H616"/><path d="M535 215 V170 H255 V218" /><path d="M90 275 V300 H20 V102 H30"/></g>
+            <rect x="40" y="20" width="100" height="35" rx="18" class="vc-svg-acc"/><text x="90" y="42" text-anchor="middle" class="vc-svg-t">Start</text>
+            <rect x="20" y="80" width="140" height="45" rx="8" class="vc-svg-box"/><text x="90" y="107" text-anchor="middle" class="vc-svg-t">Stationsliste</text>
+            <rect x="20" y="150" width="140" height="45" rx="8" class="vc-svg-box"/><text x="90" y="177" text-anchor="middle" class="vc-svg-t">Station wählen</text>
+            <path d="M90 215 L150 245 L90 275 L30 245 Z" class="vc-svg-box"/><text x="90" y="249" text-anchor="middle" class="vc-svg-t">Räder frei?</text>
+            <text x="160" y="238" class="vc-svg-s">ja</text><text x="96" y="294" class="vc-svg-s">nein: Hinweis nächste Station</text>
+            <rect x="210" y="222" width="90" height="45" rx="8" class="vc-svg-box"/><text x="255" y="249" text-anchor="middle" class="vc-svg-t">Rad wählen</text>
+            <rect x="350" y="222" width="90" height="45" rx="8" class="vc-svg-box"/><text x="395" y="249" text-anchor="middle" class="vc-svg-t">Reservieren</text>
+            <path d="M535 215 L590 245 L535 275 L480 245 Z" class="vc-svg-box"/><text x="535" y="242" text-anchor="middle" class="vc-svg-t">online und</text><text x="535" y="257" text-anchor="middle" class="vc-svg-t">frei?</text>
+            <text x="545" y="190" class="vc-svg-s">nein: Fehlermeldung, anderes Rad</text><text x="596" y="238" class="vc-svg-s">ja</text>
+            <rect x="616" y="222" width="102" height="45" rx="8" class="vc-svg-acc"/><text x="667" y="242" text-anchor="middle" class="vc-svg-t">Bestätigung</text><text x="667" y="258" text-anchor="middle" class="vc-svg-s">Countdown 15:00</text>
+          </svg>
+          <figcaption><span class="vc-cb">Campus Bike · Stufe 4</span> Flussdiagramm der Reservierung mit Entscheidungen und Fehlerwegen. Die Fehlerwege sind genau die Stellen, die eine KI ohne Vorgabe am häufigsten weglässt.</figcaption>
+        </figure>
+
+        <figure class="vc-figure">
+          <svg viewBox="0 0 720 300" role="img" aria-labelledby="vc-wf-t vc-wf-d"><title id="vc-wf-t">Wireframes Campus Bike</title><desc id="vc-wf-d">Drei Wireframes. Stationsliste: Suchfeld, Umschalter Liste oder Karte, Filterchips, Karten mit Name, Entfernung und Anzahl freier Räder. Station: Name, Entfernung, Liste der Räder zur Auswahl, unten fixierter Button Reservieren. Bestätigung: Häkchen, Rad und Station, großer Countdown, Button Stornieren.</desc>
+            <g><rect x="20" y="10" width="200" height="280" rx="18" class="vc-svg-box"/><text x="120" y="34" text-anchor="middle" class="vc-svg-t">Stationen</text><rect x="36" y="46" width="168" height="22" rx="6" class="vc-svg-box"/><rect x="36" y="76" width="168" height="20" rx="6" class="vc-svg-acc"/><rect x="36" y="104" width="40" height="16" rx="8" class="vc-svg-box"/><rect x="80" y="104" width="40" height="16" rx="8" class="vc-svg-box"/><rect x="124" y="104" width="40" height="16" rx="8" class="vc-svg-box"/><rect x="36" y="130" width="168" height="38" rx="8" class="vc-svg-box"/><rect x="36" y="174" width="168" height="38" rx="8" class="vc-svg-box"/><rect x="36" y="218" width="168" height="38" rx="8" class="vc-svg-box"/><text x="46" y="153" class="vc-svg-s">Mensa · 120 m</text><text x="194" y="153" text-anchor="end" class="vc-svg-s">4 frei</text></g>
+            <g><rect x="260" y="10" width="200" height="280" rx="18" class="vc-svg-box"/><text x="360" y="34" text-anchor="middle" class="vc-svg-t">‹ Mensa</text><text x="276" y="60" class="vc-svg-s">120 m · 4 Räder frei</text><rect x="276" y="72" width="168" height="34" rx="8" class="vc-svg-box"/><rect x="276" y="112" width="168" height="34" rx="8" class="vc-svg-acc"/><rect x="276" y="152" width="168" height="34" rx="8" class="vc-svg-box"/><text x="290" y="133" class="vc-svg-s">◉ E-Bike 12 · Akku 82 %</text><rect x="276" y="240" width="168" height="36" rx="8" class="vc-svg-acc"/><text x="360" y="263" text-anchor="middle" class="vc-svg-t">Reservieren</text></g>
+            <g><rect x="500" y="10" width="200" height="280" rx="18" class="vc-svg-box"/><text x="600" y="34" text-anchor="middle" class="vc-svg-t">Meine Reservierung</text><circle cx="600" cy="80" r="20" class="vc-svg-acc"/><text x="600" y="86" text-anchor="middle" class="vc-svg-t">✓</text><text x="600" y="124" text-anchor="middle" class="vc-svg-s">E-Bike 12 an Mensa</text><text x="600" y="170" text-anchor="middle" style="font:700 34px var(--f-mono);fill:var(--ink)">14:59</text><rect x="516" y="240" width="168" height="36" rx="8" class="vc-svg-box"/><text x="600" y="263" text-anchor="middle" class="vc-svg-t">Stornieren</text></g>
+          </svg>
+          <figcaption><span class="vc-cb">Campus Bike · Stufe 5</span> Wireframes der drei Kernscreens. Sie legen Struktur und Reihenfolge fest, nicht Farben oder Schriften.</figcaption>
+        </figure>
+
+        <h2>Funktionale und nichtfunktionale Anforderungen</h2>
+        <p><strong>Funktionale Anforderungen</strong> beschreiben, was das System tun soll: „Die App zeigt alle Stationen mit der Anzahl freier Räder.“ <strong>Nichtfunktionale Anforderungen</strong> beschreiben, wie gut es das tun soll: Leistung, Barrierefreiheit, Datenschutz, Wartbarkeit. Beide müssen prüfbar sein. Das Qualitätsmodell ISO/IEC 25010 nennt dafür Merkmale wie Zuverlässigkeit, Sicherheit und Wartbarkeit (<a href="#q-iso25010">ISO/IEC 25010</a>).</p>
+
+        <div class="demo" id="vc-reqs">
+          <div class="demo-head"><h3 style="margin:0">Unzureichend oder präzise?</h3><span class="small muted">Schalten Sie zwischen den Fassungen um.</span></div>
+          <div class="vc-seg" role="group" aria-label="Fassung wählen"><button type="button" aria-pressed="true" data-req="bad">Unzureichend</button><button type="button" aria-pressed="false" data-req="good">Präzise</button></div>
+          <div class="table-wrap" style="margin-top:14px"><table id="vc-reqs-table"><thead><tr><th>Bereich</th><th>Anforderung</th><th>Was die KI daraus macht</th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <h2>MVP und Priorisierung</h2>
+        <p>Ein <a class="gl" href="#glossar">MVP</a> ist die kleinste Version, mit der sich der Kernnutzen prüfen lässt. Für Campus Bike: Stationen sehen, ein Rad reservieren, stornieren. Karte, Onboarding und Filter sind nützlich, aber für die erste Testfrage nicht nötig. Die <strong>MoSCoW-Methode</strong> hilft: <em>Must</em>, <em>Should</em>, <em>Could</em>, <em>Won’t</em>. Gerade die Won’t-Liste ist für KI-Werkzeuge wichtig, sonst fügen sie ungefragt Login, Benachrichtigungen oder Bezahlung hinzu.</p>
+
+        <h2>Akzeptanzkriterien</h2>
+        <p>Ein <a class="gl" href="#glossar">Akzeptanzkriterium</a> legt fest, wann eine Anforderung erfüllt ist. Das Format <strong>Gegeben – Wenn – Dann</strong> zwingt zu beobachtbaren Aussagen:</p>
+        <pre class="vc-pre"><b>Gegeben</b> eine aktive Reservierung
+<b>Wenn</b> ich die Seite neu lade
+<b>Dann</b> sehe ich die Reservierung mit dem korrekten Restcountdown
+
+<b>Gegeben</b> eine Station ohne freie Räder
+<b>Wenn</b> ich sie öffne
+<b>Dann</b> sehe ich einen Hinweis und die nächste Station mit freien Rädern</pre>
+        <p>Akzeptanzkriterien sind doppelt nützlich: Die KI weiß, was sie erreichen soll, und Sie wissen, was Sie testen müssen.</p>
+
+        <h2>PRD und Implementierungsplan</h2>
+        <p>Ein <a class="gl" href="#glossar">PRD</a> (Product Requirements Document) bündelt Problem, Ziel, Zielgruppe, Stories, Anforderungen, Kriterien und Abgrenzungen. Für einen studentischen Prototyp reichen zwei bis drei Seiten Markdown. Der <strong>Implementierungsplan</strong> zerlegt die Umsetzung in Teilschritte, die jeweils ein sichtbares, testbares Ergebnis liefern. Lassen Sie ihn von der KI vorschlagen, prüfen Sie ihn aber selbst, bevor Code entsteht. Vorlagen dafür finden Sie in der <a href="#vorlagen">Vorlagenbibliothek</a>.</p>
+        <div class="vc-merke"><span class="label">Merksatz</span><p>Jede Lücke in der Spezifikation füllt die KI mit einer Annahme. Gute Vorarbeit ist kein Umweg, sondern der schnellste Weg zu einem brauchbaren Ergebnis.</p></div>
+
+        <div class="demo">
+          <div class="demo-head"><h3 style="margin:0">Spec-Builder kompakt</h3><span class="small muted">Aus einer groben Idee eine Projektspezifikation als Markdown</span></div>
+          <p class="small">Füllen Sie die Felder aus oder laden Sie das Campus-Bike-Beispiel. Die ausführliche Fassung mit 20 Feldern ist der <a href="#builder">Briefing Builder</a>.</p>
+          <div id="vc-spec-mini" data-key="spec-mini"></div>
+        </div>
+
+        <div class="vc-cbbox"><span class="vc-cb">Campus Bike · Stufe 8</span><h3>Projektspezifikation</h3><p>Die vollständige Campus-Bike-Spezifikation ist im <a href="#builder">Briefing Builder</a> hinterlegt: Klicken Sie dort auf „Campus-Bike-Beispiel laden“. Sie enthält 20 Abschnitte von der Problemstellung bis zu den Testanforderungen und die Anweisung an die KI, zuerst einen Plan zu erstellen.</p></div>
+
+        <div class="vc-reflect"><span class="label">Reflexion</span><ul><li>Nehmen Sie eine Anforderung aus Ihrem Projekt. Ist sie so formuliert, dass jemand anderes sie testen könnte?</li><li>Was steht auf Ihrer Won’t-Liste?</li></ul></div>
+        <div class="vc-summary"><h2>Zusammenfassung</h2><ul>
+          <li>KFW-Workflow (Konzept, Flussdiagramm, Wireframes) plus Designsystem, Spezifikation, Plan, Implementierung, Test, Dokumentation.</li>
+          <li>User Stories nennen Rolle, Ziel und Nutzen. Akzeptanzkriterien nach Gegeben – Wenn – Dann machen Anforderungen prüfbar.</li>
+          <li>Nichtfunktionale Anforderungen brauchen Messgrößen. „Schnell“ und „intuitiv“ sind nicht prüfbar.</li>
+          <li>MVP und Won’t-Liste verhindern ungefragte Zusatzfunktionen.</li>
+          <li>Ein knappes PRD und ein Plan in prüfbaren Teilschritten gehören vor jede Implementierung.</li></ul></div>
+        <div class="ex-done" data-ex="spezifikation"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 07 PROMPTING ================= -->
+    <section class="page" id="p-prompting" data-page="prompting">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 07 · Gestaltung und Implementierung</span>
+        <h1>Prompting und Context Engineering</h1>
+        <p class="lead">Ein einzelner guter Prompt reicht für eine kleine Aufgabe. Für eine Anwendung braucht die KI einen ganzen Projektkontext: Absicht, Spezifikation, Designsystem, Regeln und den aktuellen Stand. Diesen Kontext zu gestalten ist eine Designaufgabe.</p>
+        <div class="ex-meta"><span><i></i>ca. 20 Minuten</span><span><i></i>Prompt-Labor mit drei Varianten</span><span><i></i>Beispiel für AGENTS.md</span></div>
+        <hr class="rule">
+
+        <h2>Vom Prompt zum Kontext</h2>
+        <p><a class="gl" href="#glossar">Prompt Engineering</a> optimiert eine einzelne Anweisung. <a class="gl" href="#glossar">Context Engineering</a> gestaltet alles, was ein Modell bei der Arbeit sieht: die Aufgabe, die Spezifikation, Projektregeln, Beispiele, Dateien und den bisherigen Verlauf. Anthropic beschreibt das Ziel als die kleinste Menge hochrelevanter Information, die das gewünschte Ergebnis wahrscheinlich macht (<a href="#q-anthropic-ce">Anthropic 2025</a>). Mehr ist also nicht automatisch besser.</p>
+        <figure class="vc-figure">
+          <svg viewBox="0 0 720 230" role="img" aria-labelledby="vc-ctx-t vc-ctx-d"><title id="vc-ctx-t">Schichten des Projektkontexts</title><desc id="vc-ctx-d">Fünf Schichten von außen nach innen: Projektweite Instruktionen wie AGENTS.md, Spezifikation und PRD, Designsystem und Tokens, aktueller Teilschritt mit Akzeptanzkriterien, und im Zentrum der konkrete Prompt.</desc>
+            <rect x="10" y="10" width="700" height="210" rx="18" class="vc-svg-box"/><text x="26" y="34" class="vc-svg-t">Projektweite Instruktionen (AGENTS.md, CLAUDE.md, Regeln)</text>
+            <rect x="40" y="46" width="640" height="164" rx="16" class="vc-svg-box"/><text x="56" y="70" class="vc-svg-t">Spezifikation und PRD</text>
+            <rect x="70" y="82" width="580" height="118" rx="14" class="vc-svg-box"/><text x="86" y="106" class="vc-svg-t">Designsystem, Tokens, Wireframes, Referenzen</text>
+            <rect x="100" y="118" width="520" height="72" rx="12" class="vc-svg-box"/><text x="116" y="142" class="vc-svg-t">Aktueller Teilschritt mit Akzeptanzkriterien</text>
+            <rect x="380" y="150" width="226" height="32" rx="10" class="vc-svg-acc"/><text x="493" y="171" text-anchor="middle" class="vc-svg-t">Konkreter Prompt</text>
+          </svg>
+          <figcaption>Der Prompt ist nur der innerste Teil. Was außen liegt, gilt für viele Prompts und muss nicht jedes Mal neu geschrieben werden.</figcaption>
+        </figure>
+
+        <h2>Bausteine eines guten Prompts</h2>
+        <dl class="vc-deflist">
+          <dt>Design Intent und Ziel</dt><dd>Wozu dient das Ergebnis, für wen, was ist am wichtigsten? Zielorientiert statt lösungsorientiert: „Studierende sollen Verfügbarkeit auf einen Blick erkennen“ statt „Mach grüne Punkte“.</dd>
+          <dt>Planung vor Umsetzung</dt><dd>„Erstelle zuerst einen Plan und warte auf meine Freigabe.“ Viele Werkzeuge bieten dafür einen eigenen Planmodus.</dd>
+          <dt>Referenzen, Screenshots, Wireframes</dt><dd>Bilder sind starker Kontext. Sagen Sie, was übernommen werden soll (Struktur) und was nicht (Graustufen, Platzhaltertext).</dd>
+          <dt>Einschränkungen</dt><dd>Technik, erlaubte Abhängigkeiten, Dateien, die unverändert bleiben, was nicht gebaut wird.</dd>
+          <dt>Akzeptanzkriterien</dt><dd>Woran Sie und die KI erkennen, dass der Schritt erfüllt ist.</dd>
+          <dt>Zerlegung</dt><dd>Eine große Aufgabe in Teilschritte gliedern. Ein Schritt pro Prompt, nach jedem Schritt prüfen.</dd>
+        </dl>
+
+        <h2>Projektweite Instruktionen: AGENTS.md und CLAUDE.md</h2>
+        <p>Coding Agents lesen zu Beginn jeder Sitzung eine Instruktionsdatei im Projektordner. <code>AGENTS.md</code> ist ein offenes Format, das von vielen Werkzeugen unterstützt und seit Dezember 2025 von der Agentic AI Foundation unter dem Dach der Linux Foundation betreut wird (<a href="#q-agentsmd">agents.md</a>). <code>CLAUDE.md</code> ist das werkzeugspezifische Gegenstück für Claude Code (<a href="#q-claudemd">Anthropic</a>). Beide sind einfache Markdown-Dateien. Darin stehen Regeln, die für jede Aufgabe gelten, statt sie in jedem Prompt zu wiederholen.</p>
+        <pre class="vc-pre" aria-label="Beispiel einer AGENTS.md für Campus Bike"><b># AGENTS.md – Campus Bike</b>
+
+## Projekt
+Fiktive Web-App zum Reservieren von Campus-Fahrrädern. Prototyp für Usability-Tests, kein Produkt.
+Spezifikation: docs/spezifikation.md · Designsystem: tokens.css
+
+## Start und Test
+- Start: python3 -m http.server 8000, dann http://localhost:8000
+- Nach jeder Änderung prüfen bei 375 px und 1440 px Breite
+
+## Regeln
+- Nur HTML, CSS, JavaScript. Keine Frameworks, keine neuen Abhängigkeiten.
+- Ausschließlich Tokens aus tokens.css verwenden. Keine festen Farb- oder Abstandswerte.
+- Alle Bedienelemente sind echte &lt;button&gt;- oder &lt;a&gt;-Elemente, per Tastatur bedienbar, Fokus sichtbar.
+- Nur fiktive Daten. Keine Geheimnisse oder Schlüssel im Code.
+- Vor größeren Änderungen einen Plan vorschlagen und auf Freigabe warten.
+- Ändere nur Dateien, die für den aktuellen Schritt nötig sind.</pre>
+        <p>Viele Werkzeuge unterstützen zusätzlich wiederverwendbare <strong>Regeln</strong> und <strong>Skills</strong>: kleine Anleitungen für wiederkehrende Aufgaben, etwa „Accessibility-Audit durchführen“. Die Prinzipien bleiben gleich: kurz, konkret, prüfbar.</p>
+
+        <h2>Kontextfenster und Kontextverlust</h2>
+        <p>Ein Modell kann nur eine begrenzte Menge Text gleichzeitig berücksichtigen, das <strong>Kontextfenster</strong>. In langen Sitzungen werden frühe Informationen verdrängt oder zusammengefasst, und die Aufmerksamkeit für Details nimmt ab. Typische Anzeichen: Die KI vergisst Regeln, führt gelöste Fehler wieder ein oder verwendet andere Farben. Gegenmittel: wichtige Regeln in die Instruktionsdatei, Spezifikation als Datei statt im Chat, neue Sitzung pro größerem Teilschritt, Zwischenstände dokumentieren.</p>
+
+        <h2>Gezielt korrigieren, unbeabsichtigte Änderungen vermeiden</h2>
+        <div class="vc-vs">
+          <div class="bad"><span class="k">Unscharf</span><p>„Der Button sieht komisch aus, mach das besser.“</p></div>
+          <div class="good"><span class="k">Gezielt</span><p>„Im Screen Station ist der Button ‚Reservieren‘ 36 px hoch. Erhöhe ihn auf mindestens 44 px mit --space-3 als Innenabstand. Ändere nichts anderes. Zeige mir danach den Diff.“</p></div>
+        </div>
+        <p>Eine gezielte Korrektur nennt Ort, Ist, Soll, Kriterium und was unverändert bleibt. Je mehr Freiheit eine Anweisung lässt, desto mehr verändert die KI, auch Dinge, die bereits funktionierten.</p>
+
+        <div class="demo" id="vc-promptlab">
+          <div class="demo-head"><h3 style="margin:0">Prompt-Labor: drei Varianten, drei Ergebnisse</h3><span class="vc-sim">Simulation · didaktisch konstruiert</span></div>
+          <p class="small">Die drei Ergebnisse sind keine Ausgaben eines echten Modells. Sie wurden für dieses Modul gestaltet, um typische Unterschiede zu zeigen, wie sie bei vagen und präzisen Aufträgen auftreten. Wählen Sie einen Vergleichsmodus.</p>
+          <div class="vc-seg" role="group" aria-label="Vergleichsmodus"><button type="button" aria-pressed="true" data-pl="all">Nebeneinander</button><button type="button" aria-pressed="false" data-pl="0">Vager Prompt</button><button type="button" aria-pressed="false" data-pl="1">Strukturierter Prompt</button><button type="button" aria-pressed="false" data-pl="2">Projektkontext</button></div>
+          <div class="vc-pl" id="vc-pl" style="margin-top:14px"></div>
+        </div>
+        <div class="vc-merke"><span class="label">Merksatz</span><p>Die Qualität des Ergebnisses folgt der Qualität des Kontexts. Ein vager Prompt erzeugt ein durchschnittliches Interface, ein präziser Projektkontext ein überprüfbares.</p></div>
+
+        <div class="vc-reflect"><span class="label">Reflexion</span><ul><li>Welche drei Regeln würden in der AGENTS.md Ihres Projekts stehen?</li><li>Wann haben Sie zuletzt eine KI etwas ändern lassen, das Sie gar nicht ändern wollten? Wie hätte der Prompt das verhindert?</li></ul></div>
+        <div class="vc-summary"><h2>Zusammenfassung</h2><ul>
+          <li>Context Engineering gestaltet alle Informationen, die das Modell sieht, nicht nur den Prompt.</li>
+          <li>Gute Prompts nennen Ziel, Plan zuerst, Referenzen, Einschränkungen und Akzeptanzkriterien.</li>
+          <li>AGENTS.md und CLAUDE.md halten projektweite Regeln fest. Keine Geheimnisse hineinschreiben.</li>
+          <li>Kontextfenster sind begrenzt: Regeln in Dateien, eine Sitzung pro Teilschritt.</li>
+          <li>Gezielte Korrekturen nennen Ort, Ist, Soll und was unverändert bleibt.</li></ul></div>
+        <div class="ex-done" data-ex="prompting"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 08 DESIGNSYSTEM ================= -->
+    <section class="page" id="p-designsystem" data-page="designsystem">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 08 · Gestaltung und Implementierung</span>
+        <h1>Designsysteme und visuelle Kontrolle</h1>
+        <p class="lead">Ohne gestalterische Vorgaben greift eine KI auf das Wahrscheinlichste zurück: das durchschnittliche Interface. Ein Designsystem mit benannten Tokens und definierten Komponenten macht Gestaltung maschinenlesbar und gibt Ihnen die Kontrolle über Konsistenz und Eigenständigkeit zurück.</p>
+        <div class="ex-meta"><span><i></i>ca. 25 Minuten</span><span><i></i>Design-Token-Editor mit zwei Screens</span><span><i></i>Export als CSS und JSON</span></div>
+        <hr class="rule">
+        <p class="small muted">Grundlagen vertieft die Lern-App <a href="../designsysteme/">Designsysteme &amp; Styleguides</a>. Typografie, Farbe und Raster behandeln <a href="../typografie/">Typografie</a>, <a href="../farbgestaltung/">Farbgestaltung</a> und <a href="../layout-raster/">Layout und Raster</a>. Dieses Kapitel konzentriert sich darauf, wie Sie ein Designsystem für KI-gestützte Implementierung einsetzen.</p>
+
+        <h2>Styleguide oder Designsystem?</h2>
+        <p>Ein <strong>Styleguide</strong> beschreibt, wie etwas aussehen soll, meist als Dokument für Menschen. Ein <a class="gl" href="#glossar">Designsystem</a> geht weiter: Es liefert die Bausteine selbst, als <a class="gl" href="#glossar">Design Token</a>s, <a class="gl" href="#glossar">Komponente</a>n und Regeln, die Menschen und Maschinen direkt verwenden. Für KI-Werkzeuge ist dieser Unterschied entscheidend: Ein PDF-Styleguide wird interpretiert, eine Token-Datei wird verwendet.</p>
+        <p>Das Prinzip <strong>Atomic Design</strong> ordnet Bausteine nach Komplexität: Atome (Button, Label), Moleküle (Suchfeld mit Button), Organismen (Stationsliste), Templates und Seiten (<a href="#q-frost">Frost 2016</a>). Wer einer KI sagt „Verwende die Komponente StationCard“ statt „Mach eine Karte“, bekommt Konsistenz über alle Screens.</p>
+
+        <h2>Tokens in drei Ebenen</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Ebene</th><th>Beispiel</th><th>Bedeutung</th></tr></thead>
+          <tbody>
+            <tr><td>Basis-Token</td><td><code>violet-700: #5B2E90</code></td><td>Ein Wert aus der Palette, ohne Verwendungszweck</td></tr>
+            <tr><td>Semantisches Token</td><td><code>color.action.primary → violet-700</code></td><td>Eine Entscheidung: „Primäre Aktionen sind Violett“</td></tr>
+            <tr><td>Komponenten-Token</td><td><code>button.primary.bg → color.action.primary</code></td><td>Zuordnung zu einer Komponente</td></tr>
+          </tbody>
+        </table></div>
+        <p>Semantische Tokens tragen Bedeutung. Wenn die KI <code>color.action.primary</code> verwendet, wird jede primäre Aktion gleich aussehen, und eine Änderung wirkt überall. Das Austauschformat der W3C Design Tokens Community Group liegt seit Oktober 2025 in einer ersten stabilen Fassung vor (<a href="#q-dtcg">DTCG 2025</a>). Exportieren Sie Tokens deshalb als JSON und als CSS Custom Properties.</p>
+
+        <h2>Was ein Designsystem für KI festlegen sollte</h2>
+        <div class="vc-cols">
+          <div class="card"><h3 style="margin-top:0">Grundlagen</h3><ul><li>Typografie als Skala mit Rollen (Titel, Text, Klein) statt einzelner Größen</li><li>Farben als semantische Paare mit geprüftem Kontrast</li><li>Spacing als Stufen (4, 8, 12, 16, 24, 32)</li><li>Raster und Umbruchpunkte für responsive Layouts</li><li>Radius, Rahmen, Schatten</li></ul></div>
+          <div class="card"><h3 style="margin-top:0">Komponenten und Regeln</h3><ul><li>Komponenten mit <a class="gl" href="#glossar">Komponentenvariante</a>n und Zuständen</li><li>Interaktionszustände: Hover, Fokus, Aktiv, Deaktiviert</li><li>Kompositionsregeln: eine primäre Aktion pro Screen</li><li>Inhaltsregeln: Tonalität, Fehlermeldungen</li><li>Was nicht erlaubt ist: Verläufe, Emojis, Schatten über Stufe 2</li></ul></div>
+        </div>
+
+        <div class="demo" id="vc-tokens-ch">
+          <div class="demo-head"><h3 style="margin:0">Design-Token-Editor</h3><span class="small muted">Zwei Campus-Bike-Screens und eine Komponentenübersicht reagieren sofort.</span></div>
+          <div id="vc-tokens" data-key="tokens"></div>
+        </div>
+
+        <h2>Generisch oder gestaltet?</h2>
+        <p>Ohne präzisen Kontext tendieren Modelle zu wiederkehrenden Mustern: Farbverläufe in Violett und Pink, große abgerundete Karten, gleichförmige Schatten, Emojis als Icons. In der Studie von Li et al. betonen Fachleute deshalb kritisches Denken und gestalterische Zurückhaltung, um Gleichförmigkeit zu widerstehen (<a href="#q-li">Li et al. 2026</a>). Der Vergleich zeigt dieselbe Aufgabe einmal ohne und einmal mit Designsystem.</p>
+        <div class="vc-cols" id="vc-generic">
+          <figure class="vc-figure" style="margin:0"><div class="vc-pl-shot" aria-hidden="true"><div class="sim-a"><small>9:41</small><h4>🚲 Find Your Ride!</h4><div class="card"><b>Mensa Station ✨</b><br><small>Bikes available</small></div><div class="card"><b>Library Hub 🔥</b><br><small>Bikes available</small></div><div class="card"><b>Sports Center 💪</b><br><small>Bikes available</small></div><span class="cta">Book Now 🚀</span></div></div><figcaption><span class="vc-sim">Simulation</span> Generisch: Verlauf, Emojis, englische Platzhalter, keine Zahlen, Kontrast zu gering, kein Bezug zur Marke.</figcaption></figure>
+          <figure class="vc-figure" style="margin:0"><div class="vc-pl-shot" aria-hidden="true"><div class="sim-c"><h4>Stationen</h4><div class="chips"><span class="on">Alle</span><span>E-Bike</span><span>Stadtrad</span></div><div class="row"><span><b>Mensa</b><small>120 m entfernt</small></span><span class="av">4 frei</span></div><div class="row"><span><b>Bibliothek</b><small>300 m entfernt</small></span><span class="av">3 frei</span></div><div class="row"><span><b>Sportzentrum</b><small>650 m entfernt</small></span><span class="av none">keine frei</span></div></div></div><figcaption><span class="vc-sim">Simulation</span> Mit Designsystem: semantische Farben, Typoskala, klare Hierarchie, Verfügbarkeit als Zahl und Text, Kontrast AA.</figcaption></figure>
+        </div>
+        <p class="small muted">Beide Screens sind didaktisch konstruiert und in diesem Modul gestaltet, keine Ausgaben eines Modells. Sie fassen typische Muster zusammen.</p>
+        <div class="vc-merke"><span class="label">Merksatz</span><p>Gestalterische Eigenständigkeit entsteht nicht durch Adjektive im Prompt, sondern durch Entscheidungen im Designsystem, die die KI verwenden muss.</p></div>
+
+        <div class="vc-cbbox"><span class="vc-cb">Campus Bike · Stufen 6 und 7</span><h3>Visuelles Interface und Designsystem</h3><p>Das Team leitet aus dem Design Intent („Verfügbarkeit auf einen Blick, im Gehen, mit einer Hand“) ab: Verfügbarkeit immer als Zahl und Text, nie nur als Farbe. Primärfarbe Violett nur für Aktionen. Zielgrößen ab 44 px. Spacing-Skala 4-8-12-16-24. Die Tokens stehen in <code>tokens.css</code> und <code>tokens.json</code> und sind in der AGENTS.md als verbindlich erklärt.</p></div>
+
+        <div class="vc-reflect"><span class="label">Reflexion</span><ul><li>Woran erkennen Sie ein KI-Interface, das ohne Designsystem entstanden ist?</li><li>Welche drei Tokens würden Ihr Projekt am stärksten von generischen Lösungen unterscheiden?</li></ul></div>
+        <div class="vc-summary"><h2>Zusammenfassung</h2><ul>
+          <li>Ein Designsystem liefert Bausteine, ein Styleguide nur Beschreibungen. Für KI zählt das Maschinenlesbare.</li>
+          <li>Tokens in Ebenen: Basis, semantisch, Komponente. Semantische Tokens tragen Bedeutung.</li>
+          <li>Tokens als CSS Custom Properties und JSON (DTCG-Format 2025.10) übergeben.</li>
+          <li>Komponenten mit Varianten und Zuständen sichern Konsistenz über Screens.</li>
+          <li>Präzise Designsysteme sind das wirksamste Mittel gegen generische KI-Interfaces.</li></ul></div>
+        <div class="ex-done" data-ex="designsystem"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 09 INTERAKTION ================= -->
+    <section class="page" id="p-interaktion" data-page="interaktion">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 09 · Gestaltung und Implementierung</span>
+        <h1>Interaktionsdesign und Anwendungslogik</h1>
+        <p class="lead">Ein Screen zeigt einen Moment. Eine Anwendung besteht aus vielen Momenten, die durch Ereignisse verbunden sind. KI setzt den idealen Ablauf meist überzeugend um. Was bei Fehlern, leeren Listen oder fehlender Verbindung passiert, entscheidet sie nur gut, wenn Sie es spezifizieren.</p>
+        <div class="ex-meta"><span><i></i>ca. 25 Minuten</span><span><i></i>Component State Lab</span><span><i></i>Interaktives Zustandsdiagramm</span></div>
+        <hr class="rule">
+
+        <h2>Ereignisse, Aktionen, Zustände</h2>
+        <p>Jede Interaktion folgt demselben Muster: Ein <strong>Ereignis</strong> (Tippen, Eingabe, Antwort vom Server, Ablauf eines Timers) löst eine <strong>Aktion</strong> aus, die den <strong>Zustand</strong> der Anwendung verändert. Der neue Zustand bestimmt, was angezeigt wird. Diese Logik heißt <a class="gl" href="#glossar">State Management</a>. Für Gestaltende ist sie vertrauter, als es klingt: Jede Variante einer Figma-Komponente ist ein Zustand, jeder Prototyp-Pfeil ein Übergang.</p>
+        <p>Zustandsbasiert zu denken heißt, nicht nur Screens zu entwerfen, sondern alle Zustände, in denen ein Screen sein kann, und alle Wege zwischen ihnen. Für eine KI sind das die wichtigsten Informationen, weil sie im Bild eines Screens nicht enthalten sind.</p>
+
+        <h2>Zehn Zustände einer Komponente</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Zustand</th><th>Bedeutung</th><th>Gestaltungsfrage</th></tr></thead>
+          <tbody>
+            <tr><td>Default</td><td>Ausgangszustand</td><td>Ist die Aktion als Aktion erkennbar?</td></tr>
+            <tr><td>Hover</td><td>Zeiger liegt darüber (nicht auf Touch-Geräten)</td><td>Gibt es eine Rückmeldung, ohne auf Hover angewiesen zu sein?</td></tr>
+            <tr><td>Focus</td><td>Per Tastatur ausgewählt</td><td>Ist der Fokus deutlich sichtbar (WCAG 2.4.7)?</td></tr>
+            <tr><td>Active</td><td>Wird gerade gedrückt</td><td>Spürt man, dass die Eingabe angekommen ist?</td></tr>
+            <tr><td>Disabled</td><td>Gerade nicht möglich</td><td>Wird erklärt, warum, und was zu tun ist?</td></tr>
+            <tr><td>Loading</td><td>Ergebnis steht aus</td><td>Gibt es Rückmeldung? Wird doppeltes Auslösen verhindert?</td></tr>
+            <tr><td>Empty</td><td>Keine Inhalte</td><td>Wird der Grund genannt und ein nächster Schritt angeboten?</td></tr>
+            <tr><td>Error</td><td>Etwas ist schiefgegangen</td><td>Ist die Meldung verständlich, mit Ursache und Ausweg?</td></tr>
+            <tr><td>Success</td><td>Aktion erfolgreich</td><td>Wird das Ergebnis bestätigt, auch für Screenreader?</td></tr>
+            <tr><td>Offline</td><td>Keine Verbindung</td><td>Was geht noch, was nicht, und wird das gesagt?</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="demo" id="vc-statelab">
+          <div class="demo-head"><h3 style="margin:0">Component State Lab: Reservierungskomponente</h3><span class="small muted">Versetzen Sie die Komponente in jeden Zustand.</span></div>
+          <div class="vc-seg" role="group" aria-label="Zustand wählen" id="vc-sl-seg"></div>
+          <div class="vc-state" style="margin-top:14px">
+            <div class="vc-state-stage" id="vc-sl-stage"></div>
+            <div class="vc-dd-panel" id="vc-sl-text" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <h2>Übergänge zwischen Zuständen</h2>
+        <p>Ein <strong>Zustandsdiagramm</strong> zeigt, welche Ereignisse von welchem Zustand in welchen führen. Es deckt Lücken auf: Was passiert, wenn während des Ladens die Verbindung abbricht? Kann man aus dem Fehlerzustand zurück? Das Diagramm unten ist mit der Komponente verbunden. Lösen Sie Ereignisse aus und beobachten Sie, welche Übergänge möglich sind.</p>
+        <div class="demo" id="vc-sm">
+          <div class="vc-sm-wrap">
+            <figure class="vc-figure vc-sm" style="margin:0" id="vc-sm-fig"></figure>
+            <div class="vc-sm-row"><div class="vc-state-stage" id="vc-sm-stage" style="min-height:200px"></div><div><p class="small" style="margin:0 0 6px;font-weight:600">Ereignis auslösen</p><div class="vc-events" id="vc-sm-events" role="group" aria-label="Ereignisse auslösen"></div><ol class="vc-log" id="vc-sm-log" aria-label="Protokoll der Übergänge" aria-live="polite"></ol></div></div>
+          </div>
+        </div>
+
+        <h2>Formulare, Validierung, Feedback</h2>
+        <p>Formulare sind die häufigste Fehlerquelle in KI-generierten Apps: Labels fehlen, Fehlermeldungen erscheinen nur farbig, Eingaben gehen beim Fehler verloren. Spezifizieren Sie: Wann wird geprüft (beim Verlassen des Felds, beim Absenden)? Wie lautet die Meldung? Wo erscheint sie? Bleiben Eingaben erhalten? Grundlagen zu barrierefreien Formularen stehen in <a href="../ux-evaluation/">UX &amp; Evaluation</a>.</p>
+        <p><strong>Systemfeedback</strong> beantwortet nach jeder Aktion: Ist meine Eingabe angekommen, was passiert gerade, was ist das Ergebnis? <strong>Mikrointeraktionen</strong> wie ein kurzes Häkchen nach der Reservierung machen das spürbar. Timing, Easing und reduzierte Bewegung behandelt <a href="../ux-animation/">UX &amp; Animation</a>; für die Spezifikation genügen Dauer, Auslöser und das Verhalten bei <code>prefers-reduced-motion</code>.</p>
+
+        <h2>Happy Path und Edge Cases</h2>
+        <p>Der <a class="gl" href="#glossar">Happy Path</a> ist der ideale Ablauf. <a class="gl" href="#glossar">Edge Case</a>s sind alles andere: keine Räder, doppelt getippt, Reservierung abgelaufen, zwei Personen gleichzeitig, Verbindung weg, Daten veraltet. Fehlervermeidung beginnt in der Gestaltung: Ein deaktivierter Button mit Erklärung verhindert einen Fehler, statt ihn zu melden. Eine Rückfrage vor dem Stornieren verhindert einen Fehlklick.</p>
+        <div class="vc-cbbox"><span class="vc-cb">Campus Bike</span><h3>Edge Cases der Reservierung</h3><ul><li>Rad wird gleichzeitig von jemand anderem reserviert → Fehlermeldung und anderes Rad vorschlagen</li><li>Doppeltes Tippen auf „Reservieren“ → Button im Ladezustand deaktivieren</li><li>Reservierung läuft ab, während die App geschlossen ist → beim Öffnen „Abgelaufen“ statt Countdown</li><li>Keine Verbindung → Hinweis, Reservieren nicht möglich, Liste bleibt sichtbar</li><li>Station ohne Räder → nächste Station mit freien Rädern anbieten</li><li>Datenpersistenz: Reservierung übersteht Neuladen (Local Storage)</li></ul><p>Probieren Sie diese Fälle in der funktionsfähigen App in <a href="#begriff">Kapitel 01</a> oder im <a href="#lab-states">Interaction Lab</a>.</p></div>
+        <div class="vc-merke"><span class="label">Merksatz</span><p>Gestalten Sie Zustände und Übergänge, nicht nur Screens. Jeder Zustand, den Sie nicht spezifizieren, wird zufällig gestaltet oder gar nicht.</p></div>
+
+        <div class="vc-reflect"><span class="label">Reflexion</span><ul><li>Wählen Sie eine Komponente Ihres Projekts. Welche der zehn Zustände hat sie, und welche haben Sie gestaltet?</li><li>Welche Edge Cases würden Ihre Testpersonen als Erstes finden?</li></ul></div>
+        <div class="vc-summary"><h2>Zusammenfassung</h2><ul>
+          <li>Ereignis → Aktion → Zustand → Anzeige: das Grundmuster jeder Interaktion.</li>
+          <li>Zehn Zustände: Default, Hover, Focus, Active, Disabled, Loading, Empty, Error, Success, Offline.</li>
+          <li>Zustandsdiagramme decken fehlende Übergänge auf, bevor die KI sie zufällig füllt.</li>
+          <li>Formulare, Validierung und Feedback explizit spezifizieren.</li>
+          <li>Edge Cases sind Gestaltungsaufgaben. Fehlervermeidung ist besser als Fehlermeldung.</li></ul></div>
+        <div class="ex-done" data-ex="interaktion"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 10 ITERATION ================= -->
+    <section class="page" id="p-iteration" data-page="iteration">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 10 · Gestaltung und Implementierung</span>
+        <h1>Iteratives Entwickeln, Debugging und Versionierung</h1>
+        <p class="lead">Die größte Versuchung beim Vibe Coding ist, alles auf einmal generieren zu lassen. Das Ergebnis ist schwer zu prüfen, Fehler sind schwer zu finden, und jede Korrektur kann Funktionierendes zerstören. Kontrollierte Entwicklung arbeitet in kleinen, prüfbaren Schritten mit gesicherten Zwischenständen.</p>
+        <div class="ex-meta"><span><i></i>ca. 25 Minuten</span><span><i></i>Debugging-Labor mit sechs Schritten</span><span><i></i>Versionsverlauf simulieren</span></div>
+        <hr class="rule">
+
+        <h2>Der Entwicklungszyklus</h2>
+        <figure class="vc-figure">
+          <svg viewBox="0 0 720 150" role="img" aria-labelledby="vc-cyc-t"><title id="vc-cyc-t">Entwicklungszyklus: Planen, Implementieren, Testen, Evaluieren, Korrigieren, dann zurück zu Planen. Nach jedem funktionierenden Stand ein Checkpoint.</title>
+            <defs><marker id="vc-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+            <g style="stroke:var(--accent);stroke-width:2;fill:none;marker-end:url(#vc-ca)"><path d="M122 55 H150"/><path d="M262 55 H290"/><path d="M402 55 H430"/><path d="M542 55 H570"/><path d="M640 80 V115 H70 V85"/></g>
+            <rect x="10" y="30" width="112" height="50" rx="10" class="vc-svg-acc"/><text x="66" y="60" text-anchor="middle" class="vc-svg-t">Planen</text>
+            <rect x="150" y="30" width="112" height="50" rx="10" class="vc-svg-box"/><text x="206" y="60" text-anchor="middle" class="vc-svg-t">Implementieren</text>
+            <rect x="290" y="30" width="112" height="50" rx="10" class="vc-svg-box"/><text x="346" y="60" text-anchor="middle" class="vc-svg-t">Testen</text>
+            <rect x="430" y="30" width="112" height="50" rx="10" class="vc-svg-box"/><text x="486" y="60" text-anchor="middle" class="vc-svg-t">Evaluieren</text>
+            <rect x="570" y="30" width="140" height="50" rx="10" class="vc-svg-box"/><text x="640" y="60" text-anchor="middle" class="vc-svg-t">Korrigieren</text>
+            <text x="360" y="138" text-anchor="middle" class="vc-svg-s">Nach jedem funktionierenden Schritt: Checkpoint (Commit)</text>
+          </svg>
+        </figure>
+
+        <h2>Klein, vertikal, prüfbar</h2>
+        <p><strong>Vertikale Teilschritte</strong> liefern jeweils einen durchgängigen, sichtbaren Ablauf, statt erst alle Screens und dann alle Logik zu bauen. Für Campus Bike: zuerst „Liste anzeigen“, dann „Station öffnen“, dann „reservieren“. Nach jedem Schritt wird getestet. So wissen Sie bei einem Fehler, dass er im letzten Schritt entstanden ist.</p>
+        <p>Bei Korrekturen gilt: <strong>gezielt ändern statt neu generieren</strong>. Eine vollständige Neugenerierung verliert, was bereits geprüft war, und erzeugt neue Fehler an Stellen, die vorher funktionierten.</p>
+
+        <h2>Fehler beschreiben, damit sie behoben werden können</h2>
+        <p><a class="gl" href="#glossar">Debugging</a> beginnt mit Reproduktion: Welche Schritte führen zuverlässig zum Fehler? Dann der Vergleich: Was haben Sie erwartet, was ist tatsächlich passiert? Die <strong>Browser-Konsole</strong> in den Entwicklerwerkzeugen zeigt Fehlermeldungen, die Sie wörtlich weitergeben sollten. <strong>Screenshots</strong> helfen bei Darstellungsfehlern, ersetzen aber nie die Beschreibung des erwarteten Verhaltens.</p>
+
+        <div class="demo" id="vc-debug-ch">
+          <div class="demo-head"><h3 style="margin:0">Debugging-Labor: der Filter-Fehler</h3><span class="small muted">In diese Campus-Bike-Version ist absichtlich ein Fehler eingebaut.</span></div>
+          <div id="vc-debug" data-bug="filter"></div>
+        </div>
+
+        <h2>Regressionen, Checkpoints, Versionierung</h2>
+        <p>Eine <a class="gl" href="#glossar">Regression</a> ist ein Fehler, der durch eine Änderung an anderer Stelle entsteht. Sie ist bei KI-gestützter Entwicklung besonders häufig, weil ein Modell bei einer Korrektur oft mehr ändert als nötig. Dagegen helfen <strong>Regressionstests</strong> nach jeder Änderung und <strong>Checkpoints</strong>: gesicherte Zwischenstände, zu denen Sie zurückkehren können.</p>
+        <p>Das Standardwerkzeug dafür ist <a class="gl" href="#glossar">Git</a>. Ein <em>Commit</em> speichert einen Stand mit Beschreibung, ein <em>Branch</em> trennt Experimente vom funktionierenden Stand, ein <a class="gl" href="#glossar">Rollback</a> stellt einen früheren Stand wieder her. Viele KI-Werkzeuge bieten eigene Checkpoints, die aber oft nur innerhalb des Werkzeugs gelten. <a class="gl" href="#glossar">Versionierung</a> mit Git funktioniert werkzeugunabhängig und ist zugleich ein <strong>Backup</strong>, wenn Sie das Repository zusätzlich auf GitHub sichern.</p>
+
+        <div class="demo" id="vc-git-demo">
+          <div class="demo-head"><h3 style="margin:0">Versionsverlauf simulieren</h3><span class="small muted">Simulation, kein echtes Git</span></div>
+          <div id="vc-git"></div>
+        </div>
+
+        <h2>Refactoring und technische Schulden</h2>
+        <p>Nach vielen Iterationen wird Code unübersichtlich: doppelte Funktionen, feste Werte statt Tokens, tote Reste verworfener Ideen. <a class="gl" href="#glossar">Refactoring</a> heißt, den Code aufzuräumen, ohne sein Verhalten zu ändern. Wird das ständig aufgeschoben, entstehen <a class="gl" href="#glossar">Technische Schulden</a>: Jede weitere Änderung wird teurer und riskanter. Planen Sie Refactoring als eigenen Schritt ein, mit Regressionstest danach.</p>
+        <div class="vc-merke"><span class="label">Merksatz</span><p>Ein Schritt, ein Test, ein Commit. Wer so arbeitet, kann jeden Fehler eingrenzen und jeden Irrweg zurücknehmen.</p></div>
+
+        <div class="vc-cbbox"><span class="vc-cb">Campus Bike · Stufe 9</span><h3>Funktionsfähiger Prototyp</h3><p>Das Team setzt den Implementierungsplan in acht Schritten um, jeweils mit Test und Commit. In Schritt 5 (Filter) entsteht der Fehler aus dem Debugging-Labor. Weil der letzte Commit funktionierte, ist klar: Der Fehler liegt in der Filterlogik. Eine gezielte Korrekturanweisung behebt ihn, der Regressionstest bestätigt, dass Reservieren und Stornieren weiter funktionieren.</p></div>
+
+        <div class="vc-reflect"><span class="label">Reflexion</span><ul><li>Wie viele Änderungen lagen bei Ihrem letzten Fehler zwischen dem letzten funktionierenden Stand und dem Fehler?</li><li>Nutzen Sie Versionierung? Wenn nicht: Was hält Sie davon ab?</li></ul></div>
+        <div class="vc-summary"><h2>Zusammenfassung</h2><ul>
+          <li>Zyklus: Planen → Implementieren → Testen → Evaluieren → Korrigieren.</li>
+          <li>Vertikale Teilschritte, Test nach jedem Schritt, gezielte Änderungen statt Neugenerierung.</li>
+          <li>Fehlerbericht: Reproduktion, erwartet, tatsächlich, Konsole, Abgrenzung.</li>
+          <li>Regressionstests und Checkpoints schützen Funktionierendes. Git ermöglicht Rollback und Backup.</li>
+          <li>Refactoring regelmäßig einplanen, sonst wachsen technische Schulden.</li></ul></div>
+        <div class="ex-done" data-ex="iteration"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 11 QUALITAET ================= -->
+    <section class="page" id="p-qualitaet" data-page="qualitaet">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 11 · Qualität und Verantwortung</span>
+        <h1>UX-Qualität, Testing und Evaluation</h1>
+        <p class="lead">Dass eine KI-generierte Anwendung läuft, sagt wenig darüber, ob sie gut ist. Funktionieren alle Abläufe? Verstehen Menschen sie? Können alle sie benutzen? Dieses Kapitel zeigt, wie Sie funktionsfähige Prototypen prüfen, und verweist für Methodengrundlagen auf die Lern-App <a href="../ux-evaluation/">UX &amp; Evaluation</a>.</p>
+        <div class="ex-meta"><span><i></i>ca. 20 Minuten</span><span><i></i>UX-Audit-Labor</span><span><i></i>Vorher-Nachher-Vergleich</span></div>
+        <hr class="rule">
+
+        <h2>Drei Ebenen der Prüfung</h2>
+        <div class="vc-cols3">
+          <div class="card"><h3 style="margin-top:0">Funktion</h3><p>Erfüllt die App die Akzeptanzkriterien? Funktionstests für jede Anforderung, Randfälle, Persistenz, Regressionstests nach Änderungen, User Flows von Anfang bis Ende.</p></div>
+          <div class="card"><h3 style="margin-top:0">Usability</h3><p>Verstehen Menschen die App? Heuristische Evaluation nach Nielsen (<a href="#q-nielsen">Nielsen 1994</a>), Usability-Tests mit Aufgaben, visuelle Konsistenz, responsive Darstellung auf echten Geräten.</p></div>
+          <div class="card"><h3 style="margin-top:0">Barrierefreiheit</h3><p>Können alle sie benutzen? <a class="gl" href="#glossar">WCAG</a> 2.2 auf Stufe AA als Ziel (<a href="#q-wcag">W3C 2023</a>): Semantik, Tastatur, Fokus, Screenreader, Kontraste, Formulare.</p></div>
+        </div>
+        <p>Ein funktionsfähiger Prototyp hat einen großen Vorteil gegenüber einem Klickprototyp: Er lässt sich mit echten Hilfstechnologien, auf echten Geräten und mit echten Eingaben testen. Microsoft Design beschreibt genau das als Gewinn: Barrierefreiheit rückt vom Ende in den Gestaltungsprozess (<a href="#q-msd">Microsoft Design 2025</a>).</p>
+
+        <h2><a class="gl" href="#glossar">Accessibility</a> in KI-generiertem Code</h2>
+        <p>Typische Mängel in KI-generierten Interfaces sind gut bekannt und lassen sich gezielt prüfen:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Prüfpunkt</th><th>Typischer Mangel</th><th>So prüfen Sie</th></tr></thead>
+          <tbody>
+            <tr><td><a class="gl" href="#glossar">Semantisches HTML</a></td><td>Klickbare <code>div</code>-Elemente statt <code>button</code></td><td>Entwicklerwerkzeuge, Screenreader</td></tr>
+            <tr><td>Tastaturnavigation</td><td>Elemente nicht erreichbar oder in unlogischer Reihenfolge</td><td>Nur mit Tab, Umschalt+Tab, Enter und Leertaste bedienen</td></tr>
+            <tr><td>Sichtbare Fokuszustände</td><td><code>outline: none</code> ohne Ersatz</td><td>Mit Tab durchgehen: Wo bin ich gerade?</td></tr>
+            <tr><td>Screenreader</td><td>Icons ohne Beschriftung, Statusänderungen nicht angesagt</td><td>VoiceOver (macOS, iOS), TalkBack (Android), NVDA (Windows)</td></tr>
+            <tr><td>Farbkontraste</td><td>Graue Sekundärtexte, Text auf Verläufen</td><td>Kontrastprüfer: Text 4,5 : 1, große Schrift und Bedienelemente 3 : 1</td></tr>
+            <tr><td>Zugängliche Formulare</td><td>Platzhalter statt Label, Fehler nur rot markiert</td><td>Label sichtbar? Fehler als Text mit Bezug zum Feld?</td></tr>
+            <tr><td>Information nur über Farbe</td><td>Verfügbarkeit als grüner oder roter Punkt</td><td>Bildschirm in Graustufen: Ist alles noch erkennbar?</td></tr>
+            <tr><td>Zielgrößen</td><td>Kleine Icons und Filterchips</td><td>WCAG 2.5.8: mindestens 24 × 24 px, besser 44 × 44 px</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Performance</strong> gehört ebenfalls zur Qualität: Große Bilder, unnötige Bibliotheken und aufwendige Animationen machen Apps auf Mittelklasse-Smartphones langsam. Prüfen Sie mit gedrosselter Verbindung in den Entwicklerwerkzeugen.</p>
+
+        <h2>Automatisiert, KI-gestützt oder mit Menschen?</h2>
+        <p><strong>Automatisierte Tests</strong> wie Lighthouse oder axe finden fehlende Labels, zu geringe Kontraste oder fehlende Alternativtexte zuverlässig. Sie finden aber nicht, ob ein Alternativtext sinnvoll ist, ob die Fokusreihenfolge logisch ist oder ob eine Fehlermeldung verständlich ist. <strong>KI-gestützte Evaluation</strong> kann eine heuristische Expertenbewertung vorbereiten und Code auf bekannte Muster prüfen, macht aber selbst Fehler und kennt Ihre Nutzenden nicht. <strong>Tests mit tatsächlichen Nutzenden</strong> bleiben unersetzlich, besonders mit Menschen, die Hilfstechnologien täglich nutzen.</p>
+        <div class="vc-merke"><span class="label">Merksatz</span><p>Automatisierte Prüfungen finden, was messbar ist. Menschen finden, was verständlich ist. Ein KI-Audit ist eine Vorbereitung, kein Ersatz für einen Test.</p></div>
+
+        <div class="demo" id="vc-audit-ch">
+          <div class="demo-head"><h3 style="margin:0">UX-Audit-Labor: Erkundungsmodus</h3><span class="small muted">Eine Campus-Bike-Version mit gestalterischen, funktionalen und barrierebezogenen Mängeln</span></div>
+          <div id="vc-audit" data-mode="explore"></div>
+        </div>
+
+        <div class="vc-cbbox"><span class="vc-cb">Campus Bike · Stufe 10</span><h3>Testing und Optimierung</h3><p>Das Team prüft den Prototyp in drei Runden: Funktionstests gegen alle Akzeptanzkriterien, ein Accessibility-Audit mit Tastatur und VoiceOver, dann ein Usability-Test mit fünf Studierenden. Wichtigste Erkenntnis: Die Testpersonen suchten nach der Reservierung den Weg zurück zur Bestätigung. Das Team ergänzt den Hinweis „Reserviert“ im Kopf jedes Screens.</p></div>
+
+        <div class="vc-reflect"><span class="label">Reflexion</span><ul><li>Bedienen Sie Ihren aktuellen Prototyp fünf Minuten nur mit der Tastatur. Was fällt auf?</li><li>Welche Ihrer Qualitätskriterien könnte eine KI prüfen, welche nur Menschen?</li></ul></div>
+        <div class="vc-summary"><h2>Zusammenfassung</h2><ul>
+          <li>Drei Prüfebenen: Funktion, Usability, Barrierefreiheit.</li>
+          <li>Typische Mängel KI-generierter Interfaces sind bekannt: div statt button, fehlender Fokus, Farbe als einzige Information, kleine Ziele.</li>
+          <li>Automatisierte Tests finden Messbares, Menschen finden Verständliches.</li>
+          <li>Funktionale Prototypen erlauben Tests mit echter Hilfstechnik und echten Geräten.</li></ul></div>
+        <div class="ex-done" data-ex="qualitaet"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= 12 VERANTWORTUNG ================= -->
+    <section class="page" id="p-verantwortung" data-page="verantwortung">
+      <div class="wrap">
+        <span class="eyebrow">Kapitel 12 · Qualität und Verantwortung</span>
+        <h1>Grenzen, Risiken und professionelle Verantwortung</h1>
+        <p class="lead">Ein Prototyp, der im Test überzeugt, ist schnell gebaut. Eine Software, der Menschen ihre Daten, ihre Zeit oder ihre Sicherheit anvertrauen, nicht. Dieses Kapitel beschreibt die Grenze zwischen beiden und die Verantwortung, die Sie als Gestaltende tragen, auch wenn eine KI den Code geschrieben hat.</p>
+        <div class="ex-meta"><span><i></i>ca. 15 Minuten</span><span><i></i>Readiness-Check</span></div>
+        <hr class="rule">
+
+        <h2>Prototyp ist nicht Produkt</h2>
+        <p><a class="gl" href="#glossar">Produktionsreife</a> bedeutet: sicher, getestet, wartbar, dokumentiert, datenschutzkonform, betreibbar und mit klarer Verantwortung. Ein funktionierender Prototyp belegt eine Idee. Er belegt nicht, dass die Anwendung unter Last, bei Angriffen, mit echten Daten oder in zwei Jahren noch funktioniert. Hohn und Loydl beschreiben die Verschiebung von der Implementierung zur Formulierung von Absichten, die eine kontinuierliche Qualitätsprüfung verlangt (<a href="#q-hohn">Hohn &amp; Loydl 2026</a>).</p>
+
+        <h2>Risiken im Überblick</h2>
+        <div class="vc-cols">
+          <div class="card"><h3 style="margin-top:0">Gestaltung</h3><ul><li><strong>Generische Gestaltung</strong> ohne Bezug zu Marke und Zielgruppe</li><li><strong>Designkonvergenz</strong>: Viele Produkte sehen gleich aus, weil sie aus denselben Modellen stammen</li><li>Verlust gestalterischer Eigenständigkeit, wenn Vorschläge unkritisch übernommen werden</li></ul></div>
+          <div class="card"><h3 style="margin-top:0">Technik</h3><ul><li><strong>Halluzinationen</strong>: erfundene Funktionen, Bibliotheken oder Pakete</li><li>Fehlerhafte Implementierungen, die im Happy Path nicht auffallen</li><li>Schwer wartbarer Code und <a class="gl" href="#glossar">Technische Schulden</a></li><li>Fehlende Kontrolle über das, was tatsächlich gebaut wurde</li></ul></div>
+          <div class="card"><h3 style="margin-top:0">Sicherheit und Datenschutz</h3><ul><li>Sicherheitslücken: Eine Herstellerstudie fand in 45 % der getesteten Aufgaben unsicheren KI-Code (<a href="#q-veracode">Veracode 2025</a>)</li><li><strong>API-Schlüssel</strong> im Frontend-Code sind öffentlich lesbar</li><li>Sensible Nutzerdaten in Prototypen und in KI-Werkzeugen</li><li>Risiken beim Einbau von Sprachmodellen selbst, etwa Prompt Injection (<a href="#q-owasp">OWASP</a>)</li></ul></div>
+          <div class="card"><h3 style="margin-top:0">Organisation und Recht</h3><ul><li><strong>Abhängigkeiten</strong> von Paketen und deren Wartung</li><li><strong>Lizenzfragen</strong> bei Code, Schriften, Bildern</li><li><a class="gl" href="#glossar">Plattformabhängigkeit</a> von App-Buildern</li><li>Datenschutz nach DSGVO, sobald echte Personendaten verarbeitet werden (<a href="#q-dsgvo">DSGVO</a>)</li></ul></div>
+        </div>
+        <p>Die Zahl aus der Veracode-Studie stammt von einem Anbieter von Sicherheitswerkzeugen und ist entsprechend einzuordnen. Die Richtung bestätigen aber auch Praktikerinnen und Praktiker: Code, den niemand gelesen hat, wurde auch von niemandem auf Sicherheit geprüft.</p>
+
+        <h2>Umgang mit API-Schlüsseln und Daten</h2>
+        <ul>
+          <li>API-Schlüssel nie in Frontend-Code, Prompts, Instruktionsdateien oder Repositorys. Alles, was im Browser läuft, kann jede Person lesen.</li>
+          <li>In Prototypen nur fiktive Daten verwenden. Wenn echte Daten nötig sind, vorher Datenschutz klären.</li>
+          <li>Keine Interviewtranskripte mit Personenbezug in KI-Werkzeuge kopieren, ohne Einwilligung und Freigabe.</li>
+          <li>Unbekannte Pakete prüfen, bevor sie installiert werden: Gibt es sie wirklich, werden sie gepflegt?</li>
+        </ul>
+
+        <h2>Dokumentation und Übergabe</h2>
+        <p>Professionelle Verantwortung heißt auch, den KI-Einsatz offenzulegen. Li et al. beschreiben offene Fragen zu Offenlegung, Urheberschaft und Verantwortlichkeit in Teams (<a href="#q-li">Li et al. 2026</a>). Dokumentieren Sie: welche Werkzeuge, welche wichtigen Prompts, welche Entscheidungen, was manuell geprüft wurde und was nicht. Bei der <strong>Übergabe an Entwicklerinnen und Entwickler</strong> ist ein ehrlicher Reifegrad wertvoller als ein glänzender Prototyp: „Dieser Prototyp zeigt den Ablauf. Sicherheit, Backend und Lasttests fehlen.“ Die Vorlage „Projektdokumentation“ in der <a href="#vorlagen">Vorlagenbibliothek</a> hilft dabei.</p>
+        <div class="vc-merke"><span class="label">Merksatz</span><p>Verantwortung lässt sich nicht an ein Werkzeug delegieren. Wer ein Ergebnis weitergibt, steht dafür ein, auch für den Code, den eine KI geschrieben hat.</p></div>
+
+        <div class="demo" id="vc-ready-demo">
+          <div class="demo-head"><h3 style="margin:0">Readiness-Check: Wofür taugt diese Anwendung?</h3><span class="small muted">Kreuzen Sie an, was auf den aktuellen Campus-Bike-Prototyp zutrifft.</span></div>
+          <div id="vc-ready"></div>
+        </div>
+
+        <div class="vc-reflect"><span class="label">Reflexion</span><ul><li>Wie würden Sie den Reifegrad Ihres Projekts in einem Satz ehrlich beschreiben?</li><li>Welche Entscheidung in Ihrem Projekt hat die KI getroffen, ohne dass Sie es bewusst freigegeben haben?</li></ul></div>
+        <div class="vc-summary"><h2>Zusammenfassung</h2><ul>
+          <li>Ein funktionierender Prototyp ist keine produktionsreife Software.</li>
+          <li>Risiken: generische Gestaltung, Designkonvergenz, Halluzinationen, Sicherheitslücken, technische Schulden, Abhängigkeiten.</li>
+          <li>API-Schlüssel nie ins Frontend, nur fiktive Daten in Prototypen.</li>
+          <li>KI-Einsatz dokumentieren, Reifegrad bei der Übergabe ehrlich benennen.</li>
+          <li>Die Verantwortung bleibt beim Menschen.</li></ul></div>
+        <div class="ex-done" data-ex="verantwortung"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+<!-- @CHAPTERS -->
+
+    <!-- ================= LABOR 1 ================= -->
+    <section class="page" id="p-lab-workflow" data-page="lab-workflow">
+      <div class="wrap">
+        <span class="eyebrow">Labor 1 · Entscheiden</span>
+        <h1>Workflow Lab</h1>
+        <p class="lead">Sechs Projektsituationen, sechs Entscheidungen: Welche Prototyping-Stufe, welche Werkzeugkategorie und welches Vorgehen passen? Sie begründen Ihre Wahl anhand der Testfrage, des Reifegrads und der Rahmenbedingungen.</p>
+        <div class="ex-meta"><span><i></i>ca. 15 Minuten</span><span><i></i>Bezug: Kapitel 03 und 04</span><span><i></i>Stand wird lokal gespeichert</span></div>
+        <div class="vc-lab-intro">
+          <div><span class="label">Lernziel</span><p>Für unterschiedliche Projekte eine geeignete Prototyping- und Entwicklungsmethode auswählen und begründen.</p></div>
+          <div><span class="label">Aufgabe</span><p>Wählen Sie für jede Situation Fidelity, Werkzeugkategorie und Vorgehen. Prüfen Sie dann Ihre Auswahl.</p></div>
+          <div><span class="label">Bestanden, wenn</span><p>Mindestens 14 von 18 Entscheidungen passend.</p></div>
+        </div>
+        <div class="demo vc-lab" id="lab-workflow-root"></div>
+        <div class="vc-transfer"><span class="label">Transferaufgabe</span><p>Beschreiben Sie Ihr eigenes Projekt in derselben Struktur: Testfrage, Zielgruppe, Zeit, Weiterverwendung. Welche Methode wählen Sie, und was würde Sie zum Wechsel bewegen?</p></div>
+        <div class="ex-done" data-ex="lab-workflow"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= LABOR 2 ================= -->
+    <section class="page" id="p-lab-technik" data-page="lab-technik">
+      <div class="wrap">
+        <span class="eyebrow">Labor 2 · Untersuchen</span>
+        <h1>Technical Lab</h1>
+        <p class="lead">Eine kleine Campus-Bike-Stationskarte, deren HTML, CSS und JavaScript Sie getrennt verändern. Sie beobachten, welche Schicht für welche Wirkung verantwortlich ist, und ordnen Beobachtungen der richtigen Schicht zu.</p>
+        <div class="ex-meta"><span><i></i>ca. 15 Minuten</span><span><i></i>Bezug: Kapitel 05</span><span><i></i>Stand wird lokal gespeichert</span></div>
+        <div class="vc-lab-intro">
+          <div><span class="label">Lernziel</span><p>Verstehen, wie HTML, CSS und JavaScript zusammenwirken, und Probleme der richtigen Schicht zuordnen.</p></div>
+          <div><span class="label">Aufgabe</span><p>Experimentieren Sie mit den Schaltern und Reglern. Lösen Sie die fünf Untersuchungsaufträge und ordnen Sie dann acht Beobachtungen zu.</p></div>
+          <div><span class="label">Bestanden, wenn</span><p>Alle fünf Aufträge erledigt und mindestens 6 von 8 Zuordnungen richtig.</p></div>
+        </div>
+        <div class="demo vc-lab" id="lab-technik-root"></div>
+        <div class="vc-transfer"><span class="label">Transferaufgabe</span><p>Öffnen Sie die Entwicklerwerkzeuge auf einer Website Ihrer Wahl. Deaktivieren Sie im Tab „Elemente“ einzelne CSS-Regeln. Formulieren Sie für eine Änderung, die Sie sich wünschen, eine präzise Anweisung an eine KI mit Schicht, Element und Soll.</p></div>
+        <div class="ex-done" data-ex="lab-technik"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= LABOR 3 ================= -->
+    <section class="page" id="p-lab-spec" data-page="lab-spec">
+      <div class="wrap">
+        <span class="eyebrow">Labor 3 · Spezifizieren</span>
+        <h1>Specification Lab</h1>
+        <p class="lead">Aus der App-Idee „Mensa-Vorbestellung“ wird eine prüfbare Spezifikation. Sie bewerten Anforderungen, schärfen vage Formulierungen, schreiben eine User Story mit Akzeptanzkriterien und erhalten regelbasiertes Feedback.</p>
+        <div class="ex-meta"><span><i></i>ca. 20 Minuten</span><span><i></i>Bezug: Kapitel 06</span><span><i></i>Stand wird lokal gespeichert</span></div>
+        <div class="vc-lab-intro">
+          <div><span class="label">Lernziel</span><p>Eine App-Idee in User Stories, Anforderungen und Akzeptanzkriterien übersetzen.</p></div>
+          <div><span class="label">Aufgabe</span><p>Teil A: acht Anforderungen bewerten. Teil B: eine User Story und zwei Akzeptanzkriterien schreiben, prüfen lassen und als Markdown exportieren.</p></div>
+          <div><span class="label">Bestanden, wenn</span><p>Mindestens 6 von 8 Bewertungen richtig und eine Story mit vollständigen Kriterien.</p></div>
+        </div>
+        <div class="demo vc-lab" id="lab-spec-root"></div>
+        <div class="vc-transfer"><span class="label">Transferaufgabe</span><p>Nehmen Sie die drei wichtigsten Funktionen Ihres Projekts und schreiben Sie für jede eine User Story mit zwei Akzeptanzkriterien. Lassen Sie eine andere Person prüfen, ob sie daraus einen Test ableiten könnte.</p></div>
+        <div class="ex-done" data-ex="lab-spec"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= LABOR 4 ================= -->
+    <section class="page" id="p-lab-prompt" data-page="lab-prompt">
+      <div class="wrap">
+        <span class="eyebrow">Labor 4 · Steuern</span>
+        <h1>Prompt & Context Lab</h1>
+        <p class="lead">Sie bauen einen Auftrag an eine KI Schicht für Schicht auf und sehen, wie sich ein simuliertes Ergebnis verändert. Danach wählen Sie für drei Fehler die wirksamste Korrekturanweisung.</p>
+        <div class="ex-meta"><span><i></i>ca. 15 Minuten</span><span><i></i>Bezug: Kapitel 07</span><span><i></i>Stand wird lokal gespeichert</span></div>
+        <div class="vc-lab-intro">
+          <div><span class="label">Lernziel</span><p>Prompt- und Context-Engineering-Strategien vergleichen und gezielt verbessern.</p></div>
+          <div><span class="label">Aufgabe</span><p>Teil A: Kontextbausteine zuschalten, bis alle Qualitätskriterien erfüllt sind, mit möglichst wenig Ballast. Teil B: drei Korrekturanweisungen auswählen.</p></div>
+          <div><span class="label">Bestanden, wenn</span><p>Alle sechs Qualitätskriterien erfüllt und mindestens 2 von 3 Korrekturen richtig.</p></div>
+        </div>
+        <div class="demo vc-lab" id="lab-prompt-root"></div>
+        <div class="vc-transfer"><span class="label">Transferaufgabe</span><p>Schreiben Sie für Ihr Projekt eine AGENTS.md mit höchstens zehn Regeln. Testen Sie sie in einem Coding Agent Ihrer Wahl mit einem kleinen Teilschritt und notieren Sie, welche Regel befolgt und welche ignoriert wurde.</p></div>
+        <div class="ex-done" data-ex="lab-prompt"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= LABOR 5 ================= -->
+    <section class="page" id="p-lab-tokens" data-page="lab-tokens">
+      <div class="wrap">
+        <span class="eyebrow">Labor 5 · Gestalten</span>
+        <h1>Design System Lab</h1>
+        <p class="lead">Sie definieren Design Tokens für Campus Bike, wenden sie auf Komponenten und zwei Screens an und exportieren sie. Automatische Prüfungen melden, ob Kontraste, Zielgrößen und Skalen den Regeln entsprechen.</p>
+        <div class="ex-meta"><span><i></i>ca. 20 Minuten</span><span><i></i>Bezug: Kapitel 08</span><span><i></i>Stand wird lokal gespeichert</span></div>
+        <div class="vc-lab-intro">
+          <div><span class="label">Lernziel</span><p>Design Tokens definieren, auf Komponenten und Screens anwenden, prüfen und exportieren.</p></div>
+          <div><span class="label">Aufgabe</span><p>Ändern Sie die Tokens so, dass eine eigenständige Gestaltung entsteht und alle sechs Prüfungen erfüllt sind. Exportieren Sie das Ergebnis als CSS und JSON.</p></div>
+          <div><span class="label">Bestanden, wenn</span><p>Alle sechs Prüfungen erfüllt und mindestens ein Token gegenüber dem Ausgangswert verändert.</p></div>
+        </div>
+        <div class="demo vc-lab" id="lab-tokens-root"></div>
+        <div class="vc-transfer"><span class="label">Transferaufgabe</span><p>Übertragen Sie die Tokens Ihres eigenen Projekts in das JSON-Format und geben Sie sie zusammen mit einem Wireframe an ein KI-Werkzeug. Prüfen Sie, ob das Ergebnis ausschließlich Ihre Tokens verwendet.</p></div>
+        <div class="ex-done" data-ex="lab-tokens"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= LABOR 6 ================= -->
+    <section class="page" id="p-lab-states" data-page="lab-states">
+      <div class="wrap">
+        <span class="eyebrow">Labor 6 · Modellieren</span>
+        <h1>Interaction Lab</h1>
+        <p class="lead">Sie vervollständigen das Zustandsmodell der Reservierung: Welches Ereignis führt von welchem Zustand wohin? Danach testen Sie Edge Cases in der funktionsfähigen Campus-Bike-App und dokumentieren das Verhalten.</p>
+        <div class="ex-meta"><span><i></i>ca. 20 Minuten</span><span><i></i>Bezug: Kapitel 09</span><span><i></i>Stand wird lokal gespeichert</span></div>
+        <div class="vc-lab-intro">
+          <div><span class="label">Lernziel</span><p>Anwendungszustände, Übergänge und Edge Cases definieren und testen.</p></div>
+          <div><span class="label">Aufgabe</span><p>Teil A: Übergangstabelle mit acht Zeilen ausfüllen. Teil B: fünf Edge Cases in der App auslösen. Die App erkennt automatisch, welche Sie getestet haben.</p></div>
+          <div><span class="label">Bestanden, wenn</span><p>Mindestens 6 von 8 Übergängen richtig und alle fünf Edge Cases ausgelöst.</p></div>
+        </div>
+        <div class="demo vc-lab" id="lab-states-root"></div>
+        <div class="vc-transfer"><span class="label">Transferaufgabe</span><p>Zeichnen Sie das Zustandsdiagramm der wichtigsten Komponente Ihres Projekts. Markieren Sie jeden Übergang, den Ihre Spezifikation noch nicht beschreibt, und ergänzen Sie ihn.</p></div>
+        <div class="ex-done" data-ex="lab-states"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= LABOR 7 ================= -->
+    <section class="page" id="p-lab-audit" data-page="lab-audit">
+      <div class="wrap">
+        <span class="eyebrow">Labor 7 · Prüfen</span>
+        <h1>Debugging & UX Audit Lab</h1>
+        <p class="lead">Eine Campus-Bike-Version enthält drei Funktionsfehler und zehn Prüfpunkte mit gestalterischen, funktionalen und barrierebezogenen Mängeln. Sie reproduzieren Fehler, formulieren Korrekturanweisungen, testen auf Regressionen und führen ein UX-Audit durch.</p>
+        <div class="ex-meta"><span><i></i>ca. 30 Minuten</span><span><i></i>Bezug: Kapitel 10 und 11</span><span><i></i>Stand wird lokal gespeichert</span></div>
+        <div class="vc-lab-intro">
+          <div><span class="label">Lernziel</span><p>Funktionale, gestalterische und barrierebezogene Probleme identifizieren und geeignete Korrekturen formulieren.</p></div>
+          <div><span class="label">Aufgabe</span><p>Teil A: drei Fehler im Debugging-Ablauf beheben. Teil B: zehn Prüfpunkte im Audit bewerten und einordnen.</p></div>
+          <div><span class="label">Bestanden, wenn</span><p>Alle drei Fehler ohne offene Regression behoben und mindestens 8 von 10 Prüfpunkten richtig eingeordnet.</p></div>
+        </div>
+        <div class="demo vc-lab" id="lab-audit-root"></div>
+        <div class="vc-transfer"><span class="label">Transferaufgabe</span><p>Führen Sie mit der Vorlage „Accessibility-Audit“ eine Prüfung Ihres eigenen Prototyps durch. Formulieren Sie für die zwei wichtigsten Funde je eine Korrekturanweisung mit Abgrenzung und Regressionstest.</p></div>
+        <div class="ex-done" data-ex="lab-audit"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= LABOR 8 ================= -->
+    <section class="page" id="p-lab-projekt" data-page="lab-projekt">
+      <div class="wrap">
+        <span class="eyebrow">Labor 8 · Abschlussprojekt</span>
+        <h1>Project Lab</h1>
+        <p class="lead">Sie bereiten Ihr eigenes UX-Projekt für die KI-gestützte Implementierung vor. Das Ergebnis ist ein UX Implementation Package aus zehn Bestandteilen, das als Kontext für einen Coding Agent dient und als Markdown oder ZIP exportiert wird.</p>
+        <div class="ex-meta"><span><i></i>ca. 60 Minuten plus Projektarbeit</span><span><i></i>Bezug: alle Kapitel</span><span><i></i>Stand wird lokal gespeichert</span></div>
+        <div class="vc-lab-intro">
+          <div><span class="label">Lernziel</span><p>Ein eigenes UX-Projekt vollständig für die KI-gestützte Implementierung vorbereiten.</p></div>
+          <div><span class="label">Aufgabe</span><p>Füllen Sie die zehn Bestandteile aus. Übernehmen Sie dabei Spezifikation und Tokens aus Builder und Design System Lab, wenn vorhanden. Exportieren Sie das Paket.</p></div>
+          <div><span class="label">Bestanden, wenn</span><p>Alle zehn Bestandteile ausgefüllt (mindestens 80 Zeichen je Abschnitt) und das Paket exportiert.</p></div>
+        </div>
+        <div class="demo vc-lab" id="lab-projekt-root"></div>
+        <div class="vc-transfer"><span class="label">Transferaufgabe</span><p>Abschlussaufgabe: Geben Sie Ihr Paket in ein KI-Werkzeug Ihrer Wahl und lassen Sie einen lokal lauffähigen Prototyp erstellen. Arbeiten Sie nach dem Implementierungsplan, testen Sie jeden Schritt und dokumentieren Sie in der KI-Dokumentation, was gut funktionierte, wo Sie korrigieren mussten und welchen Reifegrad das Ergebnis hat.</p></div>
+        <div class="ex-done" data-ex="lab-projekt"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+<!-- @LABS -->
+
+    <!-- ================= BRIEFING BUILDER ================= -->
+    <section class="page" id="p-builder" data-page="builder">
+      <div class="wrap">
+        <span class="eyebrow">Werkzeug · Prompt- und Spezifikationsbaukasten</span>
+        <h1>UX Coding Briefing Builder</h1>
+        <p class="lead">Aus 20 strukturierten Eingaben entsteht eine vollständige Projektspezifikation als Markdown. Sie können sie direkt in Claude Code, Codex, Figma Make oder ein anderes Werkzeug geben. Die Spezifikation enthält bereits die Anweisung, zuerst einen Plan zu erstellen, offene Fragen zu sammeln und in prüfbaren Teilschritten vorzugehen.</p>
+        <div class="note"><span class="badge-i">i</span><p>Ihre Eingaben werden nur lokal in Ihrem Browser gespeichert und nicht übertragen. Mit „Campus-Bike-Beispiel laden“ sehen Sie, wie eine ausgefüllte Spezifikation aussieht.</p></div>
+        <div id="vc-builder" class="vc-builder" data-key="builder"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= VORLAGEN ================= -->
+    <section class="page" id="p-vorlagen" data-page="vorlagen">
+      <div class="wrap">
+        <span class="eyebrow">Werkzeug · Vorlagenbibliothek</span>
+        <h1>Vorlagenbibliothek</h1>
+        <p class="lead">17 ausgearbeitete Vorlagen für typische Aufgaben, vom Projektstart bis zur Dokumentation. Platzhalter stehen in eckigen Klammern. Jede Vorlage hat ein Beispiel aus Campus Bike und eine kurze Erklärung, wann sie hilft.</p>
+        <div id="vc-templates"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= CHECKLISTEN ================= -->
+    <section class="page" id="p-checklisten" data-page="checklisten">
+      <div class="wrap">
+        <span class="eyebrow">Werkzeug · Checklisten</span>
+        <h1>Checklisten</h1>
+        <p class="lead">13 Checklisten begleiten ein Projekt von der Vorbereitung bis zur Abgabe. Ihr Bearbeitungsstand wird lokal gespeichert. Sie können jede Liste als Markdown exportieren, etwa für Ihre Projektdokumentation.</p>
+        <div id="vc-checklists"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="page" id="p-quiz" data-page="quiz">
+      <div class="wrap">
+        <span class="eyebrow">Wissen prüfen</span>
+        <h1>Wissenstest</h1>
+        <p class="lead">20 Fragen in sechs Fragetypen: eine oder mehrere Antworten, Zuordnungen, Situationen, Anforderungen bewerten und problematische Prompts erkennen. Zu jeder Antwort sehen Sie, warum sie richtig oder falsch ist. Am Ende folgt eine Auswertung nach Themen.</p>
+        <div class="quiz-card" id="quiz"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= GLOSSAR ================= -->
+    <section class="page" id="p-glossar" data-page="glossar">
+      <div class="wrap">
+        <span class="eyebrow">Wissen von A–Z</span>
+        <h1>Glossar</h1>
+        <p class="lead">Die Fachbegriffe des Moduls, kurz erklärt und mit Verweis auf das Kapitel, in dem sie vorkommen. Im Text erkennen Sie Glossarbegriffe an der gepunkteten Unterstreichung: Ein Klick zeigt die Erklärung direkt an.</p>
+        <div class="gl-tools">
+          <input type="search" id="gl-search" placeholder="Begriff suchen, z. B. Design Token" aria-label="Begriff suchen">
+          <div class="chips" id="gl-cats" role="group" aria-label="Kategorie filtern"></div>
+          <nav class="az" id="gl-az" aria-label="Alphabet"></nav>
+        </div>
+        <p class="small muted" id="gl-count" role="status"></p>
+        <div id="gl-list"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= QUELLEN ================= -->
+    <section class="page" id="p-quellen" data-page="quellen">
+      <div class="wrap">
+        <span class="eyebrow">Wissen · Quellen</span>
+        <h1>Quellenverzeichnis</h1>
+        <p class="lead">Alle Quellen wurden im Dezember 2026 auf Existenz, Titel, Autorschaft und Erscheinungsjahr geprüft, wissenschaftliche Beiträge über ihren DOI. Werkzeugbeschreibungen beziehen sich auf die offiziellen Seiten der Anbieter, Stand 12/2026. Herstellerstudien sind als solche gekennzeichnet.</p>
+        <div class="note"><span class="badge-i">i</span><p>Hinweis zur Studie von Li et al.: Der Preprint erschien 2025 auf arXiv als „Vibe Coding for UX Design“ mit 20 Interviews, die überarbeitete Fassung 2026 als „Vibe Coding for Product Design“. Veröffentlicht ist sie in den ACM-Proceedings der CHIWORK 2026 unter dem Titel „Vibe Coding in Product Teams“. Es handelt sich um eine Studie, nicht um drei.</p></div>
+        <div class="lit" id="lit" style="margin-top:28px"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= ZUSAMMENFASSUNG & DATEN ================= -->
+    <section class="page" id="p-daten" data-page="daten">
+      <div class="wrap">
+        <span class="eyebrow">Werkzeug · Zusammenfassung und Datenverwaltung</span>
+        <h1>Zusammenfassung &amp; Daten</h1>
+        <p class="lead">Die Merksätze aller zwölf Kapitel auf einen Blick, druckoptimiert. Über „Drucken“ speichern Sie die Zusammenfassung mit der Druckfunktion Ihres Browsers auch als PDF. Darunter verwalten Sie, was dieses Modul lokal gespeichert hat.</p>
+        <div class="row-btns vc-noprint"><button class="btn btn-primary" type="button" id="vc-print">Zusammenfassung drucken oder als PDF sichern</button></div>
+        <div id="vc-summary" class="vc-summary-all"></div>
+        <div class="vc-noprint">
+          <h2>Gespeicherte Daten</h2>
+          <p>Dieses Modul speichert nur in Ihrem Browser (localStorage, Präfix <code class="mono">vc1:</code>). Es überträgt nichts, setzt keine Tracking-Dienste ein und berührt die Daten anderer Lern-Apps nicht.</p>
+          <ul class="vc-store" id="vc-store"></ul>
+          <div class="row-btns">
+            <button class="btn" type="button" id="vc-export-json">Sicherung herunterladen (JSON)</button>
+            <label class="btn vc-file">Sicherung wiederherstellen<input type="file" id="vc-import-json" accept="application/json,.json"></label>
+            <button class="btn vc-danger" type="button" id="vc-reset-all">Alle Daten dieses Moduls löschen</button>
+          </div>
+        </div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js?v=20261202a"></script>
+<script src="app.js?v=20261202a"></script>
+<script src="campusbike.js?v=20261202a"></script>
+<script src="demos.js?v=20261202a"></script>
+<script src="labs.js?v=20261202a"></script>
+<script src="tools.js?v=20261202a"></script>
+</body>
+</html>

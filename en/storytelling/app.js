@@ -90,7 +90,7 @@ function overview() {
     <section class="home-hero">
       <div>
         <div class="mod-chip" aria-hidden="true">ST</div>
-        <p class="hero-eyebrow">Learning module 13 · Dramaturgy, image &amp; media</p>
+        <p class="hero-eyebrow">Learning module 14 · Dramaturgy, image &amp; media</p>
         <h1>Storytelling</h1>
         <p class="hero-lead">How does a sequence of events become a story? Develop characters and conflicts, control suspense and perspective and design a storyboard. In the transmedia lab you tell the same world from several directions.</p>
         <div class="hero-actions"><div class="hero-cta">
@@ -120,7 +120,7 @@ function overview() {
     <ul class="tiles">${referencePages.map((page) => tile(page, page.chip, 'Open')).join('')}</ul>
     <div class="home-section-label"><h2>Knowledge test</h2><span>Quiz</span></div>
     <ul class="tiles">${tile(pages.at(-1), '?', 'Start quiz')}</ul>
-    <p class="footer-note">Learning module 13 · Learning apps Design &amp; UX · Karlsruhe University of Applied Sciences, Faculty IWI · Photos AI-generated</p>
+    <p class="footer-note">Learning module 14 · Learning apps Design &amp; UX · Karlsruhe University of Applied Sciences, Faculty IWI · Photos AI-generated</p>
   </div>`;
 }
 
@@ -809,7 +809,7 @@ function route(focus = false) {
 
   content.innerHTML = page.id === 'home' ? overview() : `<article class="content-card">
     <div class="content-head"><a class="sidebar-header" href="#home"><span class="sidebar-logo">ST</span><span class="sidebar-brand">
-      <span class="sidebar-brand-name">Storytelling</span><span class="sidebar-brand-subtitle">13 · Learning module</span>
+      <span class="sidebar-brand-name">Storytelling</span><span class="sidebar-brand-subtitle">14 · Learning module</span>
     </span></a></div>
     ${index < 0 ? references[page.id] : lessonContent(page, index)}
     <nav class="pager" aria-label="Browse lessons">${pager(prev, 'prev')}${pager(next, 'next')}</nav></article>`;
@@ -822,7 +822,7 @@ function route(focus = false) {
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  document.title = page.id === 'home' ? 'Storytelling · Learning Module 13' : `${page.title} · Storytelling`;
+  document.title = page.id === 'home' ? 'Storytelling · Learning Module 14' : `${page.title} · Storytelling`;
   setMenu(false);
   if (index >= 0) wireLesson(page);
   if (page.id === 'quiz') wireQuiz();
