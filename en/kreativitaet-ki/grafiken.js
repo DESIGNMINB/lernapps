@@ -1,4 +1,5 @@
 import { thinkingGraphic, wireThinkingGraphic } from './denkprozess.js';
+import { formsGraphic, wireForms, expertiseLab, wireExpertise } from '../../kreativitaet-ki/kreativgrafiken.js?v=2';
 import { solutionSpace, wireSolutionSpace } from '../../kreativitaet-ki/loesungsraum.js?v=5';
 
 const types = [
@@ -33,6 +34,8 @@ const points = (list) => list.map(([x, y]) => point(x, y)).join('');
 export function graphic(id) {
   if (id === 'denken') return thinkingGraphic();
   if (id === 'potenzial') return solutionSpace();
+  if (id === 'modelle') return formsGraphic();
+  if (id === 'expertise') return expertiseLab();
   const activity = activities[id];
   if (!activity) return '';
   const [title, intro, options] = activity;
@@ -61,6 +64,8 @@ const diagrams = {
 export function wireGraphic(container) {
   wireThinkingGraphic(container);
   wireSolutionSpace(container);
+  wireForms(container);
+  wireExpertise(container);
   const figure = container.querySelector('[data-graphic]');
   if (!figure) return;
   const id = figure.dataset.graphic;
