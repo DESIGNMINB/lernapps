@@ -1,6 +1,6 @@
 import { thinkingGraphic, wireThinkingGraphic } from './denkprozess.js';
 import { formsGraphic, wireForms, expertiseLab, wireExpertise } from '../../kreativitaet-ki/kreativgrafiken.js?v=2';
-import { solutionSpace, wireSolutionSpace } from '../../kreativitaet-ki/loesungsraum.js?v=5';
+import { solutionSpace, wireSolutionSpace } from '../../kreativitaet-ki/loesungsraum.js?v=6';
 
 const types = [
   ['Combine', 'Combine a calendar and directions without changing how either works.', [[22, 38], [22, 72], [70, 55]], 'M22 38 70 55 22 72'],

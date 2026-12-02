@@ -93,13 +93,17 @@ const C = en ? [
   ], note: 'Methoden, die bewusst Annahmen brechen, erreichen am häufigsten die äußere Zone. Sie brauchen mehr Zeit, verschieben aber das Problem selbst.' }
 ];
 
-const R = [60, 92, 132], CX = 150, CY = 150;
-const RD = [41, 80, 118];
+/* Ringgrenzen (Außenradius je Zone), Punktradius je Zone in der Mitte des Rings, Radius der gebogenen Beschriftung.
+   Punkte liegen zwischen -35° und 215°, der obere Bereich bleibt für die Beschriftungen frei. */
+const CX = 160, CY = 160;
+const RING = [64, 104, 150];
+const RD = [42, 84, 126];
+const RL = [55, 95, 140];
 const pos = (zone, k, n) => {
-  // Winkel von -50° bis 230°: Der obere Bereich bleibt frei für die Zonenbeschriftungen
-  const a = (-50 + (280 / n) * (k + 0.5) + zone * 10) * Math.PI / 180;
+  const span = 250, a = (-35 + (span / n) * (k + 0.5) + zone * 9) * Math.PI / 180;
   return [CX + RD[zone] * Math.cos(a), CY + RD[zone] * Math.sin(a)];
 };
+const arc = (r) => `M ${CX - r * Math.cos(Math.PI / 5)} ${CY - r * Math.sin(Math.PI / 5)} A ${r} ${r} 0 0 1 ${CX + r * Math.cos(Math.PI / 5)} ${CY - r * Math.sin(Math.PI / 5)}`;
 
 export function solutionSpace() {
   return `<section class="kk-space" data-space>
@@ -107,7 +111,7 @@ export function solutionSpace() {
     <div class="kk-space-seg" role="group" aria-label="${T.prompt}">${T.conds.map((c, i) => `<button type="button" aria-pressed="${i === 0}" data-c="${i}">${c}</button>`).join('')}</div>
     <p class="kk-space-prompt"><strong>${T.prompt}:</strong> <span data-prompt></span></p>
     <div class="kk-space-grid">
-      <figure class="kk-space-fig"><svg viewBox="0 0 300 300" role="img" data-svg></svg></figure>
+      <figure class="kk-space-fig"><svg viewBox="0 0 320 320" role="img" data-svg></svg></figure>
       <div>
         <h3>${T.ideas}</h3><ol class="kk-space-list" data-list></ol>
         <div class="kk-space-why" data-why aria-live="polite"><p>${T.pick}</p></div>
@@ -135,11 +139,10 @@ export function wireSolutionSpace(root) {
       const k = by[d[1]].indexOf(d), [x, y] = pos(d[1], k, Math.max(by[d[1]].length, 3));
       dots += `<g class="kk-dot z${d[1]}${i === sel ? ' on' : ''}" data-i="${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i === sel ? 13 : 11}"/><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle">${i + 1}</text></g>`;
     });
-    svg.innerHTML = `<circle class="kk-zone z2" cx="${CX}" cy="${CY}" r="${R[2] + 12}"/><circle class="kk-zone z1" cx="${CX}" cy="${CY}" r="${R[1] + 8}"/><circle class="kk-zone z0" cx="${CX}" cy="${CY}" r="${R[0] + 6}"/>
-      <text class="kk-zlabel" x="${CX}" y="${CY - R[2] + 2}" text-anchor="middle">${T.zones[2]}</text>
-      <text class="kk-zlabel" x="${CX}" y="${CY - R[1] + 6}" text-anchor="middle">${T.zones[1]}</text>
-      <text class="kk-zlabel" x="${CX}" y="${CY - R[0] + 16}" text-anchor="middle">${T.zones[0]}</text>
-      <circle class="kk-core" cx="${CX}" cy="${CY}" r="17"/><text class="kk-ctext" x="${CX}" y="${CY + 4}" text-anchor="middle">${T.center}</text>${dots}`;
+    svg.innerHTML = `<defs>${RL.map((r, z) => `<path id="kk-arc-${z}" d="${arc(r)}"/>`).join('')}</defs>
+      ${[2, 1, 0].map((z) => `<circle class="kk-zone z${z}" cx="${CX}" cy="${CY}" r="${RING[z]}"/>`).join('')}
+      ${[0, 1, 2].map((z) => `<text class="kk-zlabel"><textPath href="#kk-arc-${z}" startOffset="50%" text-anchor="middle">${T.zones[z]}</textPath></text>`).join('')}
+      <circle class="kk-core" cx="${CX}" cy="${CY}" r="19"/><text class="kk-ctext" x="${CX}" y="${CY + 3.5}" text-anchor="middle">${T.center}</text>${dots}`;
     box.querySelector('[data-list]').innerHTML = ideas.map((d, i) => `<li><button type="button" class="kk-idea z${d[1]}" data-i="${i}" aria-pressed="${i === sel}"><span class="n">${i + 1}</span><span>${d[0]}<small>${T.zones[d[1]]}</small></span></button></li>`).join('');
     box.querySelector('[data-bars]').innerHTML = by.map((l, z) => `<div class="kk-bar"><span>${T.zones[z]}</span><span class="kk-bar-track"><span class="z${z}" style="width:${(l.length / ideas.length) * 100}%"></span></span><b>${T.of(l.length, ideas.length)}</b></div>`).join('');
     box.querySelector('[data-note]').textContent = cond.note;

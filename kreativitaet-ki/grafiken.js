@@ -1,6 +1,6 @@
 import { thinkingGraphic, wireThinkingGraphic } from './denkprozess.js';
 import { formsGraphic, wireForms, expertiseLab, wireExpertise } from './kreativgrafiken.js?v=2';
-import { solutionSpace, wireSolutionSpace } from './loesungsraum.js?v=5';
+import { solutionSpace, wireSolutionSpace } from './loesungsraum.js?v=6';
 
 const types = [
   ['Kombinieren', 'Kalender und Wegführung verbinden. Die beiden Funktionen behalten ihre Regeln.', [[22, 38], [22, 72], [70, 55]], 'M22 38 70 55 22 72'],
