@@ -1,5 +1,5 @@
 import { thinkingGraphic, wireThinkingGraphic } from './denkprozess.js';
-import { formsGraphic, wireForms, expertiseLab, wireExpertise } from './kreativgrafiken.js?v=2';
+import { formsGraphic, wireForms, expertiseLab, wireExpertise } from './kreativgrafiken.js?v=3';
 import { solutionSpace, wireSolutionSpace } from './loesungsraum.js?v=6';
 
 const types = [

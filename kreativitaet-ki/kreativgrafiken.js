@@ -71,7 +71,7 @@ export function wireForms(root) {
       svg.setAttribute('aria-label', links.length ? (en ? 'Connected: ' : 'Verbunden: ') + links.map(([a, b]) => `${d.items[a]} + ${d.items[b]}`).join(', ') : d.items.join(', '));
     } else if (f === 1) {
       let s = `<rect class="kk-frame" x="30" y="20" width="260" height="180" rx="10"/><text class="kk-flabel" x="40" y="38">${en ? 'Rules of the design system' : 'Regeln des Designsystems'}</text>`;
-      for (let i = 0; i < 24; i++) { const x = 52 + (i % 8) * 31, y = 62 + Math.floor(i / 8) * 44; s += `<rect class="kk-cell${i < n ? ' on' : ''}" x="${x}" y="${y}" width="24" height="32" rx="4"/>`; }
+      for (let i = 0; i < 24; i++) { const x = 47.5 + (i % 8) * 29, y = 62 + Math.floor(i / 8) * 44; s += `<rect class="kk-cell${i < n ? ' on' : ''}" x="${x}" y="${y}" width="22" height="32" rx="4"/>`; }
       svg.innerHTML = s;
       svg.setAttribute('aria-label', (en ? `${n} of 24 variants explored, all inside the frame of rules` : `${n} von 24 Varianten erkundet, alle innerhalb des Regelrahmens`));
     } else {
