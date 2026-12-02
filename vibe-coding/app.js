@@ -131,14 +131,15 @@ function renderNav() {
 }
 
 function tileArt(p) {
-  return `<div class="vc-tile-art ${p.ex ? 'lab' : p.ch ? 'ch' : 'tool'}" aria-hidden="true">${icon(p.id)}</div>`;
+  return `<img class="bg" src="media/tile-${p.id}.jpg" alt="" loading="lazy" width="800" height="600">`;
 }
 function renderTiles() {
   const mk = (p, num) => `<a class="ptile" href="#${p.id}" data-tile="${p.id}"><div class="art">${tileArt(p)}${p.ex ? '<span class="tag-ex">Labor</span>' : ''}<span class="tag-done" hidden>Erledigt</span><span class="chip-num" aria-hidden="true">${num}</span></div><div class="tile-body"><h3>${esc(p.t)}</h3><p>${esc(p.sub || '')}</p><span class="go">${p.ex ? 'Labor starten' : p.ch ? 'Kapitel öffnen' : 'Öffnen'}</span></div></a>`;
   const parts = [['A', 1, 3], ['B', 4, 6], ['C', 7, 10], ['D', 11, 12]];
   for (const [k, a, b] of parts) $('#tiles-' + k).innerHTML = PAGES.filter((p) => p.ch >= a && p.ch <= b).map((p) => mk(p, String(p.ch).padStart(2, '0'))).join('');
   $('#tiles-ex').innerHTML = PAGES.filter((p) => p.ex).map((p) => mk(p, 'L' + p.ex)).join('');
-  $('#tiles-tools').innerHTML = PAGES.filter((p) => p.tool).map((p) => mk(p, '·')).join('');
+  const TK = { builder: 'BB', vorlagen: 'V', checklisten: '✓', quiz: '?', glossar: 'A–Z', quellen: 'Lit', daten: 'PDF' };
+  $('#tiles-tools').innerHTML = PAGES.filter((p) => p.tool).map((p) => mk(p, TK[p.id])).join('');
 }
 
 function renderPagers() {

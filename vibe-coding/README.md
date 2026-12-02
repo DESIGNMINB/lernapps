@@ -28,7 +28,7 @@ vibe-coding/
 ├── demos.js        Kapitelbeispiele und Komponenten (Inspektor, Token-Editor, Zustandsmaschine)
 ├── labs.js         Labore 1–7, Debugging- und Audit-Komponente
 ├── tools.js        Briefing Builder, Vorlagen, Checklisten, Project Lab, ZIP-Erzeugung ohne Bibliothek
-└── media/hero.webp Titelfoto (KI-generiert mit Magnific)
+└── media/         Titelfoto hero.webp und 27 Kachelbilder tile-*.jpg (800 × 600, KI-generiert mit Magnific)
 ```
 
 Klassische Skripte statt ES-Module: Die App läuft dadurch auch per Doppelklick auf `index.html` (file://). Reihenfolge: `data.js`, `app.js`, `campusbike.js`, `demos.js`, `labs.js`, `tools.js`. Jede Datei registriert ihre Initialisierung in `VC.inits`, `app.js` startet sie bei `DOMContentLoaded`.
@@ -63,7 +63,6 @@ Dann `http://localhost:8000/vibe-coding/` öffnen. Ohne Server funktioniert die 
 ## Noch vorhandene Einschränkungen
 
 - Nur deutsche Fassung. Die Seite steht nicht in `EN_PAGES`, damit der Sprachumschalter nicht auf eine fehlende Seite zeigt.
-- Kapitelkacheln nutzen Icon-Grafiken statt Fotos (bewusst, um generische KI-Illustrationen zu vermeiden). Nur das Titelfoto ist KI-generiert.
 - Keine eigene PDF-Datei: Die Zusammenfassung wird über die Druckfunktion des Browsers als PDF gesichert.
 - Regelbasierte Prüfungen (Specification Lab, Builder-Hinweise) erkennen Form, nicht inhaltliche Qualität. Das wird in der App gesagt.
 - Werkzeugbeschreibungen in Kapitel 04 auf Stand 12/2026, ohne Preise. Sie müssen bei Bedarf aktualisiert werden.
