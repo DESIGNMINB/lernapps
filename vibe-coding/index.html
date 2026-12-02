@@ -70,7 +70,7 @@
               </div>
               <a class="btn btn-download" href="#daten">Zusammenfassung drucken</a>
             </div>
-            <p class="hero-meta"><span><b>12</b> Kapitel</span><span><b>8</b> Labore</span><span><b>20</b> Testfragen</span><span><b>42</b> Fachbegriffe</span><span><b>17</b> Vorlagen</span></p>
+            <p class="hero-meta"><span><b>12</b> Kapitel</span><span><b>8</b> Labore</span><span><b>20</b> Testfragen</span><span><b>43</b> Fachbegriffe</span><span><b>17</b> Vorlagen</span></p>
           </div>
           <figure class="hero-media"><span class="ki-badge" aria-hidden="true">KI-generiert</span><img src="media/hero.webp" alt="" width="1600" height="904"></figure>
         </div>
@@ -322,7 +322,7 @@
             <tr><td>Chatbasierte Codegenerierung</td><td>ChatGPT, Claude</td><td>Code und Erklärungen im Chat, teils mit Vorschau. Niedrige Hürde, gut für kleine Einzelstücke und zum Lernen. Für größere Projekte fehlt der Projektkontext.</td></tr>
           </tbody>
         </table></div>
-        <p>Die Kategorien nähern sich an: Coding Agents bekommen grafische Oberflächen, Entwicklungsumgebungen Agentenmodi, App-Builder Codeexport. Für die Auswahl hilft deshalb weniger der Produktname als die Frage, wie viel Kontrolle, Weiterentwicklung und Unabhängigkeit ein Projekt braucht.</p>
+        <p>Coding Agents sind dabei längst nicht mehr nur etwas für Programmierende: Sie laufen auch in Desktop-Apps, steuern Browser und Programme, erstellen Dashboards oder Animationen und arbeiten mit einem Ziel teils über Stunden selbstständig, auf Wunsch sogar per Smartphone aus der Ferne gesteuert. Code ist dabei der Weg, nicht das Ziel. Die Kategorien nähern sich an: Coding Agents bekommen grafische Oberflächen, Entwicklungsumgebungen Agentenmodi, App-Builder Codeexport. Für die Auswahl hilft deshalb weniger der Produktname als die Frage, wie viel Kontrolle, Weiterentwicklung und Unabhängigkeit ein Projekt braucht.</p>
 
         <h2>Vergleichskriterien</h2>
         <div class="table-wrap"><table>
@@ -416,7 +416,7 @@
           <dt><a class="gl" href="#glossar">Framework</a></dt><dd>Vorgefertigte Struktur wie React oder Vue. Viele KI-Werkzeuge wählen eines automatisch. Für einfache Prototypen reicht oft reines HTML, CSS und JavaScript, das ist leichter zu verstehen und zu hosten.</dd>
           <dt>Anwendungszustand</dt><dd>Alle Daten, die gerade gelten: welcher Filter aktiv ist, ob eine Reservierung läuft. Mehr dazu in <a href="#interaktion">Kapitel 09</a>.</dd>
           <dt>Datenhaltung</dt><dd>Wo Daten liegen: im Speicher (weg nach Neuladen), im Local Storage (bleibt auf diesem Gerät), in einer Datenbank (für alle).</dd>
-          <dt>Dateistruktur</dt><dd>Wie ein Projekt geordnet ist, etwa <code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, <code>data.js</code>. Eine klare Struktur hilft Ihnen und der KI, Änderungen gezielt zu machen.</dd>
+          <dt>Dateistruktur</dt><dd>Wie ein Projekt geordnet ist, etwa <code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, <code>data.js</code>. Eine klare Struktur hilft Ihnen und der KI, Änderungen gezielt zu machen. Weil Agenten zunehmend selbst mit Ihren Dateien arbeiten, lohnt sich eine Ablage, die auch Fremde verstehen: sprechende Dateinamen statt „final_v3_wirklich_final“, klare Ordner, keine Sammelordner voller Downloads.</dd>
           <dt>Abhängigkeiten</dt><dd>Fremde Pakete, die ein Projekt nutzt. Jede Abhängigkeit kann veralten, Lücken haben oder, bei KI-Halluzinationen, gar nicht existieren.</dd>
           <dt>Lokaler Webserver</dt><dd>Ein kleines Programm, das Ihr Projekt unter <code>http://localhost</code> ausliefert, z. B. <code>python3 -m http.server</code>. Manche Funktionen laufen nur so, nicht per Doppelklick auf die Datei.</dd>
           <dt>Hosting und <a class="gl" href="#glossar">Deployment</a></dt><dd>Das Projekt öffentlich bereitstellen, etwa auf GitHub Pages. Statische Seiten wie diese Lern-App brauchen kein Backend.</dd>
@@ -570,8 +570,19 @@
           <dt>Referenzen, Screenshots, Wireframes</dt><dd>Bilder sind starker Kontext. Sagen Sie, was übernommen werden soll (Struktur) und was nicht (Graustufen, Platzhaltertext).</dd>
           <dt>Einschränkungen</dt><dd>Technik, erlaubte Abhängigkeiten, Dateien, die unverändert bleiben, was nicht gebaut wird.</dd>
           <dt>Akzeptanzkriterien</dt><dd>Woran Sie und die KI erkennen, dass der Schritt erfüllt ist.</dd>
-          <dt>Zerlegung</dt><dd>Eine große Aufgabe in Teilschritte gliedern. Ein Schritt pro Prompt, nach jedem Schritt prüfen.</dd>
+          <dt>Zerlegung</dt><dd>Eine große Aufgabe in prüfbare Teilschritte gliedern und nach jedem Schritt prüfen. Zerlegen heißt dabei nicht, der KI jeden Handgriff vorzuschreiben (siehe unten: Anleiten oder Delegieren).</dd>
+          <dt>Rolle statt Wissen?</dt><dd>Einleitungen wie „Agiere als erfahrene UX-Designerin“ verändern vor allem Ton und Stil. Eine Studie mit 2.410 Fragen fand keine verlässlich bessere Leistung durch Rollen im Systemprompt (<a href="#q-zheng">Zheng et al. 2024</a>). Wirksamer ist, was die KI über Ziel, Kontext und Kriterien wissen muss. Sie können sie auch direkt fragen: „Was brauchst du von mir, um das zu erreichen?“</dd>
         </dl>
+
+        <h2>Anleiten oder Delegieren?</h2>
+        <p>Frühere Modelle verloren sich leicht, deshalb schrieb man ihnen jeden Schritt vor: „Analysiere, dann fasse zusammen, dann formatiere als Tabelle, denke Schritt für Schritt.“ Aktuelle Modelle und Coding Agents finden den Weg oft selbst. OpenAI rät inzwischen, mit dem gewünschten Ergebnis zu beginnen und einen Ablauf nur dann vorzugeben, wenn der Ablauf selbst wichtig ist (<a href="#q-openai-prompting">OpenAI 2026</a>). Die Arbeit verschiebt sich vom Anleiten zum Delegieren.</p>
+        <div class="vc-vs">
+          <div class="bad"><span class="k">Anleiten</span><p>„Schritt 1: Lege eine HTML-Datei an. Schritt 2: Füge eine Liste ein. Schritt 3: Gestalte sie mit CSS …“</p></div>
+          <div class="good"><span class="k">Delegieren</span><p>„Ziel: Die Stationsliste aus Schritt 1 des Plans ist fertig, wenn alle Akzeptanzkriterien 1–3 erfüllt sind, sie bei 375 px ohne horizontales Scrollen funktioniert und die Konsole keine Fehler zeigt.“</p></div>
+        </div>
+        <p>Beide Tools bieten dafür inzwischen einen <a class="gl" href="#glossar">Zielmodus</a>: Mit <code>/goal</code> und einer Bedingung arbeitet der Agent über viele Runden weiter, plant, setzt um, prüft und korrigiert, bis die Bedingung erfüllt ist, und das ohne erneutes „Mach weiter“. In Codex wie in Claude Code bewertet das Werkzeug nach jeder Runde, ob die Bedingung erreicht ist (<a href="#q-codex-goal">OpenAI</a>, <a href="#q-claude-goal">Anthropic</a>). Das funktioniert nur mit einer <strong>prüfbaren Bedingung</strong>. „Mach es schön“ ist kein Ziel, „funktioniert auf dem Smartphone, enthält diese Inhalte und ein Formular“ schon. Ihre Akzeptanzkriterien aus <a href="#spezifikation">Kapitel 06</a> sind genau solche Bedingungen.</p>
+        <p>Delegieren ersetzt die Kontrolle nicht. Lange autonome Läufe verbrauchen viele Token, ändern viele Dateien auf einmal und brauchen deshalb Versionierung, Tests und eine Prüfung durch Sie (<a href="#iteration">Kapitel 10</a>). Bei gestalterischen Aufgaben wie Bild- oder Videogenerierung reicht ein Ziel ohnehin nicht: Dort braucht die KI viel Kontext zur gewünschten Wirkung.</p>
+        <div class="vc-merke"><span class="label">Merksatz</span><p>Sagen Sie der KI, wo sie ankommen soll und woran beide erkennen, dass sie angekommen ist. Den Weg schreiben Sie nur vor, wenn der Weg selbst wichtig ist.</p></div>
 
         <h2>Projektweite Instruktionen: AGENTS.md und CLAUDE.md</h2>
         <p>Coding Agents lesen zu Beginn jeder Sitzung eine Instruktionsdatei im Projektordner. <code>AGENTS.md</code> ist ein offenes Format, das von vielen Werkzeugen unterstützt und seit Dezember 2025 von der Agentic AI Foundation unter dem Dach der Linux Foundation betreut wird (<a href="#q-agentsmd">agents.md</a>). <code>CLAUDE.md</code> ist das werkzeugspezifische Gegenstück für Claude Code (<a href="#q-claudemd">Anthropic</a>). Beide sind einfache Markdown-Dateien. Darin stehen Regeln, die für jede Aufgabe gelten, statt sie in jedem Prompt zu wiederholen.</p>
@@ -597,6 +608,9 @@ Spezifikation: docs/spezifikation.md · Designsystem: tokens.css
         <h2>Kontextfenster und Kontextverlust</h2>
         <p>Ein Modell kann nur eine begrenzte Menge Text gleichzeitig berücksichtigen, das <strong>Kontextfenster</strong>. In langen Sitzungen werden frühe Informationen verdrängt oder zusammengefasst, und die Aufmerksamkeit für Details nimmt ab. Typische Anzeichen: Die KI vergisst Regeln, führt gelöste Fehler wieder ein oder verwendet andere Farben. Gegenmittel: wichtige Regeln in die Instruktionsdatei, Spezifikation als Datei statt im Chat, neue Sitzung pro größerem Teilschritt, Zwischenstände dokumentieren.</p>
 
+        <h2>Gedächtnis: automatisch oder kuratiert?</h2>
+        <p>Chat-Werkzeuge bieten ein automatisches Gedächtnis, das im Hintergrund Informationen aus früheren Gesprächen speichert und künftige Antworten beeinflusst. Was dort landet, steuern Sie nur begrenzt. Für Projektarbeit ist kuratierter Kontext verlässlicher: projektweite Instruktionen und Instruktionsdateien, Projekte mit hinterlegten Dokumenten, Skills für wiederkehrende Abläufe und eine gut benannte Dateiablage, auf die jedes Werkzeug zugreifen kann. So wissen Sie, welcher Kontext wirkt, und können ihn prüfen, ändern und teilen.</p>
+
         <h2>Gezielt korrigieren, unbeabsichtigte Änderungen vermeiden</h2>
         <div class="vc-vs">
           <div class="bad"><span class="k">Unscharf</span><p>„Der Button sieht komisch aus, mach das besser.“</p></div>
@@ -615,6 +629,8 @@ Spezifikation: docs/spezifikation.md · Designsystem: tokens.css
         <div class="vc-reflect"><span class="label">Reflexion</span><ul><li>Welche drei Regeln würden in der AGENTS.md Ihres Projekts stehen?</li><li>Wann haben Sie zuletzt eine KI etwas ändern lassen, das Sie gar nicht ändern wollten? Wie hätte der Prompt das verhindert?</li></ul></div>
         <div class="vc-summary"><h2>Zusammenfassung</h2><ul>
           <li>Context Engineering gestaltet alle Informationen, die das Modell sieht, nicht nur den Prompt.</li>
+          <li>Ergebnis und prüfbare Zielbedingung vorgeben statt jeden Schritt. Zielmodi wie /goal arbeiten bis zur Bedingung, ersetzen aber keine Prüfung.</li>
+          <li>Rollen wie „Agiere als Expertin“ ändern den Ton, nicht verlässlich die Qualität.</li>
           <li>Gute Prompts nennen Ziel, Plan zuerst, Referenzen, Einschränkungen und Akzeptanzkriterien.</li>
           <li>AGENTS.md und CLAUDE.md halten projektweite Regeln fest. Keine Geheimnisse hineinschreiben.</li>
           <li>Kontextfenster sind begrenzt: Regeln in Dateien, eine Sitzung pro Teilschritt.</li>
@@ -1172,7 +1188,7 @@ Spezifikation: docs/spezifikation.md · Designsystem: tokens.css
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=20261202a"></script>
+<script src="data.js?v=20261202d"></script>
 <script src="app.js?v=20261202c"></script>
 <script src="campusbike.js?v=20261202a"></script>
 <script src="demos.js?v=20261202a"></script>

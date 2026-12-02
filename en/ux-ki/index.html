@@ -169,7 +169,7 @@
         <div class="grid g3">
           <div class="card"><h3>Neighbourhood</h3><p class="small muted">Similar prompts lead to similar images. Small changes to the prompt shift the result only slightly.</p></div>
           <div class="card"><h3>Blending</h3><p class="small muted">You can interpolate between two concepts, for example “70% photo, 30% illustration”.</p></div>
-          <div class="card"><h3>Roles</h3><p class="small muted">“You are a photographer” steers into different regions of the space than “You are an illustrator”. Clear goals usually have a stronger effect than the role, though.</p></div>
+          <div class="card"><h3>Roles</h3><p class="small muted">“You are a photographer” steers into different regions of the space than “You are an illustrator”. Clear goals usually have a stronger effect than the role, though: in a study with 2,410 questions, roles in the system prompt did not reliably improve the performance of language models (Zheng et al. 2024).</p></div>
         </div>
 
         <h2>Try it: the most likely next word</h2>
@@ -248,7 +248,7 @@
         <h2>The (R)MARE(Z) principle</h2>
         <p class="small muted">The acronym comes from the German terms: Rolle, Motivation, Aufgabe, Resultat, Exempel, Zusatzinfo.</p>
         <div class="ki-mare">
-          <div class="mare-opt"><b class="c-r">R</b><h3>Role (optional)</h3><p>Which function should the AI take on?</p></div>
+          <div class="mare-opt"><b class="c-r">R</b><h3>Role (optional)</h3><p>Which function should the AI take on? It steers tone and technical language but does not make the result more accurate. What matters more is what the AI needs to know about goal and context.</p></div>
           <div><b class="c-m">M</b><h3>Motivation</h3><p>Why am I doing this? Context and goal.</p></div>
           <div><b class="c-a">A</b><h3>Assignment</h3><p>What exactly should the AI do?</p></div>
           <div><b class="c-res">R</b><h3>Result</h3><p>Format, length and tone of the result.</p></div>
@@ -853,6 +853,6 @@
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=20261201b"></script>
+<script src="app.js?v=20261202z"></script>
 </body>
 </html>

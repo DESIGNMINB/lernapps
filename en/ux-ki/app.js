@@ -508,7 +508,7 @@ const FR_ITEMS = [
 /* ---------- Exercise 2: MARE ---------- */
 const MR_OPTS = [['r', 'Role'], ['m', 'Motivation'], ['a', 'Assignment'], ['res', 'Result'], ['e', 'Examples'], ['z', 'Additional info']];
 const MR_ITEMS = [
-  ['“You are an experienced food photographer with a feel for young target groups.”', 'r', 'The role steers tone and technical language. It is optional.'],
+  ['“You are an experienced food photographer with a feel for young target groups.”', 'r', 'The role steers tone and technical language. It is optional and, according to studies, does not reliably improve accuracy.'],
   ['“We are redesigning our university’s cafeteria app. Many students think the food is boring.”', 'm', 'Context and problem: why is the image being made?'],
   ['“Create a hero image for the start screen: a fresh bowl on a cafeteria tray, students blurred in the background.”', 'a', 'The concrete instruction: what should be created?'],
   ['“Format 16:9, a calm area on the left for the headline, no text and no logos in the image.”', 'res', 'Format, composition and exclusions describe the expected result.'],
@@ -765,6 +765,7 @@ function initQuiz() {
    Literature and image credits
    ================================================================ */
 const LIT = [
+  ['2024', 'When “A Helpful Assistant” Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models', 'Mingqian Zheng, Jiaxin Pei, Lajanugen Logeswaran et al.', 'Findings of EMNLP 2024, doi.org/10.18653/v1/2024.findings-emnlp.888', 'Personas in the system prompt do not reliably improve performance. Their effect is largely random.'],
   ['2020', 'Denoising Diffusion Probabilistic Models', 'Jonathan Ho, Ajay Jain, Pieter Abbeel', 'Advances in Neural Information Processing Systems (NeurIPS) 33', 'Foundational paper on denoising as image generation.'],
   ['2022', 'High-Resolution Image Synthesis with Latent Diffusion Models', 'Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, Björn Ommer', 'Proceedings CVPR 2022', 'Diffusion in latent space, the basis of Stable Diffusion.'],
   ['2023', 'Navigating the Jagged Technological Frontier', 'Fabrizio Dell’Acqua, Ethan Mollick et al.', 'Harvard Business School Working Paper 24-013', 'Field study with consultants, origin of the term “jagged frontier”.'],
