@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="../../fonts/ibm-plex-sans.css">
 <link rel="stylesheet" href="../../fonts/ibm-plex-mono.css">
 <link rel="stylesheet" href="../../ux-ki/styles.css?v=20261107g">
-<link rel="stylesheet" href="../../ux-ki/ki.css?v=20261201b">
+<link rel="stylesheet" href="../../ux-ki/ki.css?v=20261207a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -36,9 +36,9 @@
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
       </button>
       <a class="feedback-link" href="#" data-feedback><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Send feedback<small>Errors or suggestions</small></span></a>
-      <div style="display:flex;justify-content:space-between"><span>Exercises done</span><span id="side-count" class="mono">0/6</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Exercises done</span><span id="side-count" class="mono">0/8</span></div>
       <div class="side-progress"><span id="side-bar"></span></div>
-      <span>UX-AI v1.0 · As of 11/2026</span>
+      <span>UX-AI v1.1 · As of 12/2026</span>
     </div>
   </aside>
 
@@ -69,9 +69,9 @@
                 <a class="btn btn-primary" href="#einleitung">Start module <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                 <a class="btn" href="#prompting">Go to the prompt builder</a>
               </div>
-              <a class="btn btn-download" href="downloads/ux-ki-summary.pdf" download aria-label="Summary as PDF, 2 pages, 204 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Summary as PDF</a>
+              <a class="btn btn-download" href="downloads/ux-ki-summary.pdf" download aria-label="Summary as PDF, 2 pages, 211 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Summary as PDF</a>
             </div>
-            <p class="hero-meta"><span><b>10</b> chapters</span><span><b>6</b> exercises</span><span><b>15</b> quiz questions</span></p>
+            <p class="hero-meta"><span><b>10</b> chapters</span><span><b>8</b> exercises</span><span><b>18</b> quiz questions</span></p>
           </div>
           <figure class="hero-media ki-hero-media"><span class="ki-badge" aria-hidden="true">AI-generated</span>
             <video id="hero-video" muted playsinline loop preload="metadata" poster="../../ux-ki/media/einleitung.webp" width="1280" height="720" aria-label="Short video: two students compare AI-generated image variants on a monitor. AI-generated with Magnific"><source src="../../ux-ki/media/hero.webm" type="video/webm"><source src="../../ux-ki/media/hero.mp4" type="video/mp4"></video>
@@ -81,15 +81,15 @@
         <div class="progress-band" aria-live="polite">
           <span class="label">Your progress</span>
           <div class="bar"><span id="home-bar"></span></div>
-          <b id="home-count">0 / 6 exercises</b>
+          <b id="home-count">0 / 8 exercises</b>
         </div>
         <div class="home-section-label"><h2>Foundations &amp; design</h2><span class="small muted">Chapters 01–10</span></div>
         <div class="tiles" id="tiles-theory"></div>
-        <div class="home-section-label"><h2>Exercises</h2><span class="small muted">Assess · Brief · See · Check · Edit · Document</span></div>
+        <div class="home-section-label"><h2>Exercises</h2><span class="small muted">Assess · Brief · See · Check · Edit · Document · Cut · Decide</span></div>
         <div class="tiles" id="tiles-ex"></div>
         <div class="home-section-label"><h2>Knowledge</h2><span class="small muted">Quiz · Literature · Index</span></div>
         <div class="tiles" id="tiles-know"></div>
-        <p class="footer-note">© 2026 Learning module 13 · UX &amp; AI · Photos and video AI-generated with Magnific (prompt log under “Literature”), all example apps are fictional. Content based on the lecture notes “Design und künstliche Intelligenz” (Design and Artificial Intelligence), as of 10/2026. Translated from German. Prof. Dipl. Des. T. Hinz · Karlsruhe University of Applied Sciences (HKA), Faculty IWI</p>
+        <p class="footer-note">© 2026 Learning module 13 · UX &amp; AI · Photos and video AI-generated with Magnific (prompt log under “Literature”), all example apps are fictional. Content based on the lecture notes “Design und künstliche Intelligenz” (Design and Artificial Intelligence), as of 12/2026. Translated from German. Prof. Dipl. Des. T. Hinz · Karlsruhe University of Applied Sciences (HKA), Faculty IWI</p>
       </div>
     </section>
 
@@ -301,6 +301,28 @@
           <div class="card"><h3>Judge and take responsibility</h3><p class="small muted">You decide what is implemented and what is not, based on clear criteria.</p></div>
         </div>
 
+        <h2>Briefing instead of specification</h2>
+        <p>In early 2026, long specification prompts for websites were circulating, for example for the landing page of a food delivery app called “Foodiez” (UX Planet, 2026). Read with today’s models, they contain three kinds of instruction:</p>
+        <div class="grid g3">
+          <div class="card"><div class="label">Standard today</div><p class="small muted" style="margin-top:8px">Components, mobile first, smooth scroll, hover states, a clean heading hierarchy. Current models usually deliver these on their own. Cut them, but check the result.</p></div>
+          <div class="card key"><div class="label">Project-specific, effective</div><p class="small muted" style="margin-top:8px">Name, primary colour, headline, the three steps of the offer, visible focus states, contrast according to WCAG. Only you know these details.</p></div>
+          <div class="card"><div class="label" style="color:var(--bad)">Caution</div><p class="small muted" style="margin-top:8px">“Trust indicators”, partner logos, testimonials with name and photo, star ratings, “realistic marketing copy”. These make the model invent ratings and figures.</p></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Cut, often standard</th><th>Add, this steers</th></tr></thead>
+          <tbody>
+            <tr><td>Responsiveness: only mention special cases</td><td>Context: design system, Figma frame, codebase</td></tr>
+            <tr><td>Animations such as fade-ins, hover, smooth scroll</td><td>Target group and positioning: for whom, why us?</td></tr>
+            <tr><td>Style clichés such as “clean, modern, premium”</td><td>Real content instead of invented reviews</td></tr>
+            <tr><td>Standard structure: hero, features, footer</td><td>Acceptance criteria, phrased so they can be checked</td></tr>
+            <tr><td>“Production-ready”, which replaces no review</td><td>Way of working: questions, plan, iteration</td></tr>
+          </tbody>
+        </table></div>
+        <div class="ki-chat">
+          <p class="you"><b>Briefing prompt</b>Landing page for the food delivery app “Foodiez”. Goal: app downloads. Target group: students and young professionals in big cities who order spontaneously and cheaply in the evening. Positioning: local restaurants only, no delivery fee from €15. Use our design system (attached), primary colour #FF6B35. Do not invent reviews or figures, mark placeholders. Acceptance: CTA visible without scrolling, contrast at least 4.5:1, mobile first. Before building, ask me up to three questions and suggest two different design directions.</p>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Two pitfalls:</strong> Invented reviews, customer numbers or testimonials are misleading advertising under German unfair competition law (UWG). Mark placeholders and replace them before publishing. And white on #FF6B35 only reaches 2.8:1. Text on this colour needs dark type or a darker shade. Rule of thumb, as with images: explore briefly, steer precisely. You sort the instructions yourself in <a href="#ue-briefing">exercise 7</a>.</p></div>
+
         <h2>Phrasing by model type</h2>
         <div class="ki-stand"><span class="label">As of 10/2026 · constantly changing</span>
           <p><strong>GPT Image (OpenAI):</strong> state the purpose (ad, UI mock-up, infographic), put text in the image in quotation marks, and for changes say “only change X, leave everything else the same”.</p>
@@ -350,7 +372,17 @@
           <div class="card"><h3>Camera and movement</h3><p class="small muted"><strong>handheld</strong> feels documentary, a <strong>tracking shot</strong> dynamic, an <strong>anamorphic lens</strong> cinematic, <strong>motion blur</strong> suggests speed.</p></div>
           <div class="card"><h3>Colour dramaturgy</h3><p class="small muted"><strong>cinematic color grading</strong>, <strong>teal and orange</strong>, <strong>muted documentary palette</strong> or <strong>warm nostalgic grade</strong> set the basic mood.</p></div>
         </div>
-        <p>For video AI, start and end state, camera and subject movement, timing, editing and continuity come into play as well. For more on motion in the interface, see <a href="../ux-animation/">learning module 12 · UX &amp; Animation</a>.</p>
+
+        <h2>Video prompting: writing it like a script</h2>
+        <p>Many video models now generate picture and sound together. The prompt becomes a director’s instruction. The film terms above still apply. What is new are timing, sound and references as separate layers.</p>
+        <div class="grid g2">
+          <div class="card"><h3>Order in the prompt</h3><ol class="list small"><li><strong>Subject and action:</strong> who does what?</li><li><strong>Scene:</strong> place, time, weather, surroundings</li><li><strong>Style and look:</strong> film stock, colour grading, genre</li><li><strong>Camera:</strong> shot, movement, pace</li><li><strong>Audio:</strong> dialogue, sounds, music or silence</li></ol></div>
+          <div class="card"><h3>Steer rather than describe</h3><ul class="list small"><li>time stamps for changes: “0–4 s: …, 4–8 s: …”</li><li>precise movement: “slow dolly-in” rather than “fast pan”</li><li>one camera movement per shot</li><li>a reference video for the camera movement</li><li>keyframes: start and end frames set the corner points</li></ul></div>
+        </div>
+        <div class="ki-chat">
+          <p class="you"><b>Example, 8 seconds</b>0–4 s: A cyclist rides through a wet old-town alley at dusk, camera at eye level, slow dolly-in. 4–8 s: cut to a close-up, she smiles into the camera. Look: warm, slightly desaturated grade, 35 mm film grain. Sound: rain on cobblestones, a bicycle bell, quiet lo-fi music, no dialogue.</p>
+        </div>
+        <p>Not every model supports duration, audio and time stamps in the same way. Check movement, physics and continuity frame by frame. For more on motion in the interface, see <a href="../ux-animation/">learning module 12 · UX &amp; Animation</a>.</p>
 
         <h2>Ten building blocks for image prompts</h2>
         <p>A checklist, not a mandatory form: start with goal and context and add deliberately.</p>
@@ -366,6 +398,12 @@
           <li class="step"><span class="n">09</span><div><h3>Exclusions</h3><p>No logos, no text, no artefacts.</p></div></li>
           <li class="step"><span class="n">10</span><div><h3>Output</h3><p>Aspect ratio, variants, transparency.</p></div></li>
         </ol>
+        <div class="ki-stand"><span class="label">As of 11/2026 · practical tips</span>
+          <p><strong>Ask for realism explicitly:</strong> if you want a photo, write “photorealistic” in the prompt. Otherwise current models such as GPT Image tend towards a smooth, illustrative look.</p>
+          <p><strong>“8k”, “masterpiece” and the like</strong> are not a reliable quality control. Test concretely and set the export resolution separately.</p>
+          <p><strong>Name the role of reference images:</strong> “image 1 = style, image 2 = product”.</p>
+          <p><strong>Iterate in steps:</strong> one change per round, and state explicitly what stays the same. Short prompts are good for exploring. The model fills in the rest, but generically.</p>
+        </div>
 
         <h2>Field test: one subject, three prompt styles</h2>
         <p>Hero image for a banking app, tested on 21 October 2026 with Magnific, one run each. Choose a style.</p>
@@ -431,6 +469,7 @@
           <div class="card"><div class="label" style="color:var(--bad)">Still critical</div><p class="small" style="margin-top:8px">hands gripping things, the physics of contact and pouring, long texts and special characters, identity drift across several edits</p></div>
           <div class="card"><div class="label">New focus</div><p class="small" style="margin-top:8px">factually wrong infographics with perfect typography, the AI look (smooth skin, studio light, symmetry), invented brands, clichés</p></div>
         </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Checking tip:</strong> read text in images letter by letter and check facts in infographics as you would body text. The better the typography looks, the easier it is to miss wrong content. Spelling words out in the prompt can help, but guarantees nothing.</p></div>
 
         <h2>Checking in five steps</h2>
         <ol class="steps">
@@ -520,8 +559,47 @@
             <tr><td>Automation</td><td>APIs</td><td>scaling, batch processing, product integration</td></tr>
           </tbody>
         </table></div>
-        <div class="ki-stand"><span class="label">As of 10/2026 · versions change constantly</span>
-          <p>Midjourney (V8.x) is considered strong for aesthetics, GPT Image 2 for text in images, Firefly Image 5 for the Adobe workflow, and FLUX 2 for realism and consistency. Adobe states that Firefly was trained on licensed and public-domain content. DALL·E 3 was switched off on 12 May 2026.</p>
+        <div class="ki-stand"><span class="label">As of 11/2026 · versions change constantly</span>
+          <p>New since spring 2026: GPT Image 2.6, Nano Banana 2.1, Ideogram 4 and Ideogram Vector, Grok Imagine 2.0, FLUX 3 and Seedream 5.5. DALL·E 3 was switched off on 12 May 2026.</p>
+          <p class="small muted">Choose by task and tested result, not by rankings. One run on your own brief tells you more than any benchmark.</p>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Model</th><th>Type</th><th>Strength</th><th>Watch out for</th></tr></thead>
+          <tbody>
+            <tr><td>Midjourney V8.2</td><td>proprietary</td><td>cinematic, stylised looks, personalisation, style references</td><td>no vector output, no free trial</td></tr>
+            <tr><td>GPT Image 2.6</td><td>proprietary (ChatGPT, API)</td><td>editing in dialogue, text in images, photorealism</td><td>test on your own brief</td></tr>
+            <tr><td>Nano Banana 2.1 (Google)</td><td>proprietary (Gemini, API)</td><td>all-rounder: text, references, editing, layouts, infographics</td><td>no local use, watermark (SynthID)</td></tr>
+            <tr><td>Ideogram 4 and Vector</td><td>proprietary (web, API)</td><td>text and layout for posters and logos, SVG output</td><td>check umlauts, licence per variant</td></tr>
+            <tr><td>Recraft V4.1</td><td>proprietary (web, API)</td><td>separate raster and vector models, real Bézier curves, brand styling</td><td>no video</td></tr>
+            <tr><td>Adobe Firefly Image 5</td><td>proprietary (Creative Cloud)</td><td>retouching, Generative Fill, text to vector, Content Credentials</td><td>licensed training data according to Adobe, still check output, indemnity only per contract</td></tr>
+            <tr><td>FLUX 2 and FLUX 3 (Black Forest Labs)</td><td>open weights and API</td><td>realism, multi-reference, FLUX 3 Image Klein runs locally from 8 GB</td><td>licence per variant, some non-commercial</td></tr>
+            <tr><td>Stable Diffusion 3.5</td><td>open weights</td><td>local with ComfyUI, large LoRA ecosystem</td><td>free up to $1 million annual revenue</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>Video AI at a glance</h2>
+        <p>Image models create single images; video AI creates moving images from prompts, reference images or keyframes. The workflow is similar, the review more demanding: movement, physics, continuity and sound are added.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Model</th><th>Provider</th><th>Strength</th><th>Watch out for</th></tr></thead>
+          <tbody>
+            <tr><td>Runway Gen-4.5</td><td>Runway</td><td>platform with editing tools and references, 2–10 s</td><td>credits expire monthly, 4K only as upscale</td></tr>
+            <tr><td>Gemini Omni and Veo 3.1</td><td>Google DeepMind</td><td>generating and editing with sound in dialogue, Veo via API</td><td>content filters, no local use</td></tr>
+            <tr><td>Kling 4.0</td><td>Kuaishou</td><td>up to 30 s, keyframes, multilingual audio, human movement</td><td>content filters, credits expire</td></tr>
+            <tr><td>Seedance 2.5</td><td>ByteDance</td><td>up to 30 s, picture and sound together, camera direction</td><td>check privacy and terms of the platform</td></tr>
+            <tr><td>Luma Ray 3.2</td><td>Luma AI</td><td>spatial camera movement, HDR export, character consistency</td><td>HDR depends on plan</td></tr>
+            <tr><td>Wan 2.6 and 3.0</td><td>Alibaba</td><td>low-cost API, older versions with open weights</td><td>high GPU requirements locally, licence per version</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>Figma and AI</h2>
+        <p>Figma brings AI straight into the design workflow, all the way to code. As of 11/2026:</p>
+        <div class="grid g3">
+          <div class="card"><h3>Figma Make</h3><p class="small muted">From prompt to clickable app, connected to real codebases with branches and pull requests.</p></div>
+          <div class="card"><h3>Figma agent</h3><p class="small muted">An AI agent in the canvas, also for first drafts. Check credits per seat.</p></div>
+          <div class="card"><h3>Generative plugins</h3><p class="small muted">Create your own plugins from a description: team-specific tools without programming.</p></div>
+          <div class="card"><h3>AI images in the canvas</h3><p class="small muted">As fills for mock-ups or as assets in the design system. Check the rights.</p></div>
+          <div class="card"><h3>Code layers and motion</h3><p class="small muted">Code components in the canvas, animations and shaders from a text prompt.</p></div>
+          <div class="card"><h3>Dev Mode and MCP server</h3><p class="small muted">Passes variables, components and Code Connect on to coding assistants. Check generated code.</p></div>
         </div>
 
         <h2>Workflow A: from briefing to hero image</h2>
@@ -588,7 +666,39 @@
           <div class="card good"><h3>AI is good at</h3><ul class="list"><li>finding obvious patterns</li><li>preparing checklists</li><li>drafting alt texts</li><li>improving error messages</li><li>describing semantics and reading order</li></ul></div>
           <div class="card weak"><h3>AI cannot reliably</h3><ul class="list"><li>replace real screen reader experience</li><li>always understand context correctly</li><li>guarantee an understanding of the target group</li><li>verify complex ARIA implementations</li></ul></div>
         </div>
-        <p>That is why <strong>human in the loop</strong> applies: AI provides diagnostic suggestions; you measure with tools, test with keyboard, VoiceOver and TalkBack, test with people and document the corrections. The basics of WCAG 2.2 are covered in learning modules <a href="../ux-grundlagen/#accessibility">08</a> and <a href="../ux-evaluation/">09</a>.</p>
+        <p>That is why <strong>human in the loop</strong> applies: AI provides diagnostic suggestions; you measure with tools, test with keyboard, VoiceOver and TalkBack, test with people and document the corrections. The basics of WCAG 2.2 are covered in learning modules <a href="../ux-grundlagen/#accessibility">09</a> and <a href="../ux-evaluation/">11</a>.</p>
+
+        <h2>WCAG 2.2 AA as the framework</h2>
+        <p>The four WCAG principles also structure the evaluation of AI-generated interfaces.</p>
+        <div class="grid g2">
+          <div class="card"><div class="label">1</div><h3>Perceivable</h3><p class="small muted">Content can be perceived visually, aurally or as an alternative.</p></div>
+          <div class="card"><div class="label">2</div><h3>Operable</h3><p class="small muted">Navigation, focus, touch and keyboard work.</p></div>
+          <div class="card"><div class="label">3</div><h3>Understandable</h3><p class="small muted">Language, structure and errors make sense.</p></div>
+          <div class="card"><div class="label">4</div><h3>Robust</h3><p class="small muted">The semantics work with browsers and assistive technologies.</p></div>
+        </div>
+        <p class="small muted">Level AA is the target. For native apps, the WCAG2ICT guidance transfers the criteria. Check legal obligations such as the German Accessibility Strengthening Act (BFSG) separately. Tests with people remain necessary.</p>
+
+        <h2>Three things you measure</h2>
+        <div class="grid g3">
+          <div class="card"><h3>Contrast</h3><p class="small muted">Text at least 4.5:1, large text 3:1 (1.4.3). Icons, input borders and states at least 3:1 (1.4.11). AI aesthetics with light grey text on white often fail here. On mobile, sunlight adds to the problem.</p></div>
+          <div class="card"><h3>Focus</h3><p class="small muted">Focus must be visible (2.4.7) and must not be hidden by banners or sticky bars (2.4.11, new in 2.2). Without focus, keyboard use is blind.</p></div>
+          <div class="card"><h3>Touch targets</h3><p class="small muted">At least 24 × 24 CSS pixels or enough spacing (2.5.8). The platforms recommend more: 44 pt on iOS, 48 dp on Android. Small targets cause mistakes on the move and one-handed.</p></div>
+        </div>
+
+        <h2>AI in the accessibility workflow</h2>
+        <p>AI can assist in every phase. The review itself must remain systematic.</p>
+        <ol class="steps">
+          <li class="step"><span class="n">01</span><div><h3>Concept</h3><p>Have risks, target groups and usage scenarios named.</p></div></li>
+          <li class="step"><span class="n">02</span><div><h3>Design</h3><p>Have contrast, layout, touch targets and focus checked.</p></div></li>
+          <li class="step"><span class="n">03</span><div><h3>Text</h3><p>Have alt texts, plain language and microcopy drafted.</p></div></li>
+          <li class="step"><span class="n">04</span><div><h3>Prototype</h3><p>Have screen reader flow, voice control and form logic described.</p></div></li>
+          <li class="step"><span class="n">05</span><div><h3>Test</h3><p>Check yourself: tools, keyboard, VoiceOver and TalkBack, people.</p></div></li>
+        </ol>
+        <div class="grid g3">
+          <div class="card"><h3>Questions for the AI</h3><ul class="list small"><li>Where could barriers arise?</li><li>Which WCAG criteria are affected?</li><li>Which alternatives does the screen need?</li><li>Which tests are needed?</li></ul></div>
+          <div class="card key"><h3>Your review</h3><ul class="list small"><li>assess context and target group</li><li>actually operate the screens</li><li>test assistive technologies</li><li>document trade-offs</li></ul></div>
+          <div class="card"><h3>Documentation</h3><ul class="list small"><li>tool, model, prompt</li><li>barriers found</li><li>corrections</li><li>open risks</li></ul></div>
+        </div>
 
         <h2>Prompt templates for an accessibility review</h2>
         <p>Good prompts make criteria checkable. They tell the AI exactly what to look at.</p>
@@ -603,7 +713,7 @@
             <tr><td>Language</td><td>“Phrase the texts simply, directly and with technical accuracy.”</td></tr>
           </tbody>
         </table></div>
-        <p>Important: afterwards, measure the AI’s suggestions, check them in the prototype and test with people.</p>
+        <p>Important: ask for evidence and for an explicit statement of what was “not checked”. Afterwards, measure the AI’s suggestions, check them in the prototype and test with people.</p>
 
         <h2>Try it: which alt text fits?</h2>
         <p>Not every image needs the same description. What matters is its function in context. The guiding question is: what information or function would be missing if the image were not visible? Choose an example.</p>
@@ -618,6 +728,22 @@
           <div class="card"><div class="label" style="color:var(--ok)">After</div><p style="margin-top:8px">“The payment didn’t go through. Please check the approval code in your banking app. Then try again.”</p></div>
         </div>
         <p>Short sentences, active voice, direct address, one statement per sentence, name the action clearly. Instead of “Invalid input.”, better: “Please enter the phone number with country code, e.g. +49 171 1234567.” Instead of “OK”, “More” or “Next”, use unambiguous names such as “Edit profile” or “Confirm payment”. This also helps with voice control.</p>
+
+        <h2>Preventing errors in forms</h2>
+        <p>Accessible forms prevent errors, explain inputs and help with corrections. AI-generated screens often show only the ideal state. Ask specifically about the three phases.</p>
+        <div class="grid g3">
+          <div class="card"><div class="label">Before input</div><ul class="list small" style="margin-top:8px"><li>visible labels, not just placeholders</li><li>mark required fields clearly</li><li>explain the input format</li><li>suitable mobile keyboard</li><li>allow autocomplete and pasting</li></ul></div>
+          <div class="card"><div class="label">During input</div><ul class="list small" style="margin-top:8px"><li>validate without interrupting</li><li>name errors right at the field</li><li>do not rely on red alone</li><li>never lose data</li></ul></div>
+          <div class="card"><div class="label">After submitting</div><ul class="list small" style="margin-top:8px"><li>summarise errors</li><li>give specific correction hints</li><li>have critical entries confirmed</li><li>report success clearly</li></ul></div>
+        </div>
+
+        <h2>Screen readers and voice control</h2>
+        <p>Assistive technologies need semantics, unambiguous names and a logical order. An AI screen that looks good can still be empty for them.</p>
+        <div class="grid g3">
+          <div class="card"><h3>Screen reader</h3><ul class="list small"><li>heading structure</li><li>roles and states</li><li>labels for controls</li><li>status messages</li><li>logical reading order</li></ul></div>
+          <div class="card"><h3>Voice control</h3><ul class="list small"><li>speakable names</li><li>not several “More” buttons</li><li>name icon buttons</li><li>visible text is part of the name</li><li>unambiguous targets</li></ul></div>
+          <div class="card"><h3>What AI can check here</h3><ul class="list small"><li>simulate reading order</li><li>find problematic labels</li><li>check status changes</li><li>describe modal and focus logic</li></ul></div>
+        </div>
         <div class="pager" data-pager></div>
       </div>
     </section>
@@ -630,16 +756,25 @@
         <p class="lead">With AI images, documenting the process is part of professional design. It helps determine whether a work is protected, whether labelling duties are met and whether you can prove your own contribution in a dispute.</p>
         <hr class="rule">
         <figure class="media"><img src="../../ux-ki/media/recht.webp" alt="A student wearing a headscarf and an older lecturer discuss a printed image in a library, next to law books and a small pair of scales" loading="lazy" width="1600" height="893"><figcaption>Designing also means taking responsibility. AI-generated with Magnific.</figcaption></figure>
-        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Note:</strong> This chapter reflects the lecture notes as of October 2026 and is not legal advice. It describes German copyright law and EU law; other countries have different rules. Laws and case law continue to develop.</p></div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Note:</strong> This chapter reflects the lecture notes as of December 2026 and is not legal advice. It describes German copyright law and EU law; other countries have different rules. Laws and case law continue to develop.</p></div>
 
         <h2>Copyright: who owns the AI image?</h2>
         <p>Under section 2 of the German Copyright Act (UrhG), only personal intellectual creations are protected. An AI cannot be an author. Pure AI output is therefore generally not protected.</p>
         <div class="ki-scale">
           <div class="no"><span class="lvl">No protection</span><h3>Pure AI output</h3><p>Just a prompt. No copyright, but third-party rights must be respected.</p></div>
-          <div class="grey"><span class="lvl">Grey area</span><h3>Substantial editing</h3><p>A complex chain of instructions plus manual intervention. Possibly protected.</p></div>
+          <div class="grey"><span class="lvl">Case by case</span><h3>Substantial editing</h3><p>Selection, instructions and manual intervention. Protection is possible, but not automatic.</p></div>
           <div class="yes"><span class="lvl">Protected</span><h3>Human contribution</h3><p>AI as a basis plus your own creative work that reaches the threshold of originality.</p></div>
         </div>
-        <p><strong>Practical tip:</strong> document your creative process so that you can prove the human contribution.</p>
+        <p><strong>Practical tip:</strong> document your creative process so that you can prove the human contribution. Incidentally, lack of protection does not mean free use: third-party rights and contracts still apply.</p>
+
+        <h2>What courts have decided so far</h2>
+        <p>Three German decisions, all at first instance. Whether they apply to your case depends on the individual case.</p>
+        <div class="grid g3">
+          <div class="card"><div class="label">Munich Local Court · 13 Feb 2026</div><h3>AI logos</h3><p class="small muted">Case 142 C 9786/25. Three AI-generated logos are not protected by copyright because the prompts did not shape the result enough. Protection is not ruled out in general, though.</p></div>
+          <div class="card"><div class="label">Munich Regional Court I · 11 Nov 2025</div><h3>GEMA v. OpenAI</h3><p class="small muted">Case 42 O 14139/24. Nine song lyrics: storing them in the model and outputting them infringes copyright. Not final, appeal pending at the Munich Higher Regional Court.</p></div>
+          <div class="card"><div class="label">Munich Regional Court I · 31 Jul 2026</div><h3>GEMA v. Suno</h3><p class="small muted">Case 42 O 763/25. Six musical works: training and output without a licence prohibited. Not final when announced.</p></div>
+        </div>
+        <p><strong>Consequence:</strong> check both your own protection of the result and third-party rights in the output.</p>
 
         <h2>EU AI Act: labelling obligation</h2>
         <ol class="ki-time">
@@ -650,7 +785,7 @@
         </ol>
         <div class="grid g2">
           <div class="card key"><h3>For you as a designer</h3><p class="small muted">Deepfakes, that is deceptively real depictions of real people, places or events, must be visibly disclosed (Art. 50(4)).</p></div>
-          <div class="card key"><h3>For tool providers</h3><p class="small muted">AI output must be marked in a machine-readable way, for example with C2PA metadata or watermarks (Art. 50(2)). Existing systems have a transition period until 2 December 2026.</p></div>
+          <div class="card key"><h3>For tool providers</h3><p class="small muted">AI output must be marked in a machine-readable way, for example with C2PA metadata or watermarks (Art. 50(2)). The transition period for existing systems ended on 2 December 2026.</p></div>
         </div>
         <p>Violations can be fined up to €15 million or 3% of worldwide annual turnover.</p>
 
@@ -661,6 +796,15 @@
           <div class="card"><div class="label">Layer 2</div><h3>Invisible watermarks</h3><p class="small muted">Changes in the pixels that survive compression.</p></div>
           <div class="card"><div class="label">Layer 3</div><h3>Fingerprints and logs</h3><p class="small muted">Fallback option for later verification.</p></div>
         </div>
+
+        <h2>Data protection when uploading</h2>
+        <p>Photos of people and customer data are personal data. As soon as you upload them to an AI tool, the General Data Protection Regulation (GDPR) applies.</p>
+        <div class="grid g3">
+          <div class="card"><h3>Before uploading</h3><ul class="list small"><li>define the purpose</li><li>clarify the legal basis (Art. 6)</li><li>only necessary data (Art. 5)</li><li>anonymise or use placeholders</li><li>inform the people concerned (Art. 13 and 14)</li></ul></div>
+          <div class="card"><h3>Check the tool</h3><ul class="list small"><li>data processing agreement (Art. 28)</li><li>are inputs used for training?</li><li>storage location and transfer to third countries (Art. 44 ff.)</li><li>deletion periods</li><li>work account rather than private account</li></ul></div>
+          <div class="card"><h3>Particularly sensitive</h3><ul class="list small"><li>right to one’s own image (§ 22 KUG)</li><li>health and biometric data (Art. 9)</li><li>children and young people</li><li>confidential client documents (NDA)</li></ul></div>
+        </div>
+        <p><strong>Rule of thumb:</strong> anything you would not be allowed to email to an unknown service provider does not belong in a prompt. In <a href="#ue-veroeffentlichen">exercise 8</a> you apply copyright, data protection and Art. 50 to three cases.</p>
 
         <h2>What you document and check</h2>
         <div class="grid g3">
@@ -802,12 +946,51 @@
       </div>
     </section>
 
+    <!-- ================= Ü7 BRIEFING ================= -->
+    <section class="page" id="p-ue-briefing" data-page="ue-briefing">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 7 · Cut</span>
+        <h1>Specification or briefing?</h1>
+        <p class="lead">Eight instructions from a long specification prompt for the landing page of the food delivery app “Foodiez”. Which can go, which steer the result, and which are risky?</p>
+        <div class="ex-meta"><span><i></i>approx. 10 minutes</span><span><i></i>Eight instructions</span><span><i></i>Chapter 04</span></div>
+        <figure class="media media-ex"><img src="../../ux-ki/media/ue-briefing.webp" alt="A young woman sits by the window smiling at her smartphone, a sofa and a plant in the background" loading="lazy" width="1600" height="893"><figcaption>Who is the page for? AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p>Assign each instruction to a category. You pass with at least six correct assignments.</p></div>
+        <div class="demo">
+          <div id="sp-list" class="ki-ex-list"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="sp-check">Check assignment</button><button type="button" class="btn" id="sp-reset">Reset</button></div>
+          <div id="sp-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-briefing"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü8 PUBLISH ================= -->
+    <section class="page" id="p-ue-veroeffentlichen" data-page="ue-veroeffentlichen">
+      <div class="wrap">
+        <span class="eyebrow">Exercise 8 · Decide</span>
+        <h1>May this be published?</h1>
+        <p class="lead">Three cases from university and club life, broken down into eight questions. Decide as you would before a real sign-off: yes, yes with conditions, or no.</p>
+        <div class="ex-meta"><span><i></i>approx. 15 minutes</span><span><i></i>Three cases, eight questions</span><span><i></i>Chapter 10</span></div>
+        <figure class="media media-ex"><img src="../../ux-ki/media/ue-veroeffentlichen.webp" alt="A student wearing a headscarf and an older lecturer discuss a printout in a library, next to law books and a small figure of Justitia" loading="lazy" width="1600" height="893"><figcaption>Check before sign-off. AI-generated with Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Task</span><p><strong>Case 1, logo:</strong> a club uses a logo created by prompt alone. Another club copies it. <strong>Case 2, campaign:</strong> for a poster, a fellow student’s photo is uploaded and the AI places her, deceptively real, on a beach she has never been to. <strong>Case 3, style:</strong> a prompt names a living illustrator, and the result resembles one of her works. You pass with at least six correct answers.</p></div>
+        <div class="demo">
+          <div id="vo-list" class="ki-ex-list"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="vo-check">Check decisions</button><button type="button" class="btn" id="vo-reset">Reset</button></div>
+          <div id="vo-fb"></div>
+        </div>
+        <p class="small muted">This exercise is not legal advice. It shows which questions to ask before publishing.</p>
+        <div class="ex-done" data-ex="ue-veroeffentlichen"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
     <!-- ================= QUIZ ================= -->
     <section class="page" id="p-quiz" data-page="quiz">
       <div class="wrap">
         <span class="eyebrow">Check your knowledge</span>
         <h1>Knowledge test</h1>
-        <p class="lead">Fifteen questions covering the whole module. After each question you get a short explanation.</p>
+        <p class="lead">Eighteen questions covering the whole module. After each question you get a short explanation.</p>
         <hr class="rule">
         <figure class="media"><img src="../../ux-ki/media/quiz.webp" alt="Students in a bright lecture hall answer a quiz on smartphones and laptops; one student raises her hand" loading="lazy" width="1600" height="893"><figcaption>Time for the knowledge test. AI-generated with Magnific.</figcaption></figure>
         <div class="quiz-card" id="quiz"></div>
@@ -853,6 +1036,6 @@
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=20261202z"></script>
+<script src="app.js?v=20261207a"></script>
 </body>
 </html>

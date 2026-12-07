@@ -215,3 +215,4 @@
   .ki-doc .g, .ki-doc .g2s { grid-template-columns: minmax(0, 1fr); }
   .ki-token .cand { grid-template-columns: 110px minmax(0, 1fr) 46px; }
 }
+.page ol.list { padding-left: 1.4em; margin: 0 0 14px; } .page ol.list li { margin: 4px 0; } .page ol.list li::marker { color: var(--accent); font-weight: 600; }

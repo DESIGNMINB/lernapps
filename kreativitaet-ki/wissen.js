@@ -43,7 +43,8 @@ export const studies = [
     limit: 'Kurze Online-Aufgaben und kurze Nachbeobachtung. Die Ergebnisse erlauben keine Aussage über Monate oder professionelle Entwurfsprojekte.',
     transfer: 'Im Training Aufgaben mit und ohne Hilfe getrennt bewerten.',
     url: 'https://doi.org/10.1145/3706598.3714198'
-  }
+  },
+  { title: 'Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality', authors: 'Fabrizio Dell’Acqua, Edward McFowland III, Ethan Mollick u. a.', year: 2023, venue: 'Harvard Business School Working Paper 24-013', method: 'Kontrolliertes Experiment', discipline: 'Ideenentwicklung', experience: 'Akademisch ausgebildete Berufstätige', dimension: 'Bearbeitungszeit und Ergebnisqualität', effect: 'Gemischt', relevance: 'Indirekt', question: 'Wie verändert GPT-4 Produktivität und Qualität, je nachdem ob eine Aufgabe innerhalb oder jenseits der Leistungsgrenze der KI liegt?', background: 'Gezackte Leistungsgrenze generativer KI', sample: '758 Beratende der Boston Consulting Group.', tool: 'GPT-4', task: 'Realistische Beratungsaufgaben, darunter Ideen und Konzepte für ein neues Produkt sowie eine Problemanalyse jenseits der Leistungsgrenze.', result: 'Innerhalb der Grenze 12,2 % mehr Aufgaben, 25,1 % schneller und über 40 % höher bewertete Qualität. Jenseits der Grenze 19 Prozentpunkte seltener richtige Lösungen.', limit: 'Ein Unternehmen, Beratungsaufgaben, Modellstand von 2023.', transfer: 'Vor dem Einsatz klären, ob eine Gestaltungsaufgabe viele Vorbilder hat. Aufgaben ohne Vorbild besonders gründlich prüfen.', url: 'https://doi.org/10.2139/ssrn.4573321' }
 ];
 
 export const quiz = [

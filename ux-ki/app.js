@@ -46,6 +46,8 @@ const ICONS = {
   'ue-fehler': 'M12 3l10 18H2zM12 10v5M12 18v.5',
   'ue-bearbeitung': 'M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4',
   'ue-doku': 'M9 3h6v3H9zM6 5H4v16h16V5h-2M8 11h8M8 15h8M8 19h5',
+  'ue-briefing': 'M4 5h16M4 10h10M4 15h16M4 20h7M17 17l4 4M21 17l-4 4',
+  'ue-veroeffentlichen': 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5',
   quiz: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6',
   literatur: 'M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15.5-3.5 1z',
   glossar: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6M9 11h4'
@@ -69,7 +71,9 @@ const PAGES = [
   { id: 'ue-fehler', t: 'Bildfehler finden', sub: 'Ein echtes KI-Bild prüfen', ex: 4 },
   { id: 'ue-bearbeitung', t: 'Welche Bearbeitung passt?', sub: 'Technik wählen oder ablehnen', ex: 5 },
   { id: 'ue-doku', t: 'KI-Bild-Dokumentation', sub: 'Für Ihr eigenes Projekt', ex: 6 },
-  { id: 'quiz', t: 'Wissenstest', sub: '15 Fragen', group: 'Wissen' },
+  { id: 'ue-briefing', t: 'Spezifikation oder Briefing?', sub: 'Einen Landingpage-Prompt kürzen', ex: 7 },
+  { id: 'ue-veroeffentlichen', t: 'Darf das veröffentlicht werden?', sub: 'Drei Fälle zu Recht und Datenschutz', ex: 8 },
+  { id: 'quiz', t: 'Wissenstest', sub: '18 Fragen', group: 'Wissen' },
   { id: 'literatur', t: 'Literatur', sub: 'Quellen und Bildnachweis' },
   { id: 'glossar', t: 'Stichwortverzeichnis', sub: 'Begriffe von A–Z' }
 ];
@@ -531,6 +535,32 @@ const BB_ITEMS = [
   ['Auf einem Pressefoto einer Demonstration sollen störende Plakate entfernt werden.', 'no', 'Ein dokumentarisches Bild würde verfälscht. Hier gilt die dokumentarische Wahrheit.']
 ];
 
+/* ---------- Übung 7: Spezifikation oder Briefing ---------- */
+const SP_OPTS = [['std', 'Heute Standard: kann weg'], ['proj', 'Projektspezifisch: steuert'], ['risk', 'Vorsicht: lässt das Modell erfinden']];
+const SP_ITEMS = [
+  ['„Mobile-first responsive layout“', 'std', 'Mobile First liefern aktuelle Modelle meist von selbst. Nennen Sie nur Besonderheiten und prüfen Sie das Ergebnis.'],
+  ['„Primary color: Orange (#FF6B35)“', 'proj', 'Die Markenfarbe kennt nur Ihr Projekt. Prüfen Sie aber den Kontrast: Weiß auf diesem Orange erreicht nur 2,8:1.'],
+  ['„Testimonial cards with avatar, name, and quote“', 'risk', 'Ohne echte Stimmen erfindet das Modell Personen und Zitate. Erfundene Testimonials sind irreführende Werbung.'],
+  ['„Hover states for buttons and cards“', 'std', 'Hover-Zustände gehören heute zum Standard. Wichtiger sind sichtbare Fokuszustände für die Tastatur.'],
+  ['„Headline: Your favorite food, delivered fast“', 'proj', 'Eine konkrete Headline ist ein echter Inhalt, den das Modell nicht kennen kann.'],
+  ['„Trust indicators: rating, delivery time, number of restaurants“', 'risk', 'Bewertungen, Lieferzeiten und Restaurantzahlen wären erfunden. Platzhalter kennzeichnen und vor der Veröffentlichung ersetzen.'],
+  ['„Visible focus states and WCAG-compliant color contrast“', 'proj', 'Barrierefreiheit als prüfbares Abnahmekriterium steuert das Ergebnis. Messen müssen Sie trotzdem selbst.'],
+  ['„Use realistic marketing copy“', 'risk', 'Realistisch klingende Werbetexte enthalten schnell erfundene Versprechen. Besser: echte Inhalte liefern und Platzhalter markieren.']
+];
+
+/* ---------- Übung 8: Darf das veröffentlicht werden? ---------- */
+const VO_OPTS = [['ja', 'Ja'], ['auflagen', 'Ja, mit Auflagen'], ['nein', 'Nein']];
+const VO_ITEMS = [
+  ['Fall 1: Kann sich der erste Verein mit dem Urheberrecht gegen die Kopie wehren?', 'nein', 'Ein reiner Prompt-Output ist in der Regel nicht geschützt. So entschied auch das AG München 2026 für drei KI-Logos. Möglich bleibt etwa der Markenschutz, wenn das Logo als Marke eingetragen ist.'],
+  ['Fall 1: Darf der erste Verein das KI-Logo selbst weiter nutzen?', 'auflagen', 'Ja, aber nur, wenn es keine fremden Marken oder Werke übernimmt und die Nutzungsbedingungen des Werkzeugs die Verwendung erlauben. Eigene gestalterische Überarbeitung kann zudem Schutz begründen.'],
+  ['Fall 1: Hätte eine dokumentierte, eigene Überarbeitung des Logos die Lage verbessern können?', 'ja', 'Ja. Eigene gestalterische Arbeit mit Schöpfungshöhe kann geschützt sein, und die Dokumentation belegt sie im Streitfall.'],
+  ['Fall 2: Darf das Foto der Kommilitonin ohne ihre Zustimmung hochgeladen werden?', 'nein', 'Ihr Foto ist ein personenbezogenes Datum (DSGVO), dazu kommt das Recht am eigenen Bild (§ 22 KUG). Ohne Einwilligung geht es nicht.'],
+  ['Fall 2: Darf das Plakat erscheinen, wenn sie schriftlich eingewilligt hat?', 'auflagen', 'Ja, mit Auflagen: Die Einwilligung muss die KI-Bearbeitung und den Zweck abdecken, das Werkzeug muss datenschutzkonform sein, und die Darstellung ist offenzulegen.'],
+  ['Fall 2: Muss die täuschend echte Strandszene gekennzeichnet werden?', 'ja', 'Ja. Eine täuschend echte Darstellung einer realen Person an einem Ort, an dem sie nie war, ist ein Deepfake und muss nach Art. 50 Abs. 4 AI Act offengelegt werden.'],
+  ['Fall 3: Darf das Bild veröffentlicht werden, weil ein Stil nicht geschützt ist?', 'nein', 'Ein Stil ist zwar nicht geschützt, ein konkretes Werk schon. Ähnelt das Ergebnis einem bestimmten Werk, droht eine Urheberrechtsverletzung.'],
+  ['Fall 3: Dürfen Sie das Motiv nutzen, nachdem Sie den Namen aus dem Prompt entfernt, neu generiert und die Ähnlichkeit geprüft haben?', 'auflagen', 'Ja, mit Auflagen: Vergleichen Sie mit den Werken der Illustratorin, dokumentieren Sie Prompt und Prüfung und lassen Sie eine zweite Person draufschauen.']
+];
+
 /* ---------- Übung 4: Bildfehler ---------- */
 const ER_ITEMS = [
   ['Die kleine Kreideschrift unten links auf der Tafel ergibt keinen Sinn.', true, 'Richtig: Kleinschrift besteht oft aus wortähnlichen, sinnlosen Zeichen.', 33.6, 32.5],
@@ -726,6 +756,9 @@ const QUIZ = [
   ['Welche Bearbeitung ist bei einem Produktfoto im Onlineshop nicht vertretbar?', ['Hintergrund freistellen', 'Einen Fussel vom Hintergrund entfernen', 'Die Produktfarbe durch Relighting verändern', 'Das Bild für den Druck hochskalieren'], 2, 'KI darf ein Bild verbessern, aber nicht die Produktidentität verfälschen.'],
   ['Ist ein reiner KI-Output nach deutschem Urheberrecht geschützt?', ['Ja, immer', 'In der Regel nein, weil nur Menschen Urheber sein können', 'Ja, wenn der Prompt lang genug ist', 'Nur bei kostenpflichtigen Werkzeugen'], 1, 'Nach § 2 UrhG sind nur persönliche geistige Schöpfungen geschützt. Eigene gestalterische Arbeit kann Schutz begründen.'],
   ['Was ist C2PA?', ['Ein Bildformat wie JPEG', 'Ein offener Standard für signierte Herkunftsangaben in Mediendateien', 'Ein KI-Modell von Adobe', 'Eine Prüfstelle der EU'], 1, 'Content Credentials halten fest, wer ein Bild wie erstellt und bearbeitet hat und ob KI beteiligt war.'],
+  ['Was sollte ein Briefing-Prompt für eine Landingpage statt „use realistic marketing copy“ enthalten?', ['Echte Inhalte und gekennzeichnete Platzhalter', 'Erfundene Kundenbewertungen als Vertrauenssignal', 'Möglichst viele Stilfloskeln wie „clean, modern, premium“', '„Production-ready“ statt Abnahmekriterien'], 0, 'Erfundene Bewertungen und Zahlen sind irreführende Werbung. Liefern Sie echte Inhalte und markieren Sie Platzhalter.'],
+  ['Was gehört beim Video-Prompting zu den neuen Ebenen gegenüber dem Bildprompt?', ['Nur die Brennweite', 'Timing, Ton und Referenzen wie Keyframes', 'Möglichst viele Kamerabewegungen pro Shot', 'Der Seed'], 1, 'Zeitmarken, Audio und Start- und Endbild steuern das Video. Pro Shot genügt eine Kamerabewegung.'],
+  ['Wie groß muss ein Touch-Ziel nach WCAG 2.2 (2.5.8) mindestens sein?', ['10 × 10 CSS-Pixel', '24 × 24 CSS-Pixel oder genug Abstand', '100 × 100 CSS-Pixel', 'Es gibt keine Vorgabe'], 1, 'AA verlangt mindestens 24 × 24 CSS-Pixel. Apple empfiehlt 44 pt, Android 48 dp.'],
   ['Ein Lupen-Icon öffnet die Suche. Welcher Alt-Text passt?', ['„Lupe“', '„Icon“', '„Suche öffnen“', 'kein Alt-Text'], 2, 'Bei funktionalen Bildern beschreiben Sie die Funktion, nicht das Aussehen.']
 ];
 function initQuiz() {
@@ -770,9 +803,14 @@ const LIT = [
   ['2025', 'Effective context engineering for AI agents', 'Anthropic', 'anthropic.com/engineering, 29.09.2025', 'Warum relevanter Kontext mehr bringt als immer längere Anweisungen.'],
   ['2026', 'Image generation models prompting guide', 'OpenAI', 'platform.openai.com, 21.04.2026', 'Hinweise zum Prompting von GPT Image, u. a. zu Text im Bild und Edits.'],
   ['2026', 'Vibe Coding hat sich verändert', 'Niklas Steenfatt', 'YouTube, 16.10.2026', 'Einschätzung zum Wandel des Promptings, im Skript auf die Gestaltung übertragen.'],
-  ['2026', 'Design und künstliche Intelligenz', 'Thomas Hinz', 'Vorlesungsskript, Hochschule Karlsruhe, Stand 10/2026', 'Grundlage dieses Lernmoduls.'],
+  ['2025', 'GEMA gegen OpenAI, Urteil vom 11.11.2025', 'Landgericht München I', 'Az. 42 O 14139/24, nicht rechtskräftig', 'Speicherung von Liedtexten im Modell und ihre Ausgabe verletzen Urheberrechte.'],
+  ['2026', 'Kein Urheberrechtsschutz für KI-Logos, Urteil vom 13.02.2026', 'Amtsgericht München', 'Az. 142 C 9786/25, beck-aktuell.de', 'Drei KI-Logos sind nicht geschützt, weil die Prompts das Ergebnis nicht genug prägten.'],
+  ['2026', 'GEMA gegen Suno, Urteil vom 31.07.2026', 'Landgericht München I', 'Az. 42 O 763/25, bei Verkündung nicht rechtskräftig', 'Training und Ausgabe von Musikwerken ohne Lizenz untersagt.'],
+  ['2026', 'ChatGPT 5.2 vs Gemini 3.1 vs Claude 4.6 for Web Design', 'UX Planet', 'uxplanet.org, 2026', 'Quelle des Spezifikations-Prompts „Foodiez“ in Kapitel 04.'],
+  ['2026', 'Design und künstliche Intelligenz', 'Thomas Hinz', 'Vorlesungsskript, Hochschule Karlsruhe, Stand 12/2026', 'Grundlage dieses Lernmoduls.'],
   ['Norm', 'C2PA Technical Specification', 'Coalition for Content Provenance and Authenticity', 'c2pa.org', 'Standard für signierte Herkunftsangaben (Content Credentials).'],
   ['Online', 'Images Tutorial und Alt Decision Tree', 'W3C Web Accessibility Initiative', 'w3.org/WAI/tutorials/images', 'Entscheidungshilfe für Alt-Texte nach Funktion des Bildes.'],
+  ['Online', 'Understanding SC 2.5.8: Target Size (Minimum)', 'W3C Web Accessibility Initiative', 'w3.org/WAI/WCAG22/Understanding', 'Mindestgröße für Touch- und Klickziele in WCAG 2.2.'],
   ['Online', 'A Design Turn', 'Jon Kolko', 'jonkolko.com', 'Essay zur Verschiebung der Design-Rolle vom Handwerk zur Kulturtechnik.'],
   ['Online', 'One Useful Thing', 'Ethan Mollick', 'oneusefulthing.org', 'Newsletter mit Praxisbeiträgen zur Arbeit mit KI.']
 ];
@@ -785,6 +823,7 @@ const CREDITS = [
   ['Café-Szene (Übung 4)', 'Magnific, Modus Auto, 3:2', '„Photo in a cozy café: close-up of a barista’s two hands, one holding a metal milk jug and pouring milk into a cappuccino cup … a waiter in the background carries three glasses, behind them a chalkboard with the handwritten German text …“'],
   ['Praxistest A, B, C (Kapitel 05)', 'Magnific, Seedream 5 Pro und Magnific One, 21.10.2026', 'Aus dem Skript „Design und künstliche Intelligenz“, Prompts im Kapitel.'],
   ['Kapitel-, Übungs- und Kachelbilder', 'Magnific, Modus Auto, 16:9', 'Je ein Prompt pro Bild in englischer Sprache, immer mit „no logos, no readable text“. Ein Durchlauf, Auswahl nach Sichtprüfung, verkleinert mit sips.'],
+  ['Übungsbilder 7 und 8', 'Ausschnitte vorhandener Bilder, sips', 'Übung 7: Bild B aus dem Praxistest (Kapitel 05), auf 16:9 beschnitten. Übung 8: Ausschnitt aus dem Kapitelbild „Recht, Ethik, Rolle“.'],
   ['Kapitelbild „Prompting als Briefing“', 'Magnific, Modus Auto, 16:9, zweiter Durchlauf', 'Im ersten Bild fehlte der Gestalterin der Hals, ein typischer Anatomiefehler, der bei der Sichtprüfung übersehen wurde. Neu erzeugt aus seitlicher Perspektive mit dem Zusatz „head, neck and shoulders clearly visible and anatomically correct“.']
 ];
 function initLit() {
@@ -807,6 +846,7 @@ const GL = [
   ['Creative Direction', 'Rolle', 'Die neue Rolle der Gestaltenden: beauftragen, auswählen, prüfen und verantworten.', 'einleitung'],
   ['Deepfake', 'Recht', 'Täuschend echte, KI-erzeugte Darstellung realer Personen, Orte oder Ereignisse. Muss offengelegt werden.', 'recht'],
   ['Diffusion', 'Modelle', 'Verfahren, das aus Rauschen in vielen Schritten ein Bild erzeugt.', 'modelle'],
+  ['DSGVO', 'Recht', 'Datenschutz-Grundverordnung. Gilt, sobald Fotos von Personen oder Kundendaten in ein KI-Werkzeug geladen werden.', 'recht'],
   ['Double Diamond', 'Prozess', 'Prozessmodell mit den Phasen Discover, Define, Develop und Deliver.', 'prozess'],
   ['Exempel', 'Prompting', 'Baustein des MARE-Prinzips: Beispiele oder Referenzbilder für Stil und Form.', 'prompting'],
   ['Freistellen', 'Bearbeitung', 'Motiv vom Hintergrund trennen, etwa für Produktfotos.', 'bearbeitung'],
@@ -815,11 +855,13 @@ const GL = [
   ['High-Key', 'Bildsprache', 'Helle, fast schattenlose Lichtführung.', 'regie'],
   ['Human in the Loop', 'Prozess', 'Ein Mensch prüft und entscheidet an festgelegten Stellen eines KI-Workflows.', 'appdesign'],
   ['Inpainting', 'Bearbeitung', 'Einen maskierten Bildbereich nach Prompt neu erzeugen.', 'bearbeitung'],
+  ['Keyframe', 'Werkzeuge', 'Start- oder Endbild, das bei Video-KI Eckpunkte der Bewegung vorgibt.', 'regie'],
   ['Jagged Frontier', 'Modelle', 'Gezackte Leistungsgrenze der KI: stark bei manchen schweren, schwach bei manchen leichten Aufgaben.', 'modelle'],
   ['KI-Verordnung (AI Act)', 'Recht', 'EU-Verordnung 2024/1689. Art. 50 regelt die Kennzeichnungspflichten.', 'recht'],
   ['Latenter Raum', 'Modelle', 'Komprimierter Bedeutungsraum, in dem ähnliche Konzepte nah beieinander liegen.', 'modelle'],
   ['LoRA', 'Werkzeuge', 'Low-Rank Adaptation: kleines Zusatzmodell, das einem Bildmodell einen Stil, ein Produkt oder eine Figur beibringt.', 'workflows'],
   ['Low-Key', 'Bildsprache', 'Dunkle Lichtführung mit viel Schatten und wenigen Lichtern.', 'regie'],
+  ['Spezifikations-Prompt', 'Prompting', 'Langer Prompt, der jedes Detail vorgibt. Heute oft durch ein kürzeres Briefing mit Kontext und Abnahmekriterien ersetzt.', 'prompting'],
   ['MARE-Prinzip', 'Prompting', 'Motivation, Aufgabe, Resultat, Exempel, optional ergänzt um Rolle und Zusatzinfo.', 'prompting'],
   ['Model Context Protocol (MCP)', 'Werkzeuge', 'Offener Standard, über den Sprachmodelle externe Werkzeuge ansteuern.', 'workflows'],
   ['Outpainting', 'Bearbeitung', 'Ein Bild über seinen Rand hinaus erweitern.', 'bearbeitung'],
@@ -830,7 +872,11 @@ const GL = [
   ['Seed', 'Werkzeuge', 'Startwert des Zufallsrauschens. Gleicher Seed und gleiche Einstellungen ergeben ein ähnliches Bild.', 'workflows'],
   ['Style Reference', 'Werkzeuge', 'Referenzbild, das den Stil einer Generierung vorgibt.', 'workflows'],
   ['Token', 'Modelle', 'Kleinste Einheit, die ein Sprachmodell verarbeitet, etwa ein Wort oder Wortteil.', 'modelle'],
+  ['Touch-Ziel', 'Barrierefreiheit', 'Tippbare Fläche. WCAG 2.2 verlangt mindestens 24 × 24 CSS-Pixel, iOS empfiehlt 44 pt, Android 48 dp.', 'appdesign'],
   ['Top Shot', 'Bildsprache', 'Aufnahme senkrecht von oben. Wirkt grafisch und analytisch.', 'regie'],
+  ['UWG', 'Recht', 'Gesetz gegen den unlauteren Wettbewerb. Erfundene Bewertungen oder Testimonials gelten als irreführende Werbung.', 'prompting'],
+  ['Video-Prompt', 'Prompting', 'Regieanweisung für Video-KI: Subjekt, Szene, Look, Kamera und Ton, oft mit Zeitmarken.', 'regie'],
+  ['WCAG 2.2', 'Barrierefreiheit', 'Richtlinien für barrierefreie Webinhalte mit den Prinzipien wahrnehmbar, bedienbar, verständlich und robust. AA ist das Zielniveau.', 'appdesign'],
   ['Upscaling', 'Bearbeitung', 'Auflösung erhöhen. KI-Upscaler ergänzen dabei auch Details.', 'bearbeitung'],
   ['Urheberrecht (§ 2 UrhG)', 'Recht', 'Schützt nur persönliche geistige Schöpfungen. Reine KI-Ausgaben sind in der Regel nicht geschützt.', 'recht'],
   ['3-Sekunden-Test', 'Bewertung', 'Was bleibt nach drei Sekunden Betrachtung hängen? Prüft Hierarchie und Wirkung.', 'bewertung']
@@ -874,6 +920,10 @@ function initExercises() {
     render: (it, i, st) => { const k = KAM.find((x) => x.id === it[0]); return `<div class="ki-ex-item" data-i="${i}"><img src="media/${k.id}.webp" alt="Bild ${i + 1}: Frau mit gelber Regenjacke und grünem Fahrrad" loading="lazy" width="1200" height="805"><h3>Bild ${i + 1}</h3>${selectHtml(i, KM_OPTS, st[i], 'Anweisung für Bild ' + (i + 1))}<div class="why" hidden></div></div>`; } });
   selectExercise({ key: 'bb', list: '#bb-list', check: '#bb-check', reset: '#bb-reset', fb: '#bb-fb', items: BB_ITEMS, opts: BB_OPTS, pass: 6, ex: 'ue-bearbeitung',
     okText: 'Sie wählen passende Techniken und erkennen, wann eine Bearbeitung die Aussage verfälscht.', badText: 'Denken Sie an den Leitsatz: verbessern ja, Produktidentität und dokumentarische Wahrheit verfälschen nein.' });
+  selectExercise({ key: 'sp', list: '#sp-list', check: '#sp-check', reset: '#sp-reset', fb: '#sp-fb', items: SP_ITEMS, opts: SP_OPTS, pass: 6, ex: 'ue-briefing',
+    okText: 'Sie trennen Selbstverständliches von dem, was nur Ihr Projekt weiß, und erkennen, wo das Modell erfinden würde.', badText: 'Fragen Sie bei jeder Angabe: Liefert das Modell das ohnehin? Weiß nur ich das? Müsste das Modell dafür etwas erfinden?' });
+  selectExercise({ key: 'vo', list: '#vo-list', check: '#vo-check', reset: '#vo-reset', fb: '#vo-fb', items: VO_ITEMS, opts: VO_OPTS, pass: 6, ex: 'ue-veroeffentlichen',
+    okText: 'Sie stellen vor einer Freigabe die richtigen Fragen zu Urheberrecht, Datenschutz und Kennzeichnung.', badText: 'Lesen Sie in Kapitel 10 die Abschnitte zu Urheberrecht, Gerichtsentscheidungen, Datenschutz und Art. 50 noch einmal.' });
 }
 function boot() {
   renderNav();

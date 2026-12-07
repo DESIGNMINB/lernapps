@@ -39,5 +39,9 @@ export const terms = [
   ['P-Kreativität', 'Eine Idee ist für die Person neu, die sie entwickelt.'],
   ['Semantische Distanz', 'Maß für den inhaltlichen Abstand zwischen Ausdrücken oder Ideen.'],
   ['Stichprobe', 'Teil der Grundgesamtheit, der untersucht wird.'],
-  ['Transformationale Kreativität', 'Regeln eines Möglichkeitsraums verändern.']
+  ['Transformationale Kreativität', 'Regeln eines Möglichkeitsraums verändern.'],
+  ['Jagged Frontier', 'Gezackte Leistungsgrenze der KI: stark bei manchen schwer wirkenden, schwach bei manchen einfach wirkenden Aufgaben.'],
+  ['SCAMPER', 'Kreativitätstechnik mit sieben Fragen: Substitute, Combine, Adapt, Modify, Put to other use, Eliminate, Reverse.'],
+  ['Brainwriting Pool', 'Ideen werden schriftlich in parallelen Strängen gesammelt und von anderen weitergeschrieben.'],
+  ['Visuelle Monokultur', 'Bilder ähneln sich, weil viele dieselben Modelle, Voreinstellungen und Prompts nutzen.']
 ];

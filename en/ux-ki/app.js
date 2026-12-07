@@ -50,6 +50,8 @@ const ICONS = {
   'ue-fehler': 'M12 3l10 18H2zM12 10v5M12 18v.5',
   'ue-bearbeitung': 'M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4',
   'ue-doku': 'M9 3h6v3H9zM6 5H4v16h16V5h-2M8 11h8M8 15h8M8 19h5',
+  'ue-briefing': 'M4 5h16M4 10h10M4 15h16M4 20h7M17 17l4 4M21 17l-4 4',
+  'ue-veroeffentlichen': 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5',
   quiz: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6',
   literatur: 'M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15.5-3.5 1z',
   glossar: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6M9 11h4'
@@ -73,7 +75,9 @@ const PAGES = [
   { id: 'ue-fehler', t: 'Find the image errors', sub: 'Check a real AI image', ex: 4 },
   { id: 'ue-bearbeitung', t: 'Which edit fits?', sub: 'Choose a technique or decline', ex: 5 },
   { id: 'ue-doku', t: 'AI image documentation', sub: 'For your own project', ex: 6 },
-  { id: 'quiz', t: 'Knowledge test', sub: '15 questions', group: 'Knowledge' },
+  { id: 'ue-briefing', t: 'Specification or briefing?', sub: 'Cutting a landing page prompt', ex: 7 },
+  { id: 'ue-veroeffentlichen', t: 'May this be published?', sub: 'Three cases on law and data protection', ex: 8 },
+  { id: 'quiz', t: 'Knowledge test', sub: '18 questions', group: 'Knowledge' },
   { id: 'literatur', t: 'Literature', sub: 'Sources and image credits' },
   { id: 'glossar', t: 'Index of terms', sub: 'Terms from A to Z' }
 ];
@@ -535,6 +539,32 @@ const BB_ITEMS = [
   ['Distracting placards are to be removed from a press photo of a demonstration.', 'no', 'A documentary image would be falsified. Documentary truth applies here.']
 ];
 
+/* ---------- Exercise 7: specification or briefing ---------- */
+const SP_OPTS = [['std', 'Standard today: can go'], ['proj', 'Project-specific: steers'], ['risk', 'Caution: makes the model invent']];
+const SP_ITEMS = [
+  ['“Mobile-first responsive layout”', 'std', 'Current models usually deliver mobile first on their own. Only mention special cases and check the result.'],
+  ['“Primary color: Orange (#FF6B35)”', 'proj', 'Only your project knows the brand colour. But check the contrast: white on this orange only reaches 2.8:1.'],
+  ['“Testimonial cards with avatar, name, and quote”', 'risk', 'Without real voices, the model invents people and quotes. Invented testimonials are misleading advertising.'],
+  ['“Hover states for buttons and cards”', 'std', 'Hover states are standard today. Visible focus states for the keyboard matter more.'],
+  ['“Headline: Your favorite food, delivered fast”', 'proj', 'A concrete headline is real content that the model cannot know.'],
+  ['“Trust indicators: rating, delivery time, number of restaurants”', 'risk', 'Ratings, delivery times and restaurant numbers would be invented. Mark placeholders and replace them before publishing.'],
+  ['“Visible focus states and WCAG-compliant color contrast”', 'proj', 'Accessibility as a checkable acceptance criterion steers the result. You still have to measure it yourself.'],
+  ['“Use realistic marketing copy”', 'risk', 'Realistic-sounding marketing copy quickly contains invented promises. Better: supply real content and mark placeholders.']
+];
+
+/* ---------- Exercise 8: may this be published? ---------- */
+const VO_OPTS = [['ja', 'Yes'], ['auflagen', 'Yes, with conditions'], ['nein', 'No']];
+const VO_ITEMS = [
+  ['Case 1: Can the first club use copyright to act against the copy?', 'nein', 'A pure prompt output is generally not protected. The Munich Local Court ruled the same way in 2026 for three AI logos. Trademark protection remains possible if the logo is registered as a trademark.'],
+  ['Case 1: May the first club keep using the AI logo itself?', 'auflagen', 'Yes, but only if it does not take over third-party trademarks or works and the tool’s terms of use allow it. Your own creative revision can also establish protection.'],
+  ['Case 1: Could a documented revision of the logo of their own have improved the situation?', 'ja', 'Yes. Your own creative work that reaches the threshold of originality can be protected, and documentation proves it in a dispute.'],
+  ['Case 2: May the fellow student’s photo be uploaded without her consent?', 'nein', 'Her photo is personal data (GDPR), plus there is the right to one’s own image (§ 22 KUG). It is not possible without consent.'],
+  ['Case 2: May the poster appear if she has consented in writing?', 'auflagen', 'Yes, with conditions: the consent must cover the AI editing and the purpose, the tool must comply with data protection law, and the depiction must be disclosed.'],
+  ['Case 2: Does the deceptively real beach scene have to be labelled?', 'ja', 'Yes. A deceptively real depiction of a real person in a place she has never been is a deepfake and must be disclosed under Art. 50(4) AI Act.'],
+  ['Case 3: May the image be published because a style is not protected?', 'nein', 'A style is not protected, but a specific work is. If the result resembles a particular work, there is a risk of copyright infringement.'],
+  ['Case 3: May you use the motif after removing the name from the prompt, regenerating and checking the resemblance?', 'auflagen', 'Yes, with conditions: compare it with the illustrator’s works, document the prompt and the check, and have a second person take a look.']
+];
+
 /* ---------- Exercise 4: image errors ---------- */
 const ER_ITEMS = [
   ['The small chalk lettering at the bottom left of the board makes no sense.', true, 'Correct: small type often consists of word-like, meaningless characters.', 33.6, 32.5],
@@ -730,6 +760,9 @@ const QUIZ = [
   ['Which edit is not acceptable for a product photo in an online shop?', ['Cutting out the background', 'Removing a piece of fluff from the background', 'Changing the product colour through relighting', 'Upscaling the image for print'], 2, 'AI may improve an image, but must not falsify the identity of the product.'],
   ['Is pure AI output protected under German copyright law?', ['Yes, always', 'Generally not, because only humans can be authors', 'Yes, if the prompt is long enough', 'Only with paid tools'], 1, 'Under section 2 UrhG only personal intellectual creations are protected. Your own creative work can establish protection.'],
   ['What is C2PA?', ['An image format like JPEG', 'An open standard for signed provenance information in media files', 'An AI model from Adobe', 'An EU testing authority'], 1, 'Content Credentials record who created and edited an image, how, and whether AI was involved.'],
+  ['What should a briefing prompt for a landing page contain instead of “use realistic marketing copy”?', ['Real content and marked placeholders', 'Invented customer reviews as a trust signal', 'As many style clichés as possible, such as “clean, modern, premium”', '“Production-ready” instead of acceptance criteria'], 0, 'Invented reviews and figures are misleading advertising. Supply real content and mark placeholders.'],
+  ['Which layers are new in video prompting compared with image prompts?', ['Only the focal length', 'Timing, sound and references such as keyframes', 'As many camera movements per shot as possible', 'The seed'], 1, 'Time stamps, audio and start and end frames steer the video. One camera movement per shot is enough.'],
+  ['How large must a touch target be at minimum under WCAG 2.2 (2.5.8)?', ['10 × 10 CSS pixels', '24 × 24 CSS pixels or enough spacing', '100 × 100 CSS pixels', 'There is no requirement'], 1, 'AA requires at least 24 × 24 CSS pixels. Apple recommends 44 pt, Android 48 dp.'],
   ['A magnifier icon opens the search. Which alt text fits?', ['“Magnifier”', '“Icon”', '“Open search”', 'no alt text'], 2, 'For functional images you describe the function, not the appearance.']
 ];
 function initQuiz() {
@@ -774,9 +807,14 @@ const LIT = [
   ['2025', 'Effective context engineering for AI agents', 'Anthropic', 'anthropic.com/engineering, 29 September 2025', 'Why relevant context achieves more than ever longer instructions.'],
   ['2026', 'Image generation models prompting guide', 'OpenAI', 'platform.openai.com, 21 April 2026', 'Notes on prompting GPT Image, including text in images and edits.'],
   ['2026', 'Vibe Coding hat sich verändert (Vibe coding has changed)', 'Niklas Steenfatt', 'YouTube, 16 October 2026, in German', 'An assessment of how prompting is changing, applied to design in the lecture notes.'],
-  ['2026', 'Design und künstliche Intelligenz (Design and Artificial Intelligence)', 'Thomas Hinz', 'Lecture notes, Karlsruhe University of Applied Sciences, as of 10/2026, in German', 'Basis of this learning module.'],
+  ['2025', 'GEMA v. OpenAI, judgment of 11 November 2025', 'Munich Regional Court I', 'Case 42 O 14139/24, not final', 'Storing song lyrics in the model and outputting them infringes copyright.'],
+  ['2026', 'No copyright protection for AI logos, judgment of 13 February 2026', 'Munich Local Court', 'Case 142 C 9786/25, beck-aktuell.de, in German', 'Three AI logos are not protected because the prompts did not shape the result enough.'],
+  ['2026', 'GEMA v. Suno, judgment of 31 July 2026', 'Munich Regional Court I', 'Case 42 O 763/25, not final when announced', 'Training and output of musical works without a licence prohibited.'],
+  ['2026', 'ChatGPT 5.2 vs Gemini 3.1 vs Claude 4.6 for Web Design', 'UX Planet', 'uxplanet.org, 2026', 'Source of the “Foodiez” specification prompt in chapter 04.'],
+  ['2026', 'Design und künstliche Intelligenz (Design and Artificial Intelligence)', 'Thomas Hinz', 'Lecture notes, Karlsruhe University of Applied Sciences, as of 12/2026, in German', 'Basis of this learning module.'],
   ['Spec', 'C2PA Technical Specification', 'Coalition for Content Provenance and Authenticity', 'c2pa.org', 'Standard for signed provenance information (Content Credentials).'],
   ['Online', 'Images Tutorial and Alt Decision Tree', 'W3C Web Accessibility Initiative', 'w3.org/WAI/tutorials/images', 'Decision aid for alt texts according to the function of the image.'],
+  ['Online', 'Understanding SC 2.5.8: Target Size (Minimum)', 'W3C Web Accessibility Initiative', 'w3.org/WAI/WCAG22/Understanding', 'Minimum size for touch and click targets in WCAG 2.2.'],
   ['Online', 'A Design Turn', 'Jon Kolko', 'jonkolko.com', 'Essay on the shift of the design role from craft to cultural technique.'],
   ['Online', 'One Useful Thing', 'Ethan Mollick', 'oneusefulthing.org', 'Newsletter with practical articles on working with AI.']
 ];
@@ -789,6 +827,7 @@ const CREDITS = [
   ['Café scene (exercise 4)', 'Magnific, auto mode, 3:2', '“Photo in a cozy café: close-up of a barista’s two hands, one holding a metal milk jug and pouring milk into a cappuccino cup … a waiter in the background carries three glasses, behind them a chalkboard with the handwritten German text …”'],
   ['Field test A, B, C (chapter 05)', 'Magnific, Seedream 5 Pro and Magnific One, 21 October 2026', 'From the lecture notes “Design und künstliche Intelligenz”; prompts (in German, translated) in the chapter.'],
   ['Chapter, exercise and tile images', 'Magnific, auto mode, 16:9', 'One prompt per image in English, always with “no logos, no readable text”. One run, selection after visual inspection, scaled down with sips.'],
+  ['Exercise images 7 and 8', 'Crops of existing images, sips', 'Exercise 7: image B from the field test (chapter 05), cropped to 16:9. Exercise 8: crop of the chapter image “Law, ethics, role”.'],
   ['Chapter image “Prompting as briefing”', 'Magnific, auto mode, 16:9, second run', 'In the first image the designer had no neck, a typical anatomy error that was overlooked during visual inspection. Regenerated from a side perspective with the addition “head, neck and shoulders clearly visible and anatomically correct”.']
 ];
 function initLit() {
@@ -811,6 +850,7 @@ const GL = [
   ['Creative direction', 'Role', 'The new role of designers: commissioning, selecting, checking and taking responsibility.', 'einleitung'],
   ['Deepfake', 'Law', 'Deceptively real, AI-generated depiction of real people, places or events. Must be disclosed.', 'recht'],
   ['Diffusion', 'Models', 'A method that creates an image from noise in many steps.', 'modelle'],
+  ['GDPR', 'Law', 'General Data Protection Regulation. Applies as soon as photos of people or customer data are uploaded to an AI tool.', 'recht'],
   ['Double Diamond', 'Process', 'Process model with the phases Discover, Define, Develop and Deliver.', 'prozess'],
   ['Examples (MARE)', 'Prompting', 'Building block of the MARE principle: examples or reference images for style and form.', 'prompting'],
   ['Cutting out', 'Editing', 'Separating the subject from the background, for example for product photos.', 'bearbeitung'],
@@ -819,11 +859,13 @@ const GL = [
   ['High-key', 'Visual language', 'Bright, almost shadowless lighting.', 'regie'],
   ['Human in the loop', 'Process', 'A person checks and decides at defined points in an AI workflow.', 'appdesign'],
   ['Inpainting', 'Editing', 'Regenerating a masked area of an image according to a prompt.', 'bearbeitung'],
+  ['Keyframe', 'Tools', 'Start or end frame that sets corner points of the movement in video AI.', 'regie'],
   ['Jagged frontier', 'Models', 'The jagged performance boundary of AI: strong at some hard tasks, weak at some easy ones.', 'modelle'],
   ['AI Act', 'Law', 'EU Regulation 2024/1689. Art. 50 sets out the labelling obligations.', 'recht'],
   ['Latent space', 'Models', 'Compressed space of meaning in which similar concepts lie close together.', 'modelle'],
   ['LoRA', 'Tools', 'Low-rank adaptation: a small add-on model that teaches an image model a style, a product or a character.', 'workflows'],
   ['Low-key', 'Visual language', 'Dark lighting with lots of shadow and few lights.', 'regie'],
+  ['Specification prompt', 'Prompting', 'A long prompt that dictates every detail. Today often replaced by a shorter briefing with context and acceptance criteria.', 'prompting'],
   ['MARE principle', 'Prompting', 'Motivation, assignment, result, examples (from the German Motivation, Aufgabe, Resultat, Exempel), optionally extended by role and additional info.', 'prompting'],
   ['Model Context Protocol (MCP)', 'Tools', 'Open standard through which language models control external tools.', 'workflows'],
   ['Outpainting', 'Editing', 'Extending an image beyond its edge.', 'bearbeitung'],
@@ -834,7 +876,11 @@ const GL = [
   ['Seed', 'Tools', 'Starting value of the random noise. The same seed and the same settings produce a similar image.', 'workflows'],
   ['Style reference', 'Tools', 'A reference image that sets the style of a generation.', 'workflows'],
   ['Token', 'Models', 'The smallest unit a language model processes, such as a word or part of a word.', 'modelle'],
+  ['Touch target', 'Accessibility', 'Tappable area. WCAG 2.2 requires at least 24 × 24 CSS pixels, iOS recommends 44 pt, Android 48 dp.', 'appdesign'],
   ['Top shot', 'Visual language', 'Shot vertically from above. Looks graphic and analytical.', 'regie'],
+  ['UWG', 'Law', 'German Act against Unfair Competition. Invented reviews or testimonials count as misleading advertising.', 'prompting'],
+  ['Video prompt', 'Prompting', 'Director’s instruction for video AI: subject, scene, look, camera and sound, often with time stamps.', 'regie'],
+  ['WCAG 2.2', 'Accessibility', 'Web accessibility guidelines with the principles perceivable, operable, understandable and robust. AA is the target level.', 'appdesign'],
   ['Upscaling', 'Editing', 'Increasing the resolution. AI upscalers also add details in the process.', 'bearbeitung'],
   ['Copyright (section 2 UrhG)', 'Law', 'German copyright law protects only personal intellectual creations. Pure AI output is generally not protected.', 'recht'],
   ['Three-second test', 'Judging', 'What sticks after looking for three seconds? Checks hierarchy and effect.', 'bewertung']
@@ -879,6 +925,10 @@ function initExercises() {
     render: (it, i, st) => { const k = KAM.find((x) => x.id === it[0]); return `<div class="ki-ex-item" data-i="${i}"><img src="${MEDIA}${k.id}.webp" alt="Image ${i + 1}: woman in a yellow rain jacket with a green bicycle" loading="lazy" width="1200" height="805"><h3>Image ${i + 1}</h3>${selectHtml(i, KM_OPTS, st[i], 'Instruction for image ' + (i + 1))}<div class="why" hidden></div></div>`; } });
   selectExercise({ key: 'bb', list: '#bb-list', check: '#bb-check', reset: '#bb-reset', fb: '#bb-fb', items: BB_ITEMS, opts: BB_OPTS, pass: 6, ex: 'ue-bearbeitung',
     okText: 'You choose suitable techniques and recognise when an edit distorts the message.', badText: 'Remember the guiding principle: improving yes, falsifying product identity and documentary truth no.' });
+  selectExercise({ key: 'sp', list: '#sp-list', check: '#sp-check', reset: '#sp-reset', fb: '#sp-fb', items: SP_ITEMS, opts: SP_OPTS, pass: 6, ex: 'ue-briefing',
+    okText: 'You separate the obvious from what only your project knows and recognise where the model would invent things.', badText: 'Ask for each instruction: does the model deliver this anyway? Do only I know this? Would the model have to invent something for it?' });
+  selectExercise({ key: 'vo', list: '#vo-list', check: '#vo-check', reset: '#vo-reset', fb: '#vo-fb', items: VO_ITEMS, opts: VO_OPTS, pass: 6, ex: 'ue-veroeffentlichen',
+    okText: 'You ask the right questions about copyright, data protection and labelling before a sign-off.', badText: 'Reread the sections on copyright, court decisions, data protection and Art. 50 in chapter 10.' });
 }
 function boot() {
   renderNav();

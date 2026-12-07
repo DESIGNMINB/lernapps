@@ -39,5 +39,9 @@ export const terms = [
   ['P-creativity','An idea is new to the person developing it.'],
   ['Semantic distance','A measure of difference in meaning between expressions or ideas.'],
   ['Sample','The subset of a population included in a study.'],
-  ['Transformational creativity','Changing the rules of a possibility space.']
+  ['Transformational creativity','Changing the rules of a possibility space.'],
+  ['Jagged frontier','The jagged capability boundary of AI: strong at some tasks that seem hard, weak at some that seem easy.'],
+  ['SCAMPER','Creativity technique with seven prompts: substitute, combine, adapt, modify, put to other use, eliminate, reverse.'],
+  ['Brainwriting pool','Ideas are collected in writing in parallel strands that others continue.'],
+  ['Visual monoculture','Images look alike because many people use the same models, defaults and prompts.']
 ];

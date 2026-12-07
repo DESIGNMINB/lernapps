@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="../fonts/ibm-plex-sans.css">
 <link rel="stylesheet" href="../fonts/ibm-plex-mono.css">
 <link rel="stylesheet" href="styles.css?v=20261107g">
-<link rel="stylesheet" href="ki.css?v=20261201b">
+<link rel="stylesheet" href="ki.css?v=20261207a">
 </head>
 <body>
 <a class="skip" href="#main">Zum Hauptinhalt</a>
@@ -36,9 +36,9 @@
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
       </button>
       <a class="feedback-link" href="#" data-feedback><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Feedback senden<small>Fehler oder Verbesserungsvorschläge</small></span></a>
-      <div style="display:flex;justify-content:space-between"><span>Übungen erledigt</span><span id="side-count" class="mono">0/6</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Übungen erledigt</span><span id="side-count" class="mono">0/8</span></div>
       <div class="side-progress"><span id="side-bar"></span></div>
-      <span>UX-KI v1.0 · Stand 11/2026</span>
+      <span>UX-KI v1.1 · Stand 12/2026</span>
     </div>
   </aside>
 
@@ -69,9 +69,9 @@
                 <a class="btn btn-primary" href="#einleitung">Modul starten <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                 <a class="btn" href="#prompting">Zum Prompt-Baukasten</a>
               </div>
-              <a class="btn btn-download" href="downloads/ux-ki-zusammenfassung.pdf" download aria-label="Zusammenfassung als PDF, 2 Seiten, 215 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Zusammenfassung als PDF</a>
+              <a class="btn btn-download" href="downloads/ux-ki-zusammenfassung.pdf" download aria-label="Zusammenfassung als PDF, 2 Seiten, 223 KB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Zusammenfassung als PDF</a>
             </div>
-            <p class="hero-meta"><span><b>10</b> Kapitel</span><span><b>6</b> Übungen</span><span><b>15</b> Testfragen</span></p>
+            <p class="hero-meta"><span><b>10</b> Kapitel</span><span><b>8</b> Übungen</span><span><b>18</b> Testfragen</span></p>
           </div>
           <figure class="hero-media ki-hero-media"><span class="ki-badge" aria-hidden="true">KI-generiert</span>
             <video id="hero-video" muted playsinline loop preload="metadata" poster="media/einleitung.webp" width="1280" height="720" aria-label="Kurzes Video: Zwei Studierende vergleichen am Monitor KI-generierte Bildvarianten. KI-generiert mit Magnific"><source src="media/hero.webm" type="video/webm"><source src="media/hero.mp4" type="video/mp4"></video>
@@ -81,15 +81,15 @@
         <div class="progress-band" aria-live="polite">
           <span class="label">Ihr Fortschritt</span>
           <div class="bar"><span id="home-bar"></span></div>
-          <b id="home-count">0 / 6 Übungen</b>
+          <b id="home-count">0 / 8 Übungen</b>
         </div>
         <div class="home-section-label"><h2>Grundlagen &amp; Gestaltung</h2><span class="small muted">Kapitel 01–10</span></div>
         <div class="tiles" id="tiles-theory"></div>
-        <div class="home-section-label"><h2>Übungen</h2><span class="small muted">Einschätzen · Briefen · Sehen · Prüfen · Bearbeiten · Dokumentieren</span></div>
+        <div class="home-section-label"><h2>Übungen</h2><span class="small muted">Einschätzen · Briefen · Sehen · Prüfen · Bearbeiten · Dokumentieren · Kürzen · Entscheiden</span></div>
         <div class="tiles" id="tiles-ex"></div>
         <div class="home-section-label"><h2>Wissen</h2><span class="small muted">Test · Literatur · Register</span></div>
         <div class="tiles" id="tiles-know"></div>
-        <p class="footer-note">© 2026 Lernmodul 13 · UX &amp; KI · Fotos und Video KI-generiert mit Magnific (Prompt-Protokoll unter „Literatur“), alle Beispiel-Apps sind fiktiv. Inhalte nach dem Skript „Design und künstliche Intelligenz“, Stand 10/2026. Prof. Dipl. Des. T. Hinz · Hochschule Karlsruhe, Fakultät IWI</p>
+        <p class="footer-note">© 2026 Lernmodul 13 · UX &amp; KI · Fotos und Video KI-generiert mit Magnific (Prompt-Protokoll unter „Literatur“), alle Beispiel-Apps sind fiktiv. Inhalte nach dem Skript „Design und künstliche Intelligenz“, Stand 12/2026. Prof. Dipl. Des. T. Hinz · Hochschule Karlsruhe, Fakultät IWI</p>
       </div>
     </section>
 
@@ -300,6 +300,28 @@
           <div class="card"><h3>Urteilen und verantworten</h3><p class="small muted">Sie entscheiden, was umgesetzt wird und was nicht, nach klaren Kriterien.</p></div>
         </div>
 
+        <h2>Briefing statt Spezifikation</h2>
+        <p>Anfang 2026 kursierten lange Spezifikations-Prompts für Websites, etwa für die Landingpage einer Lieferdienst-App „Foodiez“ (UX Planet, 2026). Liest man sie mit heutigen Modellen, fallen drei Arten von Angaben auf:</p>
+        <div class="grid g3">
+          <div class="card"><div class="label">Heute Standard</div><p class="small muted" style="margin-top:8px">Komponenten, Mobile First, Smooth Scroll, Hover-Zustände, saubere Überschriftenhierarchie. Das liefern aktuelle Modelle meist von selbst. Kürzen, aber im Ergebnis prüfen.</p></div>
+          <div class="card key"><div class="label">Projektspezifisch, wirkt</div><p class="small muted" style="margin-top:8px">Name, Primärfarbe, Headline, die drei Schritte des Angebots, sichtbare Fokuszustände, Kontrast nach WCAG. Nur Sie kennen diese Angaben.</p></div>
+          <div class="card"><div class="label" style="color:var(--bad)">Vorsicht</div><p class="small muted" style="margin-top:8px">„Trust Indicators“, Partnerlogos, Testimonials mit Name und Foto, Sternebewertungen, „realistic marketing copy“. Damit erfindet das Modell Bewertungen und Zahlen.</p></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Kürzen, oft Standard</th><th>Ergänzen, das steuert</th></tr></thead>
+          <tbody>
+            <tr><td>Responsivität: nur Besonderheiten nennen</td><td>Kontext: Designsystem, Figma-Frame, Codebasis</td></tr>
+            <tr><td>Animationen wie Fade-ins, Hover, Smooth Scroll</td><td>Zielgruppe und Abgrenzung: für wen, warum wir?</td></tr>
+            <tr><td>Stilfloskeln wie „clean, modern, premium“</td><td>Echte Inhalte statt erfundener Bewertungen</td></tr>
+            <tr><td>Standard-Gliederung: Hero, Features, Footer</td><td>Abnahmekriterien, prüfbar formuliert</td></tr>
+            <tr><td>„Production-ready“, das ersetzt keine Prüfung</td><td>Arbeitsweise: Rückfragen, Plan, Iteration</td></tr>
+          </tbody>
+        </table></div>
+        <div class="ki-chat">
+          <p class="you"><b>Briefing-Prompt</b>Landingpage für die Lieferdienst-App „Foodiez“. Ziel: App-Downloads. Zielgruppe: Studierende und Berufseinsteiger in Großstädten, die abends spontan und günstig bestellen. Abgrenzung: nur lokale Restaurants, keine Liefergebühr ab 15 €. Nutze unser Designsystem (angehängt), Primärfarbe #FF6B35. Erfinde keine Bewertungen oder Zahlen, markiere Platzhalter. Abnahme: CTA ohne Scrollen sichtbar, Kontrast mindestens 4,5:1, mobil zuerst. Stell mir vor dem Bauen bis zu drei Rückfragen und schlag zwei unterschiedliche Gestaltungsrichtungen vor.</p>
+        </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Zwei Fallstricke:</strong> Erfundene Bewertungen, Kundenzahlen oder Testimonials sind irreführende Werbung nach dem Gesetz gegen den unlauteren Wettbewerb (UWG). Kennzeichnen Sie Platzhalter und ersetzen Sie sie vor der Veröffentlichung. Und Weiß auf #FF6B35 erreicht nur 2,8:1. Für Text auf dieser Farbe brauchen Sie dunkle Schrift oder einen dunkleren Ton. Merkregel wie bei Bildern: kurz erkunden, präzise steuern. In <a href="#ue-briefing">Übung 7</a> sortieren Sie selbst.</p></div>
+
         <h2>Formulierung nach Modelltyp</h2>
         <div class="ki-stand"><span class="label">Stand 10/2026 · ändert sich laufend</span>
           <p><strong>GPT Image (OpenAI):</strong> Zweck nennen (Anzeige, UI-Mockup, Infografik), Text im Bild in Anführungszeichen, bei Änderungen „nur X ändern, alles andere gleich lassen“.</p>
@@ -349,7 +371,17 @@
           <div class="card"><h3>Kamera und Bewegung</h3><p class="small muted"><strong>handheld</strong> wirkt dokumentarisch, <strong>tracking shot</strong> dynamisch, <strong>anamorphic lens</strong> nach Kino, <strong>motion blur</strong> nach Geschwindigkeit.</p></div>
           <div class="card"><h3>Farbdramaturgie</h3><p class="small muted"><strong>cinematic color grading</strong>, <strong>teal and orange</strong>, <strong>muted documentary palette</strong> oder <strong>warm nostalgic grade</strong> geben die Grundstimmung vor.</p></div>
         </div>
-        <p>Für Video-KI kommen Anfangs- und Endzustand, Kamera- und Motivbewegung, Timing, Schnitt und Kontinuität hinzu. Mehr zu Bewegung im Interface finden Sie im <a href="../ux-animation/">Lernmodul 12 · UX &amp; Animation</a>.</p>
+
+        <h2>Video-Prompting: wie ein Drehbuch schreiben</h2>
+        <p>Viele Videomodelle erzeugen heute Bild und Ton gemeinsam. Der Prompt wird zur Regieanweisung. Die filmischen Begriffe oben bleiben gültig. Neu sind Timing, Ton und Referenzen als eigene Ebenen.</p>
+        <div class="grid g2">
+          <div class="card"><h3>Reihenfolge im Prompt</h3><ol class="list small"><li><strong>Subjekt und Handlung:</strong> Wer tut was?</li><li><strong>Szene:</strong> Ort, Zeit, Wetter, Umgebung</li><li><strong>Stil und Look:</strong> Filmmaterial, Farbgrading, Genre</li><li><strong>Kamera:</strong> Einstellung, Bewegung, Tempo</li><li><strong>Audio:</strong> Dialog, Geräusche, Musik oder Stille</li></ol></div>
+          <div class="card"><h3>Steuern statt beschreiben</h3><ul class="list small"><li>Zeitmarken für Wechsel: „0–4 s: …, 4–8 s: …“</li><li>präzise Bewegung: „langsamer Dolly-in“ statt „fast pan“</li><li>eine Kamerabewegung pro Shot</li><li>Referenzvideo für die Kamerabewegung</li><li>Keyframes: Start- und Endbild geben Eckpunkte vor</li></ul></div>
+        </div>
+        <div class="ki-chat">
+          <p class="you"><b>Beispiel, 8 Sekunden</b>0–4 s: Eine Radfahrerin fährt durch eine nasse Altstadtgasse in der Abenddämmerung, Kamera auf Augenhöhe, langsamer Dolly-in. 4–8 s: Schnitt auf Close-up, sie lächelt in die Kamera. Look: warmes, leicht entsättigtes Grading, 35-mm-Filmkorn. Ton: Regen auf Pflaster, eine Fahrradklingel, leise Lo-Fi-Musik, kein Dialog.</p>
+        </div>
+        <p>Dauer, Tonspur und Zeitmarken unterstützt nicht jedes Modell gleich. Prüfen Sie Bewegung, Physik und Kontinuität Bild für Bild. Mehr zu Bewegung im Interface finden Sie im <a href="../ux-animation/">Lernmodul 12 · UX &amp; Animation</a>.</p>
 
         <h2>Zehn Bausteine für Bildprompts</h2>
         <p>Eine Checkliste, kein Pflichtformular: Starten Sie mit Ziel und Kontext und ergänzen Sie gezielt.</p>
@@ -365,6 +397,12 @@
           <li class="step"><span class="n">09</span><div><h3>Ausschlüsse</h3><p>Keine Logos, kein Text, keine Artefakte.</p></div></li>
           <li class="step"><span class="n">10</span><div><h3>Output</h3><p>Seitenverhältnis, Varianten, Transparenz.</p></div></li>
         </ol>
+        <div class="ki-stand"><span class="label">Stand 11/2026 · Praxistipps</span>
+          <p><strong>Realismus ausdrücklich verlangen:</strong> Wer ein Foto will, schreibt „photorealistic“ in den Prompt. Aktuelle Modelle wie GPT Image wählen sonst gern einen glatten, illustrativen Look.</p>
+          <p><strong>„8k“, „masterpiece“ und Co.</strong> sind kein verlässlicher Qualitätsregler. Testen Sie konkret und stellen Sie die Exportauflösung separat ein.</p>
+          <p><strong>Referenzbilder mit Rolle benennen:</strong> „Bild 1 = Stil, Bild 2 = Produkt.“</p>
+          <p><strong>In Schritten iterieren:</strong> eine Änderung pro Runde, Unverändertes ausdrücklich festhalten. Kurze Prompts eignen sich zum Erkunden. Das Modell ergänzt den Rest, aber generisch.</p>
+        </div>
 
         <h2>Praxistest: Ein Motiv, drei Prompt-Stile</h2>
         <p>Hero-Bild für eine Banking-App, getestet am 21.10.2026 mit Magnific, je ein Durchlauf. Wählen Sie einen Stil.</p>
@@ -430,6 +468,7 @@
           <div class="card"><div class="label" style="color:var(--bad)">Bleibt kritisch</div><p class="small" style="margin-top:8px">Hände beim Greifen, Physik von Kontakt und Gießen, lange Texte und Sonderzeichen, Identitätsdrift über mehrere Bearbeitungen</p></div>
           <div class="card"><div class="label">Neu im Fokus</div><p class="small" style="margin-top:8px">inhaltlich falsche Infografiken mit perfekter Typografie, KI-Look (glatte Haut, Studiolicht, Symmetrie), erfundene Marken, Klischees</p></div>
         </div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Prüftipp:</strong> Lesen Sie Texte im Bild Buchstabe für Buchstabe und prüfen Sie Fakten in Infografiken wie einen Fließtext. Je besser die Typografie aussieht, desto leichter übersieht man einen falschen Inhalt. Wörter im Prompt zu buchstabieren kann helfen, garantiert aber nichts.</p></div>
 
         <h2>Prüfen in fünf Schritten</h2>
         <ol class="steps">
@@ -519,8 +558,47 @@
             <tr><td>Automatisierung</td><td>APIs</td><td>Skalierung, Stapelverarbeitung, Produktintegration</td></tr>
           </tbody>
         </table></div>
-        <div class="ki-stand"><span class="label">Stand 10/2026 · Versionen ändern sich laufend</span>
-          <p>Für Ästhetik gilt Midjourney (V8.x) als stark, für Text im Bild GPT Image 2, für den Adobe-Workflow Firefly Image 5, für Realismus und Konsistenz FLUX 2. Adobe gibt an, Firefly mit lizenzierten und gemeinfreien Inhalten trainiert zu haben. DALL·E 3 wurde am 12.05.2026 abgeschaltet.</p>
+        <div class="ki-stand"><span class="label">Stand 11/2026 · Versionen ändern sich laufend</span>
+          <p>Seit Frühjahr 2026 neu: GPT Image 2.6, Nano Banana 2.1, Ideogram 4 und Ideogram Vector, Grok Imagine 2.0, FLUX 3 und Seedream 5.5. DALL·E 3 wurde am 12.05.2026 abgeschaltet.</p>
+          <p class="small muted">Wählen Sie nach Aufgabe und geprüftem Ergebnis, nicht nach Ranglisten. Ein Durchlauf am eigenen Auftrag sagt mehr als jeder Benchmark.</p>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Modell</th><th>Typ</th><th>Stärke</th><th>Worauf achten</th></tr></thead>
+          <tbody>
+            <tr><td>Midjourney V8.2</td><td>proprietär</td><td>filmische, stilisierte Looks, Personalisierung, Style References</td><td>kein Vektor-Output, kein freies Testen</td></tr>
+            <tr><td>GPT Image 2.6</td><td>proprietär (ChatGPT, API)</td><td>Editieren im Dialog, Text im Bild, Fotorealismus</td><td>am eigenen Auftrag testen</td></tr>
+            <tr><td>Nano Banana 2.1 (Google)</td><td>proprietär (Gemini, API)</td><td>Allrounder: Text, Referenzen, Editing, Layouts, Infografiken</td><td>kein lokaler Betrieb, Wasserzeichen (SynthID)</td></tr>
+            <tr><td>Ideogram 4 und Vector</td><td>proprietär (Web, API)</td><td>Text und Layout für Poster und Logos, SVG-Ausgabe</td><td>Umlaute prüfen, Lizenz je Variante</td></tr>
+            <tr><td>Recraft V4.1</td><td>proprietär (Web, API)</td><td>getrennte Raster- und Vektormodelle, echte Bézierkurven, Brand Styling</td><td>kein Video</td></tr>
+            <tr><td>Adobe Firefly Image 5</td><td>proprietär (Creative Cloud)</td><td>Retusche, Generative Fill, Text-to-Vector, Content Credentials</td><td>laut Adobe lizenzierte Trainingsdaten, Output trotzdem prüfen, Freistellung nur laut Vertrag</td></tr>
+            <tr><td>FLUX 2 und FLUX 3 (Black Forest Labs)</td><td>offene Gewichte und API</td><td>Realismus, Multi-Referenz, FLUX 3 Image Klein lokal ab 8 GB</td><td>Lizenz je Variante, teils nicht-kommerziell</td></tr>
+            <tr><td>Stable Diffusion 3.5</td><td>offene Gewichte</td><td>lokal mit ComfyUI, großes LoRA-Ökosystem</td><td>kostenlos bis 1 Mio. $ Jahresumsatz</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>Video-KI im Überblick</h2>
+        <p>Bildmodelle erzeugen Einzelbilder, Video-KI erzeugt Bewegtbild aus Prompts, Referenzbildern oder Keyframes. Der Workflow ist ähnlich, die Prüfung aufwendiger: Bewegung, Physik, Kontinuität und Ton kommen hinzu.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Modell</th><th>Anbieter</th><th>Stärke</th><th>Worauf achten</th></tr></thead>
+          <tbody>
+            <tr><td>Runway Gen-4.5</td><td>Runway</td><td>Plattform mit Editing-Werkzeugen und Referenzen, 2–10 s</td><td>Credits verfallen monatlich, 4K nur als Upscale</td></tr>
+            <tr><td>Gemini Omni und Veo 3.1</td><td>Google DeepMind</td><td>Generieren und Editieren mit Ton im Dialog, Veo per API</td><td>Inhaltsfilter, kein lokaler Betrieb</td></tr>
+            <tr><td>Kling 4.0</td><td>Kuaishou</td><td>bis 30 s, Keyframes, mehrsprachiger Ton, Personenbewegung</td><td>Content-Filter, Credits verfallen</td></tr>
+            <tr><td>Seedance 2.5</td><td>ByteDance</td><td>bis 30 s, Bild und Ton gemeinsam, Kameraregie</td><td>Datenschutz und Bedingungen der Plattform prüfen</td></tr>
+            <tr><td>Luma Ray 3.2</td><td>Luma AI</td><td>räumliche Kamerabewegung, HDR-Export, Figurenkonsistenz</td><td>HDR je Tarif</td></tr>
+            <tr><td>Wan 2.6 und 3.0</td><td>Alibaba</td><td>günstige API, ältere Versionen mit offenen Gewichten</td><td>hohe GPU-Anforderung lokal, Lizenz je Version</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>Figma und KI</h2>
+        <p>Figma bringt KI direkt in den Designworkflow, bis hin zum Code. Stand 11/2026:</p>
+        <div class="grid g3">
+          <div class="card"><h3>Figma Make</h3><p class="small muted">Vom Prompt zur klickbaren App, angebunden an echte Codebasen mit Branches und Pull Requests.</p></div>
+          <div class="card"><h3>Figma-Agent</h3><p class="small muted">KI-Agent im Canvas, auch für erste Entwürfe. Credits je Sitz prüfen.</p></div>
+          <div class="card"><h3>Generative Plugins</h3><p class="small muted">Eigene Plugins per Beschreibung erzeugen: teamspezifische Werkzeuge ohne Programmierung.</p></div>
+          <div class="card"><h3>KI-Bilder im Canvas</h3><p class="small muted">Als Füllung für Mockups oder als Asset im Designsystem. Rechte prüfen.</p></div>
+          <div class="card"><h3>Code Layers und Motion</h3><p class="small muted">Code-Komponenten im Canvas, Animationen und Shader per Textprompt.</p></div>
+          <div class="card"><h3>Dev Mode und MCP-Server</h3><p class="small muted">Gibt Variablen, Komponenten und Code Connect an Code-Assistenten weiter. Generierten Code prüfen.</p></div>
         </div>
 
         <h2>Workflow A: Vom Briefing zum Hero-Bild</h2>
@@ -587,7 +665,39 @@
           <div class="card good"><h3>KI kann gut</h3><ul class="list"><li>offensichtliche Muster finden</li><li>Checklisten vorbereiten</li><li>Alt-Text-Entwürfe schreiben</li><li>Fehlertexte verbessern</li><li>Semantik und Lesereihenfolge beschreiben</li></ul></div>
           <div class="card weak"><h3>KI kann nicht sicher</h3><ul class="list"><li>echte Screenreader-Erfahrung ersetzen</li><li>Kontext immer richtig verstehen</li><li>Zielgruppenverständnis garantieren</li><li>komplexe ARIA-Umsetzungen verifizieren</li></ul></div>
         </div>
-        <p>Darum gilt <strong>Human in the Loop</strong>: KI liefert Diagnosevorschläge, Sie messen mit Werkzeugen, testen mit Tastatur, VoiceOver und TalkBack, testen mit Menschen und dokumentieren die Korrekturen. Die Grundlagen der WCAG 2.2 finden Sie in den Lernmodulen <a href="../ux-grundlagen/#accessibility">06</a> und <a href="../ux-evaluation/">07</a>.</p>
+        <p>Darum gilt <strong>Human in the Loop</strong>: KI liefert Diagnosevorschläge, Sie messen mit Werkzeugen, testen mit Tastatur, VoiceOver und TalkBack, testen mit Menschen und dokumentieren die Korrekturen. Die Grundlagen der WCAG 2.2 finden Sie in den Lernmodulen <a href="../ux-grundlagen/#accessibility">09</a> und <a href="../ux-evaluation/">11</a>.</p>
+
+        <h2>WCAG 2.2 AA als Rahmen</h2>
+        <p>Die vier Prinzipien der WCAG strukturieren auch die Bewertung KI-generierter Interfaces.</p>
+        <div class="grid g2">
+          <div class="card"><div class="label">1</div><h3>Wahrnehmbar</h3><p class="small muted">Inhalte sind visuell, auditiv oder als Alternative wahrnehmbar.</p></div>
+          <div class="card"><div class="label">2</div><h3>Bedienbar</h3><p class="small muted">Navigation, Fokus, Touch und Tastatur funktionieren.</p></div>
+          <div class="card"><div class="label">3</div><h3>Verständlich</h3><p class="small muted">Sprache, Struktur und Fehler sind nachvollziehbar.</p></div>
+          <div class="card"><div class="label">4</div><h3>Robust</h3><p class="small muted">Die Semantik funktioniert mit Browsern und assistiven Technologien.</p></div>
+        </div>
+        <p class="small muted">Stufe AA ist das Zielniveau. Für native Apps überträgt die Richtlinie WCAG2ICT die Kriterien. Rechtspflichten wie das Barrierefreiheitsstärkungsgesetz (BFSG) prüfen Sie gesondert. Tests mit Menschen bleiben nötig.</p>
+
+        <h2>Drei Dinge, die Sie messen</h2>
+        <div class="grid g3">
+          <div class="card"><h3>Kontrast</h3><p class="small muted">Text mindestens 4,5:1, große Schrift 3:1 (1.4.3). Icons, Rahmen von Eingabefeldern und Zustände mindestens 3:1 (1.4.11). KI-Ästhetik mit hellgrauer Schrift auf Weiß fällt hier oft durch. Mobil kommt Sonnenlicht hinzu.</p></div>
+          <div class="card"><h3>Fokus</h3><p class="small muted">Der Fokus muss sichtbar sein (2.4.7) und darf nicht von Bannern oder fixierten Leisten verdeckt werden (2.4.11, neu in 2.2). Ohne Fokus ist Tastaturbedienung blind.</p></div>
+          <div class="card"><h3>Touch-Ziele</h3><p class="small muted">Mindestens 24 × 24 CSS-Pixel oder genug Abstand (2.5.8). Die Plattformen empfehlen mehr: 44 pt unter iOS, 48 dp unter Android. Kleine Ziele führen unterwegs und einhändig zu Fehlbedienungen.</p></div>
+        </div>
+
+        <h2>KI im Accessibility-Workflow</h2>
+        <p>KI kann in jeder Phase assistieren. Die Prüfung muss aber systematisch bleiben.</p>
+        <ol class="steps">
+          <li class="step"><span class="n">01</span><div><h3>Konzeption</h3><p>Risiken, Zielgruppen und Nutzungsszenarien benennen lassen.</p></div></li>
+          <li class="step"><span class="n">02</span><div><h3>Design</h3><p>Kontrast, Layout, Touch-Ziele und Fokus prüfen lassen.</p></div></li>
+          <li class="step"><span class="n">03</span><div><h3>Text</h3><p>Alt-Texte, einfache Sprache und Microcopy entwerfen lassen.</p></div></li>
+          <li class="step"><span class="n">04</span><div><h3>Prototyp</h3><p>Screenreader-Fluss, Sprachsteuerung und Formularlogik beschreiben lassen.</p></div></li>
+          <li class="step"><span class="n">05</span><div><h3>Test</h3><p>Selbst prüfen: Werkzeuge, Tastatur, VoiceOver und TalkBack, Menschen.</p></div></li>
+        </ol>
+        <div class="grid g3">
+          <div class="card"><h3>Fragen an die KI</h3><ul class="list small"><li>Wo könnten Barrieren entstehen?</li><li>Welche WCAG-Kriterien sind betroffen?</li><li>Welche Alternativen braucht der Screen?</li><li>Welche Tests sind nötig?</li></ul></div>
+          <div class="card key"><h3>Ihre Prüfung</h3><ul class="list small"><li>Kontext und Zielgruppe bewerten</li><li>Screens real bedienen</li><li>assistive Technologien testen</li><li>Abwägungen dokumentieren</li></ul></div>
+          <div class="card"><h3>Dokumentation</h3><ul class="list small"><li>Tool, Modell, Prompt</li><li>erkannte Barrieren</li><li>Korrekturen</li><li>offene Risiken</li></ul></div>
+        </div>
 
         <h2>Prompt-Vorlagen für ein Accessibility-Review</h2>
         <p>Gute Prompts machen Kriterien prüfbar. Sie sagen der KI, was genau sie ansehen soll.</p>
@@ -602,7 +712,7 @@
             <tr><td>Sprache</td><td>„Formuliere die Texte einfach, direkt und fachlich korrekt.“</td></tr>
           </tbody>
         </table></div>
-        <p>Wichtig: Die Hinweise der KI anschließend messen, im Prototyp prüfen und mit Menschen testen.</p>
+        <p>Wichtig: Verlangen Sie Belege und die ausdrückliche Angabe, was „nicht geprüft“ wurde. Die Hinweise der KI messen Sie anschließend, prüfen sie im Prototyp und testen mit Menschen.</p>
 
         <h2>Ausprobieren: Welcher Alt-Text passt?</h2>
         <p>Nicht jedes Bild braucht dieselbe Beschreibung. Entscheidend ist die Funktion im Kontext. Die Leitfrage lautet: Welche Information oder Funktion würde fehlen, wenn das Bild nicht sichtbar wäre? Wählen Sie ein Beispiel.</p>
@@ -617,6 +727,22 @@
           <div class="card"><div class="label" style="color:var(--ok)">Nachher</div><p style="margin-top:8px">„Die Zahlung hat nicht geklappt. Bitte prüfen Sie den Freigabe-Code aus Ihrer Banking-App. Versuchen Sie es dann noch einmal.“</p></div>
         </div>
         <p>Kurze Sätze, aktive Sprache, direkte Ansprache, eine Aussage pro Satz, Handlung klar benennen. Statt „Ungültige Eingabe.“ besser: „Bitte geben Sie die Telefonnummer mit Ländervorwahl ein, z. B. +49 171 1234567.“ Statt „OK“, „Mehr“ oder „Weiter“ besser eindeutige Namen wie „Profil bearbeiten“ oder „Zahlung bestätigen“. Das hilft auch bei der Sprachsteuerung.</p>
+
+        <h2>Fehler in Formularen vermeiden</h2>
+        <p>Barrierearme Formulare verhindern Fehler, erklären Eingaben und helfen bei der Korrektur. KI-generierte Screens zeigen oft nur den Idealzustand. Fragen Sie gezielt nach den drei Phasen.</p>
+        <div class="grid g3">
+          <div class="card"><div class="label">Vor der Eingabe</div><ul class="list small" style="margin-top:8px"><li>sichtbare Labels, nicht nur Platzhalter</li><li>Pflichtfelder klar markieren</li><li>Eingabeformat erklären</li><li>passende mobile Tastatur</li><li>Autovervollständigen und Einfügen erlauben</li></ul></div>
+          <div class="card"><div class="label">Während der Eingabe</div><ul class="list small" style="margin-top:8px"><li>prüfen, ohne zu stören</li><li>Fehler direkt am Feld nennen</li><li>nicht nur rot markieren</li><li>keine Daten verlieren</li></ul></div>
+          <div class="card"><div class="label">Nach dem Absenden</div><ul class="list small" style="margin-top:8px"><li>Fehler zusammenfassen</li><li>konkrete Korrekturhinweise</li><li>kritische Eingaben bestätigen lassen</li><li>Erfolg eindeutig melden</li></ul></div>
+        </div>
+
+        <h2>Screenreader und Sprachsteuerung</h2>
+        <p>Assistive Technologien brauchen Semantik, eindeutige Namen und eine logische Reihenfolge. Ein KI-Screen, der gut aussieht, kann für sie trotzdem leer sein.</p>
+        <div class="grid g3">
+          <div class="card"><h3>Screenreader</h3><ul class="list small"><li>Überschriftenstruktur</li><li>Rollen und Zustände</li><li>Labels für Bedienelemente</li><li>Statusmeldungen</li><li>logische Lesereihenfolge</li></ul></div>
+          <div class="card"><h3>Sprachsteuerung</h3><ul class="list small"><li>sprechbare Namen</li><li>nicht mehrere „Mehr“-Buttons</li><li>Icon-Buttons benennen</li><li>sichtbarer Text steckt im Namen</li><li>eindeutige Ziele</li></ul></div>
+          <div class="card"><h3>Was KI hier prüfen kann</h3><ul class="list small"><li>Lesereihenfolge simulieren</li><li>problematische Labels finden</li><li>Statuswechsel prüfen</li><li>Modal- und Fokuslogik beschreiben</li></ul></div>
+        </div>
         <div class="pager" data-pager></div>
       </div>
     </section>
@@ -629,16 +755,25 @@
         <p class="lead">Bei KI-Bildern gehört die Prozessdokumentation zur professionellen Gestaltung. Sie entscheidet mit darüber, ob ein Werk geschützt ist, ob Kennzeichnungspflichten erfüllt sind und ob Sie im Streitfall Ihre Eigenleistung nachweisen können.</p>
         <hr class="rule">
         <figure class="media"><img src="media/recht.webp" alt="Eine Studentin mit Kopftuch und ein älterer Dozent besprechen in einer Bibliothek ein ausgedrucktes Bild, daneben Gesetzbücher und eine kleine Waage" loading="lazy" width="1600" height="893"><figcaption>Gestalten heißt auch verantworten. KI-generiert mit Magnific.</figcaption></figure>
-        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Hinweis:</strong> Dieses Kapitel gibt den Stand des Skripts vom Oktober 2026 wieder und ist keine Rechtsberatung. Gesetze und Rechtsprechung entwickeln sich weiter.</p></div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Hinweis:</strong> Dieses Kapitel gibt den Stand des Skripts vom Dezember 2026 wieder und ist keine Rechtsberatung. Gesetze und Rechtsprechung entwickeln sich weiter.</p></div>
 
         <h2>Urheberrecht: Wem gehört das KI-Bild?</h2>
         <p>Nach § 2 des Urheberrechtsgesetzes sind nur persönliche geistige Schöpfungen geschützt. Eine KI kann keine Urheberin sein. Reine KI-Ausgaben sind deshalb in der Regel nicht geschützt.</p>
         <div class="ki-scale">
           <div class="no"><span class="lvl">Kein Schutz</span><h3>Reiner KI-Output</h3><p>Nur ein Prompt. Kein Urheberrecht, aber Rechte Dritter beachten.</p></div>
-          <div class="grey"><span class="lvl">Grauzone</span><h3>Wesentliche Bearbeitung</h3><p>Komplexe Anweisungskette plus manuelle Eingriffe. Möglicherweise geschützt.</p></div>
+          <div class="grey"><span class="lvl">Einzelfall</span><h3>Wesentliche Bearbeitung</h3><p>Auswahl, Anweisungen und manuelle Eingriffe. Schutz möglich, aber nicht automatisch.</p></div>
           <div class="yes"><span class="lvl">Geschützt</span><h3>Menschliche Eigenleistung</h3><p>KI als Basis plus eigene gestalterische Arbeit mit Schöpfungshöhe.</p></div>
         </div>
-        <p><strong>Praxistipp:</strong> Dokumentieren Sie Ihren kreativen Prozess, damit Sie die menschliche Eigenleistung nachweisen können.</p>
+        <p><strong>Praxistipp:</strong> Dokumentieren Sie Ihren kreativen Prozess, damit Sie die menschliche Eigenleistung nachweisen können. Fehlender Schutz heißt übrigens nicht freie Nutzung: Rechte Dritter und Verträge gelten weiter.</p>
+
+        <h2>Was Gerichte bisher entschieden haben</h2>
+        <p>Drei deutsche Entscheidungen, alle erste Instanz. Ob sie auf Ihren Fall übertragbar sind, hängt vom Einzelfall ab.</p>
+        <div class="grid g3">
+          <div class="card"><div class="label">AG München · 13.02.2026</div><h3>KI-Logos</h3><p class="small muted">Az. 142 C 9786/25. Drei mit KI erzeugte Logos sind nicht urheberrechtlich geschützt, weil die Prompts das Ergebnis nicht genug geprägt haben. Schutz ist aber nicht generell ausgeschlossen.</p></div>
+          <div class="card"><div class="label">LG München I · 11.11.2025</div><h3>GEMA gegen OpenAI</h3><p class="small muted">Az. 42 O 14139/24. Neun Liedtexte: Die Speicherung im Modell und die Ausgabe verletzen Urheberrechte. Nicht rechtskräftig, Berufung beim OLG München.</p></div>
+          <div class="card"><div class="label">LG München I · 31.07.2026</div><h3>GEMA gegen Suno</h3><p class="small muted">Az. 42 O 763/25. Sechs Musikwerke: Training und Ausgabe ohne Lizenz untersagt. Bei Verkündung nicht rechtskräftig.</p></div>
+        </div>
+        <p><strong>Konsequenz:</strong> Prüfen Sie beides, den eigenen Schutz am Ergebnis und fremde Rechte im Output.</p>
 
         <h2>EU AI Act: Kennzeichnungspflicht</h2>
         <ol class="ki-time">
@@ -649,7 +784,7 @@
         </ol>
         <div class="grid g2">
           <div class="card key"><h3>Für Sie als Gestaltende</h3><p class="small muted">Deepfakes, also täuschend echte Darstellungen realer Personen, Orte oder Ereignisse, müssen sichtbar offengelegt werden (Art. 50 Abs. 4).</p></div>
-          <div class="card key"><h3>Für Anbieter der Werkzeuge</h3><p class="small muted">KI-Ausgaben müssen maschinenlesbar markiert sein, etwa mit C2PA-Metadaten oder Wasserzeichen (Art. 50 Abs. 2). Für Bestandssysteme gilt eine Übergangsfrist bis 2.12.2026.</p></div>
+          <div class="card key"><h3>Für Anbieter der Werkzeuge</h3><p class="small muted">KI-Ausgaben müssen maschinenlesbar markiert sein, etwa mit C2PA-Metadaten oder Wasserzeichen (Art. 50 Abs. 2). Die Übergangsfrist für Bestandssysteme endete am 02.12.2026.</p></div>
         </div>
         <p>Bei Verstößen drohen Bußgelder von bis zu 15 Mio. € oder 3 % des weltweiten Jahresumsatzes.</p>
 
@@ -660,6 +795,15 @@
           <div class="card"><div class="label">Ebene 2</div><h3>Unsichtbare Wasserzeichen</h3><p class="small muted">Veränderungen in den Pixeln, die Komprimierung überstehen.</p></div>
           <div class="card"><div class="label">Ebene 3</div><h3>Fingerprints und Protokolle</h3><p class="small muted">Rückfalloption zur nachträglichen Prüfung.</p></div>
         </div>
+
+        <h2>Datenschutz beim Hochladen</h2>
+        <p>Fotos von Personen und Kundendaten sind personenbezogene Daten. Sobald Sie sie in ein KI-Werkzeug laden, gilt die Datenschutz-Grundverordnung (DSGVO).</p>
+        <div class="grid g3">
+          <div class="card"><h3>Vor dem Upload</h3><ul class="list small"><li>Zweck festlegen</li><li>Rechtsgrundlage klären (Art. 6)</li><li>nur nötige Daten (Art. 5)</li><li>anonymisieren oder Platzhalter nutzen</li><li>Betroffene informieren (Art. 13 und 14)</li></ul></div>
+          <div class="card"><h3>Werkzeug prüfen</h3><ul class="list small"><li>Vertrag zur Auftragsverarbeitung (Art. 28)</li><li>Werden Eingaben zum Training genutzt?</li><li>Speicherort und Übermittlung in Drittländer (Art. 44 ff.)</li><li>Löschfristen</li><li>dienstliches statt privates Konto</li></ul></div>
+          <div class="card"><h3>Besonders heikel</h3><ul class="list small"><li>Recht am eigenen Bild (§ 22 KUG)</li><li>Gesundheits- und biometrische Daten (Art. 9)</li><li>Kinder und Jugendliche</li><li>vertrauliche Kundenunterlagen (NDA)</li></ul></div>
+        </div>
+        <p><strong>Faustregel:</strong> Was Sie nicht an einen unbekannten Dienstleister mailen dürften, gehört nicht in den Prompt. In <a href="#ue-veroeffentlichen">Übung 8</a> wenden Sie Urheberrecht, Datenschutz und Art. 50 auf drei Fälle an.</p>
 
         <h2>Was Sie dokumentieren und prüfen</h2>
         <div class="grid g3">
@@ -801,12 +945,51 @@
       </div>
     </section>
 
+    <!-- ================= Ü7 BRIEFING ================= -->
+    <section class="page" id="p-ue-briefing" data-page="ue-briefing">
+      <div class="wrap">
+        <span class="eyebrow">Übung 7 · Kürzen</span>
+        <h1>Spezifikation oder Briefing?</h1>
+        <p class="lead">Acht Angaben aus einem langen Spezifikations-Prompt für die Landingpage der Lieferdienst-App „Foodiez“. Welche können weg, welche steuern das Ergebnis, und welche sind riskant?</p>
+        <div class="ex-meta"><span><i></i>ca. 10 Minuten</span><span><i></i>Acht Angaben</span><span><i></i>Kapitel 04</span></div>
+        <figure class="media media-ex"><img src="media/ue-briefing.webp" alt="Eine junge Frau sitzt am Fenster und schaut lächelnd auf ihr Smartphone, im Hintergrund ein Sofa und eine Pflanze" loading="lazy" width="1600" height="893"><figcaption>Für wen ist die Seite? KI-generiert mit Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Aufgabe</span><p>Ordnen Sie jede Angabe einer Kategorie zu. Bestanden ist die Übung bei mindestens sechs richtigen Zuordnungen.</p></div>
+        <div class="demo">
+          <div id="sp-list" class="ki-ex-list"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="sp-check">Zuordnung prüfen</button><button type="button" class="btn" id="sp-reset">Zurücksetzen</button></div>
+          <div id="sp-fb"></div>
+        </div>
+        <div class="ex-done" data-ex="ue-briefing"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
+    <!-- ================= Ü8 VERÖFFENTLICHEN ================= -->
+    <section class="page" id="p-ue-veroeffentlichen" data-page="ue-veroeffentlichen">
+      <div class="wrap">
+        <span class="eyebrow">Übung 8 · Entscheiden</span>
+        <h1>Darf das veröffentlicht werden?</h1>
+        <p class="lead">Drei Fälle aus Hochschule und Verein, zerlegt in acht Fragen. Entscheiden Sie wie vor einer echten Freigabe: Ja, Ja mit Auflagen oder Nein.</p>
+        <div class="ex-meta"><span><i></i>ca. 15 Minuten</span><span><i></i>Drei Fälle, acht Fragen</span><span><i></i>Kapitel 10</span></div>
+        <figure class="media media-ex"><img src="media/ue-veroeffentlichen.webp" alt="Eine Studentin mit Kopftuch und ein älterer Dozent besprechen in einer Bibliothek einen Ausdruck, daneben Gesetzbücher und eine kleine Justitia-Figur" loading="lazy" width="1600" height="893"><figcaption>Vor der Freigabe prüfen. KI-generiert mit Magnific.</figcaption></figure>
+        <div class="task"><span class="label">Aufgabe</span><p><strong>Fall 1, Logo:</strong> Ein Verein nutzt ein Logo, das allein per Prompt entstanden ist. Ein anderer Verein kopiert es. <strong>Fall 2, Kampagne:</strong> Für ein Plakat wird das Foto einer Kommilitonin hochgeladen, die KI setzt sie täuschend echt an einen Strand, an dem sie nie war. <strong>Fall 3, Stil:</strong> Ein Prompt nennt eine lebende Illustratorin, das Ergebnis ähnelt einem ihrer Werke. Bestanden ist die Übung bei mindestens sechs richtigen Antworten.</p></div>
+        <div class="demo">
+          <div id="vo-list" class="ki-ex-list"></div>
+          <div class="row-btns" style="margin-top:16px"><button type="button" class="btn btn-primary" id="vo-check">Entscheidungen prüfen</button><button type="button" class="btn" id="vo-reset">Zurücksetzen</button></div>
+          <div id="vo-fb"></div>
+        </div>
+        <p class="small muted">Diese Übung ersetzt keine Rechtsberatung. Sie zeigt, welche Fragen vor einer Veröffentlichung zu stellen sind.</p>
+        <div class="ex-done" data-ex="ue-veroeffentlichen"></div>
+        <div class="pager" data-pager></div>
+      </div>
+    </section>
+
     <!-- ================= QUIZ ================= -->
     <section class="page" id="p-quiz" data-page="quiz">
       <div class="wrap">
         <span class="eyebrow">Wissensüberprüfung</span>
         <h1>Wissenstest</h1>
-        <p class="lead">Fünfzehn Fragen quer durch das Modul. Nach jeder Frage erhalten Sie eine kurze Erklärung.</p>
+        <p class="lead">Achtzehn Fragen quer durch das Modul. Nach jeder Frage erhalten Sie eine kurze Erklärung.</p>
         <hr class="rule">
         <figure class="media"><img src="media/quiz.webp" alt="Studierende in einem hellen Hörsaal beantworten ein Quiz auf Smartphones und Laptops, eine Studentin meldet sich" loading="lazy" width="1600" height="893"><figcaption>Zeit für den Wissenstest. KI-generiert mit Magnific.</figcaption></figure>
         <div class="quiz-card" id="quiz"></div>
@@ -852,6 +1035,6 @@
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=20261202z"></script>
+<script src="app.js?v=20261207a"></script>
 </body>
 </html>

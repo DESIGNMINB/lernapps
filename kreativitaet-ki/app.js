@@ -3,12 +3,12 @@ import { chatExample, wireChatExample } from './chat-beispiele.js?v=2';
 import { builder, journal, wireReflection } from './reflexion.js';
 import { assessment, wireAssessment } from './auswertung.js?v=2';
 import { graphic, wireGraphic } from './grafiken.js?v=12';
-import { depth } from './vertiefung.js?v=4';
-import { terms } from './glossar.js?v=2';
+import { depth } from './vertiefung.js?v=5';
+import { terms } from './glossar.js?v=3';
 import { chapters } from './kapitel.js?v=3';
-import { studies } from './wissen.js';
+import { studies } from './wissen.js?v=2';
 import { choiceLab, writeLab, quizView } from './labore.js?v=2';
-import { choiceLabs, writeLabs, ideaStats, quiz, quizTopics } from './labdaten.js?v=2';
+import { choiceLabs, writeLabs, ideaStats, quiz, quizTopics } from './labdaten.js?v=3';
 
 const labs = [
   ['matrix', 'Kreativitätsmatrix'], ['ideen', 'Divergieren und verdichten'],
