@@ -283,6 +283,20 @@
         <p>In der Praxis wechseln Teams zwischen beiden: Struktur und Gestaltung in Figma, Verhalten im Code, Erkenntnisse zurück ins Designsystem. Werkzeuge wie Figma Make verbinden beide Welten (<a href="#werkzeuge">Kapitel 04</a>).</p>
         <div class="vc-merke"><span class="label">Merksatz</span><p>Wählen Sie die Fidelity nach der Frage, nicht nach dem Werkzeug. Ein schneller Code-Prototyp zur falschen Frage ist langsamer als eine Skizze zur richtigen.</p></div>
 
+        <h2>Drei Stufen des KI-Prototypings</h2>
+        <p>Die Fidelity-Tabelle fragt, <em>was</em> ein Prototyp prüfen soll. Eine zweite Frage ist, <em>wie nah am echten Produkt</em> er gebaut wird. Die KI-Designerin Mariia Saksina unterscheidet dafür drei Stufen (<a href="#q-saksina">Saksina 2026</a>). Jede Stufe braucht mehr Vorbereitung und kommt dem fertigen Produkt näher. Ihr Rat: nur so hoch steigen, wie die Frage es verlangt.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Stufe</th><th>Was entsteht</th><th>Stärken</th><th>Grenzen</th></tr></thead>
+          <tbody>
+            <tr><td>1 · Schnelles Mockup</td><td>Ein einzelner Ablauf aus einem Figma-Frame oder von null. Nah an der Marke, aber nicht exakt.</td><td>Kaum Einrichtung, sehr schnell. Gut, um eine Idee an einem Nachmittag zu testen.</td><td>Wird für jede Idee neu gebaut.</td></tr>
+            <tr><td>2 · Design-Sandbox</td><td>Zentrale Screens des Produkts, in einem eigenen Projekt mit denselben Bausteinen nachgebaut wie im echten Code (Framework, Komponenten, Tokens).</td><td>Wirkt echt. Neue Varianten lassen sich schnell abzweigen und nebeneinander vergleichen.</td><td>Mittlerer Aufwand. Inhalte sind Platzhalter.</td></tr>
+            <tr><td>3 · Echter Code</td><td>Das Produkt läuft mit Hilfe aus der Entwicklung auf dem eigenen Rechner. Gearbeitet wird auf einem eigenen Design-Branch.</td><td>Echte Inhalte und Schnittstellen. Das Entwicklungsteam kann die Arbeit übernehmen.</td><td>Aufwendige Einrichtung, das Tempo schwankt.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Auch der Auftrag an die KI ändert sich mit der Stufe. Auf Stufe 1 genügt sinngemäß: <em>„Mach aus diesem Frame einen Klickprototyp, in dem [Verhalten].“</em> Auf Stufe 2 kommt zuerst ein exakter Nachbau: <em>„Baue diesen Screen in [unserem Framework] genau nach. Prototypisiere dann [Verhalten].“</em> Auf Stufe 3 arbeitet ein <a href="#werkzeuge">Coding Agent</a> im Projekt: <em>„Lege einen Branch [Idee] an, finde diesen Screen im Code [Screenshot] und baue [Verhalten].“</em></p>
+        <p><strong>Warum sich die Einrichtung lohnt:</strong> Handgebaute Mockups starten schnell und werden mit jedem weiteren Screen langsamer. KI-Prototyping verlangt anfangs mehr Arbeit, wird aber leichter, je größer es wird. Der Grund ist der wiederverwendbare Kontext: Komponenten, <a href="#designsystem">Tokens</a> und <a href="#prompting">Projektregeln</a> müssen nur einmal angelegt werden.</p>
+        <p>Im Studium arbeiten Sie meist auf Stufe 1 oder 2. Das Campus-Bike-Beispiel dieses Moduls ist eine kleine Sandbox: eigene Komponenten, fiktive Daten, kein Produktivsystem. Stufe 3 setzt Zugang zum Produktcode, Absprache mit der Entwicklung und eine Klärung des <a href="#verantwortung">Datenschutzes</a> voraus.</p>
+
         <div class="demo" id="vc-method">
           <div class="demo-head"><h3 style="margin:0">Welche Prototyping-Methode passt?</h3><span class="small muted">Vier Projektsituationen</span></div>
           <div class="vc-items" id="vc-method-list"></div>
@@ -295,7 +309,8 @@
           <li>Vibe Coding ergänzt den menschzentrierten Prozess, vor allem im Lösungsraum.</li>
           <li>Der Problemraum bleibt Arbeit mit Menschen, KI hilft höchstens beim Auswerten.</li>
           <li>Jeder Prototyp prüft eine Hypothese. Fidelity richtet sich nach der Frage.</li>
-          <li>Figma eignet sich für Gestaltung und Struktur, Code für Verhalten, Zustände und echte Geräte.</li></ul></div>
+          <li>Figma eignet sich für Gestaltung und Struktur, Code für Verhalten, Zustände und echte Geräte.</li>
+          <li>KI-Prototyping hat drei Stufen: schnelles Mockup, Design-Sandbox, echter Code. Jede ist näher am Produkt und aufwendiger. Steigen Sie nur so hoch wie nötig.</li></ul></div>
         <div class="ex-done" data-ex="prozess"></div>
         <div class="pager" data-pager></div>
       </div>
@@ -1129,7 +1144,7 @@ Spezifikation: docs/spezifikation.md · Designsystem: tokens.css
       <div class="wrap">
         <span class="eyebrow">Wissen prüfen</span>
         <h1>Wissenstest</h1>
-        <p class="lead">20 Fragen in sechs Fragetypen: eine oder mehrere Antworten, Zuordnungen, Situationen, Anforderungen bewerten und problematische Prompts erkennen. Zu jeder Antwort sehen Sie, warum sie richtig oder falsch ist. Am Ende folgt eine Auswertung nach Themen.</p>
+        <p class="lead">21 Fragen in sechs Fragetypen: eine oder mehrere Antworten, Zuordnungen, Situationen, Anforderungen bewerten und problematische Prompts erkennen. Zu jeder Antwort sehen Sie, warum sie richtig oder falsch ist. Am Ende folgt eine Auswertung nach Themen.</p>
         <div class="quiz-card" id="quiz"></div>
         <div class="pager" data-pager></div>
       </div>
@@ -1188,7 +1203,7 @@ Spezifikation: docs/spezifikation.md · Designsystem: tokens.css
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=20261202d"></script>
+<script src="data.js?v=20261210b"></script>
 <script src="app.js?v=20261202c"></script>
 <script src="campusbike.js?v=20261202a"></script>
 <script src="demos.js?v=20261202a"></script>
