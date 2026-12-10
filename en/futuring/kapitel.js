@@ -48,6 +48,10 @@ export const chapters = [
       { h: 'Why design aims for the plausible area', p: [
         'Dunne and Raby recommend placing designs in the plausible area. What is too probable hardly makes people think. What is too preposterous is not taken seriously. Plausible futures are strange enough to irritate and close enough to be credible.',
         'The preferable area cuts across the others. It is not a question of probability, but of values. This is exactly what critical design is meant to spark debate about: whose wishes count, and for whom is a future desirable?'
+      ] },
+      { h: 'The limits of your own imagination', p: [
+        'The outer area “preposterous” marks what we consider absurd today. In “Transformative Experience” (2014), the philosopher L. A. Paul uses a thought experiment to show why this boundary is deceptive: should you let yourself be turned into a vampire if everyone who has been turned is delighted? You cannot know beforehand what it feels like, because the experience itself would change your preferences. We face the same problem with futures that fundamentally change our lives: we imagine them by today’s standards.',
+        'The cognitive scientist Margaret Boden describes the same for creativity. Conceptual spaces, the styles, conventions and ways of thinking of a period, determine what is thinkable at all. Transformational ideas shift this boundary. For futuring this means: do not mistake the limits of your imagination for the limits of what is possible. For every scenario, ask which present-day assumption it silently relies on.'
       ] }
     ],
     merke: [

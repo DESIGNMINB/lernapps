@@ -43,5 +43,7 @@ export const terms = [
   ['Jagged frontier','The jagged capability boundary of AI: strong at some tasks that seem hard, weak at some that seem easy.'],
   ['SCAMPER','Creativity technique with seven prompts: substitute, combine, adapt, modify, put to other use, eliminate, reverse.'],
   ['Brainwriting pool','Ideas are collected in writing in parallel strands that others continue.'],
-  ['Visual monoculture','Images look alike because many people use the same models, defaults and prompts.']
+  ['Visual monoculture','Images look alike because many people use the same models, defaults and prompts.'],
+  ['Conceptual space','According to Margaret Boden, the rules, styles and conventions by which people think and design in a field. It determines which ideas seem obvious.'],
+  ['Bisociation','According to Arthur Koestler, connecting two previously separate frames of reference into a new idea.']
 ];

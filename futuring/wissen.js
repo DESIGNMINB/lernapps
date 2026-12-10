@@ -33,7 +33,8 @@ export const terms = [
   ['Social Scoring', 'Bewertung von Menschen nach ihrem Verhalten, die über Zugang oder Behandlung entscheidet. In der EU durch den AI Act in vielen Fällen verboten.'],
   ['Digital Services Act', 'EU-Verordnung über digitale Dienste. Art. 25 verbietet manipulative Gestaltung von Online-Plattformen.'],
   ['AI Act', 'EU-Verordnung über künstliche Intelligenz. Art. 5 verbietet unter anderem manipulative KI-Praktiken und Social Scoring.'],
-  ['Partizipatives Futuring', 'Ansatz, bei dem Betroffene selbst Zukünfte entwickeln, statt nur Publikum zu sein.']
+  ['Partizipatives Futuring', 'Ansatz, bei dem Betroffene selbst Zukünfte entwickeln, statt nur Publikum zu sein.'],
+  ['Transformative Erfahrung', 'Nach L. A. Paul eine Erfahrung, die das Wissen und die Vorlieben einer Person so verändert, dass sie sich vorher nicht angemessen vorstellen lässt.']
 ];
 
 /* [Frage, Antworten, Index richtig, Erklärung] */
@@ -50,7 +51,8 @@ export const quiz = [
   ['Was kritisieren Prado de O. Martins und Oliveira (2014)?', ['Zu wenig Technik in spekulativen Projekten', 'Die privilegierte, oft eurozentrische Perspektive vieler Projekte', 'Zu viele Ausstellungen'], 1, 'Sie fragen, wessen Zukünfte entworfen werden.'],
   ['Eine Ablehnen-Schaltfläche heißt „Nein, mir ist meine Gesundheit egal“. Welches Muster ist das?', ['Nagging', 'Confirmshaming', 'Preselection'], 1, 'Ablehnen wird mit Scham belegt.'],
   ['Welche Regel verbietet in der EU vorausgewählte Kästchen als Einwilligung?', ['DSGVO (Art. 7, Erwägungsgrund 32)', 'WCAG 2.2', 'Urheberrecht'], 0, 'Eine Einwilligung braucht eine eindeutige aktive Handlung.'],
-  ['Welches Gesetz verbietet Social Scoring durch KI, wenn es zu unverhältnismäßiger Benachteiligung führt?', ['Digital Services Act', 'AI Act', 'Barrierefreiheitsstärkungsgesetz'], 1, 'AI Act Art. 5 Abs. 1 Buchst. c.']
+  ['Welches Gesetz verbietet Social Scoring durch KI, wenn es zu unverhältnismäßiger Benachteiligung führt?', ['Digital Services Act', 'AI Act', 'Barrierefreiheitsstärkungsgesetz'], 1, 'AI Act Art. 5 Abs. 1 Buchst. c.'],
+  ['Was zeigt L. A. Pauls Vampir-Gedankenexperiment für das Futuring?', ['Wir beurteilen grundlegend andere Zukünfte mit den Maßstäben von heute', 'Abwegige Zukünfte sind immer unrealistisch', 'Nur Fachleute können Zukünfte bewerten'], 0, 'Die Grenze unserer Vorstellung ist nicht die Grenze des Möglichen.']
 ];
 
 /* Literatur: [Autorschaft, Titel, Verlag/Ort, Jahr, Hinweis, URL] */
@@ -69,5 +71,7 @@ export const literature = [
   ['Prado de O. Martins, L.; Oliveira, P.', 'Questioning the „critical“ in Speculative & Critical Design', 'Medium', '2014', 'Kritik an privilegierten Perspektiven', 'https://medium.com/designing-the-future/5a355cac2ca4'],
   ['Brignull, H.', 'Deceptive Patterns: Exposing the Tricks Tech Companies Use to Control You', 'Testimonium', '2023', 'Dark Patterns, Beispiele und Rechtslage', 'https://www.deceptive.design/'],
   ['Europäische Union', 'Verordnung (EU) 2022/2065 über einen Binnenmarkt für digitale Dienste (Digital Services Act)', 'Amtsblatt der EU', '2022', 'Art. 25 und 27', 'https://eur-lex.europa.eu/eli/reg/2022/2065/oj'],
-  ['Europäische Union', 'Verordnung (EU) 2024/1689 über künstliche Intelligenz (AI Act)', 'Amtsblatt der EU', '2024', 'Art. 5 verbotene Praktiken', 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj']
+  ['Europäische Union', 'Verordnung (EU) 2024/1689 über künstliche Intelligenz (AI Act)', 'Amtsblatt der EU', '2024', 'Art. 5 verbotene Praktiken', 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj'],
+  ['Paul, L. A.', 'Transformative Experience', 'Oxford University Press', '2014', 'Vampir-Gedankenexperiment, Grenzen der Vorstellung', ''],
+  ['Boden, M. A.', 'The Creative Mind: Myths and Mechanisms', '2. Aufl., Routledge, London', '2004', 'Begriffsräume und transformationale Kreativität', 'https://doi.org/10.4324/9780203508527']
 ];

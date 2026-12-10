@@ -33,7 +33,8 @@ export const terms = [
   ['Social scoring', 'Rating people by their behaviour, which decides about access or treatment. Prohibited in many cases in the EU by the AI Act.'],
   ['Digital Services Act', 'EU regulation on digital services. Art. 25 prohibits manipulative design of online platforms.'],
   ['AI Act', 'EU regulation on artificial intelligence. Art. 5 prohibits, among other things, manipulative AI practices and social scoring.'],
-  ['Participatory futuring', 'Approach in which those affected develop futures themselves instead of just being an audience.']
+  ['Participatory futuring', 'Approach in which those affected develop futures themselves instead of just being an audience.'],
+  ['Transformative experience', 'According to L. A. Paul, an experience that changes a person’s knowledge and preferences so much that it cannot be adequately imagined beforehand.']
 ];
 
 /* [question, answers, index correct, explanation] */
@@ -50,7 +51,8 @@ export const quiz = [
   ['What do Prado de O. Martins and Oliveira (2014) criticise?', ['Too little technology in speculative projects', 'The privileged, often Eurocentric perspective of many projects', 'Too many exhibitions'], 1, 'They ask whose futures are being designed.'],
   ['A decline button reads “No, I don’t care about my health”. Which pattern is this?', ['Nagging', 'Confirmshaming', 'Preselection'], 1, 'Declining is associated with shame.'],
   ['Which rule in the EU prohibits pre-ticked boxes as consent?', ['GDPR (Art. 7, recital 32)', 'WCAG 2.2', 'Copyright law'], 0, 'Consent requires a clear affirmative act.'],
-  ['Which law prohibits social scoring by AI if it leads to disproportionate disadvantage?', ['Digital Services Act', 'AI Act', 'German Accessibility Strengthening Act'], 1, 'AI Act Art. 5(1)(c).']
+  ['Which law prohibits social scoring by AI if it leads to disproportionate disadvantage?', ['Digital Services Act', 'AI Act', 'German Accessibility Strengthening Act'], 1, 'AI Act Art. 5(1)(c).'],
+  ['What does L. A. Paul’s vampire thought experiment show for futuring?', ['We judge fundamentally different futures by today’s standards', 'Preposterous futures are always unrealistic', 'Only experts can evaluate futures'], 0, 'The limits of our imagination are not the limits of what is possible.']
 ];
 
 /* Literature: [authorship, title, publisher/place, year, note, URL] */
@@ -69,5 +71,7 @@ export const literature = [
   ['Prado de O. Martins, L.; Oliveira, P.', 'Questioning the “critical” in Speculative & Critical Design', 'Medium', '2014', 'Criticism of privileged perspectives', 'https://medium.com/designing-the-future/5a355cac2ca4'],
   ['Brignull, H.', 'Deceptive Patterns: Exposing the Tricks Tech Companies Use to Control You', 'Testimonium', '2023', 'Dark patterns, examples and legal situation', 'https://www.deceptive.design/'],
   ['European Union', 'Regulation (EU) 2022/2065 on a Single Market for Digital Services (Digital Services Act)', 'Official Journal of the EU', '2022', 'Art. 25 and 27', 'https://eur-lex.europa.eu/eli/reg/2022/2065/oj'],
-  ['European Union', 'Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (AI Act)', 'Official Journal of the EU', '2024', 'Art. 5 prohibited practices', 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj']
+  ['European Union', 'Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (AI Act)', 'Official Journal of the EU', '2024', 'Art. 5 prohibited practices', 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj'],
+  ['Paul, L. A.', 'Transformative Experience', 'Oxford University Press', '2014', 'Vampire thought experiment, limits of imagination', ''],
+  ['Boden, M. A.', 'The Creative Mind: Myths and Mechanisms', '2nd ed., Routledge, London', '2004', 'Conceptual spaces and transformational creativity', 'https://doi.org/10.4324/9780203508527']
 ];

@@ -8,12 +8,13 @@ export const chapters = [
     sections: [
       { h: 'What creativity is', p: [
         'In research an idea is considered <b>creative</b> if it meets two conditions: it is <b>original</b>, i.e. new or unusual, and it is <b>effective</b>, i.e. suitable and useful for the task. Runco and Jaeger (2012) call this the standard definition of creativity.',
-        'For media design this means: a poster is not creative just because it looks unusual. It must also reach the target group, convey the message and fit the briefing. Conversely, a solution that merely works but looks like a hundred others is usable, but not creative.'
+        'For media design this means: a poster is not creative just because it looks unusual. It must also reach the target group, convey the message and fit the briefing. Conversely, a solution that merely works but looks like a hundred others is usable, but not creative.',
+        'The cognitive scientist Margaret Boden adds a third criterion: a creative idea is new, valuable and <b>surprising</b>. She also distinguishes whether an idea is new only to the person who has it or new in all of history. In your studies it is almost always the former, and that is perfectly fine: an idea that already exists elsewhere is still a creative achievement if you developed it yourself.'
       ] },
       { h: 'Three common myths', table: {
         head: ['Myth', 'What speaks against it'],
         rows: [
-          ['You are either creative or you are not.', 'Creativity can to a large extent be learned. A meta-analysis by Scott, Leritz and Mumford (2004) of around 70 studies shows that creativity training demonstrably works.'],
+          ['You are either creative or you are not.', 'Creativity can to a large extent be learned. A meta-analysis by Scott, Leritz and Mumford (2004) of around 70 studies shows that creativity training demonstrably works. Margaret Boden (2004) argues similarly: creativity is not a special gift of a few, but rests on everyday abilities such as perceiving, remembering, forming concepts and critically reviewing your own work.'],
           ['Good ideas come as a flash of inspiration.', 'The idea seems sudden, but it has a history: research, trying things out and breaks. Chapter 02 describes these stages.'],
           ['Methods are restrictive.', 'Methods provide a structure, not the result. They help especially when you are stuck or working in a team.']
         ] } },
@@ -254,7 +255,8 @@ export const chapters = [
         'In design the mind map is particularly suitable for fanning out a topic before looking for image ideas: which terms, feelings, places and objects belong to “vegetarian”, to “lunch break”, to “curious”? The further out a branch, the more unusual the association, and the more likely an independent image idea will emerge there.'
       ] },
       { h: 'Random word method', p: [
-        'When ideas run out, an outside impulse helps. In “Lateral Thinking” (1970), Edward de Bono described working with a <b>random word</b>. You draw a word that has nothing to do with the task, collect its characteristics and transfer them to the task. Precisely because the connection is forced, it leads away from the obvious ideas. Instead of words, images, objects or photos from a pile of magazines are also suitable.'
+        'When ideas run out, an outside impulse helps. In “Lateral Thinking” (1970), Edward de Bono described working with a <b>random word</b>. You draw a word that has nothing to do with the task, collect its characteristics and transfer them to the task. Precisely because the connection is forced, it leads away from the obvious ideas. Instead of words, images, objects or photos from a pile of magazines are also suitable.',
+        'Arthur Koestler explained why forced connections work as early as 1964 in “The Act of Creation”. He called it <b>bisociation</b>: two frames of reference that previously had nothing to do with each other are linked. The Italian children’s author Gianni Rodari turned this into a writing exercise in “The Grammar of Fantasy” (1973), the <b>fantastic binomial</b>: two words that are far enough apart together produce a story. Margaret Boden calls this combinational creativity and stresses that a connection is only creative if it is intelligible and valuable. The random word method supplies the connection; choosing is up to you.'
       ] },
       { h: 'Try it out: draw a random word', p: ['Draw a word, read its characteristics and think about how one of them could fit the canteen task. Only then is it worth looking at the example.'], demo: 'reizwort' },
       { h: 'Reverse brainstorming', p: [

@@ -48,6 +48,10 @@ export const chapters = [
       { h: 'Warum Design in den plausiblen Bereich zielt', p: [
         'Dunne und Raby empfehlen, Entwürfe im plausiblen Bereich anzusiedeln. Was zu wahrscheinlich ist, regt kaum zum Nachdenken an. Was zu abwegig ist, wird nicht ernst genommen. Plausible Zukünfte sind fremd genug, um zu irritieren, und nah genug, um glaubwürdig zu sein.',
         'Der wünschenswerte Bereich liegt quer zu den anderen. Er ist keine Frage der Wahrscheinlichkeit, sondern der Werte. Genau darüber soll Critical Design eine Debatte anstoßen: Wessen Wünsche zählen, und für wen ist eine Zukunft wünschenswert?'
+      ] },
+      { h: 'Die Grenze der eigenen Vorstellung', p: [
+        'Der äußere Bereich „preposterous“ markiert, was wir heute für abwegig halten. Die Philosophin L. A. Paul zeigt in „Transformative Experience“ (2014) mit einem Gedankenexperiment, warum diese Grenze trügt: Sollten Sie sich in einen Vampir verwandeln lassen, wenn alle Verwandelten begeistert sind? Wie sich das anfühlt, können Sie vorher nicht wissen, denn die Erfahrung selbst würde Ihre Vorlieben verändern. Ähnlich geht es uns mit Zukünften, die das Leben grundlegend verändern: Wir stellen sie uns mit den Maßstäben von heute vor.',
+        'Die Kognitionswissenschaftlerin Margaret Boden beschreibt dasselbe für die Kreativität. Sogenannte Begriffsräume, also Stile, Konventionen und Denkweisen einer Zeit, bestimmen, was überhaupt denkbar ist. Transformationale Ideen verschieben diese Grenze. Für Futuring heißt das: Halten Sie die Grenze Ihrer Vorstellung nicht für die Grenze des Möglichen. Fragen Sie bei jedem Szenario, welche heutige Annahme es stillschweigend voraussetzt.'
       ] }
     ],
     merke: [

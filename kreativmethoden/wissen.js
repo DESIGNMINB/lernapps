@@ -97,7 +97,10 @@ export const terms = [
   ['Homogenisierung', 'Angleichung von Ergebnissen, etwa wenn viele Menschen dieselben KI-Werkzeuge nutzen (Doshi und Hauser 2024).'],
   ['Halluzination', 'Von einer KI erfundene, aber überzeugend formulierte Angabe, etwa eine nicht existierende Quelle.'],
   ['Kennzeichnungspflicht', 'Pflicht, KI-erzeugte oder manipulierte Inhalte, die echt wirken können, als künstlich erkennbar zu machen. Geregelt in Art. 50 der EU-KI-Verordnung.'],
-  ['Kreativitätsmethode', 'Strukturiertes Vorgehen, das hilft, Ideen zu erzeugen, zu ordnen, auszuwählen oder zu begründen.']
+  ['Kreativitätsmethode', 'Strukturiertes Vorgehen, das hilft, Ideen zu erzeugen, zu ordnen, auszuwählen oder zu begründen.'],
+  ['Bisoziation', 'Verbindung zweier bisher getrennter Bezugsrahmen zu einer neuen Idee. Begriff von Arthur Koestler, „The Act of Creation“ (1964).'],
+  ['Fantastisches Binom', 'Schreibübung nach Gianni Rodari: Zwei weit voneinander entfernte Wörter werden zu einer Geschichte verbunden.'],
+  ['Kombinatorische Kreativität', 'Nach Margaret Boden die Verbindung bekannter Ideen zu einer neuen, nachvollziehbaren und wertvollen Kombination.']
 ];
 
 /* [Frage, Antworten, Index richtig, Erklärung, Kapitel-ID] */
@@ -116,7 +119,9 @@ export const quiz = [
   ['Wofür steht das E in SCAMPER?', ['Expand, also erweitern', 'Eliminate, also weglassen', 'Explore, also erkunden'], 1, 'Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse.', 'systematisch'],
   ['Was zeigte die Studie von Dow und anderen (2010) zu Werbebannern?', ['Mehrere Entwürfe parallel führen zu besseren Ergebnissen', 'Eine einzige Idee zu perfektionieren ist am wirksamsten', 'Skizzen verlangsamen den Prozess'], 0, 'Parallel entwickelte Banner wurden häufiger angeklickt und besser bewertet.', 'visuell'],
   ['Eine Person bewertet ihre eigene Idee deutlich höher als gleichwertige Ideen der anderen. Welcher Effekt ist das?', ['Halo-Effekt', 'IKEA-Effekt', 'Ankereffekt'], 1, 'Selbst Gemachtes wird überschätzt (Norton, Mochon und Ariely 2012). Gegenmittel: anonym bewerten.', 'bewerten'],
-  ['Was empfiehlt das Modul für KI beim Ideenfinden?', ['Mit KI beginnen, um Zeit zu sparen', 'Erst selbst Ideen sammeln, dann die KI ergänzen lassen', 'KI nur für die Reinzeichnung nutzen'], 1, 'So bleibt die eigene Perspektive erhalten, und die Fixierung auf KI-Beispiele sinkt.', 'team']
+  ['Was empfiehlt das Modul für KI beim Ideenfinden?', ['Mit KI beginnen, um Zeit zu sparen', 'Erst selbst Ideen sammeln, dann die KI ergänzen lassen', 'KI nur für die Reinzeichnung nutzen'], 1, 'So bleibt die eigene Perspektive erhalten, und die Fixierung auf KI-Beispiele sinkt.', 'team'],
+  ['Welches dritte Merkmal ergänzt Margaret Boden zu Neuheit und Wert?', ['Überraschung', 'Schnelligkeit', 'Schönheit'], 0, 'Nach Boden ist eine kreative Idee neu, überraschend und wertvoll.', 'kreativitaet'],
+  ['Was beschreibt Arthur Koestlers Begriff Bisoziation?', ['Zwei getrennte Bezugsrahmen werden zu einer neuen Idee verknüpft', 'Ideen werden in zwei Runden bewertet', 'Zwei Personen entwickeln eine Idee gemeinsam'], 0, 'Darauf beruht auch die Reizwortmethode: Die erzwungene Verbindung führt weg vom Naheliegenden.', 'intuitiv']
 ];
 export const QUIZ_GEPLANT = quiz.length;
 
@@ -176,5 +181,8 @@ export const literature = [
   ['Jansson, D. G.; Smith, S. M.', 'Design fixation', 'Design Studies 12(1)', '1991', 'Experimente zur Fixierung beim Entwerfen', ''],
   ['Scott, G.; Leritz, L. E.; Mumford, M. D.', 'The effectiveness of creativity training: A quantitative review', 'Creativity Research Journal 16(4)', '2004', 'Meta-Analyse zur Wirkung von Kreativitätstrainings', ''],
   ['Beaty, R. E.; Silvia, P. J.', 'Why do ideas get more creative across time? An executive interpretation of the serial order effect in divergent thinking tasks', 'Psychology of Aesthetics, Creativity, and the Arts 6(4)', '2012', 'Erklärung des Serial-Order-Effekts', ''],
-  ['Runco, M. A.; Jaeger, G. J.', 'The Standard Definition of Creativity', 'Creativity Research Journal 24(1)', '2012', 'Kreativität als Originalität und Wirksamkeit', '']
+  ['Runco, M. A.; Jaeger, G. J.', 'The Standard Definition of Creativity', 'Creativity Research Journal 24(1)', '2012', 'Kreativität als Originalität und Wirksamkeit', ''],
+  ['Boden, M. A.', 'The Creative Mind: Myths and Mechanisms', '2. Aufl., Routledge, London', '2004', 'Neu, überraschend, wertvoll; kombinatorische, explorative und transformationale Kreativität', 'https://doi.org/10.4324/9780203508527'],
+  ['Koestler, A.', 'The Act of Creation', 'Hutchinson, London', '1964', 'Bisoziation', ''],
+  ['Rodari, G.', 'Grammatica della fantasia (dt. Grammatik der Phantasie)', 'Einaudi, Turin', '1973', 'Fantastisches Binom', '']
 ];

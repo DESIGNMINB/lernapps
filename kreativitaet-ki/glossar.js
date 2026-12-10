@@ -43,5 +43,7 @@ export const terms = [
   ['Jagged Frontier', 'Gezackte Leistungsgrenze der KI: stark bei manchen schwer wirkenden, schwach bei manchen einfach wirkenden Aufgaben.'],
   ['SCAMPER', 'Kreativitätstechnik mit sieben Fragen: Substitute, Combine, Adapt, Modify, Put to other use, Eliminate, Reverse.'],
   ['Brainwriting Pool', 'Ideen werden schriftlich in parallelen Strängen gesammelt und von anderen weitergeschrieben.'],
-  ['Visuelle Monokultur', 'Bilder ähneln sich, weil viele dieselben Modelle, Voreinstellungen und Prompts nutzen.']
+  ['Visuelle Monokultur', 'Bilder ähneln sich, weil viele dieselben Modelle, Voreinstellungen und Prompts nutzen.'],
+  ['Begriffsraum', 'Nach Margaret Boden die Regeln, Stile und Konventionen, nach denen in einem Feld gedacht und gestaltet wird. Er legt fest, welche Ideen naheliegen.'],
+  ['Bisoziation', 'Nach Arthur Koestler die Verbindung zweier bisher getrennter Bezugsrahmen zu einer neuen Idee.']
 ];

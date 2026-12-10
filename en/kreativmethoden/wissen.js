@@ -97,7 +97,10 @@ export const terms = [
   ['Homogenisation', 'Convergence of results, for example when many people use the same AI tools (Doshi and Hauser 2024).'],
   ['Hallucination', 'Information invented by an AI but convincingly phrased, such as a non-existent source.'],
   ['Labelling obligation', 'Obligation to make AI-generated or manipulated content that can appear genuine recognisable as artificial. Regulated in Art. 50 of the EU AI Act.'],
-  ['Creativity method', 'Structured approach that helps to generate, organise, select or justify ideas.']
+  ['Creativity method', 'Structured approach that helps to generate, organise, select or justify ideas.'],
+  ['Bisociation', 'Connecting two previously separate frames of reference into a new idea. Term coined by Arthur Koestler, “The Act of Creation” (1964).'],
+  ['Fantastic binomial', 'Writing exercise by Gianni Rodari: two words that are far apart are combined into a story.'],
+  ['Combinational creativity', 'According to Margaret Boden, combining familiar ideas into a new, intelligible and valuable combination.']
 ];
 
 /* [question, answers, index correct, explanation, chapter ID] */
@@ -116,7 +119,9 @@ export const quiz = [
   ['What does the E in SCAMPER stand for?', ['Expand', 'Eliminate', 'Explore'], 1, 'Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse.', 'systematisch'],
   ['What did the study by Dow et al. (2010) on web banners show?', ['Several designs in parallel lead to better results', 'Perfecting a single idea is most effective', 'Sketches slow down the process'], 0, 'Banners developed in parallel were clicked more often and rated better.', 'visuell'],
   ['A person rates their own idea much higher than equivalent ideas of the others. Which effect is this?', ['Halo effect', 'IKEA effect', 'Anchoring effect'], 1, 'Things you made yourself are overrated (Norton, Mochon and Ariely 2012). Remedy: rate anonymously.', 'bewerten'],
-  ['What does the module recommend for AI in idea generation?', ['Start with AI to save time', 'First collect ideas yourself, then let AI add to them', 'Only use AI for the final artwork'], 1, 'This preserves your own perspective, and fixation on AI examples decreases.', 'team']
+  ['What does the module recommend for AI in idea generation?', ['Start with AI to save time', 'First collect ideas yourself, then let AI add to them', 'Only use AI for the final artwork'], 1, 'This preserves your own perspective, and fixation on AI examples decreases.', 'team'],
+  ['Which third criterion does Margaret Boden add to novelty and value?', ['Surprise', 'Speed', 'Beauty'], 0, 'According to Boden, a creative idea is new, surprising and valuable.', 'kreativitaet'],
+  ['What does Arthur Koestler’s term bisociation describe?', ['Two separate frames of reference are linked into a new idea', 'Ideas are evaluated in two rounds', 'Two people develop an idea together'], 0, 'The random word method is based on this: the forced connection leads away from the obvious.', 'intuitiv']
 ];
 export const QUIZ_GEPLANT = quiz.length;
 
@@ -176,5 +181,8 @@ export const literature = [
   ['Jansson, D. G.; Smith, S. M.', 'Design fixation', 'Design Studies 12(1)', '1991', 'Experiments on fixation in design', ''],
   ['Scott, G.; Leritz, L. E.; Mumford, M. D.', 'The effectiveness of creativity training: A quantitative review', 'Creativity Research Journal 16(4)', '2004', 'Meta-analysis on the effect of creativity training', ''],
   ['Beaty, R. E.; Silvia, P. J.', 'Why do ideas get more creative across time? An executive interpretation of the serial order effect in divergent thinking tasks', 'Psychology of Aesthetics, Creativity, and the Arts 6(4)', '2012', 'Explanation of the serial order effect', ''],
-  ['Runco, M. A.; Jaeger, G. J.', 'The Standard Definition of Creativity', 'Creativity Research Journal 24(1)', '2012', 'Creativity as originality and effectiveness', '']
+  ['Runco, M. A.; Jaeger, G. J.', 'The Standard Definition of Creativity', 'Creativity Research Journal 24(1)', '2012', 'Creativity as originality and effectiveness', ''],
+  ['Boden, M. A.', 'The Creative Mind: Myths and Mechanisms', '2nd ed., Routledge, London', '2004', 'New, surprising, valuable; combinational, exploratory and transformational creativity', 'https://doi.org/10.4324/9780203508527'],
+  ['Koestler, A.', 'The Act of Creation', 'Hutchinson, London', '1964', 'Bisociation', ''],
+  ['Rodari, G.', 'The Grammar of Fantasy (orig. Grammatica della fantasia)', 'Einaudi, Turin', '1973', 'Fantastic binomial', '']
 ];

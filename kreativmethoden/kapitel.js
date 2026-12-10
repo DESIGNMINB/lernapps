@@ -8,12 +8,13 @@ export const chapters = [
     sections: [
       { h: 'Was Kreativität ist', p: [
         'In der Forschung gilt eine Idee als <b>kreativ</b>, wenn sie zwei Bedingungen erfüllt: Sie ist <b>originell</b>, also neu oder ungewöhnlich, und sie ist <b>wirksam</b>, also passend und nützlich für die Aufgabe. Runco und Jaeger (2012) nennen das die Standarddefinition der Kreativität.',
-        'Für die Mediengestaltung heißt das: Ein Plakat ist nicht schon kreativ, weil es ungewöhnlich aussieht. Es muss auch die Zielgruppe erreichen, die Botschaft transportieren und zum Briefing passen. Umgekehrt ist eine Lösung, die nur funktioniert, aber aussieht wie hundert andere, zwar brauchbar, aber nicht kreativ.'
+        'Für die Mediengestaltung heißt das: Ein Plakat ist nicht schon kreativ, weil es ungewöhnlich aussieht. Es muss auch die Zielgruppe erreichen, die Botschaft transportieren und zum Briefing passen. Umgekehrt ist eine Lösung, die nur funktioniert, aber aussieht wie hundert andere, zwar brauchbar, aber nicht kreativ.',
+        'Die Kognitionswissenschaftlerin Margaret Boden ergänzt ein drittes Merkmal: Eine kreative Idee ist neu, wertvoll und <b>überraschend</b>. Außerdem unterscheidet sie, ob eine Idee nur für die Person neu ist, die sie hat, oder für die gesamte Geschichte. Im Studium geht es fast immer um das Erste, und das ist völlig in Ordnung: Auch eine Idee, die es anderswo schon gibt, ist eine kreative Leistung, wenn Sie sie selbst entwickelt haben.'
       ] },
       { h: 'Drei verbreitete Mythen', table: {
         head: ['Mythos', 'Was dagegen spricht'],
         rows: [
-          ['Kreativ ist man oder man ist es nicht.', 'Kreativität ist zu einem guten Teil erlernbar. Eine Meta-Analyse von Scott, Leritz und Mumford (2004) über rund 70 Studien zeigt, dass Kreativitätstrainings nachweisbar wirken.'],
+          ['Kreativ ist man oder man ist es nicht.', 'Kreativität ist zu einem guten Teil erlernbar. Eine Meta-Analyse von Scott, Leritz und Mumford (2004) über rund 70 Studien zeigt, dass Kreativitätstrainings nachweisbar wirken. Margaret Boden (2004) argumentiert ähnlich: Kreativität ist keine Sondergabe weniger Menschen, sondern beruht auf alltäglichen Fähigkeiten wie Wahrnehmen, Erinnern, Begriffe bilden und dem kritischen Prüfen der eigenen Arbeit.'],
           ['Gute Ideen kommen als Geistesblitz.', 'Der Einfall wirkt plötzlich, hat aber eine Vorgeschichte: Recherche, Ausprobieren und Pausen. Kapitel 02 beschreibt diese Phasen.'],
           ['Methoden engen ein.', 'Methoden geben eine Struktur vor, nicht das Ergebnis. Sie helfen gerade dann, wenn man festhängt oder im Team arbeitet.']
         ] } },
@@ -254,7 +255,8 @@ export const chapters = [
         'In der Gestaltung eignet sich die Mindmap besonders, um ein Thema aufzufächern, bevor nach Bildideen gesucht wird: Welche Begriffe, Gefühle, Orte und Gegenstände gehören zu „vegetarisch“, zu „Mittagspause“, zu „neugierig“? Je weiter außen ein Ast, desto ungewöhnlicher die Assoziation, und desto eher entsteht dort eine eigenständige Bildidee.'
       ] },
       { h: 'Reizwortmethode', p: [
-        'Wenn die Ideen ausgehen, hilft ein Anstoß von außen. Edward de Bono beschrieb in „Lateral Thinking“ (1970) die Arbeit mit einem <b>zufälligen Wort</b>. Man zieht ein Wort, das nichts mit der Aufgabe zu tun hat, sammelt seine Merkmale und überträgt sie auf die Aufgabe. Gerade weil die Verbindung erzwungen ist, führt sie weg von den naheliegenden Ideen. Statt Wörtern eignen sich auch Bilder, Gegenstände oder Fotos aus einem Stapel Zeitschriften.'
+        'Wenn die Ideen ausgehen, hilft ein Anstoß von außen. Edward de Bono beschrieb in „Lateral Thinking“ (1970) die Arbeit mit einem <b>zufälligen Wort</b>. Man zieht ein Wort, das nichts mit der Aufgabe zu tun hat, sammelt seine Merkmale und überträgt sie auf die Aufgabe. Gerade weil die Verbindung erzwungen ist, führt sie weg von den naheliegenden Ideen. Statt Wörtern eignen sich auch Bilder, Gegenstände oder Fotos aus einem Stapel Zeitschriften.',
+        'Warum erzwungene Verbindungen funktionieren, beschrieb Arthur Koestler schon 1964 in „The Act of Creation“. Er nannte es <b>Bisoziation</b>: Zwei Bezugsrahmen, die bisher nichts miteinander zu tun hatten, werden verknüpft. Der italienische Kinderbuchautor Gianni Rodari machte daraus in „Grammatik der Phantasie“ (1973) eine Schreibübung, das <b>fantastische Binom</b>: Zwei Wörter, die weit genug voneinander entfernt sind, ergeben zusammen eine Geschichte. Margaret Boden nennt diese Art kombinatorische Kreativität und betont, dass eine Verbindung erst dann kreativ ist, wenn sie nachvollziehbar und wertvoll ist. Die Reizwortmethode liefert die Verbindung, die Auswahl bleibt Ihre Aufgabe.'
       ] },
       { h: 'Probieren Sie es aus: ein Reizwort ziehen', p: ['Ziehen Sie ein Wort, lesen Sie seine Merkmale und überlegen Sie, wie eines davon zur Mensa-Aufgabe passen könnte. Erst danach lohnt sich der Blick auf das Beispiel.'], demo: 'reizwort' },
       { h: 'Kopfstandmethode', p: [

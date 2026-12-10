@@ -3,16 +3,16 @@ import { chatExample, wireChatExample } from './chat-beispiele.js?v=2';
 import { builder, journal, wireReflection } from './reflexion.js';
 import { assessment, wireAssessment } from './auswertung.js?v=2';
 import { graphic, wireGraphic } from './grafiken.js?v=12';
-import { depth } from './vertiefung.js?v=5';
-import { terms } from './glossar.js?v=3';
+import { depth } from './vertiefung.js?v=6';
+import { terms } from './glossar.js?v=4';
 import { chapters } from './kapitel.js?v=3';
 import { studies } from './wissen.js?v=2';
 import { choiceLab, writeLab, quizView } from '../../kreativitaet-ki/labore.js?v=2';
-import { choiceLabs, writeLabs, ideaStats, quiz, quizTopics } from './labdaten.js?v=3';
+import { choiceLabs, writeLabs, ideaStats, quiz, quizTopics } from './labdaten.js?v=4';
 
 const labs = [
   ['matrix', 'Creativity matrix'], ['ideen', 'Diverge and converge'],
-  ['typen', 'Identify forms of creativity'], ['raum', 'Compare solution spaces'],
+  ['typen', 'Identify forms of creativity'], ['konvention', 'Breaking conventions'], ['raum', 'Compare solution spaces'],
   ['experiment', 'Design fixation experiment'], ['claim', 'Research Claim Checker'],
   ['vergleich', 'Compare design quality'], ['abschluss', 'Final experiment']
 ];
@@ -58,6 +58,12 @@ const labBody = {
     ${field('konvergent', 'Selected approaches and rationale')}${button('Export comparison', 'export')}`,
   typen: '<div id="kk-lab"></div>',
   raum: '<div id="kk-lab"></div>',
+  konvention: `<p>Margaret Boden calls the rules of a field conceptual spaces. In this lab you make such a space visible and change it on purpose. The brief: a notice about a short-notice room change on campus.</p>
+    <ol><li><b>Map.</b> Collect five rules that almost always apply to such notices, for example “The notice hangs on the door of the old room” or “It consists of text”.</li>
+    <li><b>Break.</b> Choose one rule and drop it on purpose. Sketch what a design without this rule looks like.</li>
+    <li><b>Evaluate.</b> Check the design against Boden’s three criteria: what is new, what surprises and what is it valuable for? Also note what is lost by breaking the rule.</li></ol>
+    ${field('konv-regeln', 'Five rules of the genre, one per line')}${field('konv-bruch', 'The broken rule and your design')}${field('konv-wert', 'Evaluation: new, surprising, valuable and what is lost')}
+    <p class="kk-note">Variant with AI: first have ten typical notices generated. What they have in common shows the conceptual space the model has learned. Then break one of these rules yourself.</p>${button('Export notes', 'export')}`,
   experiment: `<p>Spend five minutes on each task. Work on the first without a reference and open the sample only for the second. Groups can alternate the order.</p>
     ${field('ohne', 'A · Find routes to the library. One idea per line.')}
     <details><summary>View the sample for B</summary><p>A map shows the shortest route to the canteen and marks the upcoming turns.</p></details>

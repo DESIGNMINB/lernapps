@@ -3,16 +3,16 @@ import { chatExample, wireChatExample } from './chat-beispiele.js?v=2';
 import { builder, journal, wireReflection } from './reflexion.js';
 import { assessment, wireAssessment } from './auswertung.js?v=2';
 import { graphic, wireGraphic } from './grafiken.js?v=12';
-import { depth } from './vertiefung.js?v=5';
-import { terms } from './glossar.js?v=3';
+import { depth } from './vertiefung.js?v=6';
+import { terms } from './glossar.js?v=4';
 import { chapters } from './kapitel.js?v=3';
 import { studies } from './wissen.js?v=2';
 import { choiceLab, writeLab, quizView } from './labore.js?v=2';
-import { choiceLabs, writeLabs, ideaStats, quiz, quizTopics } from './labdaten.js?v=3';
+import { choiceLabs, writeLabs, ideaStats, quiz, quizTopics } from './labdaten.js?v=4';
 
 const labs = [
   ['matrix', 'Kreativitätsmatrix'], ['ideen', 'Divergieren und verdichten'],
-  ['typen', 'Kreativitätsformen erkennen'], ['raum', 'Lösungsräume vergleichen'],
+  ['typen', 'Kreativitätsformen erkennen'], ['konvention', 'Konventionen brechen'], ['raum', 'Lösungsräume vergleichen'],
   ['experiment', 'Experiment zur Design Fixation'], ['claim', 'Research Claim Checker'],
   ['vergleich', 'Entwurfsqualität vergleichen'], ['abschluss', 'Abschlussexperiment']
 ];
@@ -58,6 +58,12 @@ const labBody = {
     ${field('konvergent', 'Ausgewählte Ansätze und Begründung')}${button('Vergleich exportieren', 'export')}`,
   typen: '<div id="kk-lab"></div>',
   raum: '<div id="kk-lab"></div>',
+  konvention: `<p>Margaret Boden nennt die Regeln eines Feldes Begriffsräume. In diesem Labor machen Sie einen solchen Raum sichtbar und verändern ihn gezielt. Die Aufgabe: ein Hinweis auf einen kurzfristigen Raumwechsel am Campus.</p>
+    <ol><li><b>Kartieren.</b> Sammeln Sie fünf Regeln, die für solche Hinweise fast immer gelten, zum Beispiel „Der Hinweis hängt an der Tür des alten Raums“ oder „Er besteht aus Text“.</li>
+    <li><b>Brechen.</b> Wählen Sie eine Regel und heben Sie sie bewusst auf. Skizzieren Sie, wie ein Entwurf ohne diese Regel aussieht.</li>
+    <li><b>Bewerten.</b> Prüfen Sie den Entwurf mit Bodens drei Merkmalen: Was ist neu, was überrascht, und wofür ist er wertvoll? Notieren Sie auch, was durch den Bruch verloren geht.</li></ol>
+    ${field('konv-regeln', 'Fünf Regeln der Gattung, eine pro Zeile')}${field('konv-bruch', 'Die gebrochene Regel und Ihr Entwurf')}${field('konv-wert', 'Bewertung: neu, überraschend, wertvoll und was verloren geht')}
+    <p class="kk-note">Variante mit KI: Lassen Sie sich zuerst zehn typische Hinweise generieren. Ihre Gemeinsamkeiten zeigen den Begriffsraum, den das Modell gelernt hat. Brechen Sie dann eine dieser Regeln selbst.</p>${button('Notizen exportieren', 'export')}`,
   experiment: `<p>Zwei vergleichbare Aufgaben, je fünf Minuten. Bearbeiten Sie zuerst eine Aufgabe ohne Vorlage und sehen Sie die Vorlage erst für die zweite an. In Gruppen lässt sich die Reihenfolge wechseln.</p>
     ${field('ohne', 'A · Wege zur Bibliothek finden. Eine Idee pro Zeile.')}
     <details><summary>Vorlage für B ansehen</summary><p>Eine Karte zeigt den kürzesten Weg zur Mensa und markiert die nächsten Abzweigungen.</p></details>
