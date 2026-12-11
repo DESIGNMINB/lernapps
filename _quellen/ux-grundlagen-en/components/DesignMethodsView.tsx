@@ -305,7 +305,7 @@ export const DesignMethodsView = () => {
           title: 'Reading the emotion curve',
           items: [
             { term: 'Low points first', text: 'The lowest points show where people drop out or need help. In the example, this is choosing the size.' },
-            { term: 'Peak–end rule', text: 'According to Daniel Kahneman, people mainly remember the most intense moment and the end of an experience. A strong ending (easy return) shapes the overall judgement.' },
+            { term: 'Peak–end rule', text: 'According to Daniel Kahneman, the most intense moment and the end can shape the retrospective evaluation of an experience disproportionately. A strong ending (easy return) can improve the overall judgement.' },
             { term: 'Moments of truth', text: 'Moments in which it is decided whether someone continues or gives up, such as compulsory registration at checkout.' },
             { term: 'Frequency times severity', text: 'A small annoyance that everyone experiences can be more important than a big one that only a few have.' },
             { term: 'Protect the high points', text: 'What delights today (fast delivery) must not be lost when making changes.' },
@@ -544,7 +544,7 @@ export const DesignMethodsView = () => {
           items: [
             { term: 'Set goals', text: 'What do we want to find out? E.g. “Do users find the returns option?”' },
             { term: 'Formulate tasks', text: 'Realistic tasks without hints at the solution: not “Click on Favourites” but “Save the recipe for later”.' },
-            { term: 'Recruit participants', text: 'Matching the personas. According to Jakob Nielsen, 5 people per round uncover most of the problems.' },
+            { term: 'Recruit participants', text: 'Matching the personas. As a guideline for formative, iterative tests, Jakob Nielsen suggests about 5 people per round and target group; how many problems they find depends on how often a problem occurs.' },
             { term: 'Conduct the test', text: 'Encourage thinking aloud, do not help, observe and take notes.' },
             { term: 'Analyse', text: 'Collect problems, weight them by severity and derive improvements. Then test again.' },
           ],

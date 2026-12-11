@@ -96,7 +96,7 @@ export const terms = [
   ['Constraint', 'Deliberate specification such as format, colour or time that guides the search and often produces new solutions (Stokes 2005).'],
   ['Homogenisation', 'Convergence of results, for example when many people use the same AI tools (Doshi and Hauser 2024).'],
   ['Hallucination', 'Information invented by an AI but convincingly phrased, such as a non-existent source.'],
-  ['Labelling obligation', 'Obligation to make AI-generated or manipulated content that can appear genuine recognisable as artificial. Regulated in Art. 50 of the EU AI Act.'],
+  ['Labelling obligation', 'Transparency obligations under Art. 50 of the EU AI Act: providers mark AI output in a machine-readable way, deployers disclose deepfakes and certain AI texts on matters of public interest. The law does not require blanket visible labelling of all AI content.'],
   ['Creativity method', 'Structured approach that helps to generate, organise, select or justify ideas.'],
   ['Bisociation', 'Connecting two previously separate frames of reference into a new idea. Term coined by Arthur Koestler, “The Act of Creation” (1964).'],
   ['Fantastic binomial', 'Writing exercise by Gianni Rodari: two words that are far apart are combined into a story.'],

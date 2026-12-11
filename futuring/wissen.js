@@ -3,7 +3,7 @@
 export const terms = [
   ['Affirmatives Design', 'Gestaltung, die die bestehende Welt bestätigt und im Rahmen von Markt, Technik und Gewohnheiten optimiert.'],
   ['Critical Design', 'Gestaltung, die Annahmen, Werte und Folgen von Technik und Konsum hinterfragt. Begriff von Anthony Dunne, „Hertzian Tales“ (1999).'],
-  ['Speculative Design', 'Entwürfe für mögliche Zukünfte, die Debatten anstoßen sollen, statt verkauft zu werden. Geprägt von Dunne und Raby.'],
+  ['Speculative Design', 'Entwürfe für mögliche Zukünfte, die vor allem Debatten anstoßen sollen, statt in erster Linie verkauft zu werden. Geprägt von Dunne und Raby.'],
   ['A/B-Liste', 'Gegenüberstellung von affirmativem (A) und kritischem (B) Design in „Speculative Everything“ (Dunne und Raby 2013).'],
   ['Futuring', 'Sammelbegriff für Methoden, mit denen Zukünfte systematisch erkundet und gestaltet werden.'],
   ['Foresight', 'Strategische Zukunftsforschung: systematisches Nachdenken über mögliche Zukünfte, um heute besser zu entscheiden.'],
@@ -39,7 +39,7 @@ export const terms = [
 
 /* [Frage, Antworten, Index richtig, Erklärung] */
 export const quiz = [
-  ['Was unterscheidet kritisches von affirmativem Design?', ['Kritisches Design ist schöner', 'Kritisches Design stellt Fragen, statt Probleme zu lösen', 'Kritisches Design ist immer pessimistisch'], 1, 'Es will Debatten anstoßen. Pessimistisch muss es nicht sein.'],
+  ['Was unterscheidet kritisches von affirmativem Design?', ['Kritisches Design ist schöner', 'Kritisches Design stellt vor allem Fragen und macht Annahmen sichtbar', 'Kritisches Design ist immer pessimistisch'], 1, 'Es will Debatten anstoßen. Pessimistisch muss es nicht sein.'],
   ['Wer prägte den Begriff Critical Design?', ['Anthony Dunne', 'Dieter Rams', 'Don Norman'], 0, 'Anthony Dunne, „Hertzian Tales“ (1999).'],
   ['In welchem Bereich des Futures Cone siedeln Dunne und Raby spekulative Entwürfe bevorzugt an?', ['Probable', 'Plausible', 'Preposterous'], 1, 'Plausibel: fremd genug zum Nachdenken, nah genug zum Ernstnehmen.'],
   ['Warum wird der Futures Cone mit der Zeit breiter?', ['Weil die Unsicherheit wächst, je weiter wir vorausblicken', 'Weil es in Zukunft mehr Technik gibt', 'Weil Prognosen genauer werden'], 0, 'Je weiter weg, desto mehr Zukünfte sind denkbar.'],

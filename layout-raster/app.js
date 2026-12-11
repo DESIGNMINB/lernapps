@@ -376,9 +376,9 @@ function initKomposition() {
   const dot = (x, y, n) => `<circle class="eye-dot" cx="${x}" cy="${y}" r="13"/><text class="eye-n" x="${x}" y="${y}">${n}</text>`;
   const P = {
     z: { g: `<path class="eye-path" d="M75 36 L520 36 L75 290 L500 290"/>` + dot(75, 36, 1) + dot(520, 36, 2) + dot(75, 290, 3) + dot(500, 290, 4),
-      c: 'Z-Muster: typisch für Seiten mit wenig Text, etwa Plakate oder Landingpages. Logo oben links, Handlungsaufforderung unten rechts am Ende des Blickwegs.' },
+      c: 'Z-Muster: eine Gestaltungsheuristik für Seiten mit wenig Text, etwa Plakate oder Landingpages. Logo oben links, Handlungsaufforderung unten rechts am Ende des Blickwegs.' },
     f: { g: `<path class="eye-path" d="M40 60 H560 M40 60 V320 M40 135 H380 M40 210 H220"/>` + dot(40, 60, 1) + dot(40, 135, 2) + dot(40, 210, 3),
-      c: 'F-Muster: typisch für textreiche Seiten. Leserinnen und Leser überfliegen die ersten Zeilen und dann den linken Rand. Wichtiges gehört an den Anfang von Überschriften und Absätzen.' },
+      c: 'F-Muster: in Eye-Tracking-Studien beobachtetes Scanverhalten auf textreichen Seiten, abhängig von Gestaltung und Aufgabe. Lesende überfliegen oft die ersten Zeilen und dann den linken Rand; klare Gliederung schwächt das Muster ab. Wichtiges gehört an den Anfang von Überschriften und Absätzen.' },
     third: { g: `<line class="third" x1="200" y1="0" x2="200" y2="340"/><line class="third" x1="400" y1="0" x2="400" y2="340"/><line class="third" x1="0" y1="113.3" x2="600" y2="113.3"/><line class="third" x1="0" y1="226.7" x2="600" y2="226.7"/>` +
       dot(200, 113.3, 1) + dot(400, 113.3, 2) + dot(200, 226.7, 3) + dot(400, 226.7, 4),
       c: 'Drittelregel: Je zwei Linien teilen die Fläche waagerecht und senkrecht. Die vier Schnittpunkte sind starke Positionen für Blickfänge, spannender als die exakte Mitte.' }
@@ -933,7 +933,7 @@ const GL = [
   ['CSS Grid', 'Web', 'CSS-Layoutmodul für zweidimensionale Raster mit Spalten, Zeilen und Abständen.', 'responsive'],
   ['Diagonalkonstruktion', 'Format', 'Klassische Konstruktion des Satzspiegels mit Seiten- und Doppelseitendiagonalen (Villard, van de Graaf, Tschichold).', 'satzspiegel'],
   ['Drittelregel', 'Komposition', 'Teilung der Fläche durch je zwei waagerechte und senkrechte Linien. Die Schnittpunkte sind starke Bildpositionen.', 'komposition'],
-  ['F-Muster', 'Komposition', 'Typisches Lesemuster auf textreichen Webseiten: erste Zeilen quer, dann den linken Rand hinunter.', 'komposition'],
+  ['F-Muster', 'Komposition', 'Beobachtetes Scanverhalten auf textreichen Webseiten, abhängig von Gestaltung und Aufgabe: erste Zeilen quer, dann den linken Rand hinunter.', 'komposition'],
   ['Fokuspunkt', 'Bild', 'Bildstelle, die bei jedem Zuschnitt sichtbar bleiben soll. Im Web über object-position gesteuert.', 'bild'],
   ['Freistellen', 'KI', 'Motiv vom Hintergrund lösen, um es auf eine andere Fläche zu setzen.', 'ki-bearbeitung'],
   ['Fußsteg', 'Format', 'Unterer Rand einer Seite, klassisch der breiteste Steg.', 'satzspiegel'],
@@ -961,7 +961,7 @@ const GL = [
   ['Vertikaler Rhythmus', 'Web', 'Zeilenhöhen und Abstände als Vielfache eines Basismaßes, z. B. 8 px.', 'grundlinie'],
   ['Viewport', 'Web', 'Sichtbarer Bereich des Browserfensters. Seine Breite bestimmt den Breakpoint.', 'responsive'],
   ['Weißraum', 'Komposition', 'Ungefüllte Fläche im Layout. Sie trennt, gliedert und betont.', 'komposition'],
-  ['Z-Muster', 'Komposition', 'Blickverlauf bei wenig Text: oben quer, schräg zurück, unten quer.', 'komposition'],
+  ['Z-Muster', 'Komposition', 'Heuristik für den Blickverlauf bei wenig Text: oben quer, schräg zurück, unten quer.', 'komposition'],
   ['Zeilenlänge', 'Typografie', 'Anzahl der Zeichen pro Zeile. Gut lesbar sind 45 bis 75 Zeichen.', 'spalten'],
   ['Zwölferteilung', 'Format', 'Satzspiegelkonstruktion wie die Neunerteilung, aber mit 12 Teilen und größerem Satzspiegel.', 'satzspiegel'],
   ['8-px-Raster', 'Web', 'Basismaß für Abstände und Größen in Design-Systemen: 8, 16, 24, 32 … px.', 'responsive'],

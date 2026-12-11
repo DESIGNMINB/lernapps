@@ -244,7 +244,7 @@ export const chapters = [
     sections: [
       { h: 'Motion can make people ill', p: [
         'People with disorders of the sense of balance react to large-scale motion, parallax and zoom with dizziness, nausea or headaches. That is why operating systems offer the “reduce motion” setting. Web pages can read it via the CSS query <code>prefers-reduced-motion</code> and switch effects off or tone them down.',
-        'The Web Content Accessibility Guidelines (WCAG) require that motion triggered by interaction can be switched off (success criterion 2.3.3, level AAA), and that automatically running motion lasting longer than five seconds can be stopped (2.2.2, level A). An endless ticker therefore needs a pause button. How to reduce motion without losing feedback is shown in <a href="../ux-animation/#zugang">UX &amp; Animation, Accessible Motion</a>.'
+        'The Web Content Accessibility Guidelines (WCAG) require that motion triggered by interaction can be switched off (success criterion 2.3.3, level AAA), and that motion which starts automatically, lasts longer than five seconds and runs alongside other content can be paused, stopped or hidden unless it is essential (2.2.2, level A). An endless ticker therefore needs a pause button. How to reduce motion without losing feedback is shown in <a href="../ux-animation/#zugang">UX &amp; Animation, Accessible Motion</a>.'
       ] },
       { h: 'Content must not depend on effects', list: [
         'Every text and every graphic must also be visible and understandable without animation.',

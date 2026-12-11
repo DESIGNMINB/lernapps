@@ -493,18 +493,18 @@ if (document.startViewTransition) {
         <h1>Accessible Motion</h1>
         <p class="lead">For many people, motion on screen is more than a matter of taste. Large movements, zoom and parallax effects can trigger dizziness, nausea or migraine, for example in people with vestibular disorders. Constant motion makes reading harder for people with concentration difficulties.</p>
         <hr class="rule">
-        <figure class="media"><img src="../../ux-animation/media/zugang.jpg" alt="An older woman sits relaxed on a sofa and changes the accessibility settings on her smartphone" loading="lazy" width="1600" height="900"><figcaption>“Reduce motion” is a system setting that apps must respect. AI-generated with Magnific.</figcaption></figure>
+        <figure class="media"><img src="../../ux-animation/media/zugang.jpg" alt="An older woman sits relaxed on a sofa and changes the accessibility settings on her smartphone" loading="lazy" width="1600" height="900"><figcaption>“Reduce motion” is a system setting that apps should respect. AI-generated with Magnific.</figcaption></figure>
 
         <h2>What the WCAG require</h2>
         <div class="table-wrap"><table>
           <thead><tr><th>Criterion</th><th>Level</th><th>Content</th></tr></thead>
           <tbody>
-            <tr><td><strong>2.2.2 Pause, stop, hide</strong></td><td>A</td><td>If something moves automatically for more than five seconds alongside other content, such as a carousel or background video, it must be possible to pause or hide it.</td></tr>
-            <tr><td><strong>2.3.1 Three flashes or below threshold</strong></td><td>A</td><td>Nothing may flash more than three times per second. Flashes can trigger epileptic seizures.</td></tr>
-            <tr><td><strong>2.3.3 Animation from interactions</strong></td><td>AAA</td><td>Motion triggered by an interaction can be switched off, unless it is essential to the function.</td></tr>
+            <tr><td><strong>2.2.2 Pause, stop, hide</strong></td><td>A</td><td>If motion starts automatically, lasts more than five seconds and runs in parallel with other content, such as a carousel or background video, it must be possible to pause, stop or hide it, unless the motion is essential. Auto-updating content has its own rule: pause, stop, hide or control the frequency.</td></tr>
+            <tr><td><strong>2.3.1 Three flashes or below threshold</strong></td><td>A</td><td>Nothing may flash more than three times in any one-second period, unless the flashes stay below the general and red flash thresholds. Flashes can trigger epileptic seizures.</td></tr>
+            <tr><td><strong>2.3.3 Animation from interactions</strong></td><td>AAA</td><td>Motion animation triggered by an interaction can be switched off, unless it is essential to the functionality or the information conveyed.</td></tr>
           </tbody>
         </table></div>
-        <p>Criterion 2.3.3 is only level AAA, but it can be met with a single system query: every operating system has a setting for reduced motion, and apps and websites can read it. In addition, since 28 June 2025 the German Accessibility Strengthening Act (BFSG) has applied to many apps and online shops in Germany. More on this in <a href="../ux-evaluation/#zugang">learning module 11</a>.</p>
+        <p>Criterion 2.3.3 is level AAA. One possible route is the reduced-motion setting that many operating systems offer and that apps and websites can read (on the web via <code>prefers-reduced-motion</code>); a dedicated switch in the application works as well. Reading the setting alone does not make a product conform: the criterion is only met once all non-essential motion animations respond to it. In addition, since 28 June 2025 the German Accessibility Strengthening Act (BFSG) has applied in Germany to certain products and consumer services, such as online shops and banking apps. More on this in <a href="../ux-evaluation/#zugang">learning module 11</a>.</p>
 
         <h2>Reducing does not mean removing</h2>
         <div class="grid g3">

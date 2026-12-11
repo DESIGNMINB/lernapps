@@ -254,7 +254,7 @@
             <tbody>
               <tr><td><strong>Apple</strong> Human Interface Guidelines</td><td>44 × 44 pt</td><td>Gilt für alle antippbaren Elemente.</td></tr>
               <tr><td><strong>Google</strong> Material Design</td><td>48 × 48 dp</td><td>Mit mindestens 8 dp Abstand zwischen Zielen.</td></tr>
-              <tr><td><strong>WCAG 2.2</strong> Kriterium 2.5.8 (AA)</td><td>24 × 24 CSS-px</td><td>Rechtliche Untergrenze. 2.5.5 (AAA) verlangt 44 × 44.</td></tr>
+              <tr><td><strong>WCAG 2.2</strong> Kriterium 2.5.8 (AA)</td><td>24 × 24 CSS-px</td><td>Mindestwert der Stufe AA, mit Ausnahmen (z. B. ausreichender Abstand, Links im Fließtext). Rechtlich bindend nur, wo WCAG 2.2 vorgeschrieben ist; EN 301 549 V3.2.1 beruht noch auf WCAG 2.1. 2.5.5 (AAA) verlangt 44 × 44, ebenfalls mit Ausnahmen.</td></tr>
             </tbody>
           </table>
         </div>
@@ -418,7 +418,7 @@
         <figure class="media"><img src="media/testen.jpg" alt="Testperson bedient eine App auf dem Smartphone, eine Kamera über dem Tisch filmt die Hände, daneben moderiert eine Studentin" loading="lazy" width="1600" height="900"><figcaption>Ein einfaches Test-Setup: Gerät, Aufnahme, Moderation. KI-generiert mit Magnific.</figcaption></figure>
 
         <h2>Wie viele Personen?</h2>
-        <p>Nielsen und Landauer zeigten 1993, dass etwa fünf Personen rund 85 % der Usability-Probleme aufdecken. Die Rechnung setzt voraus, dass die Personen zu einer Zielgruppe gehören und die Probleme häufig genug auftreten. Für Ihr Projekt heißt das: Lieber zwei oder drei Runden mit je fünf Personen, und dazwischen verbessern, als eine große Runde am Ende.</p>
+        <p>Nielsen und Landauer (1993) beschreiben den Anteil gefundener Probleme mit dem Modell 1 − (1 − p)<sup>n</sup>. Mit dem über viele Projekte gemittelten Wert p ≈ 0,31 decken fünf Personen etwa 84 % der Usability-Probleme auf (Nielsen 2000: „85 %“). Die Rechnung setzt voraus, dass die Personen zu einer Zielgruppe gehören, ähnliche Aufgaben bearbeiten und die Probleme häufig genug auftreten; seltene Probleme bleiben leicht unentdeckt. Fünf Personen sind deshalb ein Richtwert für formative, iterative Tests, keine Stichprobengröße für Messungen. Für Ihr Projekt heißt das: Lieber zwei oder drei Runden mit je fünf Personen, und dazwischen verbessern, als eine große Runde am Ende.</p>
 
         <h2>Ablauf eines Tests</h2>
         <ol class="steps">
@@ -524,17 +524,17 @@
             <tbody>
               <tr><td><strong>Effektivität</strong></td><td>Erfolgsquote je Aufgabe, Anzahl Fehler</td><td>4 von 5 Personen bestellen ohne Hilfe vor: 80 %</td></tr>
               <tr><td><strong>Effizienz</strong></td><td>Zeit je Aufgabe, Anzahl Schritte</td><td>Median 48 Sekunden bis zur Bestellung</td></tr>
-              <tr><td><strong>Zufriedenheit</strong></td><td>Fragebogen (SUS, UEQ), Zitate</td><td>SUS-Mittelwert 74</td></tr>
+              <tr><td><strong>Zufriedenheit</strong></td><td>Selbstauskunft (z. B. Zufriedenheitsfrage), Zitate. Verwandte Fragebögen: SUS (wahrgenommene Gebrauchstauglichkeit), UEQ (mehrdimensionale User Experience)</td><td>„Wie zufrieden waren Sie?“ Median 4 von 5</td></tr>
             </tbody>
           </table>
         </div>
-        <p style="margin-top:14px">Bei fünf Personen sind Zahlen Tendenzen, keine statistischen Beweise. Nennen Sie immer die Anzahl (n = 5) und nutzen Sie bei Zeiten den Median, weil eine einzelne langsame Person den Mittelwert stark verzerrt.</p>
+        <p style="margin-top:14px">Bei fünf Personen sind Zahlen Tendenzen, keine statistischen Beweise. Nennen Sie immer die Anzahl (n = 5) und nutzen Sie bei Zeiten den Median, weil eine einzelne langsame Person den Mittelwert stark verzerrt. Wer eine Aufgabe abbricht oder nicht schafft, geht nicht in die Zeit ein; nennen Sie diese Fälle getrennt (z. B. „Median 48 s, n = 4, eine Person abgebrochen“).</p>
 
         <h2>System Usability Scale (SUS)</h2>
         <p>Der SUS von John Brooke (1996) ist der verbreitetste Usability-Fragebogen: zehn Aussagen, je fünf Stufen von „stimme gar nicht zu“ (1) bis „stimme voll zu“ (5). Ungerade Aussagen sind positiv, gerade negativ formuliert.</p>
         <div class="grid g2">
           <div class="card soft"><div class="label">Berechnung</div><p style="margin-top:10px">Ungerade Aussagen: Antwort − 1.<br>Gerade Aussagen: 5 − Antwort.<br>Summe aller zehn Werte × 2,5 = SUS-Score von 0 bis 100.</p></div>
-          <div class="card soft"><div class="label">Einordnung</div><p style="margin-top:10px">Etwa 68 ist Durchschnitt (Sauro). Nach Bangor u. a. (2009) gelten Werte um 71 als „gut“, ab etwa 85 als „ausgezeichnet“. Der Score ist kein Prozentwert.</p></div>
+          <div class="card soft"><div class="label">Einordnung</div><p style="margin-top:10px">Etwa 68 ist Durchschnitt (Sauro). Nach Bangor u. a. (2009) gelten Werte um 71 als „gut“, ab etwa 85 als „ausgezeichnet“. Der Score ist kein Prozentwert, und 68 ist ein Referenzwert, keine Bestehensgrenze.</p></div>
         </div>
         <h3 style="margin-top:28px">Beispiel zum Ausfüllen</h3>
         <p>Jonas (P2) hat nach dem Test der CampusMensa-App den Fragebogen so ausgefüllt. Rechnen Sie jede Antwort in einen Wert von 0 bis 4 um, bilden Sie die Summe und daraus den SUS-Score. Übernehmen Sie danach das Beispiel in die Auswertung weiter unten und vergleichen Sie.</p>
@@ -560,7 +560,7 @@
         <p>Der UEQ-S besteht aus acht Gegensatzpaaren auf einer Skala von 1 bis 7. Die ersten vier messen die <strong>pragmatische Qualität</strong> (Ist die App effizient und verständlich?), die letzten vier die <strong>hedonische Qualität</strong> (Ist sie anregend und neuartig?).</p>
         <div class="grid g2">
           <div class="card soft"><div class="label">Berechnung</div><p style="margin-top:10px">Jede Antwort minus 4 ergibt einen Wert von −3 bis +3.<br>Pragmatisch: Mittelwert der Paare 1–4.<br>Hedonisch: Mittelwert der Paare 5–8.<br>Gesamt: Mittelwert aller acht Paare.</p></div>
-          <div class="card soft"><div class="label">Einordnung</div><p style="margin-top:10px">Über +0,8 gilt als positiv, unter −0,8 als negativ, dazwischen als neutral. Werte über +2 kommen selten vor, weil Menschen extreme Antworten meiden.</p></div>
+          <div class="card soft"><div class="label">Einordnung</div><p style="margin-top:10px">Über +0,8 gilt als positiv, unter −0,8 als negativ, dazwischen als neutral. Mittelwerte über +2 sind selten, weil sich die Urteile mehrerer Personen ausgleichen und extreme Antworten seltener gewählt werden. Weisen Sie pragmatische und hedonische Qualität immer getrennt aus.</p></div>
         </div>
 
         <h3 style="margin-top:28px">Beispiel zum Ausfüllen</h3>

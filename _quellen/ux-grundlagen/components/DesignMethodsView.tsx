@@ -305,7 +305,7 @@ export const DesignMethodsView = () => {
           title: 'Die Emotionskurve lesen',
           items: [
             { term: 'Tiefpunkte zuerst', text: 'Die tiefsten Stellen zeigen, wo Menschen abspringen oder Hilfe brauchen. Im Beispiel ist das die Größenwahl.' },
-            { term: 'Peak-End-Regel', text: 'Nach Daniel Kahneman erinnern sich Menschen vor allem an den intensivsten Moment und an das Ende eines Erlebnisses. Ein starker Abschluss (einfache Rückgabe) prägt das Gesamturteil.' },
+            { term: 'Peak-End-Regel', text: 'Nach Daniel Kahneman können der intensivste Moment und das Ende die rückblickende Bewertung eines Erlebnisses überproportional prägen. Ein starker Abschluss (einfache Rückgabe) kann das Gesamturteil verbessern.' },
             { term: 'Moments of Truth', text: 'Momente, in denen sich entscheidet, ob jemand weitermacht oder abbricht, etwa die Registrierungspflicht im Checkout.' },
             { term: 'Häufigkeit mal Schwere', text: 'Ein kleiner Ärger, den alle erleben, kann wichtiger sein als ein großer, den nur wenige haben.' },
             { term: 'Höhepunkte schützen', text: 'Was heute begeistert (schnelle Lieferung), darf bei Änderungen nicht verloren gehen.' },
@@ -544,7 +544,7 @@ export const DesignMethodsView = () => {
           items: [
             { term: 'Ziele festlegen', text: 'Was wollen wir herausfinden? Z. B. „Finden Nutzende die Rückgabe?“' },
             { term: 'Aufgaben formulieren', text: 'Realistische Aufgaben ohne Hinweise auf die Lösung: nicht „Klicken Sie auf Favoriten“, sondern „Merken Sie sich das Rezept für später“.' },
-            { term: 'Teilnehmende rekrutieren', text: 'Passend zu den Personas. Nach Jakob Nielsen decken 5 Personen pro Runde den Großteil der Probleme auf.' },
+            { term: 'Teilnehmende rekrutieren', text: 'Passend zu den Personas. Als Richtwert für formative, iterative Tests nennt Jakob Nielsen etwa 5 Personen pro Runde und Zielgruppe; wie viele Probleme sie finden, hängt davon ab, wie häufig ein Problem auftritt.' },
             { term: 'Test durchführen', text: 'Lautes Denken anregen, nicht helfen, beobachten und protokollieren.' },
             { term: 'Auswerten', text: 'Probleme sammeln, nach Schweregrad gewichten und Verbesserungen ableiten. Danach erneut testen.' },
           ],

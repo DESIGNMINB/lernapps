@@ -1,5 +1,5 @@
-import { chapters } from './kapitel.js?v=9';
-import { people, timeline, terms, quiz, literature } from './wissen.js?v=7';
+import { chapters } from './kapitel.js?v=20261211a';
+import { people, timeline, terms, quiz, literature } from './wissen.js?v=20261211a';
 import { zeitstrahl, stuhlEpochen, stuhlMerkmale, stuehle, radios, radioOptionen, radioTransfer, quelle, zitatPersonen, zitate, thesen, thesenStufen, inklusion } from './uebungen.js?v=4';
 import { bilder } from './bilder.js?v=9';
 import { makeDocx } from './docx.js?v=1';

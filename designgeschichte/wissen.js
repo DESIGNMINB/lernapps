@@ -249,7 +249,7 @@ export const terms = [
   ['Volksempfänger', 'Preiswertes Radio ab 1933, das der Verbreitung nationalsozialistischer Propaganda dient.'],
   ['Weltausstellung', 'Internationale Leistungsschau von Industrie und Gestaltung, die erste 1851 in London.'],
   ['Werkbund', 'Deutscher Werkbund, 1907 gegründete Vereinigung aus Kunst, Handwerk und Industrie.'],
-  ['WChUTEMAS', 'Höhere Künstlerisch-Technische Werkstätten in Moskau (1920–1930), Gegenstück zum Bauhaus.'],
+  ['WChUTEMAS', 'Höhere Künstlerisch-Technische Werkstätten in Moskau (1920–1930), eigenständige sowjetische Reformhochschule mit Parallelen zum Bauhaus.'],
   ['Wiener Werkstätte', '1903 gegründete Produktionsgemeinschaft für Kunsthandwerk in Wien.'],
   ['Zirkuläres Design', 'Gestaltung, die Reparatur, Wiederverwendung und Recycling von Anfang an einplant.'],
   ['Anonymes Design', 'Gegenstände, deren Form sich über Generationen durch Gebrauch, Material und Herstellung entwickelt hat, ohne bekannten Urheber, etwa Schere oder Eisentopf.'],

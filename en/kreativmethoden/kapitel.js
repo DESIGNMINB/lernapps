@@ -239,7 +239,7 @@ export const chapters = [
       ], list: [
         '<b>No criticism.</b> Evaluation comes later.',
         '<b>Wild ideas are welcome.</b> A crazy idea can turn into a usable one.',
-        '<b>Quantity before quality.</b> The more ideas, the greater the chance of good ones.',
+        '<b>Quantity before quality.</b> In the collecting phase: the more ideas, the greater the chance of good ones. Evaluation comes afterwards.',
         '<b>Pick up and combine ideas.</b> Building on other people’s ideas is explicitly encouraged.'
       ] },
       { h: 'What research says about brainstorming', p: [
@@ -301,7 +301,7 @@ export const chapters = [
       { h: 'Try it out: three chairs', p: ['The idea from chapter 05 is: <i>offer tasting bites at the counter.</i> Switch between the three roles and read how the idea changes.'], demo: 'disney' },
       { h: 'The Six Thinking Hats', p: [
         'Edward de Bono, whom you already know from the random word method, presented the <b>Six Thinking Hats</b> in 1985. Each hat stands for a way of thinking and has a colour so that it is easy to remember. The core is <b>parallel thinking</b>: everyone wears the same hat at the same time. Instead of arguing against each other, everyone looks at the idea together from the same direction.',
-        'A facilitator, who wears the blue hat, sets the order. A common sequence for evaluating an idea is blue, white, yellow, black, green, red, blue: first clarify the framework and collect facts, then benefits before concerns, develop new ideas from the concerns, ask about gut feeling and finally record the result. The black hat is not the “bad” one but a necessary one: it protects against costly mistakes.'
+        'In the common facilitated variant, a facilitator who wears the blue hat sets the order. A common sequence for evaluating an idea is blue, white, yellow, black, green, red, blue: first clarify the framework and collect facts, then benefits before concerns, develop new ideas from the concerns, ask about gut feeling and finally record the result. The black hat is not the “bad” one but a necessary one: it protects against costly mistakes.'
       ], table: {
         head: ['Hat', 'Way of thinking', 'Guiding question'],
         rows: [
@@ -473,7 +473,7 @@ export const chapters = [
         'So that nobody follows the example of others, voting is silent and simultaneous. It is also important to note: dot voting shows preferences, not justifications. It is suitable for preselecting from many ideas, not for the final decision.'
       ] },
       { h: 'The effort-impact matrix', p: [
-        'The matrix sorts ideas by two questions: how great is the <b>effort</b>, and how great is the expected <b>impact</b>? This creates four fields. <b>Quick wins</b> have a lot of impact for little effort and are implemented first. <b>Major projects</b> have a strong impact but need planning. <b>Fill-ins</b> cost little and bring little, they can happen on the side. <b>Time wasters</b> cost a lot and bring little and are usually discarded.'
+        'The matrix sorts ideas by two questions: how great is the <b>effort</b>, and how great is the expected <b>impact</b>? This creates four fields. <b>Quick wins</b> have a lot of impact for little effort and are often a good place to start. This does not automatically give them priority over strategically important projects. <b>Major projects</b> have a strong impact but need planning. <b>Fill-ins</b> cost little and bring little, they can happen on the side. <b>Time wasters</b> cost a lot and bring little and are usually discarded.'
       ] },
       { h: 'Try it out: ideas in the matrix', p: ['Five ideas from the previous chapters are already placed. Move effort and impact if you assess them differently and watch which field an idea moves into.'], demo: 'matrix' },
       { h: 'Weighted scoring', p: [
@@ -484,7 +484,7 @@ export const chapters = [
         '<b>Rate each idea per criterion</b>, for example on a scale from 1 to 5.',
         '<b>Calculate the weighted sum</b>: rating times weight, added up over all criteria. The idea with the highest score comes out on top.'
       ] },
-      { h: 'Try it out: shifting weights', p: ['Three ideas have already been rated. Change only the weights and watch how the ranking changes. This shows you that the weighting is the actual decision. It therefore belongs openly on the table and should be justified with the briefing.'], demo: 'nutzwert' },
+      { h: 'Try it out: shifting weights', p: ['Three ideas have already been rated. Change only the weights and watch how the ranking changes. This shows you how strongly the weighting shapes the result; the rating scale and the ratings work together with it. It therefore belongs openly on the table and should be justified with the briefing.'], demo: 'nutzwert' },
       { h: 'Plus, minus, interesting', p: [
         'A quick alternative is <b>PMI</b> by Edward de Bono. For an idea you note in three columns what speaks for it (plus), what speaks against it (minus) and what is interesting, i.e. neither good nor bad, but remarkable. The third column is the real gain: it records thoughts that would be lost with a quick yes or no, and often leads to further development.'
       ] },
@@ -515,7 +515,7 @@ export const chapters = [
       'Criteria come from the briefing and are set before evaluation.',
       'Dot voting is suitable for preselection, not for justification. Vote silently and simultaneously.',
       'Effort-impact matrix: quick wins, major projects, fill-ins, time wasters.',
-      'Weighted scoring: criteria, weights, rating, weighted sum. The weighting is the actual decision.',
+      'Weighted scoring: criteria, weights, rating, weighted sum. Weights, scales and ratings work together; the weighting shapes the result in particular.',
       'Feedback relates to criteria: I like, I wish, what if. Describe first, then judge.',
       'People like to choose the familiar and their own. Rate silently, anonymously and with originality as a criterion.'
     ]
@@ -566,7 +566,7 @@ export const chapters = [
       ] },
       { h: 'Law and labelling', p: [
         'German copyright law only protects “personal intellectual creations” (§ 2 (2) UrhG). According to the prevailing view, what an AI produces without a significant human creative contribution is therefore not protected by copyright. This also means: others may also be allowed to use it. How much of your own contribution is necessary for a work created with AI support to be protected is still being discussed. Also check the terms of use of the tool, especially for commercial commissions.',
-        'In Art. 50, the European AI Act requires that AI-generated or heavily modified images, videos and sounds that can appear genuine are made recognisable as artificially generated. In addition, many universities and agencies require every use of AI to be disclosed. The learning apps in this series therefore label AI images with a note. Legal notes in this module are a learning aid, not legal advice.'
+        'In Art. 50, the European AI Act sets out two things: providers of generative AI systems must mark outputs as artificial in a machine-readable way, and anyone publishing deepfakes, i.e. AI images, videos or sounds that resemble real persons, places or events and would falsely appear authentic, must disclose them. The law does not require a visible label on every AI image. In addition, many universities and agencies require every use of AI to be disclosed. The learning apps in this series therefore label AI images with a note. Legal notes in this module are a learning aid, not legal advice.'
       ] },
       { h: 'Review: the path through the module', p: [
         'You now know the whole path: understanding creativity (chapters 01 and 02), choosing a process (03), clarifying the task (04), finding ideas intuitively, from other perspectives and systematically (05 to 07), making them visible (08), selecting with reasons (09) and organising all of this in a team and with AI (10). In the exercises you apply the methods yourself. No method guarantees a good idea. But if you know many methods, you will find your way out of almost any dead end.'

@@ -149,7 +149,7 @@ const QUESTIONS: Record<string, QuizQuestion[]> = {
       question: 'Wie viele Testpersonen pro Runde decken nach Jakob Nielsen bereits den Großteil der Usability-Probleme auf?',
       options: ['Etwa 5', 'Mindestens 30', 'Etwa 100', 'Nur 1'],
       correctIndex: 0,
-      explanation: 'Mehrere kleine Testrunden mit je etwa fünf Personen bringen mehr als ein großer Test.',
+      explanation: 'Fünf Personen sind ein Richtwert für formative, iterative Tests mit einer Zielgruppe. Nach dem Modell 1 − (1 − p)^n finden sie bei p = 0,31 etwa 84 % der Probleme; seltene Probleme bleiben leicht unentdeckt. Mehrere kleine Runden bringen deshalb meist mehr als ein großer Test.',
     },
   ],
 };

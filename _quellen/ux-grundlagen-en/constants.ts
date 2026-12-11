@@ -4,22 +4,22 @@ export const UX_LAWS_DATA: UxLaw[] = [
   {
     id: "hicks-law",
     name: "Hick's Law",
-    description: "The time it takes to make a decision increases logarithmically with the number and complexity of choices.",
-    takeaway: "Reduce the number of choices when quick decisions are required (e.g. navigation, checkout).",
+    description: "The Hick–Hyman law (Hick 1952, Hyman 1953) describes, under certain experimental conditions, the relationship between decision time and the information content of the choices. With equally likely alternatives, the time increases logarithmically with their number.",
+    takeaway: "When quick decisions are required (e.g. navigation, checkout), fewer or well-grouped alternatives help. For familiar menus in which people search for a specific item, the law applies only to a limited extent.",
     category: "Psychology"
   },
   {
     id: "fitts-law",
     name: "Fitts's Law",
-    description: "The time to reach a target depends logarithmically on the ratio of distance to target width (T = a + b · log₂(D/W + 1)).",
-    takeaway: "Make important buttons large and close to the starting point. Small targets far away are hard to hit.",
-    category: "Heuristic"
+    description: "A well-supported empirical, quantitative model of motor target acquisition (Fitts 1954): the time to reach a target depends logarithmically on the ratio of distance to target width, here in the Shannon form T = a + b · log₂(D/W + 1). The constants a and b are determined experimentally for a device and task.",
+    takeaway: "Rule of thumb derived from it: make important buttons large and close to the starting point. Small targets far away are hard to hit.",
+    category: "Psychology"
   },
   {
     id: "jakobs-law",
     name: "Jakob's Law",
-    description: "Users spend most of their time on other websites. They expect your site to work the same way as all the others.",
-    takeaway: "Use familiar design patterns. Don’t reinvent the wheel (e.g. shopping cart at the top right).",
+    description: "Rule of thumb by Jakob Nielsen: users spend most of their time on other websites and bring expectations from there. Prior experience with familiar products can reduce the learning effort.",
+    takeaway: "Use established conventions where they fit the task (e.g. shopping cart at the top right). Deviations need a recognisable benefit.",
     category: "Principle"
   },
   {
@@ -32,14 +32,14 @@ export const UX_LAWS_DATA: UxLaw[] = [
   {
     id: "parkinsons-law",
     name: "Parkinson's Law",
-    description: "Work expands so as to fill the time available for its completion.",
-    takeaway: "Reduce the time a task takes through autofill and smart defaults.",
+    description: "Originally a satirical rule of thumb about bureaucracy (C. Northcote Parkinson, 1955): work expands so as to fill the time available for its completion. Not an experimentally established HCI law.",
+    takeaway: "As food for thought: clear time frames and lean processes can tighten tasks. Autofill and good defaults save time, but they do not follow from this law; they are design tools in their own right.",
     category: "Principle"
   },
   {
     id: "peak-end-rule",
     name: "Peak-End Rule",
-    description: "People judge an experience by how it felt at its peak and at its end, not by the average.",
+    description: "According to Kahneman et al. (1993), particularly intense moments and the end can carry disproportionate weight in retrospective evaluations of certain experiences, while duration is often neglected. This is not a universal rule.",
     takeaway: "Pay particular attention to the most intense moments (positive/negative) and the end of a user journey (e.g. success message).",
     category: "Psychology"
   },
@@ -67,8 +67,8 @@ export const UX_LAWS_DATA: UxLaw[] = [
   {
     id: "zeigarnik-effect",
     name: "Zeigarnik Effect",
-    description: "People remember unfinished or interrupted tasks better than completed ones.",
-    takeaway: "Use progress bars to motivate users to complete unfinished profiles or processes.",
+    description: "According to Bluma Zeigarnik (1927), interrupted tasks are, under certain conditions, remembered better than completed ones; replications are mixed. This is distinct from the tendency to resume interrupted tasks (Ovsiankina effect).",
+    takeaway: "Progress indicators can make open steps visible and invite people to resume. A higher completion rate is not guaranteed and should be tested.",
     category: "Psychology"
   },
   {
@@ -98,7 +98,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   { term: 'Gestalt laws', definition: 'Rules of human perception that describe how people organise visual elements into groups or patterns.', category: 'Psychology' },
   { term: 'Heatmap', definition: 'Graphical representation of data in which values are represented by colours (often used for click or scroll behaviour).', category: 'Testing' },
   { term: 'Heuristic', definition: 'A rule of thumb or best practice that helps to solve problems quickly (if not always perfectly).', category: 'Basics' },
-  { term: 'Hick\'s Law', definition: 'States that the time required to make a decision increases logarithmically with the number of choices.', category: 'Psychology' },
+  { term: 'Hick\'s Law', definition: 'Hick–Hyman law: describes, under certain experimental conditions, the relationship between decision time and the information content of the alternatives; with equally likely alternatives, the time increases logarithmically with their number.', category: 'Psychology' },
   { term: 'Information Architecture (IA)', definition: 'The structural design of information environments; the art and science of organising and labelling.', category: 'Basics' },
   { term: 'Iterative', definition: 'A process in which solutions are improved step by step through repeated cycles of design, prototyping and testing.', category: 'Process' },
   { term: 'KPI (Key Performance Indicator)', definition: 'A measurable value that shows how effectively a company is achieving its key business objectives.', category: 'Metrics' },

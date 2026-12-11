@@ -377,9 +377,9 @@ function initKomposition() {
   const dot = (x, y, n) => `<circle class="eye-dot" cx="${x}" cy="${y}" r="13"/><text class="eye-n" x="${x}" y="${y}">${n}</text>`;
   const P = {
     z: { g: `<path class="eye-path" d="M75 36 L520 36 L75 290 L500 290"/>` + dot(75, 36, 1) + dot(520, 36, 2) + dot(75, 290, 3) + dot(500, 290, 4),
-      c: 'Z pattern: typical of pages with little text, such as posters or landing pages. Logo top left, call to action bottom right at the end of the eye path.' },
+      c: 'Z pattern: a design heuristic for pages with little text, such as posters or landing pages. Logo top left, call to action bottom right at the end of the eye path.' },
     f: { g: `<path class="eye-path" d="M40 60 H560 M40 60 V320 M40 135 H380 M40 210 H220"/>` + dot(40, 60, 1) + dot(40, 135, 2) + dot(40, 210, 3),
-      c: 'F pattern: typical of text-heavy pages. Readers skim the first lines and then the left edge. Important content belongs at the start of headings and paragraphs.' },
+      c: 'F pattern: scanning behaviour observed in eye-tracking studies on text-heavy pages, depending on design and task. Readers often skim the first lines and then the left edge; clear structure weakens the pattern. Important content belongs at the start of headings and paragraphs.' },
     third: { g: `<line class="third" x1="200" y1="0" x2="200" y2="340"/><line class="third" x1="400" y1="0" x2="400" y2="340"/><line class="third" x1="0" y1="113.3" x2="600" y2="113.3"/><line class="third" x1="0" y1="226.7" x2="600" y2="226.7"/>` +
       dot(200, 113.3, 1) + dot(400, 113.3, 2) + dot(200, 226.7, 3) + dot(400, 226.7, 4),
       c: 'Rule of thirds: two lines each divide the area horizontally and vertically. The four intersections are strong positions for eye-catchers, more interesting than the exact centre.' }
@@ -934,7 +934,7 @@ const GL = [
   ['CSS Grid', 'Web', 'CSS layout module for two-dimensional grids with columns, rows and gaps.', 'responsive'],
   ['Diagonal construction', 'Format', 'Classic construction of the type area with page and spread diagonals (Villard, van de Graaf, Tschichold).', 'satzspiegel'],
   ['Rule of thirds', 'Composition', 'Division of the area by two horizontal and two vertical lines. The intersections are strong image positions.', 'komposition'],
-  ['F pattern', 'Composition', 'Typical reading pattern on text-heavy web pages: across the first lines, then down the left edge.', 'komposition'],
+  ['F pattern', 'Composition', 'Observed scanning behaviour on text-heavy web pages, depending on design and task: across the first lines, then down the left edge.', 'komposition'],
   ['Focal point', 'Image', 'Part of the image that should remain visible in every crop. Controlled on the web via object-position.', 'bild'],
   ['Cutting out', 'AI', 'Separating a subject from its background in order to place it on another surface.', 'ki-bearbeitung'],
   ['Foot margin', 'Format', 'Bottom margin of a page, classically the widest margin.', 'satzspiegel'],
@@ -962,7 +962,7 @@ const GL = [
   ['Vertical rhythm', 'Web', 'Line heights and spacing as multiples of a base unit, e.g. 8 px.', 'grundlinie'],
   ['Viewport', 'Web', 'Visible area of the browser window. Its width determines the breakpoint.', 'responsive'],
   ['White space', 'Composition', 'Unfilled area in the layout. It separates, structures and emphasises.', 'komposition'],
-  ['Z pattern', 'Composition', 'Eye path with little text: across the top, diagonally back, across the bottom.', 'komposition'],
+  ['Z pattern', 'Composition', 'Heuristic for the eye path with little text: across the top, diagonally back, across the bottom.', 'komposition'],
   ['Line length', 'Typography', 'Number of characters per line. 45 to 75 characters are easy to read.', 'spalten'],
   ['Division into twelve', 'Format', 'Type area construction like the division into nine, but with 12 parts and a larger type area.', 'satzspiegel'],
   ['8 px grid', 'Web', 'Base unit for spacing and sizes in design systems: 8, 16, 24, 32 … px.', 'responsive'],

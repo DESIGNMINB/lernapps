@@ -493,18 +493,18 @@ if (document.startViewTransition) {
         <h1>Barrierefreie Bewegung</h1>
         <p class="lead">Für viele Menschen ist Bewegung auf dem Bildschirm mehr als eine Geschmacksfrage. Große Bewegungen, Zoom und Parallax-Effekte können Schwindel, Übelkeit oder Migräne auslösen, etwa bei Störungen des Gleichgewichtssinns. Dauerbewegung erschwert Menschen mit Konzentrationsschwierigkeiten das Lesen.</p>
         <hr class="rule">
-        <figure class="media"><img src="media/zugang.jpg" alt="Eine ältere Frau sitzt entspannt auf einem Sofa und ändert die Bedienungshilfen-Einstellungen auf ihrem Smartphone" loading="lazy" width="1600" height="900"><figcaption>„Bewegung reduzieren“ ist eine Systemeinstellung, die Apps respektieren müssen. KI-generiert mit Magnific.</figcaption></figure>
+        <figure class="media"><img src="media/zugang.jpg" alt="Eine ältere Frau sitzt entspannt auf einem Sofa und ändert die Bedienungshilfen-Einstellungen auf ihrem Smartphone" loading="lazy" width="1600" height="900"><figcaption>„Bewegung reduzieren“ ist eine Systemeinstellung, die Apps respektieren sollten. KI-generiert mit Magnific.</figcaption></figure>
 
         <h2>Was die WCAG verlangen</h2>
         <div class="table-wrap"><table>
           <thead><tr><th>Kriterium</th><th>Stufe</th><th>Inhalt</th></tr></thead>
           <tbody>
-            <tr><td><strong>2.2.2 Pausieren, beenden, ausblenden</strong></td><td>A</td><td>Bewegt sich etwas automatisch länger als fünf Sekunden neben anderem Inhalt, etwa ein Karussell oder Hintergrundvideo, muss es sich anhalten oder ausblenden lassen.</td></tr>
-            <tr><td><strong>2.3.1 Grenzwert von dreimaligem Blitzen</strong></td><td>A</td><td>Nichts darf öfter als dreimal pro Sekunde aufblitzen. Blitze können epileptische Anfälle auslösen.</td></tr>
-            <tr><td><strong>2.3.3 Animation durch Interaktionen</strong></td><td>AAA</td><td>Bewegungen, die durch eine Interaktion ausgelöst werden, lassen sich abschalten, außer sie sind für die Funktion notwendig.</td></tr>
+            <tr><td><strong>2.2.2 Pausieren, beenden, ausblenden</strong></td><td>A</td><td>Startet eine Bewegung automatisch, dauert sie länger als fünf Sekunden und läuft sie parallel zu anderem Inhalt, etwa ein Karussell oder Hintergrundvideo, muss sie sich pausieren, beenden oder ausblenden lassen, außer sie ist wesentlich. Für automatisch aktualisierte Inhalte gilt eine eigene Regel: pausieren, beenden, ausblenden oder die Häufigkeit einstellen.</td></tr>
+            <tr><td><strong>2.3.1 Grenzwert von dreimaligem Blitzen</strong></td><td>A</td><td>Nichts darf in einem Zeitraum von einer Sekunde öfter als dreimal aufblitzen, es sei denn, die Blitze bleiben unter den Grenzwerten für allgemeine und rote Blitze. Blitze können epileptische Anfälle auslösen.</td></tr>
+            <tr><td><strong>2.3.3 Animation durch Interaktionen</strong></td><td>AAA</td><td>Bewegungsanimationen, die durch eine Interaktion ausgelöst werden, lassen sich abschalten, außer sie sind für die Funktion oder die vermittelte Information wesentlich.</td></tr>
           </tbody>
         </table></div>
-        <p>Kriterium 2.3.3 ist zwar nur Stufe AAA, lässt sich aber mit einer einzigen Systemabfrage erfüllen: Jedes Betriebssystem hat eine Einstellung für reduzierte Bewegung, und Apps wie Websites können sie auslesen. Seit dem 28. Juni 2025 gilt in Deutschland zudem das Barrierefreiheitsstärkungsgesetz (BFSG) für viele Apps und Online-Shops. Mehr dazu im <a href="../ux-evaluation/#zugang">Lernmodul 11</a>.</p>
+        <p>Kriterium 2.3.3 ist Stufe AAA. Ein möglicher Weg dorthin ist die Einstellung für reduzierte Bewegung, die viele Betriebssysteme anbieten und die Apps und Websites auslesen können (im Web über <code>prefers-reduced-motion</code>); ebenso möglich ist ein eigener Schalter in der Anwendung. Das Auslesen allein macht noch nicht konform: Erst wenn alle nicht wesentlichen Bewegungsanimationen darauf reagieren, ist das Kriterium erfüllt. Seit dem 28. Juni 2025 gilt in Deutschland zudem das Barrierefreiheitsstärkungsgesetz (BFSG) für bestimmte Produkte und Verbraucherdienstleistungen, etwa Online-Shops und Bank-Apps. Mehr dazu im <a href="../ux-evaluation/#zugang">Lernmodul 11</a>.</p>
 
         <h2>Reduzieren heißt nicht entfernen</h2>
         <div class="grid g3">

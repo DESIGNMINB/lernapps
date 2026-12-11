@@ -239,7 +239,7 @@ export const chapters = [
       ], list: [
         '<b>Keine Kritik.</b> Bewertet wird später.',
         '<b>Wilde Ideen sind willkommen.</b> Aus einer verrückten Idee kann eine brauchbare werden.',
-        '<b>Menge vor Qualität.</b> Je mehr Ideen, desto größer die Chance auf gute.',
+        '<b>Menge vor Qualität.</b> In der Sammelphase gilt: Je mehr Ideen, desto größer die Chance auf gute. Bewertet wird erst danach.',
         '<b>Ideen aufgreifen und kombinieren.</b> Die Ideen anderer weiterzudenken ist ausdrücklich erwünscht.'
       ] },
       { h: 'Was die Forschung zum Brainstorming sagt', p: [
@@ -301,7 +301,7 @@ export const chapters = [
       { h: 'Probieren Sie es aus: drei Stühle', p: ['Die Idee aus Kapitel 05 lautet: <i>Probierhäppchen an der Ausgabe anbieten.</i> Wechseln Sie zwischen den drei Rollen und lesen Sie, wie die Idee sich dabei verändert.'], demo: 'disney' },
       { h: 'Die Sechs Denkhüte', p: [
         'Edward de Bono, den Sie schon von der Reizwortmethode kennen, stellte 1985 die <b>Sechs Denkhüte</b> vor. Jeder Hut steht für eine Denkweise und hat eine Farbe, damit man sie sich leicht merkt. Der Kern ist das <b>parallele Denken</b>: Alle tragen zur gleichen Zeit denselben Hut. Statt gegeneinander zu argumentieren, schauen alle gemeinsam aus derselben Richtung auf die Idee.',
-        'Eine Moderation, die selbst den blauen Hut trägt, legt die Reihenfolge fest. Eine häufige Folge für die Bewertung einer Idee ist Blau, Weiß, Gelb, Schwarz, Grün, Rot, Blau: erst den Rahmen klären und Fakten sammeln, dann Vorteile vor Bedenken, aus den Bedenken neue Ideen entwickeln, das Bauchgefühl abfragen und zum Schluss das Ergebnis festhalten. Der schwarze Hut ist dabei nicht der „böse“, sondern ein notwendiger: Er schützt vor teuren Fehlern.'
+        'In der verbreiteten moderierten Variante legt eine Moderation, die selbst den blauen Hut trägt, die Reihenfolge fest. Eine häufige Folge für die Bewertung einer Idee ist Blau, Weiß, Gelb, Schwarz, Grün, Rot, Blau: erst den Rahmen klären und Fakten sammeln, dann Vorteile vor Bedenken, aus den Bedenken neue Ideen entwickeln, das Bauchgefühl abfragen und zum Schluss das Ergebnis festhalten. Der schwarze Hut ist dabei nicht der „böse“, sondern ein notwendiger: Er schützt vor teuren Fehlern.'
       ], table: {
         head: ['Hut', 'Denkweise', 'Leitfrage'],
         rows: [
@@ -473,7 +473,7 @@ export const chapters = [
         'Damit niemand dem Vorbild anderer folgt, wird still und gleichzeitig abgestimmt. Wichtig ist außerdem: Dot-Voting zeigt Vorlieben, keine Begründungen. Es eignet sich für die Vorauswahl aus vielen Ideen, nicht für die endgültige Entscheidung.'
       ] },
       { h: 'Die Aufwand-Wirkungs-Matrix', p: [
-        'Die Matrix ordnet Ideen nach zwei Fragen: Wie groß ist der <b>Aufwand</b>, und wie groß ist die erwartete <b>Wirkung</b>? Es entstehen vier Felder. <b>Schnelle Gewinne</b> haben viel Wirkung bei wenig Aufwand und werden zuerst umgesetzt. <b>Große Vorhaben</b> wirken stark, brauchen aber Planung. <b>Kleinigkeiten</b> kosten wenig und bringen wenig, sie können nebenbei passieren. <b>Zeitfresser</b> kosten viel und bringen wenig und werden meist verworfen.'
+        'Die Matrix ordnet Ideen nach zwei Fragen: Wie groß ist der <b>Aufwand</b>, und wie groß ist die erwartete <b>Wirkung</b>? Es entstehen vier Felder. <b>Schnelle Gewinne</b> haben viel Wirkung bei wenig Aufwand und bieten sich oft für den Anfang an. Vorrang vor strategisch wichtigen Vorhaben haben sie damit nicht automatisch. <b>Große Vorhaben</b> wirken stark, brauchen aber Planung. <b>Kleinigkeiten</b> kosten wenig und bringen wenig, sie können nebenbei passieren. <b>Zeitfresser</b> kosten viel und bringen wenig und werden meist verworfen.'
       ] },
       { h: 'Probieren Sie es aus: Ideen in der Matrix', p: ['Fünf Ideen aus den bisherigen Kapiteln sind schon eingeordnet. Verschieben Sie Aufwand und Wirkung, wenn Sie sie anders einschätzen, und beobachten Sie, in welches Feld eine Idee wandert.'], demo: 'matrix' },
       { h: 'Die Nutzwertanalyse', p: [
@@ -484,7 +484,7 @@ export const chapters = [
         '<b>Jede Idee je Kriterium bewerten</b>, etwa auf einer Skala von 1 bis 5.',
         '<b>Gewichtete Summe bilden</b>: Bewertung mal Gewicht, über alle Kriterien addiert. Die Idee mit dem höchsten Nutzwert liegt vorn.'
       ] },
-      { h: 'Probieren Sie es aus: Gewichte verschieben', p: ['Drei Ideen sind schon bewertet. Verändern Sie nur die Gewichte und beobachten Sie, wie sich die Rangfolge ändert. Daran sehen Sie, dass die Gewichtung die eigentliche Entscheidung ist. Sie gehört deshalb offen auf den Tisch und sollte mit dem Briefing begründet werden.'], demo: 'nutzwert' },
+      { h: 'Probieren Sie es aus: Gewichte verschieben', p: ['Drei Ideen sind schon bewertet. Verändern Sie nur die Gewichte und beobachten Sie, wie sich die Rangfolge ändert. Daran sehen Sie, wie stark die Gewichtung das Ergebnis prägt; Bewertungsskala und Bewertungen wirken mit ihr zusammen. Sie gehört deshalb offen auf den Tisch und sollte mit dem Briefing begründet werden.'], demo: 'nutzwert' },
       { h: 'Plus, Minus, Interessant', p: [
         'Eine schnelle Alternative ist <b>PMI</b> von Edward de Bono. Zu einer Idee notiert man in drei Spalten, was dafür spricht (Plus), was dagegen spricht (Minus) und was interessant ist, also weder gut noch schlecht, aber bemerkenswert. Die dritte Spalte ist der eigentliche Gewinn: Sie hält Gedanken fest, die bei einem schnellen Ja oder Nein verloren gingen, und führt oft zu Weiterentwicklungen.'
       ] },
@@ -515,7 +515,7 @@ export const chapters = [
       'Kriterien kommen aus dem Briefing und werden vor der Bewertung festgelegt.',
       'Dot-Voting eignet sich für die Vorauswahl, nicht für die Begründung. Still und gleichzeitig abstimmen.',
       'Aufwand-Wirkungs-Matrix: schnelle Gewinne, große Vorhaben, Kleinigkeiten, Zeitfresser.',
-      'Nutzwertanalyse: Kriterien, Gewichte, Bewertung, gewichtete Summe. Die Gewichtung ist die eigentliche Entscheidung.',
+      'Nutzwertanalyse: Kriterien, Gewichte, Bewertung, gewichtete Summe. Gewichte, Skalen und Bewertungen wirken zusammen; die Gewichtung prägt das Ergebnis besonders.',
       'Feedback bezieht sich auf Kriterien: Ich mag, ich wünsche mir, was wäre, wenn. Erst beschreiben, dann bewerten.',
       'Menschen wählen gern das Vertraute und das Eigene. Bewerten Sie still, anonym und mit Originalität als Kriterium.'
     ]
@@ -566,7 +566,7 @@ export const chapters = [
       ] },
       { h: 'Recht und Kennzeichnung', p: [
         'Das deutsche Urheberrecht schützt nur „persönliche geistige Schöpfungen“ (§ 2 Abs. 2 UrhG). Was eine KI ohne nennenswerten menschlichen Gestaltungsanteil erzeugt, ist deshalb nach überwiegender Auffassung nicht urheberrechtlich geschützt. Das heißt auch: Andere dürfen es unter Umständen ebenfalls nutzen. Wie viel eigener Anteil nötig ist, damit ein Werk mit KI-Unterstützung geschützt ist, wird noch diskutiert. Prüfen Sie außerdem die Nutzungsbedingungen des Werkzeugs, besonders für kommerzielle Aufträge.',
-        'Die europäische KI-Verordnung (AI Act) verlangt in Art. 50, dass KI-erzeugte oder stark veränderte Bilder, Videos und Töne, die echt wirken können, als künstlich erzeugt erkennbar gemacht werden. Viele Hochschulen und Agenturen verlangen darüber hinaus, jede KI-Nutzung offenzulegen. Die Lern-Apps dieser Reihe kennzeichnen KI-Bilder deshalb mit einem Hinweis. Rechtliche Hinweise in diesem Modul sind eine Lernhilfe, keine Rechtsberatung.'
+        'Die europäische KI-Verordnung (AI Act) regelt in Art. 50 zweierlei: Anbieter generativer KI-Systeme müssen Ausgaben maschinenlesbar als künstlich markieren, und wer Deepfakes veröffentlicht, also KI-Bilder, -Videos oder -Töne, die realen Personen, Orten oder Ereignissen ähneln und fälschlich echt wirken würden, muss sie offenlegen. Eine sichtbare Kennzeichnung jedes KI-Bildes schreibt das Gesetz nicht vor. Viele Hochschulen und Agenturen verlangen darüber hinaus, jede KI-Nutzung offenzulegen. Die Lern-Apps dieser Reihe kennzeichnen KI-Bilder deshalb mit einem Hinweis. Rechtliche Hinweise in diesem Modul sind eine Lernhilfe, keine Rechtsberatung.'
       ] },
       { h: 'Rückblick: der Weg durch das Modul', p: [
         'Sie kennen jetzt den ganzen Weg: Kreativität verstehen (Kapitel 01 und 02), einen Prozess wählen (03), die Aufgabe klären (04), Ideen intuitiv, aus anderen Perspektiven und systematisch finden (05 bis 07), sie sichtbar machen (08), begründet auswählen (09) und all das im Team und mit KI organisieren (10). In den Übungen wenden Sie die Methoden selbst an. Keine Methode garantiert eine gute Idee. Aber wer viele Methoden kennt, findet aus fast jeder Sackgasse wieder heraus.'

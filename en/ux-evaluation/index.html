@@ -254,7 +254,7 @@
             <tbody>
               <tr><td><strong>Apple</strong> Human Interface Guidelines</td><td>44 × 44 pt</td><td>Applies to all tappable elements.</td></tr>
               <tr><td><strong>Google</strong> Material Design</td><td>48 × 48 dp</td><td>With at least 8 dp spacing between targets.</td></tr>
-              <tr><td><strong>WCAG 2.2</strong> criterion 2.5.8 (AA)</td><td>24 × 24 CSS px</td><td>Legal minimum. 2.5.5 (AAA) requires 44 × 44.</td></tr>
+              <tr><td><strong>WCAG 2.2</strong> criterion 2.5.8 (AA)</td><td>24 × 24 CSS px</td><td>Minimum at level AA, with exceptions (e.g. sufficient spacing, links in body text). Legally binding only where WCAG 2.2 is required; EN 301 549 V3.2.1 is still based on WCAG 2.1. 2.5.5 (AAA) requires 44 × 44, also with exceptions.</td></tr>
             </tbody>
           </table>
         </div>
@@ -418,7 +418,7 @@
         <figure class="media"><img src="../../ux-evaluation/media/testen.jpg" alt="Test participant using an app on a smartphone, a camera above the table films the hands, a student moderates next to them" loading="lazy" width="1600" height="900"><figcaption>A simple test setup: device, recording, moderation. AI-generated with Magnific.</figcaption></figure>
 
         <h2>How many people?</h2>
-        <p>In 1993, Nielsen and Landauer showed that about five people uncover around 85 % of usability problems. The calculation assumes that the people belong to one target group and that the problems occur often enough. For your project this means: rather two or three rounds with five people each, improving in between, than one large round at the end.</p>
+        <p>Nielsen and Landauer (1993) describe the share of problems found with the model 1 − (1 − p)<sup>n</sup>. With the value p ≈ 0.31 averaged over many projects, five people uncover about 84 % of usability problems (Nielsen 2000: “85 %”). The calculation assumes that the people belong to one target group, work on similar tasks and that the problems occur often enough; rare problems easily remain undetected. Five people are therefore a guideline for formative, iterative tests, not a sample size for measurements. For your project this means: rather two or three rounds with five people each, improving in between, than one large round at the end.</p>
 
         <h2>Procedure of a test</h2>
         <ol class="steps">
@@ -523,17 +523,17 @@
             <tbody>
               <tr><td><strong>Effectiveness</strong></td><td>Success rate per task, number of errors</td><td>4 out of 5 people pre-order without help: 80 %</td></tr>
               <tr><td><strong>Efficiency</strong></td><td>Time per task, number of steps</td><td>Median 48 seconds to the order</td></tr>
-              <tr><td><strong>Satisfaction</strong></td><td>Questionnaire (SUS, UEQ), quotes</td><td>SUS mean 74</td></tr>
+              <tr><td><strong>Satisfaction</strong></td><td>Self-report (e.g. a satisfaction question), quotes. Related questionnaires: SUS (perceived usability), UEQ (multidimensional user experience)</td><td>“How satisfied were you?” median 4 of 5</td></tr>
             </tbody>
           </table>
         </div>
-        <p style="margin-top:14px">With five people, numbers are tendencies, not statistical proof. Always state the number (n = 5) and use the median for times, because a single slow person strongly distorts the mean.</p>
+        <p style="margin-top:14px">With five people, numbers are tendencies, not statistical proof. Always state the number (n = 5) and use the median for times, because a single slow person strongly distorts the mean. Anyone who abandons or fails a task is not included in the time; report these cases separately (e.g. “median 48 s, n = 4, one person abandoned”).</p>
 
         <h2>System Usability Scale (SUS)</h2>
         <p>John Brooke’s SUS (1996) is the most widely used usability questionnaire: ten statements, each with five levels from “strongly disagree” (1) to “strongly agree” (5). Odd-numbered statements are worded positively, even-numbered ones negatively.</p>
         <div class="grid g2">
           <div class="card soft"><div class="label">Calculation</div><p style="margin-top:10px">Odd statements: answer − 1.<br>Even statements: 5 − answer.<br>Sum of all ten values × 2.5 = SUS score from 0 to 100.</p></div>
-          <div class="card soft"><div class="label">Interpretation</div><p style="margin-top:10px">About 68 is average (Sauro). According to Bangor et al. (2009), values around 71 count as “good”, from about 85 as “excellent”. The score is not a percentage.</p></div>
+          <div class="card soft"><div class="label">Interpretation</div><p style="margin-top:10px">About 68 is average (Sauro). According to Bangor et al. (2009), values around 71 count as “good”, from about 85 as “excellent”. The score is not a percentage, and 68 is a reference value, not a pass mark.</p></div>
         </div>
         <h3 style="margin-top:28px">Worked example</h3>
         <p>Jonas (P2) filled in the questionnaire like this after testing the CampusMensa app. Convert each answer into a value from 0 to 4, add them up and calculate the SUS score from the sum. Then transfer the example into the analysis below and compare.</p>
@@ -559,7 +559,7 @@
         <p>The UEQ-S consists of eight pairs of opposites on a scale from 1 to 7. The first four measure <strong>pragmatic quality</strong> (is the app efficient and understandable?), the last four <strong>hedonic quality</strong> (is it stimulating and novel?).</p>
         <div class="grid g2">
           <div class="card soft"><div class="label">Calculation</div><p style="margin-top:10px">Each answer minus 4 gives a value from −3 to +3.<br>Pragmatic: mean of pairs 1–4.<br>Hedonic: mean of pairs 5–8.<br>Overall: mean of all eight pairs.</p></div>
-          <div class="card soft"><div class="label">Interpretation</div><p style="margin-top:10px">Above +0.8 counts as positive, below −0.8 as negative, in between as neutral. Values above +2 are rare because people avoid extreme answers.</p></div>
+          <div class="card soft"><div class="label">Interpretation</div><p style="margin-top:10px">Above +0.8 counts as positive, below −0.8 as negative, in between as neutral. Means above +2 are rare because the judgements of several people balance out and extreme answers are chosen less often. Always report pragmatic and hedonic quality separately.</p></div>
         </div>
 
         <h3 style="margin-top:28px">Worked example</h3>

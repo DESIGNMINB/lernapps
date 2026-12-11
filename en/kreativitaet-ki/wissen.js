@@ -20,11 +20,11 @@ export const quiz = [
   ['How can you compare collective diversity?','Compare solution principles across outputs','Consider only the highest-rated design'],
   ['What does elapsed time measure?','How long the task took','How much creative skill improved in the long term'],
   ['Why use a control group?','It provides a comparison for the intervention','It makes results apply to every discipline'],
-  ['What does a satisfaction survey capture?','Reported satisfaction','Usability as observed behaviour'],
+  ['What does a satisfaction survey capture?','Reported satisfaction','The effectiveness and efficiency actually achieved in a specific task'],
   ['How can long-term skill development be studied?','Repeat tasks at multiple points in time','Rate one finished design'],
   ['What makes a useful wayfinding test criterion?','It can be observed in the task','It only names a desired feeling'],
   ['How can AI help during critique?','Suggest counter-assumptions you can check','Replace observation in usability testing'],
-  ['What distinguishes innovation from a prototype?','Innovation involves practical implementation and impact','Any quickly completed prototype counts as innovation'],
+  ['What distinguishes innovation from a prototype?','An innovation is new or improved and has been brought into use or made available to users','Any quickly completed prototype counts as innovation'],
   ['Which note makes a human decision traceable?','Why a suggestion was rejected against a criterion','How many suggestions the system produced'],
   ['Why give conditions the same amount of time?','Time is an alternative explanation for differences','It forces the conditions to produce the same result']
 ];

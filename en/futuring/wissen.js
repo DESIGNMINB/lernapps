@@ -3,7 +3,7 @@
 export const terms = [
   ['Affirmative design', 'Design that confirms the existing world and optimises within the framework of market, technology and habits.'],
   ['Critical design', 'Design that questions the assumptions, values and consequences of technology and consumption. Term coined by Anthony Dunne, “Hertzian Tales” (1999).'],
-  ['Speculative design', 'Designs for possible futures that are meant to spark debate rather than be sold. Shaped by Dunne and Raby.'],
+  ['Speculative design', 'Designs for possible futures that are mainly meant to spark debate rather than primarily to be sold. Shaped by Dunne and Raby.'],
   ['A/B list', 'Juxtaposition of affirmative (A) and critical (B) design in “Speculative Everything” (Dunne and Raby 2013).'],
   ['Futuring', 'Umbrella term for methods with which futures are systematically explored and designed.'],
   ['Foresight', 'Strategic futures research: systematic thinking about possible futures in order to make better decisions today.'],
@@ -39,7 +39,7 @@ export const terms = [
 
 /* [question, answers, index correct, explanation] */
 export const quiz = [
-  ['What distinguishes critical from affirmative design?', ['Critical design is more beautiful', 'Critical design asks questions instead of solving problems', 'Critical design is always pessimistic'], 1, 'It wants to spark debate. It does not have to be pessimistic.'],
+  ['What distinguishes critical from affirmative design?', ['Critical design is more beautiful', 'Critical design mainly asks questions and makes assumptions visible', 'Critical design is always pessimistic'], 1, 'It wants to spark debate. It does not have to be pessimistic.'],
   ['Who coined the term critical design?', ['Anthony Dunne', 'Dieter Rams', 'Don Norman'], 0, 'Anthony Dunne, “Hertzian Tales” (1999).'],
   ['In which area of the futures cone do Dunne and Raby prefer to place speculative designs?', ['Probable', 'Plausible', 'Preposterous'], 1, 'Plausible: strange enough to make you think, close enough to be taken seriously.'],
   ['Why does the futures cone get wider over time?', ['Because uncertainty grows the further ahead we look', 'Because there will be more technology in the future', 'Because forecasts become more accurate'], 0, 'The further away, the more futures are conceivable.'],

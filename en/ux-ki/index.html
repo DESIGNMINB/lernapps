@@ -114,7 +114,7 @@
           <div class="card key"><h3>Images</h3><p>Generating, commissioning, judging and editing: from diffusion via the visual language of photography and film to inpainting and relighting.</p></div>
           <div class="card key"><h3>Processes</h3><p>Where AI really helps in human-centred design, what workflows with several tools look like and how to check AI screens for accessibility.</p></div>
           <div class="card key"><h3>Judgement</h3><p>How to tell good AI images from generic ones and which errors are typical, even when the result looks perfect.</p></div>
-          <div class="card key"><h3>Responsibility</h3><p>Copyright, labelling duties under the EU AI Act, provenance with C2PA, bias and clean documentation of your process.</p></div>
+          <div class="card key"><h3>Responsibility</h3><p>Copyright, transparency obligations under the EU AI Act, provenance with C2PA, bias and clean documentation of your process.</p></div>
         </div>
         <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Further reading:</strong> An overview of how AI changes UX work as a whole is given in the chapter “Future of Design” in <a href="../ux-grundlagen/#ai_ux">learning module 09 · UX Fundamentals</a>. How to test AI-supported designs with real people is shown in <a href="../ux-evaluation/">learning module 11 · UX &amp; Evaluation</a>.</p></div>
 
@@ -680,7 +680,7 @@
 
         <h2>Three things you measure</h2>
         <div class="grid g3">
-          <div class="card"><h3>Contrast</h3><p class="small muted">Text at least 4.5:1, large text 3:1 (1.4.3). Icons, input borders and states at least 3:1 (1.4.11). AI aesthetics with light grey text on white often fail here. On mobile, sunlight adds to the problem.</p></div>
+          <div class="card"><h3>Contrast</h3><p class="small muted">Text at least 4.5:1, large text 3:1 (1.4.3). Visual information needed to identify controls, states and required graphics, such as icons or field borders without any other indicator, at least 3:1 against adjacent colours (1.4.11; inactive components excepted). AI aesthetics with light grey text on white often fail here. On mobile, sunlight adds to the problem.</p></div>
           <div class="card"><h3>Focus</h3><p class="small muted">Focus must be visible (2.4.7) and must not be hidden by banners or sticky bars (2.4.11, new in 2.2). Without focus, keyboard use is blind.</p></div>
           <div class="card"><h3>Touch targets</h3><p class="small muted">At least 24 × 24 CSS pixels or enough spacing (2.5.8). The platforms recommend more: 44 pt on iOS, 48 dp on Android. Small targets cause mistakes on the move and one-handed.</p></div>
         </div>
@@ -776,21 +776,21 @@
         </div>
         <p><strong>Consequence:</strong> check both your own protection of the result and third-party rights in the output.</p>
 
-        <h2>EU AI Act: labelling obligation</h2>
+        <h2>EU AI Act: transparency obligations under Art. 50</h2>
         <ol class="ki-time">
           <li><b>February 2025</b>Bans on unacceptable AI practices such as social scoring</li>
           <li><b>August 2025</b>Governance and transparency obligations for providers of general-purpose AI models</li>
-          <li class="now"><b>August 2026</b>Transparency obligations under Art. 50 apply. High-risk rules were postponed by the “Digital Omnibus” (Annex III to 12/2027, Annex I to 08/2028)</li>
+          <li class="now"><b>August 2026</b>Transparency obligations under Art. 50 apply. High-risk rules were postponed by the “AI Omnibus” (in force since 27 July 2026) (Annex III to 12/2027, Annex I to 08/2028)</li>
           <li><b>August 2027</b>Transition period ends for models placed on the market before August 2025</li>
         </ol>
         <div class="grid g2">
-          <div class="card key"><h3>For you as a designer</h3><p class="small muted">Deepfakes, that is deceptively real depictions of real people, places or events, must be visibly disclosed (Art. 50(4)).</p></div>
-          <div class="card key"><h3>For tool providers</h3><p class="small muted">AI output must be marked in a machine-readable way, for example with C2PA metadata or watermarks (Art. 50(2)). The transition period for existing systems ended on 2 December 2026.</p></div>
+          <div class="card key"><h3>For you as a designer</h3><p class="small muted">Anyone using an AI system (deployer) must disclose deepfakes as artificially generated or manipulated (Art. 50(4)). Deepfakes are AI-generated or manipulated image, audio or video content that resembles existing persons, objects, places, entities or events and would falsely appear to be authentic (Art. 3(60)). For evidently artistic, satirical or fictional works, a notice that does not hamper the display of the work is sufficient. AI-generated text published to inform the public on matters of public interest must be disclosed, unless it has undergone human review or editorial control and someone holds editorial responsibility. There is no blanket obligation to visibly label every AI image.</p></div>
+          <div class="card key"><h3>For tool providers</h3><p class="small muted">Providers of generative AI systems must mark outputs in a machine-readable format and make them detectable as artificial, for example with C2PA metadata or watermarks (Art. 50(2)). Exceptions include assistive functions for standard editing. For systems placed on the market before 2 August 2026, the transition period ended on 2 December 2026. Commission guidelines and a voluntary code of practice (2026) set out the obligations in more detail.</p></div>
         </div>
         <p>Violations can be fined up to €15 million or 3% of worldwide annual turnover.</p>
 
         <h2>C2PA and Content Credentials</h2>
-        <p>The Coalition for Content Provenance and Authenticity, founded in 2021 by Adobe, Arm, BBC, Intel, Microsoft and Truepic among others, has developed an open standard for provenance. Cryptographically signed metadata in the file records who created an image, with which tools, whether AI was involved and which edits followed. Tampering breaks the signature. The metadata can, however, be removed.</p>
+        <p>The Coalition for Content Provenance and Authenticity, founded in 2021 by Adobe, Arm, BBC, Intel, Microsoft and Truepic among others, has developed an open standard for provenance. Cryptographically signed metadata in the file records who created an image, with which tools, whether AI was involved and which edits followed. Tampering breaks the signature. The metadata can, however, be removed. Important: valid provenance shows where a file comes from and that it has not changed since, not that its content is true.</p>
         <div class="grid g3">
           <div class="card"><div class="label">Layer 1</div><h3>Metadata</h3><p class="small muted">Signed C2PA information directly in the file.</p></div>
           <div class="card"><div class="label">Layer 2</div><h3>Invisible watermarks</h3><p class="small muted">Changes in the pixels that survive compression.</p></div>
@@ -1036,6 +1036,6 @@
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=20261207a"></script>
+<script src="app.js?v=20261211a"></script>
 </body>
 </html>

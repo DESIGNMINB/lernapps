@@ -249,7 +249,7 @@ export const terms = [
   ['Volksempfänger', 'People’s receiver: inexpensive radio from 1933 that served to spread National Socialist propaganda.'],
   ['World’s fair', 'International showcase of industry and design, the first in London in 1851.'],
   ['Werkbund', 'Deutscher Werkbund, association of art, craft and industry founded in 1907.'],
-  ['VKhUTEMAS', 'Higher Art and Technical Workshops in Moscow (1920–1930), counterpart to the Bauhaus.'],
+  ['VKhUTEMAS', 'Higher Art and Technical Workshops in Moscow (1920–1930), an independent Soviet reform school with parallels to the Bauhaus.'],
   ['Wiener Werkstätte', 'Production cooperative for arts and crafts founded in Vienna in 1903.'],
   ['Circular design', 'Design that plans for repair, reuse and recycling from the outset.'],
   ['Anonymous design', 'Objects whose form has developed over generations through use, material and manufacture, without a known author, such as scissors or the iron pot.'],

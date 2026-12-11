@@ -6,8 +6,8 @@ export const chapters = [
     lead: 'Design löst meist Probleme: Es macht Produkte nutzbar, schöner und erfolgreicher. Critical Design dreht die Richtung um. Es entwirft, um Fragen zu stellen, Annahmen sichtbar zu machen und über wünschenswerte Zukünfte zu streiten.',
     sections: [
       { h: 'Affirmatives und kritisches Design', p: [
-        'Der größte Teil der Gestaltung ist <b>affirmativ</b>: Er bestätigt die Welt, wie sie ist, und optimiert sie im Rahmen bestehender Märkte, Technologien und Gewohnheiten. Gute UX-Arbeit gehört dazu. Sie fragt, wie ein Produkt nutzbar wird, selten aber, ob es dieses Produkt überhaupt geben sollte.',
-        'Den Begriff <b>Critical Design</b> prägte Anthony Dunne Ende der 1990er-Jahre am Royal College of Art in London, bekannt geworden durch sein Buch „Hertzian Tales“ (1999). Gemeinsam mit Fiona Raby entwickelte er daraus das <b>Speculative Design</b>: Entwürfe, die nicht verkauft, sondern ausgestellt und diskutiert werden. In „Speculative Everything“ (2013) stellen Dunne und Raby beide Haltungen in einer Liste gegenüber, die sie „A/B“ nennen.'
+        'Der größte Teil der Gestaltung ist <b>affirmativ</b>: Er bestätigt die Welt, wie sie ist, und optimiert sie im Rahmen bestehender Märkte, Technologien und Gewohnheiten. Viel UX-Arbeit gehört dazu, auch wenn UX nicht grundsätzlich affirmativ ist. Sie fragt, wie ein Produkt nutzbar wird, selten aber, ob es dieses Produkt überhaupt geben sollte.',
+        'Den Begriff <b>Critical Design</b> prägte Anthony Dunne Ende der 1990er-Jahre am Royal College of Art in London, bekannt geworden durch sein Buch „Hertzian Tales“ (1999). Gemeinsam mit Fiona Raby entwickelte er daraus das <b>Speculative Design</b>: Entwürfe, die vor allem Diskussionen anstoßen sollen, oft in Ausstellungen, Publikationen oder Workshops, statt in erster Linie verkauft zu werden. Ausstellung und Verkauf sind dabei kein definierendes Merkmal. In „Speculative Everything“ (2013) stellen Dunne und Raby beide Haltungen in einer Liste gegenüber, die sie „A/B“ nennen.'
       ] },
       { h: 'Probieren Sie es aus: die A/B-Liste', p: ['Jede Karte zeigt eine Eigenschaft affirmativen Designs (A). Drehen Sie sie um, um das Gegenstück im kritischen Design (B) zu sehen. Die Begriffe sind übersetzt, das englische Original steht klein darunter.'], demo: 'ab' },
       { h: 'Was kritisches Design leistet und was nicht', p: [
@@ -32,7 +32,7 @@ export const chapters = [
     sections: [
       { h: 'Herkunft', p: [
         'Das Modell stammt aus der Zukunftsforschung. Charles Taylor sprach 1990 von einem „cone of plausibility“. Trevor Hancock und Clement Bezold unterschieden 1994 mögliche, plausible, wahrscheinliche und wünschenswerte Zukünfte. Joseph Voros arbeitet seit 2000 mit dem Kegel und erweiterte ihn nach und nach, unter anderem um „preposterous“. Seine heutige Fassung (2017) nennt außerdem „projected“ und fasst alles Denkbare als „potential“ zusammen. Dunne und Raby machten den Kegel in „Speculative Everything“ (2013) im Design bekannt.',
-        'Der Kegel beginnt in der Gegenwart. Je weiter man in die Zukunft blickt, desto größer wird die Unsicherheit und desto breiter der Kegel. Die Bereiche liegen ineinander: Jede wahrscheinliche Zukunft ist auch plausibel, jede plausible auch möglich.'
+        'Der Kegel beginnt in der Gegenwart. Je weiter man in die Zukunft blickt, desto größer wird die Unsicherheit und desto breiter der Kegel. Die Bereiche liegen ineinander: Jede wahrscheinliche Zukunft ist auch plausibel, jede plausible auch möglich. Der Kegel ist ein qualitatives Denkwerkzeug, kein mathematisches Prognosemodell: Breite und Grenzen der Bereiche sind nicht gemessen.'
       ] },
       { h: 'Probieren Sie es aus: der Kegel bis 2050', p: ['Bewegen Sie den Regler auf der Zeitachse und beobachten Sie, wie der Kegel breiter wird. Wählen Sie einen Bereich, um Definition und ein Beispiel aus der Medieninformatik zu sehen. Mit der Tastatur erreichen Sie die Bereiche über die Schaltflächen unter der Grafik.'], demo: 'kegel' },
       { h: 'Die Bereiche im Überblick', table: {
@@ -86,7 +86,7 @@ export const chapters = [
     ],
     task: { title: 'Ihr Signal', text: 'Notieren Sie ein schwaches Signal, das Ihnen in den letzten Wochen aufgefallen ist.', fields: ['Signal und Quelle', 'STEEPLE-Bereich', 'Zwei Folgen im ersten Ring, je eine Folge im zweiten Ring'] },
     merke: [
-      'Schwache Signale (Ansoff 1975) sind frühe Hinweise, Trends verdichtete Signale, Megatrends langfristige globale Entwicklungen. Wild Cards sind unwahrscheinlich, aber folgenreich.',
+      'Schwache Signale (Ansoff 1975) sind frühe, unsichere Hinweise und keine sicheren Trends, Trends verdichtete Signale, Megatrends langfristige globale Entwicklungen. Wild Cards sind unwahrscheinlich, aber folgenreich.',
       'STEEPLE: Social, Technological, Economic, Environmental, Political, Legal, Ethical.',
       'Futures Wheel, Szenario-Achsen und drei Horizonte ordnen Folgen, Unsicherheiten und Übergänge.',
       'Design Fiction setzt diegetische Prototypen ein: Artefakte aus einer erfundenen Zukunft, die so tun, als gäbe es sie längst.'
@@ -101,7 +101,7 @@ export const chapters = [
         'Sie wirken alltäglich: eine Wohnung, ein Katalog, ein Haushaltsgerät. Das macht die Zukunft glaubwürdig.',
         'Sie zeigen nicht nur Technik, sondern Folgen für Menschen, Beziehungen und Macht.',
         'Sie geben keine Antwort, sondern stellen eine Frage an das Publikum.',
-        'Sie werden ausgestellt, gezeigt und diskutiert, nicht verkauft.'
+        'Sie sollen vor allem gezeigt und diskutiert werden, etwa in Ausstellungen oder Workshops; der Verkauf ist meist nicht ihr Zweck.'
       ] },
       { h: 'Kritik: Wessen Zukünfte?', p: [
         'Luiza Prado de O. Martins und Pedro Oliveira veröffentlichten 2014 den Essay „Questioning the ‚critical‘ in Speculative &amp; Critical Design“. Ihr Vorwurf: Viele Projekte entstehen in wohlhabenden europäischen Hochschulen und Museen. Sie stellen Dystopien vor, die für viele Menschen anderswo längst Alltag sind, und übersehen Fragen von Klasse, Geschlecht und Herkunft. Die Kritik am Bestehenden bleibe so selbst privilegiert.',

@@ -4,22 +4,22 @@ export const UX_LAWS_DATA: UxLaw[] = [
   {
     id: "hicks-law",
     name: "Hick's Law",
-    description: "Die Zeit, die für eine Entscheidung benötigt wird, steigt logarithmisch mit der Anzahl und Komplexität der Auswahlmöglichkeiten.",
-    takeaway: "Reduzieren Sie die Auswahlmöglichkeiten, wenn schnelle Entscheidungen gefordert sind (z. B. Navigation, Checkout).",
+    description: "Das Hick-Hyman-Gesetz (Hick 1952, Hyman 1953) beschreibt unter bestimmten experimentellen Bedingungen den Zusammenhang zwischen Entscheidungszeit und Informationsgehalt der Auswahlalternativen. Bei gleich wahrscheinlichen Alternativen steigt die Zeit logarithmisch mit ihrer Anzahl.",
+    takeaway: "Wenn schnelle Entscheidungen gefordert sind (z. B. Navigation, Checkout), helfen weniger oder gut gruppierte Alternativen. Bei vertrauten Menüs, in denen Menschen gezielt suchen, gilt das Gesetz nur eingeschränkt.",
     category: "Psychologie"
   },
   {
     id: "fitts-law",
     name: "Fitts's Law",
-    description: "Die Zeit zum Erreichen eines Ziels hängt logarithmisch vom Verhältnis der Distanz zur Zielbreite ab (T = a + b · log₂(D/W + 1)).",
-    takeaway: "Machen Sie wichtige Buttons groß und nah am Ausgangspunkt. Kleine Ziele in großer Entfernung sind schwer zu treffen.",
-    category: "Heuristik"
+    description: "Empirisch gut belegtes quantitatives Modell der motorischen Zielerfassung (Fitts 1954): Die Zeit zum Erreichen eines Ziels hängt logarithmisch vom Verhältnis der Distanz zur Zielbreite ab, hier in der Shannon-Form T = a + b · log₂(D/W + 1). Die Konstanten a und b werden für Gerät und Aufgabe experimentell bestimmt.",
+    takeaway: "Daraus abgeleitete Faustregel: Machen Sie wichtige Buttons groß und nah am Ausgangspunkt. Kleine Ziele in großer Entfernung sind schwer zu treffen.",
+    category: "Psychologie"
   },
   {
     id: "jakobs-law",
     name: "Jakob's Law",
-    description: "Nutzende verbringen die meiste Zeit auf anderen Websites. Sie erwarten, dass Ihre Seite so funktioniert wie alle anderen.",
-    takeaway: "Nutzen Sie bekannte Design-Patterns. Erfinden Sie das Rad nicht neu (z. B. Warenkorb oben rechts).",
+    description: "Faustregel nach Jakob Nielsen: Nutzende verbringen die meiste Zeit auf anderen Websites und bringen von dort Erwartungen mit. Vorerfahrungen mit bekannten Produkten können den Lernaufwand reduzieren.",
+    takeaway: "Nutzen Sie etablierte Konventionen, wo sie zur Aufgabe passen (z. B. Warenkorb oben rechts). Abweichungen brauchen einen erkennbaren Nutzen.",
     category: "Prinzip"
   },
   {
@@ -32,14 +32,14 @@ export const UX_LAWS_DATA: UxLaw[] = [
   {
     id: "parkinsons-law",
     name: "Parkinson's Law",
-    description: "Arbeit dehnt sich in genau dem Maß aus, wie Zeit für ihre Erledigung zur Verfügung steht.",
-    takeaway: "Reduzieren Sie die Zeit, die für eine Aufgabe benötigt wird, durch Autofill und intelligente Standards.",
+    description: "Ursprünglich satirische Faustregel über Bürokratie (C. Northcote Parkinson, 1955): Arbeit dehnt sich in dem Maß aus, wie Zeit für ihre Erledigung zur Verfügung steht. Kein experimentell abgesichertes HCI-Gesetz.",
+    takeaway: "Als Denkanstoß: Klare Zeitrahmen und schlanke Abläufe können Aufgaben straffen. Autofill und gute Voreinstellungen sparen Zeit, folgen aber nicht aus diesem Gesetz, sondern sind eigene Gestaltungsmittel.",
     category: "Prinzip"
   },
   {
     id: "peak-end-rule",
     name: "Peak-End Rule",
-    description: "Menschen beurteilen eine Erfahrung anhand dessen, wie sie sich auf dem Höhepunkt und am Ende anfühlte, nicht anhand des Durchschnitts.",
+    description: "Nach Kahneman u. a. (1993) können besonders intensive Momente und das Ende bei der rückblickenden Bewertung bestimmter Erfahrungen überproportional wirken, die Dauer tritt dabei oft zurück. Eine universelle Regel ist das nicht.",
     takeaway: "Achten Sie besonders auf die intensivsten Momente (positiv/negativ) und das Ende einer User Journey (z. B. Erfolgsmeldung).",
     category: "Psychologie"
   },
@@ -67,8 +67,8 @@ export const UX_LAWS_DATA: UxLaw[] = [
   {
     id: "zeigarnik-effect",
     name: "Zeigarnik Effect",
-    description: "Menschen erinnern sich besser an unvollendete oder unterbrochene Aufgaben als an abgeschlossene.",
-    takeaway: "Nutzen Sie Fortschrittsbalken, um Nutzende zu motivieren, unvollständige Profile oder Prozesse abzuschließen.",
+    description: "Nach Bluma Zeigarnik (1927) werden unterbrochene Aufgaben unter bestimmten Bedingungen besser erinnert als abgeschlossene; Replikationen sind uneinheitlich. Davon zu unterscheiden ist die Neigung, unterbrochene Aufgaben wieder aufzunehmen (Ovsiankina-Effekt).",
+    takeaway: "Fortschrittsanzeigen können offene Schritte sichtbar machen und zur Wiederaufnahme einladen. Eine höhere Abschlussquote ist damit nicht garantiert und sollte getestet werden.",
     category: "Psychologie"
   },
   {
@@ -98,7 +98,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   { term: 'Gestaltgesetze', definition: 'Regeln der menschlichen Wahrnehmung, die beschreiben, wie Menschen visuelle Elemente in Gruppen oder Mustern organisieren.', category: 'Psychologie' },
   { term: 'Heatmap', definition: 'Grafische Darstellung von Daten, bei der Werte durch Farben repräsentiert werden (oft genutzt für Klick- oder Scroll-Verhalten).', category: 'Testing' },
   { term: 'Heuristik', definition: 'Eine Daumenregel oder Best Practice, die hilft, Probleme schnell (wenn auch nicht immer perfekt) zu lösen.', category: 'Grundlagen' },
-  { term: 'Hick\'s Law', definition: 'Besagt, dass die Zeit, die für eine Entscheidung benötigt wird, logarithmisch mit der Anzahl der Auswahlmöglichkeiten steigt.', category: 'Psychologie' },
+  { term: 'Hick\'s Law', definition: 'Hick-Hyman-Gesetz: beschreibt unter bestimmten experimentellen Bedingungen den Zusammenhang zwischen Entscheidungszeit und Informationsgehalt der Alternativen; bei gleich wahrscheinlichen Alternativen steigt die Zeit logarithmisch mit ihrer Anzahl.', category: 'Psychologie' },
   { term: 'Information Architecture (IA)', definition: 'Die strukturelle Gestaltung von Informationsumgebungen; die Kunst und Wissenschaft des Organisierens und Etikettierens.', category: 'Grundlagen' },
   { term: 'Iterativ', definition: 'Ein Prozess, bei dem Lösungen durch wiederholte Zyklen von Entwurf, Prototyping und Testen schrittweise verbessert werden.', category: 'Prozess' },
   { term: 'KPI (Key Performance Indicator)', definition: 'Eine messbare Kennzahl, die zeigt, wie effektiv ein Unternehmen die wichtigsten Geschäftsziele erreicht.', category: 'Metriken' },

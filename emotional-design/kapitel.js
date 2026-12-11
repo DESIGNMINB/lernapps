@@ -47,7 +47,7 @@ export const chapters = [
     sections: [
       { h: 'Warum Gefühle für Usability zählen', p: [
         'Norman beginnt sein Buch mit drei Teekannen aus seiner Sammlung: einer absichtlich unbrauchbaren, einer schönen und einer klug konstruierten. Er besitzt sie, obwohl nur eine davon wirklich praktisch ist. Seine These: Wir bewerten Dinge nicht nur danach, wie gut sie funktionieren.',
-        'Schon 1995 hatten Masaaki Kurosu und Kaori Kashimura beobachtet, dass Testpersonen schöner gestaltete Geldautomaten-Oberflächen auch für leichter bedienbar hielten. Dieser <b>Ästhetik-Usability-Effekt</b> erklärt Normans Satz „Attractive things work better“: Positive Gefühle machen Menschen geduldiger und kreativer, kleine Hürden fallen weniger ins Gewicht.'
+        'Schon 1995 hatten Masaaki Kurosu und Kaori Kashimura beobachtet, dass Testpersonen schöner gestaltete Geldautomaten-Oberflächen auch für leichter bedienbar hielten. Gemessen wurde die <i>wahrgenommene</i>, nicht die tatsächliche Bedienbarkeit. Auf diesen <b>Ästhetik-Usability-Effekt</b> stützt Norman seinen Satz „Attractive things work better“: Positive Gefühle können Menschen in vielen Situationen geduldiger und flexibler im Denken machen, sodass kleine Hürden weniger ins Gewicht fallen. Wie stark das wirkt, hängt von Aufgabe und Kontext ab.'
       ], img: ['objekte'] },
       { h: 'Die drei Ebenen nach Norman', table: {
         head: ['Ebene', 'Worum es geht', 'Leitfrage', 'Beispiel im Interface'],

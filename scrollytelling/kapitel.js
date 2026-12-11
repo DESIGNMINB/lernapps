@@ -244,7 +244,7 @@ export const chapters = [
     sections: [
       { h: 'Bewegung kann krank machen', p: [
         'Menschen mit Störungen des Gleichgewichtssinns reagieren auf großflächige Bewegung, Parallax und Zoom mit Schwindel, Übelkeit oder Kopfschmerzen. Deshalb bieten Betriebssysteme die Einstellung „Bewegung reduzieren“ an. Webseiten können sie über die CSS-Abfrage <code>prefers-reduced-motion</code> auslesen und Effekte abschalten oder abschwächen.',
-        'Die Richtlinien für barrierefreie Webinhalte (WCAG) verlangen, dass sich durch Interaktion ausgelöste Bewegung abschalten lässt (Erfolgskriterium 2.3.3, Stufe AAA), und dass sich automatisch laufende Bewegung, die länger als fünf Sekunden dauert, anhalten lässt (2.2.2, Stufe A). Ein endloses Laufband braucht also einen Pausenknopf. Wie Sie Bewegung reduzieren, ohne Rückmeldung zu verlieren, zeigt <a href="../ux-animation/#zugang">UX &amp; Animation, Barrierefreie Bewegung</a>.'
+        'Die Richtlinien für barrierefreie Webinhalte (WCAG) verlangen, dass sich durch Interaktion ausgelöste Bewegung abschalten lässt (Erfolgskriterium 2.3.3, Stufe AAA), und dass sich automatisch startende Bewegung, die länger als fünf Sekunden dauert und neben anderem Inhalt läuft, pausieren, beenden oder ausblenden lässt, sofern sie nicht wesentlich ist (2.2.2, Stufe A). Ein endloses Laufband braucht also einen Pausenknopf. Wie Sie Bewegung reduzieren, ohne Rückmeldung zu verlieren, zeigt <a href="../ux-animation/#zugang">UX &amp; Animation, Barrierefreie Bewegung</a>.'
       ] },
       { h: 'Inhalt darf nicht von Effekten abhängen', list: [
         'Jeder Text und jede Grafik muss auch ohne Animation sichtbar und verständlich sein.',

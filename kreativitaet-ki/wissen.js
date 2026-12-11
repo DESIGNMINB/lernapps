@@ -61,11 +61,11 @@ export const quiz = [
   ['Wie vergleichen Sie kollektive Vielfalt?', 'Lösungsprinzipien über mehrere Ergebnisse hinweg vergleichen', 'Nur den am besten bewerteten Entwurf betrachten'],
   ['Welche Aussage stützt eine Messung der Bearbeitungszeit?', 'Wie lange die gemessene Aufgabe dauerte', 'Wie stark die kreative Kompetenz langfristig zunahm'],
   ['Wofür ist eine Kontrollgruppe nützlich?', 'Sie bietet eine Vergleichsbedingung für die untersuchte Intervention', 'Sie macht den Befund automatisch auf jede Disziplin übertragbar'],
-  ['Was misst eine Befragung zur Zufriedenheit?', 'Die berichtete Zufriedenheit', 'Die Gebrauchstauglichkeit als beobachtetes Verhalten'],
+  ['Was misst eine Befragung zur Zufriedenheit?', 'Die berichtete Zufriedenheit', 'Die tatsächlich erreichte Effektivität und Effizienz bei einer konkreten Aufgabe'],
   ['Wie lässt sich langfristige Kompetenzentwicklung untersuchen?', 'Mit wiederholten Aufgaben über mehrere Zeitpunkte', 'Mit einer einzigen Bewertung eines fertigen Entwurfs'],
   ['Woran erkennen Sie ein gutes Kriterium für einen Orientierungstest?', 'Es ist in der Aufgabe beobachtbar', 'Es nennt nur die gewünschte Stimmung'],
   ['Welche Rolle kann KI in einer Kritikphase übernehmen?', 'Gegenannahmen für eine eigene Prüfung vorschlagen', 'Die Beobachtung in Nutzungstests ersetzen'],
-  ['Was unterscheidet einen Prototyp von einer Innovation?', 'Innovation setzt praktische Umsetzung und Wirkung voraus', 'Jeder schnell fertiggestellte Prototyp ist eine Innovation'],
+  ['Was unterscheidet einen Prototyp von einer Innovation?', 'Eine Innovation ist neu oder verbessert und wurde eingeführt oder zur Nutzung bereitgestellt', 'Jeder schnell fertiggestellte Prototyp ist eine Innovation'],
   ['Welche Notiz macht menschliche Entscheidungen nachvollziehbar?', 'Warum ein Vorschlag anhand eines Kriteriums verworfen wurde', 'Wie viele Vorschläge das System ausgegeben hat'],
   ['Warum sollten zwei Versuchsbedingungen gleich lange dauern?', 'Zeit ist eine mögliche alternative Erklärung für Unterschiede', 'Damit beide Bedingungen dieselben Ergebnisse liefern']
 ];

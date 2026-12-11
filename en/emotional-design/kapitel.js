@@ -47,7 +47,7 @@ export const chapters = [
     sections: [
       { h: 'Why feelings matter for usability', p: [
         'Norman begins his book with three teapots from his collection: a deliberately unusable one, a beautiful one and a cleverly constructed one. He owns them although only one of them is really practical. His thesis: we do not judge things only by how well they work.',
-        'As early as 1995, Masaaki Kurosu and Kaori Kashimura had observed that test participants also considered more beautifully designed ATM interfaces easier to use. This <b>aesthetic-usability effect</b> explains Norman’s sentence “Attractive things work better”: positive feelings make people more patient and creative, and small hurdles carry less weight.'
+        'As early as 1995, Masaaki Kurosu and Kaori Kashimura had observed that test participants also considered more beautifully designed ATM interfaces easier to use. What was measured was <i>perceived</i>, not actual usability. Norman bases his sentence “Attractive things work better” on this <b>aesthetic-usability effect</b>: positive feelings can make people more patient and more flexible in their thinking in many situations, so that small hurdles carry less weight. How strong this is depends on task and context.'
       ], img: ['objekte'] },
       { h: 'The three levels according to Norman', table: {
         head: ['Level', 'What it is about', 'Guiding question', 'Example in the interface'],

@@ -156,7 +156,7 @@
         <figure class="media"><img src="media/satzspiegel.webp" alt="Aufgeschlagenes Buch mit breiten Rändern, auf der rechten Seite liegt Transparentpapier mit gezeichneten Diagonalen und Hilfslinien, daneben Zirkel und Bleistift" loading="lazy" width="1600" height="900"><figcaption>Klassische Buchseite mit Konstruktionslinien auf Transparentpapier. KI-generiert mit Magnific. Die Linien im Bild sind nicht maßgenau.</figcaption></figure>
 
         <h2>Formate: die DIN-A-Reihe</h2>
-        <p>Die Papierformate nach DIN EN ISO 216 haben ein Seitenverhältnis von 1 : √2 (etwa 1 : 1,414). Halbiert man ein Blatt an der langen Seite, entsteht das nächstkleinere Format mit demselben Verhältnis. A0 hat eine Fläche von genau einem Quadratmeter.</p>
+        <p>Die Papierformate nach DIN EN ISO 216 haben ein Seitenverhältnis von 1 : √2 (etwa 1 : 1,414). Halbiert man ein Blatt an der langen Seite, entsteht das nächstkleinere Format mit demselben Verhältnis. Das A0-Format basiert auf einer theoretischen Fläche von einem Quadratmeter; die Normmaße sind auf Millimeter gerundet (841 × 1189 mm = 0,999949 m²).</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Format</th><th>Maße in mm</th><th>Typischer Einsatz</th></tr></thead>
@@ -250,7 +250,7 @@
               <tr><td><strong>2</strong></td><td>sachlich, gut lesbar, symmetrisch</td><td>Fachzeitschrift, Bericht</td></tr>
               <tr><td><strong>3–4</strong></td><td>flexibel, Bilder über 1–4 Spalten</td><td>Magazin, Broschüre, Folien</td></tr>
               <tr><td><strong>5–6</strong></td><td>dicht, viele Kombinationen</td><td>Zeitung, Katalog, Plakatreihe</td></tr>
-              <tr><td><strong>12</strong></td><td>maximal teilbar (1, 2, 3, 4, 6, 12)</td><td>Website, App, Design-System</td></tr>
+              <tr><td><strong>12</strong></td><td>vielfach ganzzahlig teilbar (1, 2, 3, 4, 6, 12)</td><td>Website, App, Design-System</td></tr>
             </tbody>
           </table>
         </div>
@@ -304,7 +304,7 @@
           <li><b>Grundschrift festlegen.</b> Zum Beispiel 9 pt mit 12 pt Zeilenabstand. Der Zeilenabstand ist das Rastermaß.</li>
           <li><b>Satzspiegelhöhe anpassen.</b> Sie sollte ein ganzes Vielfaches des Rastermaßes sein, damit die letzte Zeile genau auf dem Fußsteg steht.</li>
           <li><b>Überschriften einpassen.</b> Ihr Zeilenabstand und ihre Abstände nach oben und unten ergeben zusammen ein Vielfaches des Rastermaßes, z. B. 24 pt.</li>
-          <li><b>Bilder einpassen.</b> Bildoberkanten stehen auf der Versalhöhe der ersten Zeile, Unterkanten auf einer Grundlinie.</li>
+          <li><b>Bilder einpassen.</b> Eine mögliche Konvention in diesem Verfahren: Bildoberkanten stehen auf der Versalhöhe der ersten Zeile, Unterkanten auf einer Grundlinie. Andere Raster setzen Bildkanten etwa auf Zeilenober- oder Rasterlinien.</li>
           <li><b>Halbe Schritte erlauben.</b> Für Bildunterschriften und Fußnoten darf ein halbes Rastermaß gelten. Sie treffen dann jede zweite Linie.</li>
         </ol>
 
@@ -387,7 +387,7 @@
           <svg class="lr-eye" id="eye-svg" viewBox="0 0 600 340" role="img" aria-labelledby="eye-cap"></svg>
           <p class="small" id="eye-cap" role="status"></p>
         </div>
-        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Goldener Schnitt und Drittelregel:</strong> Der Goldene Schnitt teilt eine Strecke im Verhältnis 1 : 1,618. Die Drittelregel ist seine einfache Näherung. Beides sind Ausgangspunkte für spannungsvolle Teilungen, keine Gesetze. Ein mittig gesetztes Motiv kann genauso stark sein, wenn Ruhe und Symmetrie gewollt sind.</p></div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Goldener Schnitt und Drittelregel:</strong> Der Goldene Schnitt teilt eine Strecke im Verhältnis 1 : 1,618, also etwa 38,2 zu 61,8 %. Die Drittelregel ist eine eigenständige kompositorische Faustregel mit ähnlichem, aber anderem Teilungsverhältnis (33,3 zu 66,7 %). Beides sind Ausgangspunkte für spannungsvolle Teilungen, keine Gesetze. Ein mittig gesetztes Motiv kann genauso stark sein, wenn Ruhe und Symmetrie gewollt sind.</p></div>
         <div class="pager" data-pager></div>
       </div>
     </section>
@@ -397,7 +397,7 @@
       <div class="wrap">
         <span class="eyebrow">Kapitel 07</span>
         <h1>Das responsive 12-Spalten-Raster</h1>
-        <p class="lead">Eine Website hat kein festes Format. Sie wird auf Smartphones mit 360 px Breite genauso gelesen wie auf Monitoren mit 2.560 px. Ein responsives Raster ändert deshalb an festgelegten Breiten, den Breakpoints, die Zahl der Spalten und die Abstände. Die Inhalte fließen neu, die Ordnung bleibt.</p>
+        <p class="lead">Eine Website hat kein festes Format. Sie wird auf Smartphones mit 360 CSS-Pixeln Breite genauso gelesen wie auf Monitoren mit 2.560 CSS-Pixeln. CSS-Pixel sind eine geräteunabhängige Einheit; die Zahl der Gerätepixel ist je nach Bildschirmdichte höher. Ein responsives Raster ändert deshalb an festgelegten Breiten, den Breakpoints, die Zahl der Spalten und die Abstände. Die Inhalte fließen neu, die Ordnung bleibt.</p>
         <hr class="rule">
         <figure class="media"><img src="media/responsive.webp" alt="Laptop, Tablet und Smartphone nebeneinander zeigen dieselbe Website mit Karten in drei, zwei und einer Spalte" loading="lazy" width="1600" height="900"><figcaption>Ein Inhalt, drei Raster: drei Spalten am Laptop, zwei am Tablet, eine am Smartphone. KI-generiert mit Magnific.</figcaption></figure>
 
@@ -609,7 +609,7 @@ natürliche Farben, Augenhöhe, 35 mm. Ohne Text, ohne Logos.</pre>
         <ul class="list">
           <li><strong>Bildrechte am Ausgangsbild:</strong> Bearbeiten Sie nur Bilder, an denen Sie die nötigen Rechte haben. Eine Bearbeitung macht ein fremdes Bild nicht zu Ihrem.</li>
           <li><strong>Personen:</strong> Gesichter, Körper und Umgebung realer Menschen nicht verfälschen. Für Personenbilder gilt das Recht am eigenen Bild.</li>
-          <li><strong>Kennzeichnung:</strong> Die KI-Verordnung der EU (AI Act, Art. 50) verlangt, dass täuschend echte KI-Inhalte erkennbar sind. Kennzeichnen Sie generierte und stark bearbeitete Bilder in der Bildunterschrift oder im Bildnachweis, so wie in diesem Modul.</li>
+          <li><strong>Kennzeichnung:</strong> Die KI-Verordnung der EU (AI Act, Art. 50) verlangt, dass Deepfakes, also täuschend echte KI-Darstellungen realer Personen, Orte oder Ereignisse, offengelegt werden; Anbieter markieren KI-Ausgaben zusätzlich maschinenlesbar. Eine Pflicht für jedes KI-Bild besteht nicht. Als gute Praxis kennzeichnen Sie generierte und stark bearbeitete Bilder trotzdem in der Bildunterschrift oder im Bildnachweis, so wie in diesem Modul.</li>
           <li><strong>Herkunftsdaten:</strong> Viele Werkzeuge schreiben Content Credentials (C2PA) in die Datei. Entfernen Sie sie nicht.</li>
         </ul>
         <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Vertiefung:</strong> Inpainting, Outpainting und Relighting mit eigenen Beispielen, dazu Urheberrecht und Ethik, behandelt das <a href="../ux-ki/#bearbeitung">Lernmodul 13 UX &amp; KI</a>. Copy Space im Raster und Outpainting für responsive Formate üben Sie in der <a href="../kibildlab_exkurs/">KI-Bild-App</a>. In <a href="#ue-ki">Übung 6</a> wenden Sie beides auf ein Layout an.</p></div>
@@ -850,6 +850,6 @@ natürliche Farben, Augenhöhe, 35 mm. Ohne Text, ohne Logos.</pre>
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=20261107s"></script>
+<script src="app.js?v=20261211a"></script>
 </body>
 </html>

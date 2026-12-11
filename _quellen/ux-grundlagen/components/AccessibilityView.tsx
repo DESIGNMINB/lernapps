@@ -114,7 +114,7 @@ export const AccessibilityView: React.FC = () => {
                    <h5 className="font-bold text-stone-900 text-sm">BFSG</h5>
                    <p className="text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1 leading-tight break-words hyphens-auto">Barrierefreiheits-<br/>stärkungsgesetz</p>
                    <p className="text-[10px] text-stone-600 leading-tight">
-                     Gültig ab 28.6.2025.<br/>Für Produkte & Dienstleistungen (Privatsektor).
+                     Gilt seit 28.6.2025.<br/>Für bestimmte Produkte & Verbraucher­dienstleistungen.
                    </p>
                  </div>
                </div>
@@ -204,11 +204,11 @@ export const AccessibilityView: React.FC = () => {
          <div className="xl:hidden space-y-6">
             <div className="bg-white p-4 rounded-xl border-l-4 border-stone-900 shadow-sm">
                <h4 className="font-bold text-stone-900">BFSG (Privatwirtschaft)</h4>
-               <p className="text-sm text-stone-600 mt-1">Barrierefreiheitsstärkungsgesetz. Pflicht ab Juni 2025 für E-Commerce und Dienstleistungen.</p>
+               <p className="text-sm text-stone-600 mt-1">Barrierefreiheitsstärkungsgesetz. Gilt seit 28. Juni 2025 für bestimmte Produkte und Verbraucherdienstleistungen, etwa E-Commerce und Banking; Kleinstunternehmen mit Dienstleistungen sind ausgenommen.</p>
             </div>
             <div className="bg-white p-4 rounded-xl border-l-4 border-stone-400 shadow-sm">
                <h4 className="font-bold text-stone-900">BITV 2.0 (Behörden)</h4>
-               <p className="text-sm text-stone-600 mt-1">Verordnung für öffentliche Stellen, basiert auf WCAG.</p>
+               <p className="text-sm text-stone-600 mt-1">Verordnung für öffentliche Stellen des Bundes; verweist auf harmonisierte Normen wie EN 301 549 (WCAG-Kriterien bis AA). Für Länder und Kommunen gilt Landesrecht.</p>
             </div>
              <div className="bg-white p-4 rounded-xl border-l-4 border-blue-500 shadow-sm">
                <h4 className="font-bold text-stone-900">DIN EN 301549 & WCAG</h4>

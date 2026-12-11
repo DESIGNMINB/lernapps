@@ -1,5 +1,5 @@
-import { chapters, abListe, kegelBereiche, kegelPreferable, steeple, faelle } from './kapitel.js?v=4';
-import { terms, quiz, literature } from './wissen.js?v=3';
+import { chapters, abListe, kegelBereiche, kegelPreferable, steeple, faelle } from './kapitel.js?v=20261211a';
+import { terms, quiz, literature } from './wissen.js?v=20261211a';
 import { kegelZonen, kegelFaelle, signalArten, steepleOptionen, signalFaelle, prinzipien } from './uebungen.js?v=1';
 import { slots, tokens, techArtikel, techArtikelM, techDativ, bloecke } from './labor.js?v=2';
 import { bilder } from './bilder.js?v=1';

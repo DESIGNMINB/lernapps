@@ -1,6 +1,6 @@
-import { chapters, ideenReihe, stufen, denkGruppen, denkIdeen, denkKriterien, denkAuswahl, ddPhasen, ddModelle, briefingText, briefingUrteile, briefingCheck, weiteStufen, reizwoerter, kopfstand, disneyRollen, huete, kastenParameter, scamper, entwurfsStufen, matrixIdeen, matrixFelder, nwKriterien, nwIdeen, workshopAblauf, kiPhasen } from './kapitel.js?v=12';
-import { terms, quiz, QUIZ_GEPLANT, literature } from './wissen.js?v=12';
-import { methoden, phasenNamen, aufgabenNamen } from './methoden.js?v=2';
+import { chapters, ideenReihe, stufen, denkGruppen, denkIdeen, denkKriterien, denkAuswahl, ddPhasen, ddModelle, briefingText, briefingUrteile, briefingCheck, weiteStufen, reizwoerter, kopfstand, disneyRollen, huete, kastenParameter, scamper, entwurfsStufen, matrixIdeen, matrixFelder, nwKriterien, nwIdeen, workshopAblauf, kiPhasen } from './kapitel.js?v=20261211a';
+import { terms, quiz, QUIZ_GEPLANT, literature } from './wissen.js?v=20261211a';
+import { methoden, phasenNamen, aufgabenNamen } from './methoden.js?v=20261211a';
 import { diagramme } from './diagramme.js?v=1';
 import { prozessPhasenOpt, prozessTaetigkeiten, scamperFragen, fehlerOpt, fehlerFaelle, typNamen, bausteine } from './uebungen.js?v=1';
 import { makeDocx } from './docx.js?v=1';
@@ -951,7 +951,7 @@ function wireExercise(e) {
 function wissenPage(p) {
   const head = `<h1 class="page-title purple">${p.title}</h1>`;
   if (p.stub) return head + `<p class="page-intro">${p.subtitle}.</p>` + stubNote();
-  if (p.id === 'methodenkoffer') return head + `<p class="page-intro">Alle ${methoden.length} Methoden des Moduls als Steckbrief. Filtern Sie nach Phase, Aufgabe, Zeit und Teamgröße, um für Ihre Situation die passende Methode zu finden.</p>
+  if (p.id === 'methodenkoffer') return head + `<p class="page-intro">Alle ${methoden.length} Methoden des Moduls als Steckbrief. Filtern Sie nach Phase, Aufgabe, Zeit und Teamgröße, um für Ihre Situation die passende Methode zu finden. Zeiten und Gruppengrößen sind Richtwerte.</p>
     <section class="story-section story-panel km-koffer-filter" aria-label="Filter">
       <label>Suche<input type="search" id="mk-q" placeholder="z. B. Skizze, Team, Bewertung"></label>
       <label>Phase<select id="mk-phase"><option value="">Alle Phasen</option>${Object.entries(phasenNamen).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label>
@@ -977,7 +977,7 @@ function wireKoffer() {
   $('#mk-allein').checked = f.allein;
   const chapterNr = (id) => nr(chapters.findIndex((c) => c.id === id));
   const card = ([id, n, kap, ph, auf, min, pMin, pMax, mat, schritte, tipp, quelle]) => `<details class="km-koffer-card" id="m-${id}">
-    <summary><span class="km-koffer-name">${n}</span><span class="km-koffer-chips"><span>${phasenNamen[ph]}</span><span>${aufgabenNamen[auf]}</span><span>${min} Min.</span><span>${pMin === pMax ? pMin : `${pMin}–${pMax}`} ${pMax === 1 ? 'Person' : 'Pers.'}</span></span></summary>
+    <summary><span class="km-koffer-name">${n}</span><span class="km-koffer-chips"><span>${phasenNamen[ph]}</span><span>${aufgabenNamen[auf]}</span><span>ca. ${min} Min.</span><span>${pMin === pMax ? pMin : `${pMin}–${pMax}`} ${pMax === 1 ? 'Person' : 'Pers.'}</span></span></summary>
     <div class="km-koffer-body"><dl class="km-stufen-dl"><dt>Material</dt><dd>${mat}</dd><dt>Ablauf</dt><dd><ol>${schritte.map((x) => `<li>${x}</li>`).join('')}</ol></dd><dt>Tipp</dt><dd>${tipp}</dd><dt>Herkunft</dt><dd>${quelle}</dd></dl>
     <p><a href="#${kap}">Mehr in Kapitel ${chapterNr(kap)}</a></p></div></details>`;
   const draw = () => {

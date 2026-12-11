@@ -156,7 +156,7 @@
         <figure class="media"><img src="../../layout-raster/media/satzspiegel.webp" alt="Open book with wide margins, on the right page lies tracing paper with drawn diagonals and guide lines, next to it compasses and a pencil" loading="lazy" width="1600" height="900"><figcaption>Classic book page with construction lines on tracing paper. AI-generated with Magnific. The lines in the image are not to scale.</figcaption></figure>
 
         <h2>Formats: the A series</h2>
-        <p>The paper formats according to ISO 216 have an aspect ratio of 1 : √2 (about 1 : 1.414). If you halve a sheet along the long side, you get the next smaller format with the same ratio. A0 has an area of exactly one square metre.</p>
+        <p>The paper formats according to ISO 216 have an aspect ratio of 1 : √2 (about 1 : 1.414). If you halve a sheet along the long side, you get the next smaller format with the same ratio. The A0 format is based on a theoretical area of one square metre; the standard dimensions are rounded to whole millimetres (841 × 1189 mm = 0.999949 m²).</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Format</th><th>Size in mm</th><th>Typical use</th></tr></thead>
@@ -250,7 +250,7 @@
               <tr><td><strong>2</strong></td><td>matter-of-fact, easy to read, symmetrical</td><td>journal, report</td></tr>
               <tr><td><strong>3–4</strong></td><td>flexible, images across 1–4 columns</td><td>magazine, brochure, slides</td></tr>
               <tr><td><strong>5–6</strong></td><td>dense, many combinations</td><td>newspaper, catalogue, poster series</td></tr>
-              <tr><td><strong>12</strong></td><td>maximally divisible (1, 2, 3, 4, 6, 12)</td><td>website, app, design system</td></tr>
+              <tr><td><strong>12</strong></td><td>divisible by many whole numbers (1, 2, 3, 4, 6, 12)</td><td>website, app, design system</td></tr>
             </tbody>
           </table>
         </div>
@@ -304,7 +304,7 @@
           <li><b>Set the base font.</b> For example 9 pt with 12 pt line spacing. The line spacing is the grid unit.</li>
           <li><b>Adjust the type area height.</b> It should be a whole multiple of the grid unit, so that the last line sits exactly on the foot margin.</li>
           <li><b>Fit the headings.</b> Their line spacing and their spacing above and below together add up to a multiple of the grid unit, e.g. 24 pt.</li>
-          <li><b>Fit the images.</b> Top edges of images sit on the cap height of the first line, bottom edges on a baseline.</li>
+          <li><b>Fit the images.</b> One possible convention in this method: top edges of images sit on the cap height of the first line, bottom edges on a baseline. Other grids align image edges to, for example, line tops or grid lines.</li>
           <li><b>Allow half steps.</b> Captions and footnotes may use half a grid unit. They then hit every second line.</li>
         </ol>
 
@@ -387,7 +387,7 @@
           <svg class="lr-eye" id="eye-svg" viewBox="0 0 600 340" role="img" aria-labelledby="eye-cap"></svg>
           <p class="small" id="eye-cap" role="status"></p>
         </div>
-        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Golden ratio and rule of thirds:</strong> the golden ratio divides a line in the ratio 1 : 1.618. The rule of thirds is its simple approximation. Both are starting points for divisions full of tension, not laws. A centred subject can be just as strong when calm and symmetry are wanted.</p></div>
+        <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>Golden ratio and rule of thirds:</strong> the golden ratio divides a line in the ratio 1 : 1.618, i.e. about 38.2 to 61.8 %. The rule of thirds is a separate compositional rule of thumb with a similar but different division ratio (33.3 to 66.7 %). Both are starting points for divisions full of tension, not laws. A centred subject can be just as strong when calm and symmetry are wanted.</p></div>
         <div class="pager" data-pager></div>
       </div>
     </section>
@@ -397,7 +397,7 @@
       <div class="wrap">
         <span class="eyebrow">Chapter 07</span>
         <h1>The Responsive 12-Column Grid</h1>
-        <p class="lead">A website has no fixed format. It is read on smartphones 360 px wide just as on monitors with 2,560 px. A responsive grid therefore changes the number of columns and the spacing at defined widths, the breakpoints. The content reflows, the order stays.</p>
+        <p class="lead">A website has no fixed format. It is read on smartphones 360 CSS pixels wide just as on monitors with 2,560 CSS pixels. CSS pixels are a device-independent unit; the number of device pixels is higher depending on screen density. A responsive grid therefore changes the number of columns and the spacing at defined widths, the breakpoints. The content reflows, the order stays.</p>
         <hr class="rule">
         <figure class="media"><img src="../../layout-raster/media/responsive.webp" alt="Laptop, tablet and smartphone side by side show the same website with cards in three, two and one column" loading="lazy" width="1600" height="900"><figcaption>One content, three grids: three columns on the laptop, two on the tablet, one on the smartphone. AI-generated with Magnific.</figcaption></figure>
 
@@ -609,7 +609,7 @@ light, warm natural colours, eye level, 35 mm. No text, no logos.</pre>
         <ul class="list">
           <li><strong>Rights to the source image:</strong> only edit images for which you hold the necessary rights. Editing does not turn someone else’s image into yours.</li>
           <li><strong>People:</strong> do not falsify faces, bodies and surroundings of real people. For images of people, the right to one’s own image applies.</li>
-          <li><strong>Labelling:</strong> the EU AI Regulation (AI Act, Art. 50) requires deceptively realistic AI content to be recognisable. Label generated and heavily edited images in the caption or the image credits, as in this module.</li>
+          <li><strong>Labelling:</strong> the EU AI Regulation (AI Act, Art. 50) requires deepfakes, i.e. deceptively realistic AI depictions of real persons, places or events, to be disclosed; providers additionally mark AI output in a machine-readable way. There is no obligation for every AI image. As good practice, still label generated and heavily edited images in the caption or the image credits, as in this module.</li>
           <li><strong>Provenance data:</strong> many tools write Content Credentials (C2PA) into the file. Do not remove them.</li>
         </ul>
         <div class="note"><span class="badge-i" aria-hidden="true">i</span><p><strong>In depth:</strong> inpainting, outpainting and relighting with your own examples, plus copyright and ethics, are covered in <a href="../ux-ki/#bearbeitung">learning module 13 UX &amp; AI</a>. Copy space in the grid and outpainting for responsive formats are practised in the <a href="../kibildlab_exkurs/">AI Image App</a>. In <a href="#ue-ki">exercise 6</a> you apply both to a layout.</p></div>
@@ -850,6 +850,6 @@ light, warm natural colours, eye level, 35 mm. No text, no logos.</pre>
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=20261129a"></script>
+<script src="app.js?v=20261211a"></script>
 </body>
 </html>

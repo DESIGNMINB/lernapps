@@ -6,8 +6,8 @@ export const chapters = [
     lead: 'Design usually solves problems: it makes products usable, more beautiful and more successful. Critical design reverses the direction. It designs in order to ask questions, make assumptions visible and argue about desirable futures.',
     sections: [
       { h: 'Affirmative and critical design', p: [
-        'Most design is <b>affirmative</b>: it confirms the world as it is and optimises it within existing markets, technologies and habits. Good UX work is part of this. It asks how a product becomes usable, but rarely whether this product should exist at all.',
-        'The term <b>critical design</b> was coined by Anthony Dunne at the end of the 1990s at the Royal College of Art in London, made known by his book “Hertzian Tales” (1999). Together with Fiona Raby he developed it into <b>speculative design</b>: designs that are not sold, but exhibited and discussed. In “Speculative Everything” (2013), Dunne and Raby juxtapose both attitudes in a list they call “A/B”.'
+        'Most design is <b>affirmative</b>: it confirms the world as it is and optimises it within existing markets, technologies and habits. Much UX work is part of this, although UX is not affirmative by definition. It asks how a product becomes usable, but rarely whether this product should exist at all.',
+        'The term <b>critical design</b> was coined by Anthony Dunne at the end of the 1990s at the Royal College of Art in London, made known by his book “Hertzian Tales” (1999). Together with Fiona Raby he developed it into <b>speculative design</b>: designs that are mainly meant to spark discussion, often in exhibitions, publications or workshops, rather than primarily to be sold. Exhibition or sale is not a defining feature, though. In “Speculative Everything” (2013), Dunne and Raby juxtapose both attitudes in a list they call “A/B”.'
       ] },
       { h: 'Try it out: the A/B list', p: ['Each card shows a property of affirmative design (A). Flip it to see the counterpart in critical design (B).'], demo: 'ab' },
       { h: 'What critical design achieves and what it does not', p: [
@@ -32,7 +32,7 @@ export const chapters = [
     sections: [
       { h: 'Origin', p: [
         'The model comes from futures research. In 1990 Charles Taylor spoke of a “cone of plausibility”. In 1994 Trevor Hancock and Clement Bezold distinguished possible, plausible, probable and preferable futures. Joseph Voros has been working with the cone since 2000 and has gradually extended it, among other things with “preposterous”. His current version (2017) also names “projected” and summarises everything conceivable as “potential”. Dunne and Raby made the cone known in design in “Speculative Everything” (2013).',
-        'The cone begins in the present. The further you look into the future, the greater the uncertainty and the wider the cone. The areas lie inside each other: every probable future is also plausible, every plausible one also possible.'
+        'The cone begins in the present. The further you look into the future, the greater the uncertainty and the wider the cone. The areas lie inside each other: every probable future is also plausible, every plausible one also possible. The cone is a qualitative thinking tool, not a mathematical forecasting model: the width and boundaries of the areas are not measured.'
       ] },
       { h: 'Try it out: the cone up to 2050', p: ['Move the slider on the timeline and watch the cone get wider. Choose an area to see its definition and an example from media informatics. With the keyboard you reach the areas via the buttons below the graphic.'], demo: 'kegel' },
       { h: 'The areas at a glance', table: {
@@ -86,7 +86,7 @@ export const chapters = [
     ],
     task: { title: 'Your signal', text: 'Note a weak signal you have noticed in the last few weeks.', fields: ['Signal and source', 'STEEPLE area', 'Two consequences in the first ring, one consequence each in the second ring'] },
     merke: [
-      'Weak signals (Ansoff 1975) are early hints, trends condensed signals, megatrends long-term global developments. Wild cards are improbable but consequential.',
+      'Weak signals (Ansoff 1975) are early, uncertain hints and not reliable trends, trends condensed signals, megatrends long-term global developments. Wild cards are improbable but consequential.',
       'STEEPLE: social, technological, economic, environmental, political, legal, ethical.',
       'Futures wheel, scenario axes and three horizons order consequences, uncertainties and transitions.',
       'Design fiction uses diegetic prototypes: artefacts from an invented future that pretend to have long existed.'
@@ -101,7 +101,7 @@ export const chapters = [
         'They seem everyday: a flat, a catalogue, a household appliance. This makes the future credible.',
         'They show not only technology, but consequences for people, relationships and power.',
         'They give no answer, but ask the audience a question.',
-        'They are exhibited, shown and discussed, not sold.'
+        'They are mainly meant to be shown and discussed, for example in exhibitions or workshops; sale is usually not their purpose.'
       ] },
       { h: 'Criticism: whose futures?', p: [
         'In 2014 Luiza Prado de O. Martins and Pedro Oliveira published the essay “Questioning the ‘critical’ in Speculative &amp; Critical Design”. Their accusation: many projects are created in wealthy European universities and museums. They present dystopias that have long been everyday life for many people elsewhere and overlook questions of class, gender and origin. The critique of the status quo thus remains privileged itself.',

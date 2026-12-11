@@ -96,7 +96,7 @@ export const terms = [
   ['Einschränkung', 'Bewusste Vorgabe wie Format, Farbe oder Zeit, die die Suche lenkt und oft neue Lösungen hervorbringt (Stokes 2005).'],
   ['Homogenisierung', 'Angleichung von Ergebnissen, etwa wenn viele Menschen dieselben KI-Werkzeuge nutzen (Doshi und Hauser 2024).'],
   ['Halluzination', 'Von einer KI erfundene, aber überzeugend formulierte Angabe, etwa eine nicht existierende Quelle.'],
-  ['Kennzeichnungspflicht', 'Pflicht, KI-erzeugte oder manipulierte Inhalte, die echt wirken können, als künstlich erkennbar zu machen. Geregelt in Art. 50 der EU-KI-Verordnung.'],
+  ['Kennzeichnungspflicht', 'Transparenzpflichten nach Art. 50 der EU-KI-Verordnung: Anbieter markieren KI-Ausgaben maschinenlesbar, Betreiber legen Deepfakes und bestimmte KI-Texte zu Themen von öffentlichem Interesse offen. Eine pauschale sichtbare Kennzeichnung aller KI-Inhalte verlangt das Gesetz nicht.'],
   ['Kreativitätsmethode', 'Strukturiertes Vorgehen, das hilft, Ideen zu erzeugen, zu ordnen, auszuwählen oder zu begründen.'],
   ['Bisoziation', 'Verbindung zweier bisher getrennter Bezugsrahmen zu einer neuen Idee. Begriff von Arthur Koestler, „The Act of Creation“ (1964).'],
   ['Fantastisches Binom', 'Schreibübung nach Gianni Rodari: Zwei weit voneinander entfernte Wörter werden zu einer Geschichte verbunden.'],

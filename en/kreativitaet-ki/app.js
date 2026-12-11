@@ -6,9 +6,9 @@ import { graphic, wireGraphic } from './grafiken.js?v=12';
 import { depth } from './vertiefung.js?v=6';
 import { terms } from './glossar.js?v=4';
 import { chapters } from './kapitel.js?v=3';
-import { studies } from './wissen.js?v=2';
+import { studies } from './wissen.js?v=20261211a';
 import { choiceLab, writeLab, quizView } from '../../kreativitaet-ki/labore.js?v=2';
-import { choiceLabs, writeLabs, ideaStats, quiz, quizTopics } from './labdaten.js?v=4';
+import { choiceLabs, writeLabs, ideaStats, quiz, quizTopics } from './labdaten.js?v=20261211a';
 
 const labs = [
   ['matrix', 'Creativity matrix'], ['ideen', 'Diverge and converge'],

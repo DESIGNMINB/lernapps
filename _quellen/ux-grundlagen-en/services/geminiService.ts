@@ -149,7 +149,7 @@ const QUESTIONS: Record<string, QuizQuestion[]> = {
       question: 'According to Jakob Nielsen, how many test participants per round already uncover most usability problems?',
       options: ['About 5', 'At least 30', 'About 100', 'Only 1'],
       correctIndex: 0,
-      explanation: 'Several small test rounds with about five people each yield more than one big test.',
+      explanation: 'Five people are a guideline for formative, iterative tests with one target group. According to the model 1 − (1 − p)^n, with p = 0.31 they find about 84 % of the problems; rare problems easily remain undetected. Several small rounds therefore usually yield more than one big test.',
     },
   ],
 };
