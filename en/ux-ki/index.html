@@ -326,7 +326,7 @@
         <h2>Phrasing by model type</h2>
         <div class="ki-stand"><span class="label">As of 10/2026 · constantly changing</span>
           <p><strong>GPT Image (OpenAI):</strong> state the purpose (ad, UI mock-up, infographic), put text in the image in quotation marks, and for changes say “only change X, leave everything else the same”.</p>
-          <p><strong>Nano Banana (Google Gemini):</strong> narrate the scene instead of listing keywords, use camera terms instead of “beautiful”, describe absence positively (“empty street” instead of “no cars”).</p>
+          <p><strong>Nano Banana (Google Gemini):</strong> narrate the scene instead of listing keywords, use camera terms instead of “beautiful”, describe absence positively (“empty street” instead of “no cars”). Since Nano Banana 3 (12/2026), images can also be split into layers and individual objects edited precisely.</p>
           <p><strong>Midjourney:</strong> precise, longer sentences; early words carry more weight; control style via style reference and moodboards.</p>
           <p><strong>Local models:</strong> SDXL works with keywords, weighting and negative prompts, FLUX with natural sentences. Seed, sampler and steps control reproducibility.</p>
           <p class="small muted">Conclusion: MARE remains the briefing. You adapt the phrasing to the model, and reference images are the strongest “example”.</p>
@@ -493,8 +493,8 @@
         <hr class="rule">
         <figure class="media"><img src="../../ux-ki/media/bearbeitung.webp" alt="A hand with a stylus on a graphics tablet in front of a monitor showing a landscape photo with a selection mask and an extended image border" loading="lazy" width="1600" height="893"><figcaption>Mask, generate, check. AI-generated with Magnific.</figcaption></figure>
 
-        <h2>Try it: five edits to one photo</h2>
-        <p>The starting point was an AI-generated product photo of a teapot. Each edit was made with a different Magnific tool. Drag the slider to compare before and after. Pay attention to the notes below: not everything worked.</p>
+        <h2>Try it: seven edits to one photo</h2>
+        <p>The starting point was an AI-generated product photo of a teapot. Each edit was made in Magnific with a different tool or model, the last two with Nano Banana 3. Drag the slider to compare before and after. Pay attention to the notes below: not everything worked.</p>
         <div class="demo">
           <div class="ki-tabs" role="group" aria-label="Choose edit" id="ba-tabs"></div>
           <div id="ba-stage"></div>
@@ -513,6 +513,8 @@
             <tr><td><strong>Upscaling</strong></td><td>Resolution and detail are increased, partly through invented details</td><td>print, large formats</td></tr>
             <tr><td><strong>Style transfer</strong></td><td>The aesthetic direction of an image is transferred</td><td>moodboards, illustration style</td></tr>
             <tr><td><strong>Compositing</strong></td><td>Several sources are combined into one image</td><td>campaign visuals</td></tr>
+            <tr><td><strong>Layer decomposition</strong></td><td>A flat image is split into background, objects and text; hidden areas are filled in</td><td>moving, swapping or removing elements individually</td></tr>
+            <tr><td><strong>Object-level editing</strong></td><td>A named object is changed by prompt, without a mask</td><td>varying material, colour or detail</td></tr>
           </tbody>
         </table></div>
 
@@ -520,7 +522,7 @@
         <div class="grid g3">
           <div class="card key"><div class="label">1 · Analysis and protection</div><ul class="list small" style="margin-top:8px"><li>check the original photo</li><li>protect the product, person or main subject</li><li>mask areas cleanly</li><li>clarify references and legal situation</li></ul></div>
           <div class="card key"><div class="label">2 · Generative correction</div><ul class="list small" style="margin-top:8px"><li>replace the background</li><li>remove or add objects</li><li>extend the image</li><li>adjust light or atmosphere</li></ul></div>
-          <div class="card key"><div class="label">3 · Quality check</div><ul class="list small" style="margin-top:8px"><li>edges, masks, shadows, reflections</li><li>perspective and scale</li><li>compare product details with the original</li><li>export and documentation</li></ul></div>
+          <div class="card key"><div class="label">3 · Quality check</div><ul class="list small" style="margin-top:8px"><li>edges, masks, shadows, reflections</li><li>perspective and scale</li><li>compare product details with the original</li><li>check filled-in, previously hidden areas</li><li>export and documentation</li></ul></div>
         </div>
         <div class="note"><span class="badge-i" aria-hidden="true">!</span><p><strong>Guiding principle:</strong> in product, people and documentary images, AI must not distort any relevant properties. The teapot from the example above must not appear beige in the shop if it is grey.</p></div>
         <div class="note"><span class="badge-i" aria-hidden="true">→</span><p><strong>Excursion AI Image App:</strong> how to plan and check images for layouts is practised in four labs: copy space in the grid, structure with ControlNet, depth maps for parallax and in- and outpainting for responsive formats. <a href="../kibildlab_exkurs/">Go to the AI Image App excursion</a> How to solve specific layout problems with outpainting and retouching is shown in <a href="../layout-raster/#ki-bearbeitung">Layout and Grid, Editing Images with AI</a>.</p></div>
@@ -559,8 +561,8 @@
             <tr><td>Automation</td><td>APIs</td><td>scaling, batch processing, product integration</td></tr>
           </tbody>
         </table></div>
-        <div class="ki-stand"><span class="label">As of 11/2026 · versions change constantly</span>
-          <p>New since spring 2026: GPT Image 2.6, Nano Banana 2.1, Ideogram 4 and Ideogram Vector, Grok Imagine 2.0, FLUX 3 and Seedream 5.5. DALL·E 3 was switched off on 12 May 2026.</p>
+        <div class="ki-stand"><span class="label">As of 12/2026 · versions change constantly</span>
+          <p>New since spring 2026: GPT Image 2.6, Nano Banana 2.1 and Nano Banana 3 (since 8 December 2026), Ideogram 4, Ideogram Vector and Ideogram 4.6, Grok Imagine 2.0, FLUX 3 and Seedream 5.5. DALL·E 3 was switched off on 12 May 2026; Veo 3.1 has no longer been available via the Gemini API since 22 October 2026.</p>
           <p class="small muted">Choose by task and tested result, not by rankings. One run on your own brief tells you more than any benchmark.</p>
         </div>
         <div class="table-wrap"><table>
@@ -568,11 +570,11 @@
           <tbody>
             <tr><td>Midjourney V8.2</td><td>proprietary</td><td>cinematic, stylised looks, personalisation, style references</td><td>no vector output, no free trial</td></tr>
             <tr><td>GPT Image 2.6</td><td>proprietary (ChatGPT, API)</td><td>editing in dialogue, text in images, photorealism</td><td>test on your own brief</td></tr>
-            <tr><td>Nano Banana 2.1 (Google)</td><td>proprietary (Gemini, API)</td><td>all-rounder: text, references, editing, layouts, infographics</td><td>no local use, watermark (SynthID)</td></tr>
-            <tr><td>Ideogram 4 and Vector</td><td>proprietary (web, API)</td><td>text and layout for posters and logos, SVG output</td><td>check umlauts, licence per variant</td></tr>
+            <tr><td>Nano Banana 3 (Google)</td><td>proprietary (Gemini, API)</td><td>all-rounder: text, references, editing, layouts, infographics; new: splitting images into layers, editing individual objects precisely, transparent backgrounds, upscaling up to 8K</td><td>no local use, watermark (SynthID), API paid only</td></tr>
+            <tr><td>Ideogram 4.6 and Vector</td><td>proprietary (web, API)</td><td>text and layout for posters and logos, SVG output; 4.6: precise edits to individual areas, native 4K, transparent PNGs</td><td>check umlauts, licence per variant</td></tr>
             <tr><td>Recraft V4.1</td><td>proprietary (web, API)</td><td>separate raster and vector models, real Bézier curves, brand styling</td><td>no video</td></tr>
             <tr><td>Adobe Firefly Image 5</td><td>proprietary (Creative Cloud)</td><td>retouching, Generative Fill, text to vector, Content Credentials</td><td>licensed training data according to Adobe, still check output, indemnity only per contract</td></tr>
-            <tr><td>FLUX 2 and FLUX 3 (Black Forest Labs)</td><td>open weights and API</td><td>realism, multi-reference, FLUX 3 Image Klein runs locally from 8 GB</td><td>licence per variant, some non-commercial</td></tr>
+            <tr><td>FLUX 2 and FLUX 3 (Black Forest Labs)</td><td>open weights and API</td><td>realism, multi-reference, FLUX 3 Image Klein runs locally from 8 GB; FLUX 3 also generates video with sound</td><td>licence per variant, some non-commercial; open FLUX 3 Dev not yet released</td></tr>
             <tr><td>Stable Diffusion 3.5</td><td>open weights</td><td>local with ComfyUI, large LoRA ecosystem</td><td>free up to $1 million annual revenue</td></tr>
           </tbody>
         </table></div>
@@ -583,7 +585,7 @@
           <thead><tr><th>Model</th><th>Provider</th><th>Strength</th><th>Watch out for</th></tr></thead>
           <tbody>
             <tr><td>Runway Gen-4.5</td><td>Runway</td><td>platform with editing tools and references, 2–10 s</td><td>credits expire monthly, 4K only as upscale</td></tr>
-            <tr><td>Gemini Omni and Veo 3.1</td><td>Google DeepMind</td><td>generating and editing with sound in dialogue, Veo via API</td><td>content filters, no local use</td></tr>
+            <tr><td>Gemini Omni and Veo 3.1</td><td>Google DeepMind</td><td>generating and editing with sound in dialogue; in the Gemini API, Gemini Omni has replaced Veo 3.1 since 22 October 2026, Veo 3.1 only via Vertex AI</td><td>content filters, no local use</td></tr>
             <tr><td>Kling 4.0</td><td>Kuaishou</td><td>up to 30 s, keyframes, multilingual audio, human movement</td><td>content filters, credits expire</td></tr>
             <tr><td>Seedance 2.5</td><td>ByteDance</td><td>up to 30 s, picture and sound together, camera direction</td><td>check privacy and terms of the platform</td></tr>
             <tr><td>Luma Ray 3.2</td><td>Luma AI</td><td>spatial camera movement, HDR export, character consistency</td><td>HDR depends on plan</td></tr>
@@ -592,10 +594,10 @@
         </table></div>
 
         <h2>Figma and AI</h2>
-        <p>Figma brings AI straight into the design workflow, all the way to code. As of 11/2026:</p>
+        <p>Figma brings AI straight into the design workflow, all the way to code. As of 12/2026:</p>
         <div class="grid g3">
           <div class="card"><h3>Figma Make</h3><p class="small muted">From prompt to clickable app, connected to real codebases with branches and pull requests.</p></div>
-          <div class="card"><h3>Figma agent</h3><p class="small muted">An AI agent in the canvas, also for first drafts. Check credits per seat.</p></div>
+          <div class="card"><h3>Figma agent</h3><p class="small muted">An AI agent in the canvas, also for first drafts. Generally available since November 2026, also in Dev Mode, FigJam and Slides. Check credits per seat.</p></div>
           <div class="card"><h3>Generative plugins</h3><p class="small muted">Create your own plugins from a description: team-specific tools without programming.</p></div>
           <div class="card"><h3>AI images in the canvas</h3><p class="small muted">As fills for mock-ups or as assets in the design system. Check the rights.</p></div>
           <div class="card"><h3>Code layers and motion</h3><p class="small muted">Code components in the canvas, animations and shaders from a text prompt.</p></div>
@@ -1036,6 +1038,6 @@
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=20261211a"></script>
+<script src="app.js?v=20261211b"></script>
 </body>
 </html>

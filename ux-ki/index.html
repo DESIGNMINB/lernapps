@@ -325,7 +325,7 @@
         <h2>Formulierung nach Modelltyp</h2>
         <div class="ki-stand"><span class="label">Stand 10/2026 · ändert sich laufend</span>
           <p><strong>GPT Image (OpenAI):</strong> Zweck nennen (Anzeige, UI-Mockup, Infografik), Text im Bild in Anführungszeichen, bei Änderungen „nur X ändern, alles andere gleich lassen“.</p>
-          <p><strong>Nano Banana (Google Gemini):</strong> die Szene erzählen statt Stichworte aufzählen, Kamerabegriffe statt „schön“, Abwesenheit positiv beschreiben („leere Straße“ statt „keine Autos“).</p>
+          <p><strong>Nano Banana (Google Gemini):</strong> die Szene erzählen statt Stichworte aufzählen, Kamerabegriffe statt „schön“, Abwesenheit positiv beschreiben („leere Straße“ statt „keine Autos“). Seit Nano Banana 3 (12/2026) lassen sich Bilder zusätzlich in Ebenen zerlegen und einzelne Objekte gezielt ändern.</p>
           <p><strong>Midjourney:</strong> präzise, längere Sätze, frühe Wörter wiegen stärker, Stil über Style-Reference und Moodboards.</p>
           <p><strong>Lokale Modelle:</strong> SDXL arbeitet mit Stichworten, Gewichtung und Negativ-Prompts, FLUX mit natürlichen Sätzen. Seed, Sampler und Steps steuern die Wiederholbarkeit.</p>
           <p class="small muted">Fazit: MARE bleibt das Briefing. Die Formulierung passen Sie dem Modell an, und Referenzbilder sind das stärkste „Exempel“.</p>
@@ -492,8 +492,8 @@
         <hr class="rule">
         <figure class="media"><img src="media/bearbeitung.webp" alt="Hand mit Stift auf einem Grafiktablett vor einem Monitor, der ein Landschaftsfoto mit Auswahlmaske und erweitertem Bildrand zeigt" loading="lazy" width="1600" height="893"><figcaption>Maskieren, generieren, prüfen. KI-generiert mit Magnific.</figcaption></figure>
 
-        <h2>Ausprobieren: Fünf Bearbeitungen an einem Foto</h2>
-        <p>Ausgangsbild war ein KI-generiertes Produktfoto einer Teekanne. Jede Bearbeitung wurde mit einem anderen Magnific-Werkzeug ausgeführt. Ziehen Sie den Regler, um vorher und nachher zu vergleichen. Achten Sie auf die Hinweise darunter: Nicht alles ist gelungen.</p>
+        <h2>Ausprobieren: Sieben Bearbeitungen an einem Foto</h2>
+        <p>Ausgangsbild war ein KI-generiertes Produktfoto einer Teekanne. Jede Bearbeitung wurde in Magnific mit einem anderen Werkzeug oder Modell ausgeführt, die beiden letzten mit Nano Banana 3. Ziehen Sie den Regler, um vorher und nachher zu vergleichen. Achten Sie auf die Hinweise darunter: Nicht alles ist gelungen.</p>
         <div class="demo">
           <div class="ki-tabs" role="group" aria-label="Bearbeitung wählen" id="ba-tabs"></div>
           <div id="ba-stage"></div>
@@ -512,6 +512,8 @@
             <tr><td><strong>Upscaling</strong></td><td>Auflösung und Details werden erhöht, teils durch erfundene Details</td><td>Druck, große Formate</td></tr>
             <tr><td><strong>Style Transfer</strong></td><td>Die ästhetische Richtung eines Bildes wird übertragen</td><td>Moodboards, Illustrationsstil</td></tr>
             <tr><td><strong>Compositing</strong></td><td>Mehrere Quellen werden zu einem Bild verbunden</td><td>Kampagnenmotive</td></tr>
+            <tr><td><strong>Ebenenzerlegung</strong></td><td>Ein flaches Bild wird in Hintergrund, Objekte und Text getrennt, verdeckte Bereiche werden ergänzt</td><td>Elemente einzeln verschieben, tauschen oder entfernen</td></tr>
+            <tr><td><strong>Objektgenaue Bearbeitung</strong></td><td>Ein benanntes Objekt wird per Prompt geändert, ohne Maske</td><td>Material, Farbe oder Detail variieren</td></tr>
           </tbody>
         </table></div>
 
@@ -519,7 +521,7 @@
         <div class="grid g3">
           <div class="card key"><div class="label">1 · Analyse und Schutz</div><ul class="list small" style="margin-top:8px"><li>Originalfoto prüfen</li><li>Produkt, Person oder Hauptmotiv schützen</li><li>Bereiche sauber maskieren</li><li>Referenzen und Rechtslage klären</li></ul></div>
           <div class="card key"><div class="label">2 · Generative Korrektur</div><ul class="list small" style="margin-top:8px"><li>Hintergrund ersetzen</li><li>Objekte entfernen oder ergänzen</li><li>Bild erweitern</li><li>Licht oder Atmosphäre anpassen</li></ul></div>
-          <div class="card key"><div class="label">3 · Qualitätsprüfung</div><ul class="list small" style="margin-top:8px"><li>Kanten, Masken, Schatten, Spiegelungen</li><li>Perspektive und Maßstab</li><li>Produktdetails mit dem Original vergleichen</li><li>Export und Dokumentation</li></ul></div>
+          <div class="card key"><div class="label">3 · Qualitätsprüfung</div><ul class="list small" style="margin-top:8px"><li>Kanten, Masken, Schatten, Spiegelungen</li><li>Perspektive und Maßstab</li><li>Produktdetails mit dem Original vergleichen</li><li>ergänzte, vorher verdeckte Bereiche prüfen</li><li>Export und Dokumentation</li></ul></div>
         </div>
         <div class="note"><span class="badge-i" aria-hidden="true">!</span><p><strong>Leitsatz:</strong> Bei Produkt-, Personen- und Dokumentationsbildern darf KI keine relevanten Eigenschaften verfälschen. Die Teekanne aus dem Beispiel oben darf im Shop nicht beige erscheinen, wenn sie grau ist.</p></div>
         <div class="note"><span class="badge-i" aria-hidden="true">→</span><p><strong>Exkurs KI-Bild-App:</strong> Wie Sie Bilder für Layouts planen und prüfen, üben Sie in vier Laboren: Copy Space im Raster, Struktur mit ControlNet, Tiefenkarten für Parallax sowie In- und Outpainting für responsive Formate. <a href="../kibildlab_exkurs/">Zum Exkurs KI-Bild-App</a> Wie Sie mit Outpainting und Retusche konkrete Layoutprobleme lösen, zeigt <a href="../layout-raster/#ki-bearbeitung">Layout und Raster, Bilder mit KI bearbeiten</a>.</p></div>
@@ -558,8 +560,8 @@
             <tr><td>Automatisierung</td><td>APIs</td><td>Skalierung, Stapelverarbeitung, Produktintegration</td></tr>
           </tbody>
         </table></div>
-        <div class="ki-stand"><span class="label">Stand 11/2026 · Versionen ändern sich laufend</span>
-          <p>Seit Frühjahr 2026 neu: GPT Image 2.6, Nano Banana 2.1, Ideogram 4 und Ideogram Vector, Grok Imagine 2.0, FLUX 3 und Seedream 5.5. DALL·E 3 wurde am 12.05.2026 abgeschaltet.</p>
+        <div class="ki-stand"><span class="label">Stand 12/2026 · Versionen ändern sich laufend</span>
+          <p>Seit Frühjahr 2026 neu: GPT Image 2.6, Nano Banana 2.1 und Nano Banana 3 (seit 08.12.2026), Ideogram 4, Ideogram Vector und Ideogram 4.6, Grok Imagine 2.0, FLUX 3 und Seedream 5.5. DALL·E 3 wurde am 12.05.2026 abgeschaltet, Veo 3.1 ist seit 22.10.2026 nicht mehr über die Gemini-API erreichbar.</p>
           <p class="small muted">Wählen Sie nach Aufgabe und geprüftem Ergebnis, nicht nach Ranglisten. Ein Durchlauf am eigenen Auftrag sagt mehr als jeder Benchmark.</p>
         </div>
         <div class="table-wrap"><table>
@@ -567,11 +569,11 @@
           <tbody>
             <tr><td>Midjourney V8.2</td><td>proprietär</td><td>filmische, stilisierte Looks, Personalisierung, Style References</td><td>kein Vektor-Output, kein freies Testen</td></tr>
             <tr><td>GPT Image 2.6</td><td>proprietär (ChatGPT, API)</td><td>Editieren im Dialog, Text im Bild, Fotorealismus</td><td>am eigenen Auftrag testen</td></tr>
-            <tr><td>Nano Banana 2.1 (Google)</td><td>proprietär (Gemini, API)</td><td>Allrounder: Text, Referenzen, Editing, Layouts, Infografiken</td><td>kein lokaler Betrieb, Wasserzeichen (SynthID)</td></tr>
-            <tr><td>Ideogram 4 und Vector</td><td>proprietär (Web, API)</td><td>Text und Layout für Poster und Logos, SVG-Ausgabe</td><td>Umlaute prüfen, Lizenz je Variante</td></tr>
+            <tr><td>Nano Banana 3 (Google)</td><td>proprietär (Gemini, API)</td><td>Allrounder: Text, Referenzen, Editing, Layouts, Infografiken; neu: Bild in Ebenen zerlegen, einzelne Objekte gezielt ändern, transparente Hintergründe, Hochskalierung bis 8K</td><td>kein lokaler Betrieb, Wasserzeichen (SynthID), API nur kostenpflichtig</td></tr>
+            <tr><td>Ideogram 4.6 und Vector</td><td>proprietär (Web, API)</td><td>Text und Layout für Poster und Logos, SVG-Ausgabe; 4.6: einzelne Stellen gezielt bearbeiten, natives 4K, transparente PNGs</td><td>Umlaute prüfen, Lizenz je Variante</td></tr>
             <tr><td>Recraft V4.1</td><td>proprietär (Web, API)</td><td>getrennte Raster- und Vektormodelle, echte Bézierkurven, Brand Styling</td><td>kein Video</td></tr>
             <tr><td>Adobe Firefly Image 5</td><td>proprietär (Creative Cloud)</td><td>Retusche, Generative Fill, Text-to-Vector, Content Credentials</td><td>laut Adobe lizenzierte Trainingsdaten, Output trotzdem prüfen, Freistellung nur laut Vertrag</td></tr>
-            <tr><td>FLUX 2 und FLUX 3 (Black Forest Labs)</td><td>offene Gewichte und API</td><td>Realismus, Multi-Referenz, FLUX 3 Image Klein lokal ab 8 GB</td><td>Lizenz je Variante, teils nicht-kommerziell</td></tr>
+            <tr><td>FLUX 2 und FLUX 3 (Black Forest Labs)</td><td>offene Gewichte und API</td><td>Realismus, Multi-Referenz, FLUX 3 Image Klein lokal ab 8 GB; FLUX 3 erzeugt auch Video mit Ton</td><td>Lizenz je Variante, teils nicht-kommerziell; offenes FLUX 3 Dev noch nicht erschienen</td></tr>
             <tr><td>Stable Diffusion 3.5</td><td>offene Gewichte</td><td>lokal mit ComfyUI, großes LoRA-Ökosystem</td><td>kostenlos bis 1 Mio. $ Jahresumsatz</td></tr>
           </tbody>
         </table></div>
@@ -582,7 +584,7 @@
           <thead><tr><th>Modell</th><th>Anbieter</th><th>Stärke</th><th>Worauf achten</th></tr></thead>
           <tbody>
             <tr><td>Runway Gen-4.5</td><td>Runway</td><td>Plattform mit Editing-Werkzeugen und Referenzen, 2–10 s</td><td>Credits verfallen monatlich, 4K nur als Upscale</td></tr>
-            <tr><td>Gemini Omni und Veo 3.1</td><td>Google DeepMind</td><td>Generieren und Editieren mit Ton im Dialog, Veo per API</td><td>Inhaltsfilter, kein lokaler Betrieb</td></tr>
+            <tr><td>Gemini Omni und Veo 3.1</td><td>Google DeepMind</td><td>Generieren und Editieren mit Ton im Dialog; in der Gemini-API ersetzt Gemini Omni seit 22.10.2026 Veo 3.1, Veo 3.1 nur noch über Vertex AI</td><td>Inhaltsfilter, kein lokaler Betrieb</td></tr>
             <tr><td>Kling 4.0</td><td>Kuaishou</td><td>bis 30 s, Keyframes, mehrsprachiger Ton, Personenbewegung</td><td>Content-Filter, Credits verfallen</td></tr>
             <tr><td>Seedance 2.5</td><td>ByteDance</td><td>bis 30 s, Bild und Ton gemeinsam, Kameraregie</td><td>Datenschutz und Bedingungen der Plattform prüfen</td></tr>
             <tr><td>Luma Ray 3.2</td><td>Luma AI</td><td>räumliche Kamerabewegung, HDR-Export, Figurenkonsistenz</td><td>HDR je Tarif</td></tr>
@@ -591,10 +593,10 @@
         </table></div>
 
         <h2>Figma und KI</h2>
-        <p>Figma bringt KI direkt in den Designworkflow, bis hin zum Code. Stand 11/2026:</p>
+        <p>Figma bringt KI direkt in den Designworkflow, bis hin zum Code. Stand 12/2026:</p>
         <div class="grid g3">
           <div class="card"><h3>Figma Make</h3><p class="small muted">Vom Prompt zur klickbaren App, angebunden an echte Codebasen mit Branches und Pull Requests.</p></div>
-          <div class="card"><h3>Figma-Agent</h3><p class="small muted">KI-Agent im Canvas, auch für erste Entwürfe. Credits je Sitz prüfen.</p></div>
+          <div class="card"><h3>Figma-Agent</h3><p class="small muted">KI-Agent im Canvas, auch für erste Entwürfe. Seit November 2026 allgemein verfügbar, auch im Dev Mode, in FigJam und in Slides. Credits je Sitz prüfen.</p></div>
           <div class="card"><h3>Generative Plugins</h3><p class="small muted">Eigene Plugins per Beschreibung erzeugen: teamspezifische Werkzeuge ohne Programmierung.</p></div>
           <div class="card"><h3>KI-Bilder im Canvas</h3><p class="small muted">Als Füllung für Mockups oder als Asset im Designsystem. Rechte prüfen.</p></div>
           <div class="card"><h3>Code Layers und Motion</h3><p class="small muted">Code-Komponenten im Canvas, Animationen und Shader per Textprompt.</p></div>
@@ -1035,6 +1037,6 @@
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=20261211a"></script>
+<script src="app.js?v=20261211b"></script>
 </body>
 </html>
